@@ -55,6 +55,7 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [Product strategy](docs/PRODUCT-STRATEGY.md)
 - [Commercial strategy](docs/COMMERCIAL-STRATEGY.md)
 - [Operating system and reusable methodology](docs/OPERATING-SYSTEM.md)
+- [Product quality and presentation playbook](docs/PRODUCT-QUALITY-PLAYBOOK.md)
 - [Design system](docs/DESIGN-SYSTEM.md)
 - [Blueprint package schema](docs/BLUEPRINT-SCHEMA.md)
 - [Quality gates](docs/QUALITY-GATES.md)

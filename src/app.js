@@ -212,7 +212,7 @@ dialog.addEventListener("click", event => {
   }
   const shareButton = event.target.closest("[data-share-blueprint]");
   if (shareButton) {
-    const url = new URL(window.location.pathname, window.location.origin);
+    const url = new URL(window.location.href);
     url.searchParams.set("blueprint", shareButton.dataset.shareBlueprint);
     copyText(url.toString());
   }

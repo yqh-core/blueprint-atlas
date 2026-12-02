@@ -19,6 +19,7 @@ Updated: 2026-12-02
 - Package automated evidence is recorded in blueprints/json-workbench/manifest.json. Human review and real-user evidence remain pending.
 - PR #3 (first live package catalogue integration) merged as b6c56ac7b1d3aeff8d68ba7bcf5389b2085385b8. GitHub Actions Run #22 passed on its final head revision.
 - PR #4 (multi-tag AND and evidence filters) merged as 12af2267bfa68ff5583b6c1dd799c398909fe606. GitHub Actions Run #32 passed 9 unit tests, 10 HTTP smoke routes and both Chromium suites.
+- PR #5 (Cloudflare Pages release readiness and deployed smoke tests) merged as 4080916b3b196c2f2e181ae2034f0e0e117fdd98. GitHub Actions Run #40 passed 12 Node tests, 10 HTTP routes, both Chromium suites and uploaded desktop/mobile screenshot evidence.
 
 ## Current product state
 - Eight catalogue entries remain concept-level starter specifications.
@@ -26,18 +27,25 @@ Updated: 2026-12-02
 - Main now includes the catalogue card, evidence label, detail-page live demo/source links, a static demo route at /blueprints/json-workbench/, build inclusion and HTTP smoke checks.
 - Search, category filters, 12 multi-select AND quick tags, evidence filtering, sorting, prompt copy and local Markdown brief generation are implemented.
 - No account, database, AI inference, checkout, paid download entitlement, CLI, MCP or production deployment exists.
+- Cloudflare Pages Git-integration setup instructions and a tested post-deployment smoke command are in the repo. The Pages project itself is not connected yet.
 - No real-user usage, conversion or revenue evidence is available.
 - Commercial use rights are not granted by the current JSON Workbench license note.
 
+## Current release tooling
+- Cloudflare Pages Git integration is the selected hosting path; do not use Wrangler Direct Upload.
+- Cloudflare Pages build settings: root /, Node 22, build command npm run check, output dist, production branch main.
+- Post-deploy verification: npm run smoke:deployed -- https://YOUR-PAGES-URL.
+- The one-time Cloudflare GitHub App authorization/project connection remains outstanding.
+
 ## Current branch implementation
-- Branch: feat/first-live-blueprint-experience.
+- The latest feature work is merged to main.
 - Changes include src/catalog.mjs, src/app.js, index.html, styles.css, scripts/build.mjs, scripts/smoke.mjs, scripts/structure.mjs, scripts/browser-check.py, test/catalog.test.js, README and project docs.
 - Package and full-site automated checks pass. Run #22 passed 7 Node tests, 10 HTTP smoke routes, the package Chromium suite and the full-site Chromium regression.
 
 ## Next best task
-1. Add the Cloudflare Pages post-CI deployment workflow and a live HTTP smoke test; deployment remains gated on repository secrets/variables and an existing Pages project.
-2. Perform one human visual pass on desktop and phone; record any defects.
-3. Publish through Cloudflare Pages once the project settings are supplied; verify live URL, routes and headers after release.
+1. Complete the one-time Cloudflare Pages Git integration connection and verify the first preview/production URL.
+2. Run the deployed smoke test and record the live URL and commit.
+3. Perform a focused human visual review using the desktop/mobile Actions screenshot artifact.
 4. Build the next commercial-quality developer-tool launch kit, then micro-SaaS kit.
 
 ## Product and engineering rules

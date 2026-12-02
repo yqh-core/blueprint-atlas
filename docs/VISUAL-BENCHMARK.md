@@ -82,13 +82,13 @@ Adopt VibeFather's useful taxonomy concept but keep our own data model:
 - Style: minimal, editorial, dark, playful, Swiss, luxury, brutalist, glass.
 - Effect: micro-interaction, scroll animation, 3D/WebGL, drag/physics, canvas, text animation.
 
-The next implementation should support multi-select filters with AND semantics and show selected filters clearly. Start with tags already grounded in package data; do not create counts until they are computed from the actual catalogue.
+PR #4 implements 12 package-grounded quick tags with multi-select AND semantics, plus an evidence-level filter; its unit and browser tests are the merge gate. Selected filters must remain visible and clearable. Future taxonomy facets should use real package metadata and computed counts, never invented popularity.
 
 Search should cover title, outcome, audience, stack, capabilities and tags. Sort options should be honest: Featured is editorial ordering; Newest uses a real added date; Popular requires real usage or voting data and must not be simulated.
 
 ## 7. Agent experience
 
-Build a single canonical package schema first. Expose it in increasing order of complexity:
+Build a single canonical package schema first. The VibeFather Skill provides a useful interaction pattern: shortlist 2–4 options, let the user choose, collect variable values in one message, build against the exact prompt, then compare the result with the live demo. Expose our workflow in increasing order of complexity:
 1. Copy prompt and download Markdown/source package.
 2. Machine-readable catalogue index and per-package Markdown.
 3. CLI search/add/inspect/verify.
@@ -105,8 +105,8 @@ Do not claim compatibility with an agent until the exact integration has been te
 - Browser regression and HTTP smoke coverage.
 - Real screenshots after a human visual pass.
 
-### P1 — next
-- Multi-tag AND filters and taxonomy dimensions.
+### P1 — active in PR #4
+- Multi-tag AND filters grounded in package metadata.
 - Evidence filter and clear selected-filter controls.
 - Detail page with real preview, version, source, test report and rights.
 - Consistent screenshot/evidence generation.

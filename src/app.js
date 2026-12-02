@@ -165,7 +165,7 @@ function openBlueprint(id) {
           <section class="dialog-block"><h3>Customisation variables</h3>${list(item.variables)}</section>
         </div>
       </div>
-      <div class="dialog-actions"><span>${escapeHTML(item.evidenceLabel || "Concept")} · ${escapeHTML(item.licenseStatus || "Review rights before use.")}</span><div class="dialog-action-buttons">${item.demoUrl ? `<a class="button button-primary" href="${escapeHTML(item.demoUrl)}" target="_blank" rel="noopener">Open live demo <span>↗</span></a>` : ""}${item.sourceUrl ? `<a class="button button-quiet" href="${escapeHTML(item.sourceUrl)}" target="_blank" rel="noopener">Source package <span>↗</span></a>` : ""}<button class="button button-quiet" type="button" data-copy-blueprint="${escapeHTML(item.id)}">Copy implementation prompt <span>⧉</span></button></div></div>
+      <div class="dialog-actions"><span>${escapeHTML(item.evidenceLabel || "Concept")} · ${escapeHTML(item.licenseStatus || "Review rights before use.")}</span><div class="dialog-action-buttons">${item.demoUrl ? `<a class="button button-primary" href="${escapeHTML(item.demoUrl)}" target="_blank" rel="noopener">Open live demo <span>↗</span></a>` : ""}${item.sourceUrl ? `<a class="button button-quiet" href="${escapeHTML(item.sourceUrl)}" target="_blank" rel="noopener">Source package <span>↗</span></a>` : ""}<button class="button button-quiet" type="button" data-copy-blueprint="${escapeHTML(item.id)}">Copy implementation prompt <span>⧉</span></button><button class="button button-quiet" type="button" data-share-blueprint="${escapeHTML(item.id)}">Share blueprint <span>↗</span></button></div></div>
     </div>`;
   dialog.showModal();
 }
@@ -175,6 +175,8 @@ filterRow.addEventListener("click", event => {
   if (!button) return;
   activeCategory = button.dataset.category;
   renderLibrary();
+const sharedBlueprint = new URLSearchParams(window.location.search).get("blueprint");
+if (sharedBlueprint && blueprints.some(item => item.id === sharedBlueprint)) openBlueprint(sharedBlueprint);
 });
 tagFilterRow.addEventListener("click", event => {
   const clearButton = event.target.closest("[data-clear-tags]");
@@ -210,6 +212,12 @@ dialog.addEventListener("click", event => {
     const item = blueprints.find(blueprint => blueprint.id === copyButton.dataset.copyBlueprint);
     if (item) copyText(buildBlueprintPrompt(item));
   }
+  const shareButton = event.target.closest("[data-share-blueprint]");
+  if (shareButton) {
+    const url = new URL(window.location.pathname, window.location.origin);
+    url.searchParams.set("blueprint", shareButton.dataset.shareBlueprint);
+    copyText(url.toString());
+  }
 });
 
 document.querySelector("#brief-form").addEventListener("submit", event => {
@@ -226,6 +234,7 @@ document.querySelector("#brief-form").addEventListener("submit", event => {
   });
 });
 document.querySelector("#copy-generated").addEventListener("click", () => copyText(document.querySelector("#generated-prompt").value));
+document.querySelector("#agents .agent-copy").addEventListener("click", () => copyText("npx skills add https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas"));
 document.querySelector("#close-output").addEventListener("click", () => { document.querySelector("#prompt-output").hidden = true; });
 document.querySelector("#prompt-output").addEventListener("click", event => {
   if (event.target.closest("#download-generated")) downloadBrief();

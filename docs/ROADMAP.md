@@ -139,3 +139,21 @@ Earlier ideas (about US$9/month individual and US$24/month studio) remain intern
 **Status: Research foundation complete**
 - Commercial model and rights matrix documented.
 - No pricing, paid checkout, entitlement, refund or payment flow is live. Validate legal rights and willingness to pay before implementation.
+
+
+## 2026-12-02 — Agent Skill and package contract batch
+
+- First lightweight Agent Skill implemented at `skills/blueprint-atlas/SKILL.md` using the Agent Skills folder/frontmatter convention.
+- Shared interchange contract added at `schemas/package-manifest.schema.v1.json` (schema version 1.0.0); the catalogue, ZIP, Registry and Skill are directed to the same manifest and rights fields.
+- Added a dependency-free Node validator and included it in the existing single CI verification job. No new workflow or matrix was added.
+- Release workflow now uses current Node 24-compatible first-party Action majors and blocks release while any package manifest says `commercialLicense: not granted`.
+- Added proposed Personal, Commercial Single-Project, Client Delivery, Agency and Extended/OEM licence tiers. These are a draft, not a rights grant; the current All Rights Reserved terms remain in force pending owner decisions and legal review.
+
+### Updated sequence
+1. Complete this Agent Skill + shared contract batch and pass one exact-head CI.
+2. Finalise and approve actual licence text and package authorship/third-party audit.
+3. Trigger the existing tag/manual release workflow from main after the rights gate passes; verify all four ZIPs and SHA-256 assets before adding download CTAs.
+4. Collect real install/use/support demand. Only then decide whether MCP or CLI is justified.
+5. Validate one-off purchase intent before accounts, hosted checkout, entitlements or payment infrastructure.
+
+**Current status:** Agent Skill implementation is ready for CI; public Release remains gated by the unapproved external-use licence. MCP/CLI and payment remain intentionally out of scope.

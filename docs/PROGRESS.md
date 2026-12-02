@@ -243,3 +243,11 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - PR #16 is the active candidate against main; PR #14 and PR #15 are closed as superseded, with their implementation retained.
 - The final workflow definition was reconstructed from the known-good main workflow and includes the pinned Skills CLI clean-install check plus a test-only `SITE_URL` for sitemap/canonical validation.
 - Waiting for an exact-head PR check on commit after the final workflow correction; do not merge without a complete green verify job.
+
+
+## 2026-12-02 — PR #17 active release candidate
+
+- PR #17 is the sole active candidate against main; PR #14, #15 and #16 are closed as superseded. The consolidated implementation is retained in PR #17.
+- Current branch: `feat/blueprint-atlas-final`.
+- The workflow is valid and includes `workflow_dispatch`, clean Skills CLI installation, test-only `SITE_URL`, generated sitemap/canonical validation, all 12 detail-route smoke checks and full-site Playwright coverage.
+- No Actions run/check has yet been observed for PR #17's current head. Do not merge until the exact head has a complete green verify job. If automatic PR triggering remains unavailable, use Actions → CI → Run workflow on this branch.

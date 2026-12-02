@@ -287,3 +287,13 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - PR #16 is the sole active release candidate. PR #14 and #15 are closed as superseded.
 - Final head includes the corrected clean-consumer Skill install step and valid single-job workflow reconstructed from main.
 - Exact-head Actions check must pass before merge; if GitHub does not create a PR run, use a new synchronized head commit rather than repeatedly polling old/cancelled runs.
+
+
+### PR #17 handoff — authoritative active candidate
+
+- Active PR: https://github.com/yqh-core/blueprint-atlas/pull/17
+- Active branch: `feat/blueprint-atlas-final`; PR #14, #15 and #16 are closed as superseded.
+- This branch is a one-commit consolidation based directly on main, containing the complete Agent onboarding, share links, 12 static detail routes, sitemap/canonical generation and reusable documentation.
+- CI workflow was reconstructed from known-good main and is syntactically complete. It contains `workflow_dispatch`, the pinned clean-project Skills CLI install, test-only `SITE_URL`, all package tests, HTTP smoke and Chromium desktop/mobile regression.
+- No Actions run/check is visible for the current PR #17 head yet. Merge is blocked until exact-head CI is green. If PR automation does not trigger, run it manually: repository → Actions → CI → Run workflow → branch `feat/blueprint-atlas-final` → Run workflow.
+- Once green, merge PR #17; then connect Cloudflare Pages and set the verified production `SITE_URL` before treating sitemap/canonical URLs as production-ready.

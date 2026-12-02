@@ -1,0 +1,35 @@
+{
+  "id": "devtool-launch-kit",
+  "version": "0.1.0",
+  "title": "Developer Tool Launch Kit",
+  "summary": "A multi-page developer-tool website with interactive event inspector, quickstart, sample pricing and changelog.",
+  "status": "built",
+  "evidence": {
+    "level": "built",
+    "automatedTests": "pending",
+    "humanReview": "pending",
+    "userObserved": false
+  },
+  "runtime": "Static HTML, CSS and browser JavaScript",
+  "dependencies": [],
+  "pages": [
+    "/",
+    "/docs/quickstart.html",
+    "/pricing.html",
+    "/changelog.html"
+  ],
+  "dataHandling": "Sample event payloads are stored in local browser JavaScript. The demo does not send network requests or persist data.",
+  "commercial": {
+    "samplePricing": true,
+    "checkout": false,
+    "commercialLicense": "not granted"
+  },
+  "limitations": [
+    "No real webhook ingestion or delivery",
+    "No event database or retention",
+    "No signature verification or replay API",
+    "No authentication, accounts or backend",
+    "No payment checkout or billing",
+    "All prices, claims and changelog entries are placeholders"
+  ]
+}

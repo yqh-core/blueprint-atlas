@@ -199,3 +199,19 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 
 ### Next action
 Resolve the P1 release-write and licence gates. Once approved, publish the immutable v0.1.0 package assets, then implement the first Agent Skill. Do not start payment/marketplace work before rights and demand are validated.
+
+
+## 2026-12-02 — Current handoff: first Agent Skill implementation
+
+- Main baseline: `f235d5f0f4907d12ad05edda27c27979432d8223`.
+- Active branch: `feat/agent-skill-package-schema`.
+- Added `skills/blueprint-atlas/SKILL.md` as the first lightweight Agent Skill. It covers discovery, manifest compatibility, rights checks, implementation briefing, verification and traceable handoff.
+- Added shared JSON Schema contract `schemas/package-manifest.schema.v1.json`, version 1.0.0.
+- Added `scripts/validate-package-manifests.mjs` and `npm run package:schema:check`; the command is included in `npm run check` so the existing single CI job validates the package contract and Skill frontmatter.
+- Added `docs/AGENT-SKILL.md` and `docs/LICENCE-TIERS-PROPOSAL.md`.
+- Release workflow now uses Node 24-compatible Actions majors and explicitly refuses release while any package still declares `commercialLicense: not granted`.
+- The current root licence remains All Rights Reserved. Proposed Personal, Commercial Single-Project, Client Delivery, Agency and Extended/OEM tiers are design proposals only; no rights have been granted. Do not enable downloads/purchases or create a release until licence text and package provenance are approved.
+- Existing CI cadence remains unchanged: one PR, one exact-head CI run, no polling superseded runs. Main push safety trigger remains.
+
+### Next best action
+Complete the Skill/schema CI batch, merge if green, then resolve the actual rights-owner decisions and legal review. Once approved, use the existing release workflow from main to create immutable v0.1.0 assets and verify each ZIP/checksum. Do not start MCP/CLI until repeated user demand is evidenced; do not start payment systems before a one-off purchase test.

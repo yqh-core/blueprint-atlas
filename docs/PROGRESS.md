@@ -185,3 +185,14 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - CI modernised to Node 24-compatible Actions majors (checkout@v7, setup-node@v7, setup-python@v7, cache@v6, upload-artifact@v6). Node project runtime remains 22. Pinned Playwright Chromium cache hit restored ~267 MB in roughly 3 seconds.
 - Remaining P1 gate: no immutable GitHub Release/tag assets published; current repository integration has GET-only release/ref access, and external-use rights have not been granted.
 - P4 Skill/MCP/CLI and P5 paid offer/payment remain deferred until stable release assets and a legally approved external-use licence exist.
+
+
+## 2026-12-02 — First Agent Skill and shared package schema
+
+- Added the first lightweight Agent Skill at `skills/blueprint-atlas/SKILL.md`; it follows the Agent Skills directory and YAML frontmatter convention and does not introduce a remote service.
+- Added `schemas/package-manifest.schema.v1.json` (v1.0.0) as the common metadata contract for catalogue, ZIP, shadcn Registry and future agent adapters.
+- Added dependency-free manifest/Skill validation in `scripts/validate-package-manifests.mjs`; wired `npm run package:schema:check` into the existing `npm run check` CI path without adding a new workflow or parallel job.
+- Hardened `.github/workflows/release-blueprints.yml`: first-party actions upgraded to Node 24-compatible majors; schema validation required; release blocked while any package has no approved external-use licence.
+- Added `docs/AGENT-SKILL.md` and draft licence tier proposal for Personal, Commercial Single-Project, Client Delivery, Agency and Extended/OEM.
+- Rights remain All Rights Reserved / not granted. The tier proposal is not an operative licence; no public release or paid CTA is enabled. Owner decisions and qualified legal review remain required.
+- CI pending on this coherent branch. Next gate is one exact-head PR run; do not poll superseded runs.

@@ -630,3 +630,8 @@ h1, h2 { letter-spacing: -.065em; }
 .dialog-sprite { height: 100%; }
 .dialog-package a { color: #526171; text-decoration: underline; text-decoration-color: #c9c4b8; text-underline-offset: 3px; }
 .dialog-package a:hover { color: var(--coral-dark); text-decoration-color: currentColor; }
+
+.dialog-rights { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #dedbd1; color: #687684; font-size: 10px; line-height: 1.65; }
+.dialog-rights strong { display: inline-block; margin-bottom: 4px; color: #9b4e38; font-size: 9px; letter-spacing: .04em; text-transform: uppercase; }
+.dialog-rights a { display: inline-block; margin-top: 5px; color: #526171; text-decoration: underline; text-decoration-color: #c9c4b8; text-underline-offset: 3px; }
+.dialog-rights a:hover { color: var(--coral-dark); }

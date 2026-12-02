@@ -100,14 +100,34 @@
       },
       "files": [
         {
+          "path": "blueprints/json-workbench/browser-check.py",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/browser-check.py"
+        },
+        {
+          "path": "blueprints/json-workbench/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/CHANGELOG.md"
+        },
+        {
           "path": "blueprints/json-workbench/DESIGN.md",
           "type": "registry:file",
           "target": "blueprints/json-workbench/DESIGN.md"
         },
         {
+          "path": "blueprints/json-workbench/index.html",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/index.html"
+        },
+        {
           "path": "blueprints/json-workbench/LICENSE.md",
           "type": "registry:file",
           "target": "blueprints/json-workbench/LICENSE.md"
+        },
+        {
+          "path": "blueprints/json-workbench/manifest.json",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/manifest.json"
         },
         {
           "path": "blueprints/json-workbench/PROMPT.md",
@@ -123,21 +143,6 @@
           "path": "blueprints/json-workbench/TESTING.md",
           "type": "registry:file",
           "target": "blueprints/json-workbench/TESTING.md"
-        },
-        {
-          "path": "blueprints/json-workbench/browser-check.py",
-          "type": "registry:file",
-          "target": "blueprints/json-workbench/browser-check.py"
-        },
-        {
-          "path": "blueprints/json-workbench/index.html",
-          "type": "registry:file",
-          "target": "blueprints/json-workbench/index.html"
-        },
-        {
-          "path": "blueprints/json-workbench/manifest.json",
-          "type": "registry:file",
-          "target": "blueprints/json-workbench/manifest.json"
         }
       ]
     },

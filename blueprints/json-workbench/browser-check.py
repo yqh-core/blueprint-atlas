@@ -21,7 +21,7 @@ def main() -> None:
                 permissions=[],
             )
             context.add_init_script(
-                """() => {
+                """(() => {
                     let copied = "";
                     Object.defineProperty(navigator, "clipboard", {
                       configurable: true,
@@ -30,7 +30,7 @@ def main() -> None:
                     Object.defineProperty(window, "__getCopiedText", {
                       value: () => copied
                     });
-                }"""
+                })()"""
             )
             page = context.new_page()
             page_errors: list[str] = []

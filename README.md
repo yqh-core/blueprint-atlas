@@ -77,4 +77,10 @@ docs/                   Strategy, research, roadmap and continuity notes
 
 ## Deployment direction
 
-Cloudflare-first static hosting is the intended first deployment direction. No production URL is claimed until a release is deployed and the live URL is checked after publication.
+Cloudflare Pages Git integration is the intended hosting path. See [Cloudflare Pages release setup](docs/CLOUDFLARE-PAGES-SETUP.md). After the project is connected and deployed, verify it with:
+
+```bash
+npm run smoke:deployed -- https://YOUR-PAGES-URL
+```
+
+No production URL is claimed until a release is deployed and the live routes are checked.

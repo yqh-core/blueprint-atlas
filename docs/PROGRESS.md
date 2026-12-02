@@ -128,3 +128,11 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - JSON Workbench and SignalDesk browser acceptance now generate desktop/mobile screenshot evidence; CI uploads screenshots from all four kits.
 - Reusable product quality playbook and fresh competitor research added.
 - Not merged; screenshot assets and final exact-head CI are outstanding.
+
+
+### PR #12 — screenshot assets and detail verification added
+- Added one optimised SVG sprite containing actual screenshots of the four runnable demos; source capture provenance is recorded in `assets/previews/README.md`.
+- Card and detail views use the correct sprite crop; concept cards retain clearly labelled layout studies.
+- Build now requires the screenshot asset. Full-site Chromium acceptance checks all four screenshot styles and verifies all seven direct source-document links for JSON Workbench.
+- Updated user-facing evidence label to “CI verified”; catalogue filter and result summary use concise, accurate wording.
+- Exact PR #12 head after this batch: pending final branch inspection. CI status has not yet been observed for this PR.

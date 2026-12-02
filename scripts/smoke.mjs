@@ -1,3 +1,4 @@
+import { blueprints } from "../src/catalog.mjs";
 import { strict as assert } from 'node:assert';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -27,6 +28,7 @@ try {
     ['/robots.txt', 'text/plain'],
     ['/registry.json', 'application/json'],
     ['/methodology.html', 'text/html'],
+    ...blueprints.map(item => [`/blueprint/${item.id}/`, 'text/html']),
     ['/blueprints/json-workbench/', 'text/html'],
     ['/blueprints/json-workbench/manifest.json', 'application/json'],
     ['/blueprints/devtool-launch-kit/', 'text/html'],
@@ -85,10 +87,21 @@ try {
   assert.match(html, /id="blueprint-grid"/);
   assert.match(html, /id="brief-form"/);
   assert.match(html, /quality-section/);
+  for (const item of blueprints) {
+    const page = await (await fetch(base + `/blueprint/${item.id}/`)).text();
+    assert.ok(page.includes(`<title>${item.title} — Blueprint Atlas</title>`), `${item.id} title should be unique`);
+    assert.match(page, /name="description"/);
+    assert.match(page, /application\/ld\+json/);
+    assert.match(page, /implementation-prompt/);
+    assert.match(page, /data-copy-link/);
+    const robots = item.evidenceLevel === "automated-verified" ? "index,follow" : "noindex,follow";
+    assert.ok(page.includes(`content="${robots}"`), `${item.id} should use ${robots}`);
+  }
+
   const methodology = await (await fetch(base + '/methodology.html')).text();
   assert.match(methodology, /EVIDENCE LEVELS/i);
   assert.match(methodology, /Rights and provenance/);
-  console.log(`Smoke OK: ${routes.length} routes and core page landmarks`);
+  console.log(`Smoke OK: ${routes.length} routes, ${blueprints.length} SEO detail pages and core page landmarks`);
 } finally {
   server.kill('SIGTERM');
 }

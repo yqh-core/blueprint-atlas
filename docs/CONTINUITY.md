@@ -20,13 +20,15 @@ Updated: 2026-12-02
 - PR #3 (first live package catalogue integration) merged as b6c56ac7b1d3aeff8d68ba7bcf5389b2085385b8. GitHub Actions Run #22 passed on its final head revision.
 - PR #4 (multi-tag AND and evidence filters) merged as 12af2267bfa68ff5583b6c1dd799c398909fe606. GitHub Actions Run #32 passed 9 unit tests, 10 HTTP smoke routes and both Chromium suites.
 - PR #5 (Cloudflare Pages release readiness and deployed smoke tests) merged as 4080916b3b196c2f2e181ae2034f0e0e117fdd98. GitHub Actions Run #40 passed 12 Node tests, 10 HTTP routes, both Chromium suites and uploaded desktop/mobile screenshot evidence.
+- PR #7 (Micro-SaaS Marketing Kit) merged by squash as `b217e33ed5f390ff4ef20ef4b8983cedef600b90`; exact PR head `b621399bfb4443c5045e49fc2944faed2221046b` passed Actions Run `46901394560`.
 - PR #6 (Developer Tool Launch Kit) merged by squash as `071735ac98f533385839c5eabca0e7f023ebcac0`. Exact PR head `e35023c3086bd18b91f48e237776ab9a7d1200e2` passed GitHub Actions CI Run `46883116409` (single verify job, 64 seconds). The preceding Run #55 also recorded 13 Node tests, 15 HTTP smoke routes, JSON Workbench Chromium acceptance, four-page Hookscope Chromium acceptance and full-site Chromium regression.
 - Developer Tool Launch Kit manifest and catalogue both record automated-verified; human visual review and real-user evidence remain pending. The webhook inspector is a local simulation, not a production webhook service.
 
 ## Current product state
 - Eight catalogue entries remain concept-level starter specifications.
 - JSON Workbench and Developer Tool Launch Kit are merged runnable packages with prior automated-verified evidence.
-- Micro-SaaS Marketing Kit (SignalDesk) is implemented on `feat/micro-saas-kit-batch`; exact-head PR CI is its final automated verification gate.
+- Micro-SaaS Marketing Kit (SignalDesk) is merged and automated-verified by PR #7 / Run 46901394560.
+- Service & Agency Lead Generation Kit (Northline Studio) is the fourth package candidate on `feat/service-agency-leadgen-kit`; exact-head PR CI is pending.
 - Main now includes the catalogue card, evidence label, detail-page live demo/source links, a static demo route at /blueprints/json-workbench/, build inclusion and HTTP smoke checks.
 - Search, category filters, 12 multi-select AND quick tags, evidence filtering, sorting, prompt copy and local Markdown brief generation are implemented.
 - No account, database, AI inference, checkout, paid download entitlement, CLI, MCP or production deployment exists.
@@ -41,16 +43,16 @@ Updated: 2026-12-02
 - The one-time Cloudflare GitHub App authorization/project connection remains outstanding.
 
 ## Current branch implementation
-- The latest feature work is merged to main.
+- The latest merged release is PR #7; current feature work is on `feat/service-agency-leadgen-kit`.
 - Changes include src/catalog.mjs, src/app.js, index.html, styles.css, scripts/build.mjs, scripts/smoke.mjs, scripts/structure.mjs, scripts/browser-check.py, test/catalog.test.js, README and project docs.
 - Package and full-site automated checks pass. Run #22 passed 7 Node tests, 10 HTTP smoke routes, the package Chromium suite and the full-site Chromium regression.
 
 ## Next best task
-1. Complete the Micro-SaaS Marketing Kit PR using one exact-head CI result; do not poll superseded runs.
-3. Next product slice after Micro-SaaS merge: Service/agency lead-generation kit.
-4. Keep Cloudflare Pages Git integration as the release-enablement task; no account configuration or production URL is verified yet.
-5. After the Pages connection is authorized, verify the first preview/production URL and run the 15-route deployed smoke test.
-6. Review the screenshot evidence for JSON Workbench and Hookscope; automated verification is not human visual approval.
+1. Complete the Service & Agency Lead Generation Kit PR using one exact-head CI result; do not poll superseded runs.
+2. Next product priority: prompt-to-demo reproducibility and package ZIP/source export; avoid expanding catalogue volume until these differentiate the product.
+3. Keep Cloudflare Pages Git integration as the release-enablement task; no production URL is verified yet.
+4. After Pages authorization, verify preview/production URLs and run the deployed smoke test.
+5. Keep human visual review, rights review and real-user evidence distinct from automated checks.
 
 ## Product and engineering rules
 - Keep main releasable; use short-lived branches and coherent commits.
@@ -82,3 +84,12 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 - Product count: 11 catalogue entries, 8 concepts and 3 runnable packages; third package evidence depends on exact-head CI.
 - Next package after merge: Service/agency lead-generation kit.
 - Working cadence: one coherent batch, one consolidated commit, one PR and one exact-head CI result. Do not poll cancelled or superseded runs.
+
+
+## 2026-12-02 — Micro-SaaS merged; Service/Agency next slice
+
+- PR #7 merged as `b217e33ed5f390ff4ef20ef4b8983cedef600b90`.
+- Exact PR head `b621399bfb4443c5045e49fc2944faed2221046b` passed Actions Run `46901394560`; all Node/build/smoke and four browser suites including Micro-SaaS passed.
+- Main now has 11 catalogue entries: 8 concepts and 3 runnable packages.
+- Active branch `feat/service-agency-leadgen-kit` adds the fourth package, Northline Studio, with seven pages and automated acceptance. Wait for one exact-head CI result; do not poll superseded runs.
+- Current next slice after merge: review VibeFather prompt-to-demo parity and add matched-prompt reproducibility, source export and agent workflow to the roadmap before expanding catalogue volume.

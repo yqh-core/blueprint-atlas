@@ -69,3 +69,11 @@ Accepted decisions are recorded here. Revisit only when evidence or constraints 
 - **Decision:** Complete one product vertical slice in one remote Git-data commit before opening its PR; use one exact-head Actions result as the hosted release gate.
 - **Reason:** Observed waste came from superseded commits being pushed repeatedly. The single-job pipeline and approximately one-minute runtime do not justify splitting tests or reducing coverage.
 - **Consequence:** Keep existing PR and main-push safety triggers until branch protection can be verified. A PR-only workflow is not safe to assume when required checks/branch protection are not visible. Keep concurrency cancellation for stale refs.
+
+
+## D-009 — Service-site proof and qualification integrity
+
+- **Date:** 2026-12-02
+- **Decision:** The Service & Agency package uses fictional concept projects, explicit sample pricing and a local-only enquiry interaction. It must not invent client logos, metrics, testimonials, addresses, credentials or response-time promises.
+- **Reason:** Service buyers need relevant proof and a clear next step, but fabricated proof creates legal and trust risk. A starter must demonstrate the information architecture without pretending to be a live agency.
+- **Consequence:** Before commercial use, replace every sample with authorised evidence and connect a secure server-side enquiry endpoint with validation, spam controls, privacy notice and response ownership.

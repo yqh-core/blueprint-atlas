@@ -597,3 +597,5 @@ h1, h2 { letter-spacing: -.065em; }
 .devtool-preview-grid > div { display: flex; flex-direction: column; gap: 5px; }
 .devtool-preview-terminal { min-height: 45px; padding: 6px; border: 1px solid rgba(200,243,107,.2); border-radius: 3px; background: #101a1d; }
 .devtool-preview-terminal .p-line { height: 3px; }
+
+.preview-micro .micro-preview-head,.preview-agency .agency-preview-hero{display:flex;gap:7px;padding:8px}.preview-micro .micro-preview-grid,.preview-agency .agency-preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:8px}.preview-micro .micro-preview-grid>div{display:grid;gap:5px}.preview-agency .agency-preview-grid .p-box{min-height:34px;background:#eee7da;border-radius:5px}.preview-agency .agency-preview-hero{background:#e7e0d4;min-height:55px}

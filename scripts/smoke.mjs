@@ -38,7 +38,15 @@ try {
     ['/blueprints/micro-saas-marketing-kit/pricing.html', 'text/html'],
     ['/blueprints/micro-saas-marketing-kit/docs/quickstart.html', 'text/html'],
     ['/blueprints/micro-saas-marketing-kit/changelog.html', 'text/html'],
-    ['/blueprints/micro-saas-marketing-kit/privacy.html', 'text/html']
+    ['/blueprints/micro-saas-marketing-kit/privacy.html', 'text/html'],
+    ['/blueprints/service-agency-leadgen-kit/', 'text/html'],
+    ['/blueprints/service-agency-leadgen-kit/manifest.json', 'application/json'],
+    ['/blueprints/service-agency-leadgen-kit/services.html', 'text/html'],
+    ['/blueprints/service-agency-leadgen-kit/work.html', 'text/html'],
+    ['/blueprints/service-agency-leadgen-kit/process.html', 'text/html'],
+    ['/blueprints/service-agency-leadgen-kit/pricing.html', 'text/html'],
+    ['/blueprints/service-agency-leadgen-kit/about.html', 'text/html'],
+    ['/blueprints/service-agency-leadgen-kit/contact.html', 'text/html']
   ];
   for (const [route, expected] of routes) {
     const response = await fetch(base + route);
@@ -61,6 +69,8 @@ try {
 
   const microHome = await (await fetch(base + '/blueprints/micro-saas-marketing-kit/')).text(); assert.match(microHome, /SignalDesk/);
   const microManifest = await (await fetch(base + '/blueprints/micro-saas-marketing-kit/manifest.json')).json(); assert.equal(microManifest.id, 'micro-saas-marketing-kit');
+  const agencyHome = await (await fetch(base + '/blueprints/service-agency-leadgen-kit/')).text(); assert.match(agencyHome, /Northline Studio/);
+  const agencyManifest = await (await fetch(base + '/blueprints/service-agency-leadgen-kit/manifest.json')).json(); assert.equal(agencyManifest.id, 'service-agency-leadgen-kit');
   const internalDoc = await fetch(base + '/docs/CONTINUITY.md');
   assert.equal(internalDoc.status, 404, 'internal project continuity docs must not be published');
 

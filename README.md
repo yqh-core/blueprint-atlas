@@ -4,11 +4,11 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> Current stage: static MVP with eight concept-level starter specifications and three runnable kits: JSON Workbench, Developer Tool Launch Kit and Micro-SaaS Marketing Kit (the third awaits exact-head PR CI). Previously shipped package suites passed in GitHub Actions; the new Micro-SaaS package awaits its exact-head PR run. Human review and real-user evidence remain pending.
+> Current stage: static MVP with eight concept-level starter specifications and three runnable kits are merged (JSON Workbench, Developer Tool Launch Kit and Micro-SaaS Marketing Kit); Service & Agency Lead Generation Kit is the fourth candidate pending exact-head PR CI. Previously shipped package suites passed in GitHub Actions; the new Micro-SaaS package awaits its exact-head PR run. Human review and real-user evidence remain pending.
 
 ## Current product
 
-- Search, category filters, 12 quick tags with AND semantics, evidence-level filtering, sorting and detail views across eight concept specifications plus three runnable kits.
+- Search, category filters, 12 quick tags with AND semantics, evidence-level filtering, sorting and detail views across eight concept specifications plus four runnable kits.
 - Copyable implementation prompts and a local Markdown brief composer.
 - JSON Workbench is published at the static route /blueprints/json-workbench/ with source, manifest, documentation and browser acceptance test.
 - Research, commercial strategy, quality gates and long-term operating method stored in this repository.

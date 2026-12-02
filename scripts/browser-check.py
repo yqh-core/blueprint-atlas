@@ -62,34 +62,34 @@ def main() -> None:
             page.add_script_tag(content=script)
 
             assert page.title() == "Blueprint Atlas — Build from a better starting point"
-            assert page.locator(".blueprint-card").count() == 11
+            assert page.locator(".blueprint-card").count() == 12
 
             page.locator("#search-input").fill("calendar")
             assert page.locator(".blueprint-card").count() == 1
             page.locator("#search-input").fill("no-such-blueprint")
             assert page.locator("#empty-state").is_visible()
             page.locator("#clear-filters").click()
-            assert page.locator(".blueprint-card").count() == 11
+            assert page.locator(".blueprint-card").count() == 12
 
             page.locator('[data-tag="Lead capture"]').click()
-            assert page.locator(".blueprint-card").count() == 2
+            assert page.locator(".blueprint-card").count() == 3
             page.locator('[data-tag="Booking"]').click()
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator(".card-content h3").first.inner_text() == "Local service booking site"
             page.locator("[data-clear-tags]").click()
-            assert page.locator(".blueprint-card").count() == 11
+            assert page.locator(".blueprint-card").count() == 12
 
             page.locator("#evidence-select").select_option("automated-verified")
-            assert page.locator(".blueprint-card").count() == 3
+            assert page.locator(".blueprint-card").count() == 4
             verified_titles = page.locator(".card-content h3").all_inner_texts()
-            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles
+            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles and "Service & Agency Lead Generation Kit" in verified_titles
             page.locator("#evidence-select").select_option("built")
             assert page.locator(".blueprint-card").count() == 0
             page.locator("#evidence-select").select_option("All")
-            assert page.locator(".blueprint-card").count() == 11
+            assert page.locator(".blueprint-card").count() == 12
 
             page.locator("#sort-select").select_option("newest")
-            assert page.locator(".card-content h3").first.inner_text() == "Micro-SaaS Marketing Kit"
+            assert page.locator(".card-content h3").first.inner_text() == "Service & Agency Lead Generation Kit"
             page.locator("#sort-select").select_option("featured")
             evidence_summary = page.locator("#results-status").inner_text().strip()
             assert "concepts" in evidence_summary.lower() and "built" in evidence_summary.lower() and "automated-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"

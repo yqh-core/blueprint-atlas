@@ -249,6 +249,26 @@ export const blueprints = [
     evidenceNote:"Five-page package includes dedicated Chromium acceptance and full-site regression; final evidence is tied to the current PR head. Human review and real-user evidence remain separate.",
     demoUrl:"/blueprints/micro-saas-marketing-kit/",sourceUrl:"https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/micro-saas-marketing-kit",
     licenseNote:"No commercial redistribution licence is granted yet; replace the fictional product and review package rights before resale."
+  },
+  {
+    id:"service-agency-leadgen-kit",title:"Service & Agency Lead Generation Kit",category:"Services",
+    description:"An editorial seven-page service studio website with service detail, filterable concept work, transparent sample packages, process and enquiry.",
+    audience:"Independent studios, specialist agencies, consultants and professional service firms",
+    goal:"Help qualified buyers understand fit, verify capability, understand scope and submit a useful project enquiry",
+    revenue:"Illustrative project packages and scoped engagements; no checkout",
+    complexity:"Medium",
+    stack:"Static HTML, CSS and browser-native JavaScript",
+    visual:"Warm editorial canvas, deep ink/navy, restrained burnt-orange accents and typographic project art",
+    tags:["Lead capture","Portfolio","Pricing","Service business","Case studies","Contact"],
+    features:["Outcome-led hero and clear primary CTA","Three service descriptions with precise deliverables","Filterable concept case studies using challenge/approach/scope","Five-stage delivery process with stage outputs","Three illustrative packages with dynamic package selector","Studio/about page with replaceable team and credential content","Short qualified enquiry form with local-only validation feedback","Responsive navigation and mobile overflow acceptance"],
+    sections:["Positioning and buyer outcome","Service overview and deliverables","Concept case studies","Process and stage outputs","Pricing and scope boundaries","Studio/about","Project enquiry"],
+    conversionPath:"Buyer intent → niche and offer clarity → relevant work proof → service/process fit → pricing qualification → project enquiry",
+    risks:["Northline Studio and all case studies are fictional","No client results, testimonials, credentials, locations or response-time claims","Sample prices are not quotes or live offers","Enquiry form is a local browser demo, not a production submission endpoint","No CRM, booking, analytics or payment integration"],
+    variables:["Actual agency niche, ideal customer profile and offer","Verified team biographies, credentials and service geography","Authorised case studies with challenge, approach and measurable results","Real service deliverables, exclusions, timelines and acceptance criteria","Validated price ranges, change-control and payment terms","Form endpoint, privacy notice, spam controls and response SLA"],
+    preview:"agency",accent:"orange",added:12,featured:0,evidenceLevel:"automated-verified",evidenceLabel:"Automated verified",
+    evidenceNote:"Seven-page package includes dedicated Chromium acceptance and full-site regression; final evidence is tied to the current PR head. Human visual review and real-user evidence remain separate.",
+    demoUrl:"/blueprints/service-agency-leadgen-kit/",sourceUrl:"https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/service-agency-leadgen-kit",
+    licenseNote:"No commercial redistribution licence is granted; replace fictional brand and examples and review package rights before resale."
   }
 ];
 

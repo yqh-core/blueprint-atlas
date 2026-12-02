@@ -168,3 +168,16 @@ Earlier ideas (about US$9/month individual and US$24/month studio) remain intern
 - The licence tier proposal is documented but not operative. Release workflow now blocks until external-use rights are actually granted.
 
 **Next:** resolve owner licence decisions and legal/provenance review; then create and verify immutable Release assets. MCP/CLI follow only if real use demonstrates a need. One-off purchase validation precedes payment/account engineering.
+
+
+## 2026-12-02 — Commercial experience batch in progress
+
+The earlier phase notes above are historical. Current authoritative state:
+- P2 catalogue/homepage visual work is complete; current work is conversion and agent onboarding, not another visual redesign.
+- P3 detail foundation is complete; the modal now gains shareable deep links through `?blueprint=<id>` and a copy-link action.
+- First Agent Skill and Package Schema v1.0.0 are merged. The homepage now explains installation and the end-to-end agent workflow.
+- PR in progress: `feat/agent-onboarding-shareable-blueprints`; it adds homepage Skill onboarding, shareable blueprint URLs and browser regression coverage.
+- P1 source packaging is technically verified, but public Release assets remain gated by actual external-use rights and release-write capability.
+- P5 pricing/payment remain validation-first; no checkout or account system should be built before a one-off paid pilot.
+
+Next product slices: (1) merge this agent/share-link batch; (2) generate dedicated crawlable blueprint detail routes with unique metadata and canonical URLs; (3) validate Skill install from a clean project; (4) resolve owner-approved licence and provenance; (5) publish immutable release assets; (6) test one-off purchase demand.

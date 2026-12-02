@@ -258,3 +258,14 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - The generated 12-page build and all 15 existing unit tests passed in the first consolidated CI attempt.
 - HTTP smoke caught one escaping mismatch: the Service & Agency title is correctly HTML-escaped as `&amp;`, while the test compared raw ampersand text. The assertion now compares the escaped HTML title. This is a test expectation correction; no product metadata is being weakened.
 - Re-run the exact current PR #17 head and require the full site browser suite and clean Skill installer to pass before merge.
+
+
+## 2026-12-03 — CI efficiency and exact-head correctness batch
+
+- Active PR remains #17, branch feat/blueprint-atlas-final; latest known head before this batch: cc185dd761b7c935fdb1cb5b55331b7980439649.
+- The prior manual run #122 tested the earlier head and failed in the site Chromium test at the Agent Skill copy assertion. The test was updated to observe fresh clipboard writes; no post-fix CI result has yet been confirmed.
+- Root cause of wasted Actions usage was partly operating cadence: commits/manual runs were triggered too often, including one accidental main run. The measured CI duration was about 1m24s, so there is no evidence that queueing or a long single job is the primary bottleneck.
+- Workflow improvements in this batch: PR and manual dispatch share a branch-keyed concurrency group; newer heads cancel obsolete runs; pinned npx tools receive a version-keyed cache; Skill installation uses the checked-out PR workspace rather than main, ensuring the actual proposed Skill is tested.
+- Kept the single Ubuntu 24.04 verify job, pinned Node/Action versions, Chromium cache and main safety trigger. No matrix, sharding or broad path filters were added.
+- Added docs/DELIVERY-EFFICIENCY.md as the reusable batch-first delivery and CI policy.
+- Validation still required: one full exact-head PR CI after this consolidated commit. Do not manually dispatch if GitHub already created the PR synchronize run.

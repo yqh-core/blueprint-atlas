@@ -7,7 +7,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: blueprint-atlas-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # PR synchronize and manual dispatch for the same branch share one group.
+  # A newer head supersedes the old run; never queue duplicate full validations.
+  group: blueprint-atlas-${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 permissions:
@@ -25,13 +27,18 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Cache pinned npx tools
+        uses: actions/cache@v6
+        with:
+          path: ~/.npm/_npx
+          key: npx-${{ runner.os }}-skills-1.10.0-shadcn-4.23.1
       - name: Install from lockfile
         run: npm ci
-      - name: Verify Agent Skill installs in a clean consumer project
+      - name: Verify this PR's Agent Skill in a clean consumer project
         run: |
           mkdir -p /tmp/atlas-skill-consumer
           cd /tmp/atlas-skill-consumer
-          npx --yes skills@1.10.0 add https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas --skill blueprint-atlas --agent claude-code --copy --yes
+          npx --yes skills@1.10.0 add "$GITHUB_WORKSPACE/skills/blueprint-atlas" --skill blueprint-atlas --agent claude-code --copy --yes
           test -s .claude/skills/blueprint-atlas/SKILL.md
           grep -q blueprint-atlas .claude/skills/blueprint-atlas/SKILL.md
       - name: Run syntax, tests, build and HTTP smoke checks

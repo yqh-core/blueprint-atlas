@@ -192,3 +192,11 @@ Next product slices: (1) merge this agent/share-link batch; (2) generate dedicat
 - Added HTTP smoke coverage for every generated detail route and Playwright desktop/mobile checks for prompt/share interactions and indexability.
 
 **Next:** exact-head CI, merge the page batch, verify Agent Skill install in a clean project, then configure Cloudflare Pages and `SITE_URL`. Formal release and commerce remain gated by owner-approved licence and provenance.
+
+
+## 2026-12-03 — Delivery efficiency and next product slice
+
+- Adopt docs/DELIVERY-EFFICIENCY.md as the project-wide batch-first operating standard.
+- PR #17 remains open pending one exact-head green CI. Its latest previously confirmed head is cc185dd761b7c935fdb1cb5b55331b7980439649; the clipboard test fix is committed but not yet validated by a newer full run.
+- CI remains a single verify job; the observed run duration (~1m24s) does not justify matrix/sharding. Improve actual waste via coherent commits, one automatic PR run per completed batch, branch-shared concurrency cancellation, pinned npx caching and testing the Skill from the checked-out PR source.
+- After PR #17 merges, next product slice is a VibeFather-informed detail-page conversion pass for the four runnable kits: above-the-fold live demo, outcome and buyer, visible deliverables, precise stack/runtime, concise quick start, known limitations, proof and contextual next action. Keep concepts honestly labelled and noindex.

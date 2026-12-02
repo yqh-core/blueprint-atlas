@@ -122,3 +122,11 @@ New sessions read in order: README, CONTINUITY, ROADMAP, PROGRESS, then relevant
 ## Dedicated product page standard
 
 Every runnable blueprint must have a crawlable static detail route generated from the canonical catalogue. Keep product metadata, prompt, source links, evidence and rights in one source of truth. Index only runnable products; noindex concept briefs until implementation evidence exists. Canonical URLs and sitemap require a verified production `SITE_URL`. See `docs/DETAIL-PAGE-SYSTEM.md` for the page contract and acceptance gates.
+
+
+## Delivery efficiency policy (2026-12-03)
+- Follow docs/DELIVERY-EFFICIENCY.md: one coherent product batch, atomic commit, automatic PR CI, one exact-head result inspection.
+- Manual workflow dispatch is recovery-only; never duplicate a queued/running PR check or validate a PR by running main.
+- Keep one verify job while measured full CI is about 1–2 minutes; avoid matrix/sharding overhead without evidence.
+- Concurrency must unify PR synchronize and manual dispatch by the same branch/ref and cancel obsolete heads.
+- CI must install the Agent Skill from the checked-out workspace so the tested content is the PR revision, not main.

@@ -302,3 +302,23 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 ### Latest CI finding
 
 - The generator created all 12 routes; unit tests, structure, syntax and build passed. The smoke test stopped only because the Service & Agency title is HTML-escaped (`&amp;`) while the assertion expected a raw ampersand. The assertion is corrected to compare escaped output. Re-run the full exact-head CI; no merge until all stages are green.
+
+
+## 2026-12-03 — Current handoff and operating correction
+
+- Repository scope: Blueprint Atlas only.
+- Active PR: #17, feat/blueprint-atlas-final, base main; PR is open and unmerged.
+- Latest known head at start of this batch: cc185dd761b7c935fdb1cb5b55331b7980439649. It fixes the site browser test to track new clipboard writes rather than a stale clipboard value.
+- Manual run #122 was on the previous branch head and failed at the Agent Skill copy assertion. A successful #121 was on main and is irrelevant to PR #17. No post-fix green result has been established.
+- CI improvements in this batch: unify concurrency between PR and manual dispatch by head branch/ref; cancel obsolete head runs; cache pinned npx CLI packages; install Skill from the checked-out workspace (the exact PR code), not remote main.
+- Keep one verify job: current runtime is roughly 1–2 minutes and does not justify matrix/sharding overhead. Preserve package, Registry, Skill, HTTP and Chromium checks.
+- New operating standard: docs/DELIVERY-EFFICIENCY.md. Build one coherent product slice and push it in one batch; PR synchronize normally triggers CI; manual dispatch only when the exact-head PR run is absent. Do not poll intermediate heads or run main as a proxy for a PR.
+- Competitive direction remains: VibeFather-grade detail pages and agent distribution, while retaining Atlas's own warm editorial visual identity. Improve product discovery, demos, source clarity, professional copy and user task guidance before adding speculative backend/payment complexity.
+- Rights boundary unchanged: root licence is All Rights Reserved; proposed licence tiers are not grants. No public paid download or production deployment is claimed.
+
+### Next execution block
+1. Complete this CI/work-method commit as one atomic update.
+2. Allow one automatic PR synchronize CI for the resulting exact head; inspect once after completion.
+3. If green, merge PR #17. If red, fix the underlying failing test/product defect in one batch and rerun once.
+4. Next product batch: audit all 12 detail pages against VibeFather's real detail-page journey and improve the four runnable kit pages first—demo prominence, outcome-first copy, deliverable preview, exact quick-start, troubleshooting and related-product discovery. Keep concept pages clearly noindex and non-runnable.
+5. Continue with licence/release gate and verified Pages deployment only after their prerequisites are resolved.

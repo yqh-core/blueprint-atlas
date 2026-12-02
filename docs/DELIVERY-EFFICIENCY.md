@@ -1,0 +1,64 @@
+# Delivery efficiency and CI operating policy
+
+Updated: 2026-12-03
+
+## Objective
+
+Optimise for completed, useful product increments—not commit count, workflow count, or time spent watching Actions. Keep the default path predictable, reproducible and cheap without weakening acceptance.
+
+## Work cadence
+
+1. Read README, CONTINUITY, ROADMAP, PROGRESS, decisions and the active PR before editing.
+2. Choose one coherent user-facing slice with explicit scope and acceptance criteria.
+3. Research the real user journey and relevant mature products before changing design or copy.
+4. Implement product UI, content, responsive states, automated checks and documentation together.
+5. Run local/static checks where available. Do not create commits just to trigger CI.
+6. Stage all related file changes and push one coherent commit (or the minimum commits needed for reviewability).
+7. Let the PR synchronize event start the full CI. Do not manually dispatch a duplicate run while a PR run for the same head is queued or running.
+8. Inspect one exact-head result after completion. Fix root causes, then run one new full validation for the changed head.
+9. Merge only when the latest PR head has green required checks. Record exact SHA, run URL and outcome.
+
+## CI topology decisions
+
+- Keep one Ubuntu 24.04 verify job for now. The measured full run is about 1–2 minutes; splitting short sequential suites into a matrix would add runner startup, queue and artifact coordination overhead without evidence that it improves end-to-end time.
+- Keep Node 22 as the project runtime and use Node 24-compatible first-party Actions.
+- Keep npm ci lockfile-based and cache npm downloads through setup-node.
+- Cache pinned npx-installed tools separately (skills@1.10.0, shadcn@4.23.1) and cache the pinned Playwright Chromium browser.
+- Install the Agent Skill from the checked-out workspace path, not from main. This verifies the exact PR contents and avoids a remote clone of a different revision.
+- Use a single concurrency group keyed by workflow + PR head branch/ref so PR synchronize and manual dispatch for the same branch cancel/replace one another rather than running in parallel.
+- Keep cancel-in-progress: true: an older head is obsolete as soon as a newer commit arrives.
+- Keep the main-push safety trigger. Do not add broad path filters that can leave required PR checks pending or silently skip meaningful manifest/package changes.
+- Do not add a matrix, sharding or separate workflow until timings show a specific bottleneck. Current bottleneck was not runner queueing; it was unnecessary repeated triggering and a browser assertion defect.
+
+## Trigger policy
+
+- Normal path: push one completed batch to the PR branch; GitHub's pull_request synchronize event runs CI automatically.
+- Manual workflow_dispatch is recovery-only: use it only when no run exists for the current exact head after the normal trigger has had time to register.
+- Never use the all-workflows page as evidence. Confirm repository, workflow, branch and head SHA.
+- Never trigger main to validate a PR branch.
+- A green run for an older SHA is not evidence for the latest head.
+- Avoid polling. Check once after the expected run duration; if it is still running, continue independent product work and inspect later.
+
+## Acceptance layers
+
+- Fast feedback: syntax, unit tests, manifest/schema validation, build and HTTP smoke.
+- Integration acceptance: clean-consumer Skill install, package ZIP/checksum/extraction, shadcn Registry clean-project install, Chromium user journeys and desktop/mobile evidence.
+- Release acceptance: exact-head green CI, explicit licence/provenance gate, immutable assets/checksums, then verified deployment and post-deploy smoke.
+- Green CI proves only the automated checks at the tested SHA. It does not prove user demand, legal rights, production deployment or conversion.
+
+## When to split CI
+
+Split into jobs only if measured duration, resource isolation or failure ownership justifies it. If later split: keep a fast required gate; make expensive browser/package jobs dependent on meaningful changes without leaving required checks indeterminate; use concurrency and artifacts deliberately; compare total wall-clock time and runner minutes before/after.
+
+## Product delivery batch
+
+A commercial-quality slice is not complete when the code compiles. It includes buyer task and competitive rationale; first-screen hierarchy and responsive layout; concise, precise, human copy; functional primary action and useful empty/error/success states; exact deliverables, requirements, limitations and rights; relevant automated tests and evidence; and progress, continuity and roadmap updates.
+
+## External references
+
+- GitHub Actions concurrency: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
+- Playwright best practices: https://playwright.dev/docs/best-practices
+- Playwright retries: https://playwright.dev/docs/test-retries
+- DORA trunk-based development: https://dora.dev/capabilities/trunk-based-development/
+- DORA working in small batches: https://dora.dev/capabilities/working-in-small-batches/
+- Vercel Skills CLI local source support: https://github.com/vercel-labs/skills/blob/main/docs/commands.md

@@ -145,13 +145,14 @@ function openBlueprint(id) {
       <p>${escapeHTML(item.description)}</p>
     </div>
     <div class="dialog-body">
+      ${item.previewImage ? `<figure class="dialog-preview"><img src="${escapeHTML(item.previewImage)}" alt="${escapeHTML(item.title)} browser-captured demo" loading="lazy"></figure>` : ""}
       <div class="dialog-stats">
         <div class="dialog-stat"><span>Primary goal</span><b>${escapeHTML(item.goal)}</b></div>
         <div class="dialog-stat"><span>Revenue model</span><b>${escapeHTML(item.revenue)}</b></div>
         <div class="dialog-stat"><span>Suggested stack</span><b>${escapeHTML(item.stack)}</b></div>
       </div>
       <div class="dialog-note"><strong>Evidence:</strong> ${escapeHTML(item.evidenceNote || "Concept specification with illustrative preview only. No completed build or real-user outcome is claimed.")}</div>
-      ${item.packageFiles ? `<section class="dialog-package"><div><span class="dialog-kicker">SOURCE PACKAGE</span><h3>Everything needed to continue the build</h3><p>${escapeHTML(item.runtime)}</p></div><ul>${item.packageFiles.map(file => `<li>${escapeHTML(file)}</li>`).join("")}</ul></section>` : ""}
+      ${item.packageFiles ? `<section class="dialog-package"><div><span class="dialog-kicker">SOURCE PACKAGE</span><h3>Everything needed to continue the build</h3><p>${escapeHTML(item.runtime)}</p></div><ul>${item.packageFiles.map(file => `<li><a href="${escapeHTML(item.sourceUrl.replace("/tree/main/", "/blob/main/") + "/" + file)}" target="_blank" rel="noopener">${escapeHTML(file)}</a></li>`).join("")}</ul></section>` : ""}
       <div class="dialog-columns">
         <div>
           <section class="dialog-block"><h3>Who it serves</h3><p>${escapeHTML(item.audience)}</p></section>

@@ -162,3 +162,8 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 - New `docs/LICENSING-MATRIX.md` records the current restriction and future licence decisions. No paid or commercial rights are implied.
 - CI action majors upgraded to Node 24-compatible versions (checkout@v7, setup-node@v7, setup-python@v7, cache@v6, upload-artifact@v6). Node 22 remains the project runtime.
 - Run one final exact-head CI; merge only if all stages pass.
+
+
+### Standalone package licence correction
+- Each of the four package LICENSE.md files now embeds the exact root All Rights Reserved licence text. This fixes the prior reference-to-root-only gap for standalone ZIP/registry consumers.
+- `scripts/package-blueprints.mjs` now asserts that every package LICENSE.md includes the root licence text before creating a ZIP. A future root licence change therefore fails packaging until all package copies are updated.

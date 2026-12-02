@@ -112,7 +112,7 @@ def main() -> None:
 
             page.locator('[data-open-blueprint="json-workbench"]').click()
             assert "CI verified" in page.locator("#dialog-content").inner_text()
-            package_links = page.locator("#dialog-content .dialog-package a")
+            package_links = page.locator("#dialog-content .dialog-package ul a")
             assert package_links.count() == 7
             assert package_links.filter(has_text="PROMPT.md").get_attribute("href").endswith("/PROMPT.md")
             assert page.locator('#dialog-content a[href="/blueprints/json-workbench/"]').count() == 1

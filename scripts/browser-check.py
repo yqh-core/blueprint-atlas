@@ -62,7 +62,7 @@ def main() -> None:
             page.add_script_tag(content=script)
 
             assert page.title() == "Blueprint Atlas — Build from a better starting point"
-            assert page.locator(".blueprint-card").count() == 10
+            assert page.locator(".blueprint-card").count() == 11
 
             page.locator("#search-input").fill("calendar")
             assert page.locator(".blueprint-card").count() == 1
@@ -72,7 +72,7 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 10
 
             page.locator('[data-tag="Lead capture"]').click()
-            assert page.locator(".blueprint-card").count() == 2
+            assert page.locator(".blueprint-card").count() == 3
             page.locator('[data-tag="Booking"]').click()
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator(".card-content h3").first.inner_text() == "Local service booking site"
@@ -82,7 +82,7 @@ def main() -> None:
             page.locator("#evidence-select").select_option("automated-verified")
             assert page.locator(".blueprint-card").count() == 2
             verified_titles = page.locator(".card-content h3").all_inner_texts()
-            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles
+            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles
             page.locator("#evidence-select").select_option("built")
             assert page.locator(".blueprint-card").count() == 0
             page.locator("#evidence-select").select_option("All")

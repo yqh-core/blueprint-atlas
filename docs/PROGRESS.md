@@ -71,3 +71,13 @@ Open PR for feat/first-live-blueprint-experience, pass full CI, merge, then perf
 - New operating rule: finish a coherent feature batch before updating the remote branch; make one consolidated implementation commit, open one PR, and wait for one exact-head CI result. If a fix is needed, consolidate all demonstrated fixes into one follow-up commit. Never poll cancelled/superseded runs.
 - Concurrency remains PR-scoped with `cancel-in-progress: true`, which correctly cancels stale heads when a new head is genuinely pushed. Do not disable cancellation or weaken the gates.
 - Next product slice: Micro-SaaS Marketing Kit. Cloudflare Pages Git integration remains an external authorization/release task; no production deployment is claimed.
+
+
+## 2026-12-02 — Micro-SaaS Marketing Kit vertical slice
+
+- Added SignalDesk, an original five-page SaaS marketing package: product landing page, interactive workflow preview, pricing, quickstart, changelog and privacy/data-handling scaffold.
+- The demo has three selectable customer-feedback themes, supporting sample quotes, dynamic mention counts and a local-only priority state. It does not claim a backend or send/store user data.
+- Pricing switch updates all three illustrative plan prices; quickstart copy, responsive navigation and explicit sample/legal boundaries are included.
+- Integrated the kit into catalogue, build output, route/content smoke checks and full-site browser regression; added dedicated Chromium acceptance.
+- Added README, implementation prompt, design system, manifest, licence boundary, testing guide and changelog.
+- Exact-head PR CI is the final automated evidence gate; human visual review and real-user evidence remain separate.

@@ -32,7 +32,13 @@ try {
     ['/blueprints/devtool-launch-kit/docs/quickstart.html', 'text/html'],
     ['/blueprints/devtool-launch-kit/pricing.html', 'text/html'],
     ['/blueprints/devtool-launch-kit/changelog.html', 'text/html'],
-    ['/blueprints/devtool-launch-kit/manifest.json', 'application/json']
+    ['/blueprints/devtool-launch-kit/manifest.json', 'application/json'],
+    ['/blueprints/micro-saas-marketing-kit/', 'text/html'],
+    ['/blueprints/micro-saas-marketing-kit/manifest.json', 'application/json'],
+    ['/blueprints/micro-saas-marketing-kit/pricing.html', 'text/html'],
+    ['/blueprints/micro-saas-marketing-kit/docs/quickstart.html', 'text/html'],
+    ['/blueprints/micro-saas-marketing-kit/changelog.html', 'text/html'],
+    ['/blueprints/micro-saas-marketing-kit/privacy.html', 'text/html']
   ];
   for (const [route, expected] of routes) {
     const response = await fetch(base + route);
@@ -53,6 +59,8 @@ try {
   assert.equal(devtoolManifest.id, 'devtool-launch-kit');
   assert.equal(devtoolManifest.evidence.level, 'automated-verified');
 
+  const microHome = await (await fetch(base + '/blueprints/micro-saas-marketing-kit/')).text(); assert.match(microHome, /SignalDesk/);
+  const microManifest = await (await fetch(base + '/blueprints/micro-saas-marketing-kit/manifest.json')).json(); assert.equal(microManifest.id, 'micro-saas-marketing-kit');
   const internalDoc = await fetch(base + '/docs/CONTINUITY.md');
   assert.equal(internalDoc.status, 404, 'internal project continuity docs must not be published');
 

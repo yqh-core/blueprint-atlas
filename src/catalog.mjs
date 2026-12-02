@@ -230,6 +230,25 @@ export const blueprints = [
     demoUrl: "/blueprints/devtool-launch-kit/",
     sourceUrl: "https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/devtool-launch-kit",
     licenseNote: "No commercial redistribution license is granted yet; sample brand, pricing and release notes must be replaced."
+  },
+  {
+    id:"micro-saas-marketing-kit",title:"Micro-SaaS Marketing Kit",category:"SaaS",
+    description:"A product-led multi-page SaaS site with a believable workflow demo, clear sample pricing, onboarding and trust pages.",
+    audience:"Micro-SaaS founders, indie hackers and small product teams",
+    goal:"Help qualified visitors understand the product, assess plan fit and take a meaningful next step",
+    revenue:"Illustrative subscription tiers; sample prices only and no checkout",complexity:"Medium",
+    stack:"Static HTML, CSS and browser-native JavaScript",
+    visual:"Calm product-led editorial with forest green, warm neutrals, restrained lime and a credible product workspace",
+    tags:["SaaS","Product tour","Pricing","Docs","Onboarding","Privacy"],
+    features:["Outcome-led hero with in-product dashboard preview","Interactive feedback-theme workflow and supporting sample context","Priority state with local-only simulation boundary","Three-tier pricing with monthly/annual toggle","Quickstart, changelog and privacy/data-handling pages","Responsive navigation and accessible interaction states"],
+    sections:["Buyer problem and product promise","In-product dashboard preview","Capture / understand / decide workflow","Interactive product demo","How it works","Pricing and FAQ","Quickstart, changelog and privacy"],
+    conversionPath:"Problem-led discovery → product workflow preview → trust → plan comparison → signup action",
+    risks:["SignalDesk and all feedback examples are fictional","Workflow is a browser-side demonstration, not a live platform","Sample prices and plan limits are not validated offers","Privacy page is a scaffold, not legal advice"],
+    variables:["Primary buyer and recurring problem","Real product workflow and integrations","Verified customer evidence and publication permission","Value metric, plan limits and billing terms","Data categories, processors, retention and deletion policy"],
+    preview:"micro",accent:"sage",added:11,featured:0,evidenceLevel:"automated-verified",evidenceLabel:"Automated verified",
+    evidenceNote:"Five-page package includes dedicated Chromium acceptance and full-site regression; final evidence is tied to the current PR head. Human review and real-user evidence remain separate.",
+    demoUrl:"/blueprints/micro-saas-marketing-kit/",sourceUrl:"https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/micro-saas-marketing-kit",
+    licenseNote:"No commercial redistribution licence is granted yet; replace the fictional product and review package rights before resale."
   }
 ];
 

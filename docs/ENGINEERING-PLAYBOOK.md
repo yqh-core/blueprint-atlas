@@ -149,3 +149,17 @@ The goal is fast feedback without turning every edit into a hosted workflow run.
 - Use path filters only for genuinely independent, low-risk documentation-only changes. Never let path filters skip a package's own test, build, browser or security checks.
 - Keep `pull_request` validation and PR-scoped cancellation. Avoid scheduled reruns, polling loops and workflow-dispatch as a substitute for correct triggers.
 - A green PR check proves the tested commit, not deployment, human visual quality, buyer demand or commercial readiness.
+
+
+## 12. Product-led SaaS website pattern
+
+A commercial SaaS website should answer, in order: Is this for me? What problem does it solve? What does the product do? Can I trust the claims and data handling? What does it cost? What is the next step?
+
+- Pair the hero value proposition with a credible in-product preview.
+- Demonstrate one end-to-end workflow; interactive controls must change meaningful content and state.
+- Use clear information architecture: Product, How it works, Pricing, Documentation/Quickstart, Changelog and Privacy/Trust.
+- Explain packaging with a value metric, included usage, limits, billing interval and cancellation terms.
+- Keep product claims, sample data, customer proof and illustrative pricing visibly distinct.
+- Put trust copy near conversion actions: data categories, processing, retention, integrations, security boundaries and support.
+- Test the complete buyer journey and mobile navigation, not only the hero viewport.
+- Never represent a frontend simulation as a live integration, backend capability or customer result.

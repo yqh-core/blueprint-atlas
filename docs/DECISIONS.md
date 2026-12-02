@@ -61,3 +61,11 @@ Accepted decisions are recorded here. Revisit only when evidence or constraints 
 - Run the full exact-head CI once; inspect only the failed job when red.
 - Do not weaken automated coverage or split the small CI pipeline into more workflows without measured need.
 - Keep automated evidence distinct from human visual review and real-user evidence.
+
+
+## D-008 — Feature-level CI batching, not weaker checks
+
+- **Date:** 2026-12-02
+- **Decision:** Complete one product vertical slice in one remote Git-data commit before opening its PR; use one exact-head Actions result as the hosted release gate.
+- **Reason:** Observed waste came from superseded commits being pushed repeatedly. The single-job pipeline and approximately one-minute runtime do not justify splitting tests or reducing coverage.
+- **Consequence:** Keep existing PR and main-push safety triggers until branch protection can be verified. A PR-only workflow is not safe to assume when required checks/branch protection are not visible. Keep concurrency cancellation for stale refs.

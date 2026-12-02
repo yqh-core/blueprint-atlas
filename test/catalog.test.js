@@ -5,7 +5,7 @@ import { blueprints, categories, quickTags, filterBlueprints, buildBlueprintProm
 test("catalog has unique, complete blueprint records", () => {
   const ids = blueprints.map(item => item.id);
   assert.equal(new Set(ids).size, ids.length, "blueprint ids must be unique");
-  assert.ok(blueprints.length >= 10, "catalog should contain eight concept records and two runnable packages");
+  assert.ok(blueprints.length >= 11, "catalog should contain eight concept records and three runnable packages");
   for (const item of blueprints) {
     for (const field of ["title", "category", "description", "audience", "goal", "revenue", "stack", "visual", "preview"]) {
       assert.ok(typeof item[field] === "string" && item[field].trim(), `${item.id} is missing ${field}`);
@@ -34,6 +34,7 @@ test("Developer Tool Launch Kit is a complete multi-page built package", () => {
   assert.ok(item.features.includes("Monthly/annual sample pricing toggle"));
 });
 
+test("Micro-SaaS Marketing Kit is a complete product-led package", () => { const item=blueprints.find(x=>x.id==="micro-saas-marketing-kit"); assert.ok(item); assert.equal(item.evidenceLevel,"automated-verified"); assert.equal(item.demoUrl,"/blueprints/micro-saas-marketing-kit/"); assert.ok(item.features.some(x=>x.includes("pricing"))); });
 test("category index matches actual catalog categories", () => {
   assert.equal(categories[0], "All");
   assert.deepEqual(new Set(categories.slice(1)), new Set(blueprints.map(item => item.category)));
@@ -58,7 +59,7 @@ test("quick tags are grounded in package metadata and combine with AND semantics
 });
 
 test("evidence filter separates concept specifications from verified packages", () => {
-  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 2);
+  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 3);
   assert.equal(filterBlueprints(blueprints, { evidence: "concept" }).length, 8);
   assert.equal(filterBlueprints(blueprints, { evidence: "built" }).length, 0);
   assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).some(item => item.id === "devtool-launch-kit"), true);

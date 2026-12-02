@@ -1,29 +1,33 @@
 # Progress Log
 
-## 2026-12-02 — Source import and first runnable package
+## 2026-12-02 — Repository and commercial operating system
+- Verified public repository yqh-core/blueprint-atlas and main source import commit 23db3e9acf061e5977a227606f5c8be3fb4db7c2.
+- Researched VibeFather homepage, pricing, agent integrations, terms, template detail and build process; reviewed ThemeForest license scenarios.
+- Added reusable operating system, commercial strategy and competitive research addendum.
+- Corrected stale continuity and roadmap instructions.
+- PR #2 merged as 2f9b5b719570fdda5a26a019e241239f815e0623; GitHub Actions CI passed.
 
-- Confirmed public repository yqh-core/blueprint-atlas and main commit 23db3e9acf061e5977a227606f5c8be3fb4db7c2.
-- Confirmed src, scripts, test, assets, evidence and GitHub Actions workflow are present remotely.
-- Project owner reported GitHub Actions Run #1 completed successfully.
-- Confirmed PR #1 is open as Draft, with six files and about 200 additions, head 17589311f609fae4538a7094f57bac2f6ea64816.
-- JSON Workbench includes a standalone browser utility, README, PROMPT, DESIGN, manifest and license-status note.
-- Its core functions are format, minify, syntax validate, load sample, copy and clear.
-- Important limitation: no dedicated browser test, independent human review or real-user validation has yet been recorded. It is not a paid commercial product.
+## 2026-12-02 — First runnable JSON Workbench package
+- PR #1 merged as e9b1d930bd4439285a0bdd350429672caeef4de5.
+- Package includes standalone HTML/CSS/JS, README, PROMPT, DESIGN, manifest, LICENSE note, TESTING guide and browser acceptance test.
+- Added Playwright Chromium acceptance tests for sample, format, minify, validate, invalid/empty input, clipboard, clear, keyboard focus, 390px layout, no external requests and no browser errors.
+- GitHub Actions Run #11 passed on Ubuntu 24.04: https://github.com/yqh-core/blueprint-atlas/actions/runs/46872910113.
+- Updated manifest evidence to automated-verified. Human visual review and real-user evidence remain pending.
+- Earlier runs exposed two environment issues (pip cache expected requirements.txt; ubuntu-latest moved to an unsupported OS image for the pinned Playwright release). Fixed by removing pip cache and pinning ubuntu-24.04; the final browser run passed.
 
-## 2026-12-02 — Competitor and commercial strategy refresh
+## 2026-12-02 — First live package catalogue integration (active branch)
+- Branch feat/first-live-blueprint-experience adds JSON Workbench to the catalogue with automated evidence label, live demo and source links.
+- Static build now copies the package to /blueprints/json-workbench/.
+- HTTP smoke test checks demo route and manifest evidence.
+- Card/detail UI surfaces evidence status and direct demo/source actions.
+- Updated catalogue unit and browser tests for nine total entries (eight concepts plus one runnable kit).
+- Full site CI has not yet run on this branch; PR and merge are pending.
 
-- Rechecked VibeFather homepage, pricing, AI integration guide, terms, one template detail, build-process explanation and public integration repository.
-- Confirmed product pattern: live demos, prompts, source kits, commercial rights, model/tool provenance, Skill, remote MCP, CLI and machine-readable Markdown.
-- Captured page-level counter and price variation; do not publish stale counts or assume one public snapshot is the current canonical inventory.
-- Reviewed Envato/ThemeForest license structure as an adjacent benchmark for scenario-based usage rights.
-- Added docs/OPERATING-SYSTEM.md, docs/COMMERCIAL-STRATEGY.md and docs/COMPETITIVE-RESEARCH-ADDENDUM.md on branch feat/atlas-commercial-operating-system.
-- Replaced stale roadmap and continuity instructions that incorrectly said the GitHub repository did not exist or that source had not been pushed.
-- Next: complete this documentation PR, then implement dedicated browser verification for JSON Workbench and integrate it into the main catalogue.
+## Current limitations
+- Eight of nine catalogue entries remain concepts.
+- JSON Workbench validates JSON syntax only; it is not JSON Schema validation.
+- No paid license, checkout, accounts, AI calls, paid entitlements, CLI/MCP or production deployment.
+- No real user, conversion or revenue evidence.
 
-## Historical local MVP notes
-
-Earlier local MVP verification reported:
-- Node syntax checks and six unit tests passed.
-- Static build and HTTP smoke checks passed.
-- Optional Playwright checks passed the original catalogue/search/detail/brief/download/mobile navigation flow.
-These results apply to the original MVP, not to the new JSON Workbench kit or the current documentation branch. No production deployment is confirmed.
+## Next
+Open PR for feat/first-live-blueprint-experience, pass full CI, merge, then perform a focused human visual review and verify Cloudflare Pages preview/production only when the target is configured.

@@ -1,9 +1,11 @@
-import { blueprints, categories, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";
+import { blueprints, categories, quickTags, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";
 
 const grid = document.querySelector("#blueprint-grid");
 const filterRow = document.querySelector("#filter-row");
+const tagFilterRow = document.querySelector("#tag-filter-row");
 const searchInput = document.querySelector("#search-input");
 const sortSelect = document.querySelector("#sort-select");
+const evidenceSelect = document.querySelector("#evidence-select");
 const resultsCount = document.querySelector("#results-count");
 const resultsStatus = document.querySelector("#results-status");
 const emptyState = document.querySelector("#empty-state");
@@ -11,6 +13,7 @@ const dialog = document.querySelector("#blueprint-dialog");
 const dialogContent = document.querySelector("#dialog-content");
 const toast = document.querySelector("#toast");
 let activeCategory = "All";
+let activeTags = new Set();
 let toastTimer;
 
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
@@ -71,13 +74,20 @@ function renderFilters() {
     const active = activeCategory === category;
     return `<button class="filter-chip${active ? " active" : ""}" type="button" data-category="${escapeHTML(category)}" aria-pressed="${active}">${category === "All" ? "All patterns" : escapeHTML(category)} <span>${String(count).padStart(2, "0")}</span></button>`;
   }).join("");
+
+  tagFilterRow.innerHTML = `<span class="tag-filter-label">Refine by tag</span>${quickTags.map(tag => {
+    const active = activeTags.has(tag);
+    return `<button class="tag-filter${active ? " active" : ""}" type="button" data-tag="${escapeHTML(tag)}" aria-pressed="${active}">${escapeHTML(tag)}</button>`;
+  }).join("")}${activeTags.size ? '<button class="tag-filter-clear" type="button" data-clear-tags>Clear tags</button>' : ""}`;
 }
 
 function renderCards() {
   const items = filterBlueprints(blueprints, {
     query: searchInput.value,
     category: activeCategory,
-    sort: sortSelect.value
+    sort: sortSelect.value,
+    tags: [...activeTags],
+    evidence: evidenceSelect.value
   });
   resultsCount.textContent = `Showing ${items.length} of ${blueprints.length} blueprints`;
   const verifiedCount = blueprints.filter(item => item.evidenceLevel === "automated-verified").length;
@@ -149,12 +159,27 @@ filterRow.addEventListener("click", event => {
   activeCategory = button.dataset.category;
   renderLibrary();
 });
+tagFilterRow.addEventListener("click", event => {
+  const clearButton = event.target.closest("[data-clear-tags]");
+  if (clearButton) activeTags.clear();
+  else {
+    const button = event.target.closest("[data-tag]");
+    if (!button) return;
+    const tag = button.dataset.tag;
+    if (activeTags.has(tag)) activeTags.delete(tag);
+    else activeTags.add(tag);
+  }
+  renderLibrary();
+});
 searchInput.addEventListener("input", renderCards);
 sortSelect.addEventListener("change", renderCards);
+evidenceSelect.addEventListener("change", renderCards);
 document.querySelector("#clear-filters").addEventListener("click", () => {
   activeCategory = "All";
+  activeTags.clear();
   searchInput.value = "";
   sortSelect.value = "featured";
+  evidenceSelect.value = "All";
   renderLibrary();
 });
 grid.addEventListener("click", event => {

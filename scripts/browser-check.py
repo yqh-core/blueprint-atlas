@@ -79,7 +79,7 @@ def main() -> None:
             page.locator('[data-open-blueprint="json-workbench"]').click()
             assert "Automated verified" in page.locator("#dialog-content").inner_text()
             assert page.locator('#dialog-content a[href="/blueprints/json-workbench/"]').count() == 1
-            assert "github.com/yqh-core/blueprint-atlas" in page.locator("#dialog-content").inner_text()
+            assert "github.com/yqh-core/blueprint-atlas" in page.locator('#dialog-content a[href*="github.com"]').get_attribute("href")
             page.locator("[data-close-dialog]").click()
 
             page.locator('[data-open-blueprint="saas-conversion"]').click()

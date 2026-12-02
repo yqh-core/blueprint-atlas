@@ -27,7 +27,16 @@ jobs:
           cache: npm
       - name: Install from lockfile
         run: npm ci
+      - name: Verify Agent Skill installs in a clean consumer project
+        run: |
+          mkdir -p /tmp/atlas-skill-consumer
+          cd /tmp/atlas-skill-consumer
+          npx --yes skills@1.10.0 add https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas --skill blueprint-atlas --agent claude-code --copy --yes
+          test -s .claude/skills/blueprint-atlas/SKILL.md
+          grep -q blueprint-atlas .claude/skills/blueprint-atlas/SKILL.md
       - name: Run syntax, tests, build and HTTP smoke checks
+        env:
+          SITE_URL: https://atlas-ci.example
         run: npm run check
       - name: Package and verify every blueprint archive
         run: npm run package:blueprints

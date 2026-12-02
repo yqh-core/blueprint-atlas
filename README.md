@@ -59,6 +59,8 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [Licensing and rights matrix](docs/LICENSING-MATRIX.md)
 - [Proposed licence tiers](docs/LICENCE-TIERS-PROPOSAL.md)
 - [Agent Skill and shared package contract](docs/AGENT-SKILL.md)
+- [Commercial site benchmark and product gap plan](docs/COMMERCIAL-SITE-BENCHMARK.md)
+- [Dedicated detail page system](docs/DETAIL-PAGE-SYSTEM.md)
 - [Versioned package manifest schema](schemas/package-manifest.schema.v1.json)
 - [Agent Skill source](skills/blueprint-atlas/SKILL.md)
 - [Design system](docs/DESIGN-SYSTEM.md)

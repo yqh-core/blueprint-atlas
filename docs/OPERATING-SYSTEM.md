@@ -117,3 +117,8 @@ New sessions read in order: README, CONTINUITY, ROADMAP, PROGRESS, then relevant
 - Runner is pinned to ubuntu-24.04; Node project runtime remains explicitly Node 22. Action runtime and project runtime are separate.
 - Chromium cache is keyed by OS + pinned Playwright/Chromium version. Preserve the single-job topology: the package/browser suites are short and share one runner; splitting into matrix jobs would add runner queue/setup overhead without demonstrated throughput benefit.
 - Keep PR-scoped cancellation. Do not remove the main-push safety trigger until branch protection and required checks are independently confirmed.
+
+
+## Dedicated product page standard
+
+Every runnable blueprint must have a crawlable static detail route generated from the canonical catalogue. Keep product metadata, prompt, source links, evidence and rights in one source of truth. Index only runnable products; noindex concept briefs until implementation evidence exists. Canonical URLs and sitemap require a verified production `SITE_URL`. See `docs/DETAIL-PAGE-SYSTEM.md` for the page contract and acceptance gates.

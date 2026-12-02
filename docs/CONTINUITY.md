@@ -234,3 +234,56 @@ Complete the Skill/schema CI batch, merge if green, then resolve the actual righ
 4. Validate a one-off paid pilot before implementing accounts, hosted checkout, webhook entitlements or download controls.
 
 Do not describe the draft licence as permission, the CI artifact as a permanent release, or a green CI run as a production deployment.
+
+
+## 2026-12-02 — Commercial experience and Agent onboarding batch
+
+- Latest main before this batch: `36a2990bd8469c3f5cb9d676a3829681a16acd80`.
+- Active PR branch: `feat/agent-onboarding-shareable-blueprints`.
+- Competitive research refreshed against the live VibeFather site, its `/ai` integration guide and public integration repository; compared with SaaSFrame, Framer Marketplace, Cruip and the open-source Vercel Skills CLI.
+- Added `docs/COMMERCIAL-SITE-BENCHMARK.md` with the competitor journey, Atlas gap analysis, staged product backlog and reusable design/delivery rules.
+- Homepage now includes an Agent Skill onboarding section with the tested Skills CLI command and a copy action; main and mobile navigation plus footer link to it.
+- Blueprint detail dialogs now have a share action that copies a stable `?blueprint=<id>` URL; loading the URL opens the matching detail dialog.
+- Browser acceptance suite extended for share-link copy, direct deep-link loading and Agent Skill onboarding.
+- CI remains one verify job, Ubuntu 24.04, Node 22 project runtime, Node 24-compatible Actions, 15-minute timeout, PR concurrency cancellation and cached Playwright Chromium. No extra matrix or workflow was added.
+- Public Release and all external-use rights remain blocked. Licence tier proposal is not operative; owner approval and qualified legal/provenance review are required.
+
+### Next
+1. Finish exact-head automated CI for this coherent PR and merge only if all checks pass.
+2. Next product slice: generate dedicated crawlable detail pages with unique title/description/canonical metadata and preserve the modal as a fast in-page preview.
+3. Verify the Agent Skill installer from a clean consumer project; document supported agent setup and version pinning.
+4. Resolve owner licence decisions, then publish versioned ZIP/SHA-256 Release assets.
+5. Validate one-off purchase demand before building checkout, accounts or entitlements.
+
+
+## 2026-12-02 — Dedicated crawlable blueprint pages (active branch)
+
+- Branch: `feat/crawlable-blueprint-detail-pages`, based on PR #14's Agent onboarding/share-link changes.
+- Added generator `scripts/generate-blueprint-pages.mjs`; build creates `/blueprint/<id>/` static routes from `src/catalog.mjs` and the canonical prompt builder.
+- All 12 entries receive detailed pages. Four runnable packages are indexable; eight concept briefs are `noindex,follow` and visibly marked as not runnable.
+- Pages contain unique metadata, Open Graph fields, JSON-LD CreativeWork, outcome, audience, conversion path, features, page map, stack/runtime, quick-start steps, full prompt, package file links, evidence, rights, risks, variables, FAQ and related blueprints.
+- Homepage detail modal links to the full static page; prompt and share actions work without requiring a server API.
+- Build emits canonical URLs, sitemap.xml and a sitemap line in robots.txt only when `SITE_URL` is supplied. Production URL is not yet verified; do not invent one.
+- Smoke tests cover all 12 routes, unique titles, metadata, JSON-LD, prompt/share elements and index/noindex status. Playwright covers runnable and concept page behaviour, prompt/share copy, desktop/mobile overflow and screenshots.
+- Added reusable standard `docs/DETAIL-PAGE-SYSTEM.md` and refreshed the VibeFather benchmark, including a live detail-page and pricing review.
+
+### Next
+1. Finish this branch's exact-head CI; merge only if all package, site, SEO route and browser tests pass.
+2. Run the Skills CLI installer in a clean temporary consumer project and verify the Skill is discovered and installed.
+3. Connect Cloudflare Pages Git integration, then set `SITE_URL` to the verified production origin and validate sitemap/canonical URLs.
+4. Resolve owner licence decisions and provenance review; only then publish immutable ZIP/SHA-256 Release assets and paid offer.
+
+
+### PR #15 validation note — 2026-12-02
+
+- PR #14 closed as superseded; PR #15 consolidates Agent onboarding, share links and generated detail pages in one PR against main.
+- The initial full-site browser failure was a strict locator ambiguity (`.agent-copy` matched both a container and its button); fixed by selecting `[data-copy-command]`.
+- Intermediate workflow YAML was malformed during an automated edit; it has been reconstructed from the known-good main workflow, with the clean-project Skills CLI install and test-only `SITE_URL` steps restored.
+- Do not merge until PR #15's latest exact-head CI has one complete green verify job, including clean Skill installation, generated sitemap/canonical checks and desktop/mobile detail-page browser tests.
+
+
+### PR #16 final trigger note
+
+- PR #16 is the sole active release candidate. PR #14 and #15 are closed as superseded.
+- Final head includes the corrected clean-consumer Skill install step and valid single-job workflow reconstructed from main.
+- Exact-head Actions check must pass before merge; if GitHub does not create a PR run, use a new synchronized head commit rather than repeatedly polling old/cancelled runs.

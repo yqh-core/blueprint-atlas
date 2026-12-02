@@ -120,12 +120,21 @@ def main() -> None:
             rights_text = page.locator("#dialog-content .dialog-rights").inner_text()
             assert "all rights reserved" in rights_text.lower(), f"Unexpected rights disclosure: {rights_text!r}"
             assert page.locator("#dialog-content .dialog-rights a[href$='/LICENSE']").count() == 1
+            page.evaluate("""() => { Object.defineProperty(window, "isSecureContext", { configurable: true, value: true }); Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__copiedText = text; } } }); }""")
+            page.locator('[data-share-blueprint="json-workbench"]').click()
+            assert page.evaluate("window.__copiedText").endswith("?blueprint=json-workbench"), page.evaluate("window.__copiedText")
+            assert "Copied" in page.locator("#toast").inner_text()
             page.locator("[data-close-dialog]").click()
 
             page.locator('[data-open-blueprint="saas-conversion"]').click()
             assert page.locator("#blueprint-dialog").evaluate("element => element.open")
             assert "Subscription" in page.locator("#dialog-content").inner_text()
             page.locator("[data-close-dialog]").click()
+
+            assert page.locator("#agents").is_visible()
+            assert "npx skills add" in page.locator("#agents .agent-command").inner_text()
+            page.locator("#agents [data-copy-command]").click()
+            assert "skills add" in page.evaluate("window.__copiedText")
 
             page.locator("#brief-brand").fill("Browser Check Project")
             page.locator("#brief-form button[type=submit]").click()
@@ -153,6 +162,54 @@ def main() -> None:
                 page.evaluate("window.scrollTo(0, 0)")
                 page.screenshot(path=args.output / "mobile-fullpage-390w.png", full_page=True)
 
+
+            deep_link_page = browser.new_page(viewport={"width": 1280, "height": 900})
+            deep_link_page.route("https://atlas-test.example/**", lambda route: route.fulfill(status=200, content_type="text/html", body=html))
+            deep_link_page.goto("https://atlas-test.example/?blueprint=json-workbench", wait_until="domcontentloaded")
+            deep_link_page.add_style_tag(content=css)
+            deep_link_page.add_script_tag(content=script)
+            assert deep_link_page.locator("#blueprint-dialog").evaluate("element => element.open")
+            assert "JSON Workbench" in deep_link_page.locator("#dialog-content").inner_text()
+            assert deep_link_page.locator("[data-share-blueprint='json-workbench']").count() == 1
+            deep_link_page.close()
+
+
+            detail_page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+            detail_page.add_init_script("""Object.defineProperty(window, "isSecureContext", { configurable: true, value: true }); Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__copied = text; } } });""")
+            detail_html = (ROOT / "dist" / "blueprint" / "json-workbench" / "index.html").read_text(encoding="utf-8")
+            detail_html = detail_html.replace('<link rel="stylesheet" href="/styles.css">', "")
+            detail_errors: list[str] = []
+            detail_page.on("pageerror", lambda error: detail_errors.append(str(error)))
+            detail_page.set_content(detail_html, wait_until="domcontentloaded", timeout=10000)
+            detail_page.add_style_tag(content=css)
+            assert detail_page.title() == "JSON Workbench — Blueprint Atlas"
+            assert detail_page.get_by_role("heading", name="JSON Workbench", level=1).count() == 1
+            assert detail_page.locator('meta[name="robots"]').get_attribute("content") == "index,follow"
+            assert detail_page.locator(".detail-preview").count() == 1
+            assert detail_page.locator(".detail-prompt summary").count() == 1
+            detail_page.locator("[data-copy-prompt]").first.click()
+            assert "Build an original" in detail_page.evaluate("window.__copied")
+            assert "Copied" in detail_page.locator(".detail-feedback").inner_text()
+            detail_page.locator("[data-copy-link]").click()
+            assert "about:blank" in detail_page.evaluate("window.__copied")
+            assert not detail_errors, f"Detail page JavaScript errors: {detail_errors}"
+            if not args.no_screenshots:
+                detail_page.screenshot(path=args.output / "json-workbench-detail-desktop.png", full_page=True)
+            detail_page.set_viewport_size({"width": 390, "height": 844})
+            assert detail_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            if not args.no_screenshots:
+                detail_page.screenshot(path=args.output / "json-workbench-detail-mobile.png", full_page=True)
+            concept_page = browser.new_page(viewport={"width": 390, "height": 844})
+            concept_html = (ROOT / "dist" / "blueprint" / "saas-conversion" / "index.html").read_text(encoding="utf-8")
+            concept_html = concept_html.replace('<link rel="stylesheet" href="/styles.css">', "")
+            concept_page.set_content(concept_html, wait_until="domcontentloaded", timeout=10000)
+            concept_page.add_style_tag(content=css)
+            assert concept_page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow"
+            assert "not a runnable demo" in concept_page.locator(".detail-concept-art").inner_text().lower()
+            assert concept_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            concept_page.close()
+            detail_page.close()
+
             method_page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
             method_page.set_content(methodology, wait_until="domcontentloaded", timeout=10000)
             method_page.add_style_tag(content=css)
@@ -167,7 +224,7 @@ def main() -> None:
                 method_page.screenshot(path=args.output / "methodology-mobile-390w.png", full_page=True)
 
             assert not page_errors, f"Unexpected JavaScript errors: {page_errors}"
-            print("Browser checks passed: 11-card render, search, empty state, clear, sort, detail dialog, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
+            print("Browser checks passed: 12-card render, search, filters, sort, detail dialog, shareable deep links, Agent Skill onboarding, crawlable detail pages, responsive detail pages, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
             print(f"Downloaded brief: {download.suggested_filename}")
             if not args.no_screenshots:
                 print(f"Screenshots and sample output: {args.output}")

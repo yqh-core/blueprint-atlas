@@ -206,3 +206,40 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - The package contract validator is included in the existing `npm run check`; no additional workflow, matrix or parallel job was introduced.
 - Release workflow now blocks while external-use licence is not granted. Draft tier proposal covers Personal, Commercial Single-Project, Client Delivery, Agency and Extended/OEM; it is not an operative licence.
 - Next gate is owner approval and legal/provenance review. Release assets, download CTA, MCP/CLI and payment remain gated by the decisions recorded in `docs/CONTINUITY.md`.
+
+
+## 2026-12-02 — Commercial product experience: Agent onboarding and shareable blueprints
+
+- Refreshed live competitor research: VibeFather homepage and /ai integration journey, public integration repository, SaaSFrame, Framer Marketplace, Cruip and Vercel Skills CLI.
+- Added `docs/COMMERCIAL-SITE-BENCHMARK.md`, documenting competitor strengths, product gaps, staged priorities and reusable design/delivery rules.
+- Added homepage Agent Skill onboarding with exact `npx skills add` command, install steps, Skill source link and copy-command interaction. Linked from desktop/mobile navigation and footer.
+- Added shareable detail links: each blueprint dialog can copy a URL with `?blueprint=<id>`; loading that URL opens the corresponding blueprint detail.
+- Extended full-site Playwright regression for Agent Skill onboarding, install command copy, share-link copy and direct deep-link loading.
+- CI topology unchanged: one verify job; no new matrix or redundant workflow. Exact-head PR validation pending.
+- Rights and release remain explicit blockers: root All Rights Reserved, no external-use licence grant and no immutable public Release assets.
+
+
+## 2026-12-02 — Dedicated crawlable blueprint detail pages
+
+- Added a static generator for `/blueprint/<id>/` pages using the canonical catalogue and prompt builder.
+- Generated detail pages include unique title/description/Open Graph metadata, JSON-LD CreativeWork, outcome, audience, conversion path, feature list, page map, runtime, quick start, full prompt, source docs, evidence, rights, risks, variables, FAQ and related blueprints.
+- Four automated-verified runnable packages are indexable. Eight concept briefs are noindex until built; they are explicitly labelled as non-runnable.
+- Added full-page links to the homepage detail dialog.
+- Added HTTP smoke coverage for all 12 detail routes and browser coverage for desktop/mobile rendering, prompt copy, share copy, evidence/indexability and no overflow.
+- Optional `SITE_URL` controls canonical tags and sitemap/robots output. No canonical domain is invented while production hosting remains unverified.
+- Added reusable `docs/DETAIL-PAGE-SYSTEM.md`; expanded competitor research with VibeFather detail-page and pricing observations.
+
+
+## 2026-12-02 — Consolidated PR #15 validation setup
+
+- PR #14 was superseded and closed; its complete Agent Skill onboarding and shareable-link changes are retained in PR #15.
+- The first browser run exposed a strict Playwright locator collision because both the Agent section wrapper and its copy button shared the `agent-copy` class. The test now targets the actual `data-copy-command` button.
+- A workflow file edit briefly produced malformed YAML in an intermediate branch head; the CI workflow was rebuilt from the known-good main version and the clean-consumer Skill install plus test-only `SITE_URL` checks were re-added.
+- Current PR #15 exact-head CI is pending after the workflow correction. No merge until the complete single-job verification passes.
+
+
+## 2026-12-02 — PR #16 consolidated release candidate
+
+- PR #16 is the active candidate against main; PR #14 and PR #15 are closed as superseded, with their implementation retained.
+- The final workflow definition was reconstructed from the known-good main workflow and includes the pinned Skills CLI clean-install check plus a test-only `SITE_URL` for sitemap/canonical validation.
+- Waiting for an exact-head PR check on commit after the final workflow correction; do not merge without a complete green verify job.

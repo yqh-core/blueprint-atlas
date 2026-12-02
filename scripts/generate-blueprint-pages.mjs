@@ -1,0 +1,165 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { blueprints, buildBlueprintPrompt } from "../src/catalog.mjs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const output = path.join(root, "dist", "blueprint");
+const siteUrl = (process.env.SITE_URL || "").replace(/\/+$/, "");
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+})[char]);
+const list = items => (items || []).map(item => `<li>${escapeHtml(item)}</li>`).join("");
+const sourceDocs = ["README.md", "PROMPT.md", "DESIGN.md", "manifest.json", "LICENSE.md", "TESTING.md", "CHANGELOG.md"];
+
+function renderPage(item) {
+  const runnable = item.evidenceLevel === "automated-verified";
+  const status = runnable ? "Automated verified" : "Concept brief";
+  const description = (item.description || item.goal || item.title).slice(0, 155);
+  const canonical = siteUrl ? `<link rel="canonical" href="${siteUrl}/blueprint/${item.id}/">` : "";
+  const ogUrl = siteUrl ? `<meta property="og:url" content="${siteUrl}/blueprint/${item.id}/">` : "";
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: item.title,
+    description,
+    genre: item.category,
+    audience: item.audience,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    creativeWorkStatus: runnable ? "Published" : "Draft"
+  };
+  if (siteUrl) structuredData.url = `${siteUrl}/blueprint/${item.id}/`;
+  const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
+  const preview = item.previewImage
+    ? `<figure class="detail-preview-wrap"><div class="preview-sprite detail-preview sprite-${escapeHtml(item.previewPosition)}" role="img" aria-label="Browser-captured preview of ${escapeHtml(item.title)}"></div><figcaption>Browser-captured product preview · ${escapeHtml(status)}</figcaption></figure>`
+    : `<div class="detail-concept-art"><span>BA / CONCEPT</span><strong>${escapeHtml(item.title)}</strong><small>Illustrative layout study · not a runnable demo</small></div>`;
+  const packageLinks = item.packageFiles && item.sourceUrl
+    ? `<ul class="detail-file-list">${item.packageFiles.map(file => `<li><a href="${escapeHtml(item.sourceUrl.replace("/tree/main/", "/blob/main/") + "/" + file)}" target="_blank" rel="noopener">${escapeHtml(file)} <span>↗</span></a></li>`).join("")}</ul>`
+    : `<p class="detail-muted">No runnable source package is published for this concept brief.</p>`;
+  const demoAction = item.demoUrl
+    ? `<a class="detail-button detail-button-primary" href="${escapeHtml(item.demoUrl)}" target="_blank" rel="noopener">Open live demo <span>↗</span></a>`
+    : `<span class="detail-button detail-button-disabled" aria-disabled="true">Demo not available</span>`;
+  const sourceAction = item.sourceUrl
+    ? `<a class="detail-button detail-button-secondary" href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener">Inspect source <span>↗</span></a>`
+    : "";
+  const related = blueprints.filter(other => other.id !== item.id && other.category === item.category).slice(0, 3);
+  const relatedHtml = related.length
+    ? `<section class="detail-section"><div class="detail-section-heading"><span>KEEP EXPLORING</span><h2>Related blueprints</h2></div><div class="detail-related-grid">${related.map(other => `<a href="/blueprint/${escapeHtml(other.id)}/"><strong>${escapeHtml(other.title)}</strong><span>${escapeHtml(other.description)}</span><small>${escapeHtml(other.evidenceLabel || "Concept brief")} ↗</small></a>`).join("")}</div></section>`
+    : "";
+  const prompt = buildBlueprintPrompt(item);
+  const rights = item.licenseNote || "Review the repository licence before any reuse. Public access does not itself grant copying, modification, deployment, client-delivery or resale rights.";
+  const docsHtml = item.packageFiles && item.sourceUrl
+    ? packageLinks
+    : '<p class="detail-muted">This concept is a planning brief, not a completed source package.</p>';
+  const quickStart = runnable
+    ? '<ol><li>Open the live demo and test the primary workflow.</li><li>Read the package README and DESIGN.md before adapting it.</li><li>Replace the documented variables with your real brand and product data.</li><li>Run the package checks and review every integration boundary.</li></ol>'
+    : '<ol><li>Use the brief to confirm the audience, goal and conversion path.</li><li>Generate an implementation prompt and review the assumptions.</li><li>Build an original implementation; this concept is not a downloadable product.</li><li>Verify the result on desktop and mobile before release.</li></ol>';
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ec">
+  <meta name="description" content="${escapeHtml(description)}">
+  <meta name="robots" content="${runnable ? "index,follow" : "noindex,follow"}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${escapeHtml(item.title)} — Blueprint Atlas">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:image" content="/assets/og-blueprint-atlas.svg">
+  ${ogUrl}
+  ${canonical}
+  <title>${escapeHtml(item.title)} — Blueprint Atlas</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">${jsonLd}</script>
+</head>
+<body class="detail-page">
+  <a class="skip-link" href="#detail-main">Skip to blueprint details</a>
+  <header class="site-header detail-site-header"><div class="header-inner shell">
+    <a class="brand" href="/" aria-label="Blueprint Atlas home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>blueprint<span class="brand-light">atlas</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="/#library">Blueprint library</a><a href="/#agents">For agents</a><a href="/methodology.html">Methodology</a></nav>
+    <a class="header-cta" href="/#library">Explore all blueprints <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main id="detail-main">
+    <section class="detail-hero shell">
+      <div class="detail-breadcrumb"><a href="/#library">Blueprint library</a><span>/</span><span>${escapeHtml(item.category)}</span><span>/</span><span>${escapeHtml(item.title)}</span></div>
+      <div class="detail-hero-grid">
+        <div class="detail-hero-copy">
+          <div class="detail-eyebrow"><span class="detail-status ${runnable ? "is-verified" : "is-concept"}">${escapeHtml(status)}</span><span>BA–${String(blueprints.indexOf(item) + 1).padStart(3, "0")}</span><span>${escapeHtml(item.category)}</span></div>
+          <h1>${escapeHtml(item.title)}</h1>
+          <p class="detail-lede">${escapeHtml(item.description)}</p>
+          <div class="detail-primary-goal"><span>PRIMARY OUTCOME</span><strong>${escapeHtml(item.goal)}</strong></div>
+          <div class="detail-actions">${demoAction}${sourceAction}<button class="detail-button detail-button-secondary" type="button" data-copy-prompt>Copy build prompt <span>⧉</span></button><button class="detail-button detail-button-text" type="button" data-copy-link>Share page <span>↗</span></button></div>
+          <p class="detail-feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="detail-hero-media">${preview}</div>
+      </div>
+      <div class="detail-facts"><div><span>AUDIENCE</span><strong>${escapeHtml(item.audience)}</strong></div><div><span>REVENUE MODEL</span><strong>${escapeHtml(item.revenue)}</strong></div><div><span>TECHNICAL FOUNDATION</span><strong>${escapeHtml(item.stack)}</strong></div><div><span>EVIDENCE</span><strong>${escapeHtml(item.evidenceLabel || "Concept specification")}</strong></div></div>
+    </section>
+    <section class="detail-content shell">
+      <div class="detail-main-column">
+        <section class="detail-section"><div class="detail-section-heading"><span>01 / THE BRIEF</span><h2>What this blueprint is designed to do</h2></div><p>${escapeHtml(item.description)}</p><div class="detail-callout"><span>CONVERSION PATH</span><p>${escapeHtml(item.conversionPath)}</p></div></section>
+        <section class="detail-section"><div class="detail-section-heading"><span>02 / CAPABILITIES</span><h2>What the experience includes</h2></div><ul class="detail-feature-list">${list(item.features)}</ul></section>
+        <section class="detail-section"><div class="detail-section-heading"><span>03 / STRUCTURE</span><h2>Page and workflow map</h2></div><ol class="detail-page-map">${(item.sections || []).map((section, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><strong>${escapeHtml(section)}</strong></li>`).join("")}</ol></section>
+        <section class="detail-section"><div class="detail-section-heading"><span>04 / IMPLEMENTATION</span><h2>Build requirements</h2></div><div class="detail-requirements"><div><span>Suggested stack</span><p>${escapeHtml(item.stack)}</p></div><div><span>Runtime</span><p>${escapeHtml(item.runtime || "Select a maintainable runtime based on the project requirements.")}</p></div><div><span>Visual direction</span><p>${escapeHtml(item.visual)}</p></div></div></section>
+        <section class="detail-section"><div class="detail-section-heading"><span>05 / GET STARTED</span><h2>How to use this blueprint</h2></div>${quickStart}</section>
+        <section class="detail-section"><div class="detail-section-heading"><span>06 / BUILD PROMPT</span><h2>A structured starting brief</h2></div><p>The prompt below describes the intended outcome, design direction, required capabilities and release checks. Adapt the variables to your own product before implementation.</p><details class="detail-prompt"><summary>View full implementation prompt <span>＋</span></summary><pre id="implementation-prompt">${escapeHtml(prompt)}</pre><button class="detail-button detail-button-secondary" type="button" data-copy-prompt>Copy full prompt <span>⧉</span></button></details></section>
+        <section class="detail-section"><div class="detail-section-heading"><span>07 / SOURCE FILES</span><h2>Package contents</h2></div>${docsHtml}</section>
+      </div>
+      <aside class="detail-sidebar">
+        <section class="detail-side-card"><span class="detail-side-kicker">QUALITY EVIDENCE</span><h2>${escapeHtml(status)}</h2><p>${escapeHtml(item.evidenceNote || "This entry is a concept specification. No completed build, automated verification or real-user outcome is claimed.")}</p><p class="detail-rights-note">Automated checks do not establish human design review, production deployment or market demand.</p></section>
+        <section class="detail-side-card"><span class="detail-side-kicker">RIGHTS & PROVENANCE</span><h2>${escapeHtml(item.licenseStatus || "Rights not specified")}</h2><p>${escapeHtml(rights)}</p><a href="${escapeHtml(item.licenseUrl || "https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE")}" target="_blank" rel="noopener">Read the current licence ↗</a></section>
+        <section class="detail-side-card"><span class="detail-side-kicker">RISKS TO RESOLVE</span><ul>${list(item.risks)}</ul></section>
+        <section class="detail-side-card"><span class="detail-side-kicker">CUSTOMISATION</span><ul>${list(item.variables)}</ul></section>
+        <section class="detail-side-card detail-agent-card"><span class="detail-side-kicker">FOR CODING AGENTS</span><h2>Use the Atlas Skill</h2><p>Install the open Agent Skill to help a compatible coding agent inspect blueprints, evidence and rights.</p><code>npx skills add https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas</code><a href="/#agents">Installation guide ↗</a></section>
+      </aside>
+    </section>
+    <section class="detail-faq shell"><div class="detail-section-heading"><span>08 / QUESTIONS</span><h2>Before you build</h2></div>
+      <details><summary>Is this a finished, runnable product?</summary><p>${runnable ? "Yes. This package has a runnable demo and its automated verification status is recorded above. Review the limitations before adapting it." : "No. This entry is a concept brief and illustrative layout study. It is not a runnable source package."}</p></details>
+      <details><summary>Does automated verification mean real users have tested it?</summary><p>No. Automated browser checks establish only the tested behaviours and environments. They do not prove human review, production operation or real-world adoption.</p></details>
+      <details><summary>Can I copy this source into a commercial or client project?</summary><p>${escapeHtml(rights)} The current repository licence governs unless a separate written licence explicitly grants the required rights.</p></details>
+      <details><summary>How do I adapt the blueprint?</summary><p>Start with the build prompt, replace the project-specific variables, confirm the runtime and integrations, then run the documented acceptance checks. Do not invent customer proof, backend behaviour or production integrations.</p></details>
+    </section>
+    ${relatedHtml}
+  </main>
+  <footer class="site-footer"><div class="shell footer-main"><div><a class="brand brand-footer" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>blueprint<span class="brand-light">atlas</span></span></a><p>Original concepts. Clear build briefs. Evidence before claims.</p></div><div class="footer-links"><div><b>EXPLORE</b><a href="/#library">Blueprint library</a><a href="/#agents">Agent workflow</a></div><div><b>PROJECT</b><a href="/methodology.html">Build methodology</a><a href="https://github.com/yqh-core/blueprint-atlas" target="_blank" rel="noopener">GitHub repository ↗</a></div></div></div><div class="shell footer-bottom"><span>© 2026 Blueprint Atlas · Independent project</span><span>Original concepts · Evidence before claims</span></div></footer>
+  <script>
+    const prompt = document.querySelector("#implementation-prompt").textContent;
+    const feedback = document.querySelector(".detail-feedback");
+    async function copyValue(value) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
+        else {
+          const field = document.createElement("textarea");
+          field.value = value; field.setAttribute("readonly", ""); field.style.position = "fixed"; field.style.opacity = "0";
+          document.body.append(field); field.select();
+          const copied = document.execCommand("copy"); field.remove();
+          if (!copied) throw new Error("Clipboard unavailable");
+        }
+        feedback.textContent = "Copied. Ready to use.";
+      } catch { feedback.textContent = "Copy was blocked. Select the text and copy it manually."; }
+    }
+    document.querySelectorAll("[data-copy-prompt]").forEach(button => button.addEventListener("click", () => copyValue(prompt)));
+    document.querySelector("[data-copy-link]").addEventListener("click", () => copyValue(window.location.href));
+  </script>
+</body>
+</html>`;
+}
+
+await mkdir(output, { recursive: true });
+for (const item of blueprints) {
+  const directory = path.join(output, item.id);
+  await mkdir(directory, { recursive: true });
+  await writeFile(path.join(directory, "index.html"), renderPage(item), "utf8");
+}
+
+if (siteUrl) {
+  const urls = blueprints.filter(item => item.evidenceLevel === "automated-verified")
+    .map(item => `  <url><loc>${siteUrl}/blueprint/${item.id}/</loc></url>`).join("\n");
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  await writeFile(path.join(root, "dist", "sitemap.xml"), sitemap, "utf8");
+  const robots = `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`;
+  await writeFile(path.join(root, "dist", "robots.txt"), robots, "utf8");
+}
+console.log(`Generated ${blueprints.length} crawlable blueprint detail routes (${blueprints.filter(item => item.evidenceLevel === "automated-verified").length} verified, ${blueprints.length - blueprints.filter(item => item.evidenceLevel === "automated-verified").length} concept/noindex).`);

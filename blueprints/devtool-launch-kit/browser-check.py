@@ -110,11 +110,13 @@ def main() -> None:
                 # Responsive navigation and no horizontal overflow.
                 page.goto(base, wait_until="domcontentloaded")
                 page.set_viewport_size({"width": 390, "height": 844})
+                if args.output:
+                    page.screenshot(path=str(args.output / "devtool-home-mobile.png"), full_page=True)
                 page.locator("#menu-toggle").click()
                 assert page.locator("#menu-toggle").get_attribute("aria-expanded") == "true"
                 assert "open" in page.locator(".main-nav").get_attribute("class")
-                if args.output:
-                    page.screenshot(path=str(args.output / "devtool-home-mobile.png"), full_page=True)
+                page.locator("#menu-toggle").click()
+                assert page.locator("#menu-toggle").get_attribute("aria-expanded") == "false"
                 overflow = page.evaluate("""() => [...document.querySelectorAll("body *")]
                   .filter(element => {
                     const rect = element.getBoundingClientRect();

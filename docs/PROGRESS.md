@@ -50,3 +50,13 @@
 
 ## Next
 Open PR for feat/first-live-blueprint-experience, pass full CI, merge, then perform a focused human visual review and verify Cloudflare Pages preview/production only when the target is configured.
+
+
+## 2026-12-02 — Developer Tool Launch Kit
+- Added Hookscope, a four-page developer-tool website package: product landing page, interactive local webhook inspector, quickstart docs, sample pricing and changelog.
+- Added README, PROMPT, DESIGN, manifest, license boundary, TESTING and CHANGELOG; no backend, account, payment or commercial license is claimed.
+- Integrated the package into the catalogue and static build; added dedicated Chromium checks and extended deployment smoke coverage to 15 routes.
+- Fixed actual mobile viewport overflow discovered by browser automation; improved CI reliability by using Playwright Chromium installation without redundant apt dependency installation.
+- GitHub Actions Run #55 passed: 13 Node tests, 15 HTTP smoke routes, JSON Workbench Chromium acceptance, four-page Hookscope Chromium acceptance and full-site Chromium regression; desktop/mobile evidence artifact uploaded.
+- Package manifest and catalogue now record automated-verified. Human visual review and real-user validation remain pending.
+- PR #6 is open and ready for merge: https://github.com/yqh-core/blueprint-atlas/pull/6.

@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "title": "JSON Workbench",
   "summary": "A privacy-first browser utility for formatting, validating and minifying JSON.",
-  "status": "built",
+  "status": "automated-verified",
   "evidence": {
-    "level": "built",
-    "automatedTests": "pending",
+    "level": "automated-verified",
+    "automatedTests": "passed: GitHub Actions Run #11, Chromium on Ubuntu 24.04, commit b375f2abbed6a56bdeeb1a49c80b88b1b7f91ef6",
     "humanReview": "pending",
     "userObserved": false
   },

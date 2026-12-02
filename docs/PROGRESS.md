@@ -158,3 +158,9 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Added a dedicated licensing matrix. No package currently grants external personal, client-work, commercial, redistribution or resale rights.
 - Upgraded first-party GitHub Actions to Node 24-compatible majors: checkout@v7, setup-node@v7, setup-python@v7, cache@v6, upload-artifact@v6. Node project runtime remains pinned to 22.
 - Final exact-head CI is pending; do not merge until all checks pass.
+
+
+### P1/P5 rights packaging safeguard
+- Found that package LICENSE.md files referred to the root All Rights Reserved licence, but the root text was not included inside each standalone ZIP/registry payload.
+- Bundled the exact root licence text into all four package LICENSE.md files.
+- Updated package generation to fail if a package licence does not contain the root licence text. This makes ZIP and registry deliveries self-contained on rights terms.

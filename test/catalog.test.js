@@ -5,7 +5,7 @@ import { blueprints, categories, filterBlueprints, buildBlueprintPrompt, buildCu
 test("catalog has unique, complete blueprint records", () => {
   const ids = blueprints.map(item => item.id);
   assert.equal(new Set(ids).size, ids.length, "blueprint ids must be unique");
-  assert.ok(blueprints.length >= 8, "starter catalog should contain at least eight examples");
+  assert.ok(blueprints.length >= 9, "catalog should contain eight starter concepts and the first runnable kit");
   for (const item of blueprints) {
     for (const field of ["title", "category", "description", "audience", "goal", "revenue", "stack", "visual", "preview"]) {
       assert.ok(typeof item[field] === "string" && item[field].trim(), `${item.id} is missing ${field}`);
@@ -14,6 +14,15 @@ test("catalog has unique, complete blueprint records", () => {
     assert.ok(item.sections.length > 0, `${item.id} should define a page map`);
     assert.ok(item.risks.length > 0, `${item.id} should define risks`);
   }
+});
+
+test("JSON Workbench is linked to a real automated-verified package", () => {
+  const item = blueprints.find(blueprint => blueprint.id === "json-workbench");
+  assert.ok(item, "JSON Workbench should be in the catalogue");
+  assert.equal(item.evidenceLevel, "automated-verified");
+  assert.equal(item.demoUrl, "/blueprints/json-workbench/");
+  assert.match(item.sourceUrl, /github.com\/yqh-core\/blueprint-atlas/);
+  assert.match(item.evidenceNote, /Chromium acceptance suite/);
 });
 
 test("category index matches actual catalog categories", () => {
@@ -29,9 +38,9 @@ test("filters combine category and free-text query", () => {
 });
 
 test("sort modes are deterministic", () => {
-  assert.equal(filterBlueprints(blueprints, { sort: "featured" })[0].id, "saas-conversion");
+  assert.equal(filterBlueprints(blueprints, { sort: "featured" })[0].id, "json-workbench");
   assert.equal(filterBlueprints(blueprints, { sort: "alpha" })[0].title, "AI product launch page");
-  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "saas-conversion");
+  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "json-workbench");
 });
 
 test("blueprint prompt contains business, implementation and acceptance criteria", () => {

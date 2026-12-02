@@ -36,7 +36,7 @@ The check chain runs syntax checks, unit tests, HTML/selector structure validati
 ## Repository layout
 
 ```text
-assets/                 Brand and social preview artwork
+assets/                 Brand, social artwork and browser-captured demo previews
 src/                    Catalogue data and browser application
 blueprints/             Runnable, versioned website packages
 scripts/                Build, server, smoke and optional browser checks

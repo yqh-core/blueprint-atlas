@@ -9,7 +9,7 @@ const uniqueIds = new Set(ids);
 assert.equal(uniqueIds.size, ids.length, 'HTML id attributes must be unique');
 
 const requiredIds = [
-  'blueprint-grid', 'filter-row', 'search-input', 'sort-select', 'results-count',
+  'blueprint-grid', 'filter-row', 'tag-filter-row', 'search-input', 'sort-select', 'evidence-select', 'results-count',
   'empty-state', 'results-status', 'blueprint-dialog', 'dialog-content', 'toast', 'brief-form',
   'generated-prompt', 'prompt-output', 'output-status', 'copy-generated', 'close-output'
 ];

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A practical three-step quickstart for a webhook inspection product."><title>Quickstart — Hookscope</title><link rel="stylesheet" href="../styles.css"><script defer src="../app.js"></script></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="../"><span class="brand-mark"><i></i><i></i><i></i></span><span>hookscope</span><small>DEMO BRAND</small></a><nav class="main-nav" aria-label="Main navigation"><a href="../#product">Product</a><a href="./quickstart.html" aria-current="page">Docs</a><a href="../pricing.html">Pricing</a><a href="../changelog.html">Changelog</a></nav><div class="header-actions"><a class="header-login" href="../">Back to product</a><a class="button button-small button-lime" href="../#demo">Try the demo ↗</a></div><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button></header>
+<main id="main" class="section-shell">
+  <section class="page-hero"><div class="eyebrow">DOCUMENTATION / QUICKSTART</div><h1>From zero to your<br><em>first event.</em></h1><p>Connect a test endpoint, send a sample event and inspect the delivery. These steps are example product documentation; replace endpoint URLs and SDK details with your real implementation.</p></section>
+  <section class="content-page">
+    <article class="step-card"><div class="eyebrow">STEP 01 / INSTALL</div><h3>Install your SDK</h3><p>Example package command. Replace the package name and version with your published SDK.</p><pre id="install-command">npm install @hookscope/node</pre><button class="copy-block" data-copy="install-command">Copy install command ⧉</button></article>
+    <article class="step-card"><div class="eyebrow">STEP 02 / CONFIGURE</div><h3>Add your endpoint</h3><p>Keep secrets in environment variables. Never commit production credentials into source control.</p><pre id="config-command">import { Hookscope } from "@hookscope/node";
+
+const hookscope = new Hookscope({
+  apiKey: process.env.HOOKSCOPE_API_KEY
+});
+
+await hookscope.endpoints.create({
+  url: "https://your-app.example.com/webhooks"
+});</pre><button class="copy-block" data-copy="config-command">Copy configuration ⧉</button></article>
+    <article class="step-card"><div class="eyebrow">STEP 03 / SEND A TEST</div><h3>Inspect the first delivery</h3><p>Send a representative event, then inspect its status, payload and retry history in your dashboard.</p><pre id="test-command">await hookscope.events.send({
+  type: "customer.created",
+  data: { customerId: "cus_demo_01" }
+});</pre><button class="copy-block" data-copy="test-command">Copy test event ⧉</button></article>
+    <h2>What to verify before production</h2>
+    <ul><li>Signature verification and replay protection.</li><li>Bounded retries, backoff and idempotency.</li><li>Payload retention, redaction and access controls.</li><li>Clear failure states and operational alerting.</li><li>Documented rate limits, data residency and incident response.</li></ul>
+    <p><a class="button button-lime" href="../#demo">Explore the interactive demo ↗</a></p>
+  </section>
+</main>
+<footer class="site-footer section-shell"><a class="brand" href="../"><span class="brand-mark"><i></i><i></i><i></i></span><span>hookscope</span><small>DEMO BRAND</small></a><span>EXAMPLE DOCUMENTATION · REPLACE BEFORE LAUNCH</span><div><a href="../pricing.html">Pricing</a><a href="../changelog.html">Changelog</a></div></footer>
+</body></html>

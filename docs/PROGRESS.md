@@ -106,3 +106,14 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Added pinned shadcn CLI 4.23.1 validation: build registry, dry-run install and clean-project install of the Service/Agency kit.
 - Added tag-triggered GitHub Release workflow for shared package versions. No release tag/assets or public download CTA have been published yet.
 - Exact-head PR CI remains the release gate. Public downloads will be linked only after a stable release asset and checksum are verified.
+
+
+## 2026-12-02 — P1 source distribution merged; P2 visual/product experience batch
+
+- PR #11 merged by squash as `c76293bdb69ee30774dab8ae846d5622c03187d9`.
+- Exact PR head `2f79e4022d9b934bbea981327cfd23664f147af2` passed Actions Run #76 (`46907020253`), including Node/syntax/tests/build/HTTP smoke, four versioned ZIP + SHA-256 packages, archive extraction, shadcn 4.23.1 dry-run + clean-project install, four package Chromium suites, full-site Chromium regression and desktop/mobile evidence upload.
+- Added Playwright Chromium cache. Run #76 completed successfully; cache benefit still needs comparison across repeat runs, not claimed from one sample.
+- Public GitHub Release assets are not yet created: the release workflow exists, but this GitHub integration has no tag/release creation action. No download CTA is shown until a real immutable asset and checksum are available.
+- P2 branch: `feat/blueprint-visual-product-experience`. Updated homepage metrics and evidence copy; added real-browser screenshot metadata for all four runnable kits; improved runnable-kit detail with runtime requirements and linked package files; retained CSS layout studies only for concept cards.
+- Extended JSON Workbench and SignalDesk Chromium acceptance to capture desktop/mobile package screenshots; CI uploads all four kits' screenshot evidence. Screenshot assets must be materialised from the successful CI artifact into `assets/previews/` before merging this visual batch.
+- Research update: VibeFather's product advantage is the end-to-end chain (live demo, exact prompt, DESIGN.md, source ZIP, commercial rights, agent Skill/MCP/CLI); SaaSFrame contributes real-screen taxonomy and user-flow research; Framer and Cruip show strong template discovery, preview, stack variants and clear product packaging. These are design/process references, not assets to copy.

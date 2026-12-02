@@ -16,36 +16,6 @@
       },
       "files": [
         {
-          "path": "blueprints/devtool-launch-kit/CHANGELOG.md",
-          "type": "registry:file",
-          "target": "blueprints/devtool-launch-kit/CHANGELOG.md"
-        },
-        {
-          "path": "blueprints/devtool-launch-kit/DESIGN.md",
-          "type": "registry:file",
-          "target": "blueprints/devtool-launch-kit/DESIGN.md"
-        },
-        {
-          "path": "blueprints/devtool-launch-kit/LICENSE.md",
-          "type": "registry:file",
-          "target": "blueprints/devtool-launch-kit/LICENSE.md"
-        },
-        {
-          "path": "blueprints/devtool-launch-kit/PROMPT.md",
-          "type": "registry:file",
-          "target": "blueprints/devtool-launch-kit/PROMPT.md"
-        },
-        {
-          "path": "blueprints/devtool-launch-kit/README.md",
-          "type": "registry:file",
-          "target": "blueprints/devtool-launch-kit/README.md"
-        },
-        {
-          "path": "blueprints/devtool-launch-kit/TESTING.md",
-          "type": "registry:file",
-          "target": "blueprints/devtool-launch-kit/TESTING.md"
-        },
-        {
           "path": "blueprints/devtool-launch-kit/app.js",
           "type": "registry:file",
           "target": "blueprints/devtool-launch-kit/app.js"
@@ -61,6 +31,16 @@
           "target": "blueprints/devtool-launch-kit/changelog.html"
         },
         {
+          "path": "blueprints/devtool-launch-kit/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/CHANGELOG.md"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/DESIGN.md"
+        },
+        {
           "path": "blueprints/devtool-launch-kit/docs/quickstart.html",
           "type": "registry:file",
           "target": "blueprints/devtool-launch-kit/docs/quickstart.html"
@@ -69,6 +49,11 @@
           "path": "blueprints/devtool-launch-kit/index.html",
           "type": "registry:file",
           "target": "blueprints/devtool-launch-kit/index.html"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/LICENSE.md"
         },
         {
           "path": "blueprints/devtool-launch-kit/manifest.json",
@@ -81,9 +66,24 @@
           "target": "blueprints/devtool-launch-kit/pricing.html"
         },
         {
+          "path": "blueprints/devtool-launch-kit/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/PROMPT.md"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/README.md",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/README.md"
+        },
+        {
           "path": "blueprints/devtool-launch-kit/styles.css",
           "type": "registry:file",
           "target": "blueprints/devtool-launch-kit/styles.css"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/TESTING.md"
         }
       ]
     },
@@ -159,36 +159,6 @@
       },
       "files": [
         {
-          "path": "blueprints/micro-saas-marketing-kit/CHANGELOG.md",
-          "type": "registry:file",
-          "target": "blueprints/micro-saas-marketing-kit/CHANGELOG.md"
-        },
-        {
-          "path": "blueprints/micro-saas-marketing-kit/DESIGN.md",
-          "type": "registry:file",
-          "target": "blueprints/micro-saas-marketing-kit/DESIGN.md"
-        },
-        {
-          "path": "blueprints/micro-saas-marketing-kit/LICENSE.md",
-          "type": "registry:file",
-          "target": "blueprints/micro-saas-marketing-kit/LICENSE.md"
-        },
-        {
-          "path": "blueprints/micro-saas-marketing-kit/PROMPT.md",
-          "type": "registry:file",
-          "target": "blueprints/micro-saas-marketing-kit/PROMPT.md"
-        },
-        {
-          "path": "blueprints/micro-saas-marketing-kit/README.md",
-          "type": "registry:file",
-          "target": "blueprints/micro-saas-marketing-kit/README.md"
-        },
-        {
-          "path": "blueprints/micro-saas-marketing-kit/TESTING.md",
-          "type": "registry:file",
-          "target": "blueprints/micro-saas-marketing-kit/TESTING.md"
-        },
-        {
           "path": "blueprints/micro-saas-marketing-kit/app.js",
           "type": "registry:file",
           "target": "blueprints/micro-saas-marketing-kit/app.js"
@@ -204,6 +174,16 @@
           "target": "blueprints/micro-saas-marketing-kit/changelog.html"
         },
         {
+          "path": "blueprints/micro-saas-marketing-kit/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/CHANGELOG.md"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/DESIGN.md"
+        },
+        {
           "path": "blueprints/micro-saas-marketing-kit/docs/quickstart.html",
           "type": "registry:file",
           "target": "blueprints/micro-saas-marketing-kit/docs/quickstart.html"
@@ -212,6 +192,11 @@
           "path": "blueprints/micro-saas-marketing-kit/index.html",
           "type": "registry:file",
           "target": "blueprints/micro-saas-marketing-kit/index.html"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/LICENSE.md"
         },
         {
           "path": "blueprints/micro-saas-marketing-kit/manifest.json",
@@ -229,9 +214,24 @@
           "target": "blueprints/micro-saas-marketing-kit/privacy.html"
         },
         {
+          "path": "blueprints/micro-saas-marketing-kit/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/PROMPT.md"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/README.md",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/README.md"
+        },
+        {
           "path": "blueprints/micro-saas-marketing-kit/styles.css",
           "type": "registry:file",
           "target": "blueprints/micro-saas-marketing-kit/styles.css"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/TESTING.md"
         }
       ]
     },
@@ -248,36 +248,6 @@
       },
       "files": [
         {
-          "path": "blueprints/service-agency-leadgen-kit/CHANGELOG.md",
-          "type": "registry:file",
-          "target": "blueprints/service-agency-leadgen-kit/CHANGELOG.md"
-        },
-        {
-          "path": "blueprints/service-agency-leadgen-kit/DESIGN.md",
-          "type": "registry:file",
-          "target": "blueprints/service-agency-leadgen-kit/DESIGN.md"
-        },
-        {
-          "path": "blueprints/service-agency-leadgen-kit/LICENSE.md",
-          "type": "registry:file",
-          "target": "blueprints/service-agency-leadgen-kit/LICENSE.md"
-        },
-        {
-          "path": "blueprints/service-agency-leadgen-kit/PROMPT.md",
-          "type": "registry:file",
-          "target": "blueprints/service-agency-leadgen-kit/PROMPT.md"
-        },
-        {
-          "path": "blueprints/service-agency-leadgen-kit/README.md",
-          "type": "registry:file",
-          "target": "blueprints/service-agency-leadgen-kit/README.md"
-        },
-        {
-          "path": "blueprints/service-agency-leadgen-kit/TESTING.md",
-          "type": "registry:file",
-          "target": "blueprints/service-agency-leadgen-kit/TESTING.md"
-        },
-        {
           "path": "blueprints/service-agency-leadgen-kit/about.html",
           "type": "registry:file",
           "target": "blueprints/service-agency-leadgen-kit/about.html"
@@ -293,14 +263,29 @@
           "target": "blueprints/service-agency-leadgen-kit/browser-check.py"
         },
         {
+          "path": "blueprints/service-agency-leadgen-kit/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/CHANGELOG.md"
+        },
+        {
           "path": "blueprints/service-agency-leadgen-kit/contact.html",
           "type": "registry:file",
           "target": "blueprints/service-agency-leadgen-kit/contact.html"
         },
         {
+          "path": "blueprints/service-agency-leadgen-kit/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/DESIGN.md"
+        },
+        {
           "path": "blueprints/service-agency-leadgen-kit/index.html",
           "type": "registry:file",
           "target": "blueprints/service-agency-leadgen-kit/index.html"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/LICENSE.md"
         },
         {
           "path": "blueprints/service-agency-leadgen-kit/manifest.json",
@@ -318,6 +303,16 @@
           "target": "blueprints/service-agency-leadgen-kit/process.html"
         },
         {
+          "path": "blueprints/service-agency-leadgen-kit/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/PROMPT.md"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/README.md",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/README.md"
+        },
+        {
           "path": "blueprints/service-agency-leadgen-kit/services.html",
           "type": "registry:file",
           "target": "blueprints/service-agency-leadgen-kit/services.html"
@@ -326,6 +321,11 @@
           "path": "blueprints/service-agency-leadgen-kit/styles.css",
           "type": "registry:file",
           "target": "blueprints/service-agency-leadgen-kit/styles.css"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/TESTING.md"
         },
         {
           "path": "blueprints/service-agency-leadgen-kit/work.html",

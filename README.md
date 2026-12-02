@@ -4,13 +4,13 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> Current stage: static MVP plus the first runnable package in review. The eight original catalogue entries remain concept-level specifications. JSON Workbench is the first concrete kit and is not yet independently browser-verified or merged.
+ > Current stage: static MVP with eight concept-level starter specifications and one runnable JSON Workbench package. Its Chromium acceptance suite passes in GitHub Actions; human review and real-user evidence remain pending.
 
 ## Current product
 
-- Search, category filters, sorting and detail views across eight starter blueprint specifications.
+- Search, category filters, sorting and detail views across eight concept specifications plus one runnable, browser-verified JSON Workbench kit.
 - Copyable implementation prompts and a local Markdown brief composer.
-- First runnable kit: JSON Workbench, currently under review in PR #1.
+- JSON Workbench is published at the static route /blueprints/json-workbench/ with source, manifest, documentation and browser acceptance test.
 - Research, commercial strategy, quality gates and long-term operating method stored in this repository.
 - No account system, database, AI inference, payment checkout, paid download entitlement, CLI, MCP or verified production deployment yet.
 
@@ -38,6 +38,7 @@ The check chain runs syntax checks, unit tests, HTML/selector structure validati
 ```text
 assets/                 Brand and social preview artwork
 src/                    Catalogue data and browser application
+blueprints/             Runnable, versioned website packages
 scripts/                Build, server, smoke and optional browser checks
 test/                   Node built-in tests
 evidence/               Preview and verification artifacts

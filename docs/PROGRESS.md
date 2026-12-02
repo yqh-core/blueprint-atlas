@@ -251,3 +251,10 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Current branch: `feat/blueprint-atlas-final`.
 - The workflow is valid and includes `workflow_dispatch`, clean Skills CLI installation, test-only `SITE_URL`, generated sitemap/canonical validation, all 12 detail-route smoke checks and full-site Playwright coverage.
 - No Actions run/check has yet been observed for PR #17's current head. Do not merge until the exact head has a complete green verify job. If automatic PR triggering remains unavailable, use Actions → CI → Run workflow on this branch.
+
+
+## 2026-12-02 — SEO smoke assertion correction
+
+- The generated 12-page build and all 15 existing unit tests passed in the first consolidated CI attempt.
+- HTTP smoke caught one escaping mismatch: the Service & Agency title is correctly HTML-escaped as `&amp;`, while the test compared raw ampersand text. The assertion now compares the escaped HTML title. This is a test expectation correction; no product metadata is being weakened.
+- Re-run the exact current PR #17 head and require the full site browser suite and clean Skill installer to pass before merge.

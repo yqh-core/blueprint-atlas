@@ -297,3 +297,8 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - CI workflow was reconstructed from known-good main and is syntactically complete. It contains `workflow_dispatch`, the pinned clean-project Skills CLI install, test-only `SITE_URL`, all package tests, HTTP smoke and Chromium desktop/mobile regression.
 - No Actions run/check is visible for the current PR #17 head yet. Merge is blocked until exact-head CI is green. If PR automation does not trigger, run it manually: repository → Actions → CI → Run workflow → branch `feat/blueprint-atlas-final` → Run workflow.
 - Once green, merge PR #17; then connect Cloudflare Pages and set the verified production `SITE_URL` before treating sitemap/canonical URLs as production-ready.
+
+
+### Latest CI finding
+
+- The generator created all 12 routes; unit tests, structure, syntax and build passed. The smoke test stopped only because the Service & Agency title is HTML-escaped (`&amp;`) while the assertion expected a raw ampersand. The assertion is corrected to compare escaped output. Re-run the full exact-head CI; no merge until all stages are green.

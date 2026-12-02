@@ -89,7 +89,7 @@ try {
   assert.match(html, /quality-section/);
   for (const item of blueprints) {
     const page = await (await fetch(base + `/blueprint/${item.id}/`)).text();
-    assert.ok(page.includes(`<title>${item.title} — Blueprint Atlas</title>`), `${item.id} title should be unique`);
+    assert.ok(page.includes(`<title>${item.title.replaceAll("&", "&amp;")} — Blueprint Atlas</title>`), `${item.id} title should be unique`);
     assert.match(page, /name="description"/);
     assert.match(page, /application\/ld\+json/);
     assert.match(page, /implementation-prompt/);

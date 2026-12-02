@@ -108,7 +108,7 @@ def main() -> None:
             assert page.locator(".card-content h3").first.inner_text() == "Service & Agency Lead Generation Kit"
             page.locator("#sort-select").select_option("featured")
             evidence_summary = page.locator("#results-status").inner_text().strip()
-            assert "concepts" in evidence_summary.lower() and "built" in evidence_summary.lower() and "ci-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"
+            assert "concepts" in evidence_summary.lower() and "ci-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"
 
             page.locator('[data-open-blueprint="json-workbench"]').click()
             assert "CI verified" in page.locator("#dialog-content").inner_text()

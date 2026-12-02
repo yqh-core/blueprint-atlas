@@ -22,6 +22,34 @@ const routes = [
     }
   },
   {
+    path: "/blueprints/devtool-launch-kit/",
+    contentType: "text/html",
+    validate: body => body.includes("<title>Hookscope") && body.includes("Your webhooks")
+  },
+  {
+    path: "/blueprints/devtool-launch-kit/docs/quickstart.html",
+    contentType: "text/html",
+    validate: body => body.includes("<title>Quickstart") && body.toLowerCase().includes("first event")
+  },
+  {
+    path: "/blueprints/devtool-launch-kit/pricing.html",
+    contentType: "text/html",
+    validate: body => body.includes("<title>Pricing") && body.includes("Sample pricing only")
+  },
+  {
+    path: "/blueprints/devtool-launch-kit/changelog.html",
+    contentType: "text/html",
+    validate: body => body.includes("<title>Changelog") && body.includes("Sample changelog")
+  },
+  {
+    path: "/blueprints/devtool-launch-kit/manifest.json",
+    contentType: "application/json",
+    validate: body => {
+      const manifest = JSON.parse(body);
+      return manifest.id === "devtool-launch-kit" && manifest.evidence?.level === "automated-verified";
+    }
+  },
+  {
     path: "/methodology.html",
     contentType: "text/html",
     validate: body => body.includes("Build methodology")

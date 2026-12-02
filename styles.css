@@ -584,3 +584,16 @@ h1, h2 { letter-spacing: -.065em; }
   .tag-filter-row { gap: 6px; margin-top: -4px; }
   .tag-filter { min-height: 30px; }
 }
+
+
+/* Developer-tool launch kit preview */
+.preview-devtool .preview-mini { background: #172427; }
+.devtool-preview { padding: 8px 9px; background: #172427; }
+.devtool-preview-top { display: flex; flex-direction: column; gap: 5px; padding: 3px 4px 8px; border-bottom: 1px solid rgba(220,240,225,.12); }
+.devtool-preview .p-line { background: rgba(220,240,225,.2); }
+.devtool-preview .p-line.dark { background: rgba(220,240,225,.55); }
+.devtool-preview .p-line.accent { background: #c8f36b; }
+.devtool-preview-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 7px; padding: 8px 4px 2px; }
+.devtool-preview-grid > div { display: flex; flex-direction: column; gap: 5px; }
+.devtool-preview-terminal { min-height: 45px; padding: 6px; border: 1px solid rgba(200,243,107,.2); border-radius: 3px; background: #101a1d; }
+.devtool-preview-terminal .p-line { height: 3px; }

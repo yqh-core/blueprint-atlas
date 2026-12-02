@@ -27,7 +27,12 @@ try {
     ['/robots.txt', 'text/plain'],
     ['/methodology.html', 'text/html'],
     ['/blueprints/json-workbench/', 'text/html'],
-    ['/blueprints/json-workbench/manifest.json', 'application/json']
+    ['/blueprints/json-workbench/manifest.json', 'application/json'],
+    ['/blueprints/devtool-launch-kit/', 'text/html'],
+    ['/blueprints/devtool-launch-kit/docs/quickstart.html', 'text/html'],
+    ['/blueprints/devtool-launch-kit/pricing.html', 'text/html'],
+    ['/blueprints/devtool-launch-kit/changelog.html', 'text/html'],
+    ['/blueprints/devtool-launch-kit/manifest.json', 'application/json']
   ];
   for (const [route, expected] of routes) {
     const response = await fetch(base + route);
@@ -39,6 +44,14 @@ try {
   const packageManifest = await (await fetch(base + '/blueprints/json-workbench/manifest.json')).json();
   assert.equal(packageManifest.id, 'json-workbench');
   assert.equal(packageManifest.evidence.level, 'automated-verified');
+
+  const devtoolHome = await (await fetch(base + '/blueprints/devtool-launch-kit/')).text();
+  assert.match(devtoolHome, /Hookscope/);
+  const devtoolQuickstart = await (await fetch(base + '/blueprints/devtool-launch-kit/docs/quickstart.html')).text();
+  assert.match(devtoolQuickstart, /first event/);
+  const devtoolManifest = await (await fetch(base + '/blueprints/devtool-launch-kit/manifest.json')).json();
+  assert.equal(devtoolManifest.id, 'devtool-launch-kit');
+  assert.equal(devtoolManifest.evidence.level, 'automated-verified');
 
   const internalDoc = await fetch(base + '/docs/CONTINUITY.md');
   assert.equal(internalDoc.status, 404, 'internal project continuity docs must not be published');

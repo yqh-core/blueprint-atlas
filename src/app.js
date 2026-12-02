@@ -63,7 +63,8 @@ function previewMarkup(type) {
     local: `<div class="preview-body">${line("dark")}${line()}${line("accent")}<div class="p-row">${box()}${box("accent")}</div></div>`,
     ai: `<div class="preview-body">${line("dark")}${line()}<div class="p-row">${box()}${box()}</div></div>`,
     saas: `<div class="preview-body">${line("dark")}${line()}${line("accent")}<div class="p-row">${box()}${box("accent")}</div></div>`,
-    json: `<div class="preview-body json-preview"><div class="json-mini-toolbar"><i></i><i></i><i></i><b>JSON</b></div><div class="json-mini-panes"><div>${line("dark")}${line()}${line()}${line()}</div><div>${line("accent")}${line()}${line()}${line()}</div></div></div>`
+    json: `<div class="preview-body json-preview"><div class="json-mini-toolbar"><i></i><i></i><i></i><b>JSON</b></div><div class="json-mini-panes"><div>${line("dark")}${line()}${line()}${line()}</div><div>${line("accent")}${line()}${line()}${line()}</div></div></div>`,
+    devtool: `<div class="preview-body devtool-preview"><div class="devtool-preview-top">${line("accent")}${line()}</div><div class="devtool-preview-grid"><div>${line("dark")}${line()}${line()}</div><div class="devtool-preview-terminal">${line("accent")}${line()}${line()}</div></div></div>`
   };
   return `<div class="preview preview-${type}"><div class="preview-topline"><span>BLUEPRINT / PREVIEW</span><span>BA–0${blueprints.findIndex(item => item.preview === type) + 1}</span></div><div class="preview-mini">${shared}${variants[type] || variants.saas}</div></div>`;
 }
@@ -90,8 +91,10 @@ function renderCards() {
     evidence: evidenceSelect.value
   });
   resultsCount.textContent = `Showing ${items.length} of ${blueprints.length} blueprints`;
+  const conceptCount = blueprints.filter(item => !item.evidenceLevel || item.evidenceLevel === "concept").length;
+  const builtCount = blueprints.filter(item => item.evidenceLevel === "built").length;
   const verifiedCount = blueprints.filter(item => item.evidenceLevel === "automated-verified").length;
-  resultsStatus.textContent = `${blueprints.length - verifiedCount} concepts · ${verifiedCount} automated-verified kit`;
+  resultsStatus.textContent = `${conceptCount} concepts · ${builtCount} built · ${verifiedCount} automated-verified ${verifiedCount === 1 ? "kit" : "kits"}`;
   grid.innerHTML = items.map(item => `
     <article class="blueprint-card">
       ${previewMarkup(item.preview)}

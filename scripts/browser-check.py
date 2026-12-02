@@ -62,14 +62,14 @@ def main() -> None:
             page.add_script_tag(content=script)
 
             assert page.title() == "Blueprint Atlas — Build from a better starting point"
-            assert page.locator(".blueprint-card").count() == 9
+            assert page.locator(".blueprint-card").count() == 10
 
             page.locator("#search-input").fill("calendar")
             assert page.locator(".blueprint-card").count() == 1
             page.locator("#search-input").fill("no-such-blueprint")
             assert page.locator("#empty-state").is_visible()
             page.locator("#clear-filters").click()
-            assert page.locator(".blueprint-card").count() == 9
+            assert page.locator(".blueprint-card").count() == 10
 
             page.locator('[data-tag="Lead capture"]').click()
             assert page.locator(".blueprint-card").count() == 2
@@ -77,19 +77,22 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator(".card-content h3").first.inner_text() == "Local service booking site"
             page.locator("[data-clear-tags]").click()
-            assert page.locator(".blueprint-card").count() == 9
+            assert page.locator(".blueprint-card").count() == 10
 
             page.locator("#evidence-select").select_option("automated-verified")
-            assert page.locator(".blueprint-card").count() == 1
-            assert page.locator(".card-content h3").first.inner_text() == "JSON Workbench"
+            assert page.locator(".blueprint-card").count() == 2
+            verified_titles = page.locator(".card-content h3").all_inner_texts()
+            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles
+            page.locator("#evidence-select").select_option("built")
+            assert page.locator(".blueprint-card").count() == 0
             page.locator("#evidence-select").select_option("All")
-            assert page.locator(".blueprint-card").count() == 9
+            assert page.locator(".blueprint-card").count() == 10
 
             page.locator("#sort-select").select_option("newest")
-            assert page.locator(".card-content h3").first.inner_text() == "JSON Workbench"
+            assert page.locator(".card-content h3").first.inner_text() == "Developer Tool Launch Kit"
             page.locator("#sort-select").select_option("featured")
             evidence_summary = page.locator("#results-status").inner_text().strip()
-            assert "concepts" in evidence_summary.lower() and "automated-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"
+            assert "concepts" in evidence_summary.lower() and "built" in evidence_summary.lower() and "automated-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"
 
             page.locator('[data-open-blueprint="json-workbench"]').click()
             assert "Automated verified" in page.locator("#dialog-content").inner_text()
@@ -142,7 +145,7 @@ def main() -> None:
                 method_page.screenshot(path=args.output / "methodology-mobile-390w.png", full_page=True)
 
             assert not page_errors, f"Unexpected JavaScript errors: {page_errors}"
-            print("Browser checks passed: 9-card render, search, empty state, clear, sort, detail dialog, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
+            print("Browser checks passed: 10-card render, search, empty state, clear, sort, detail dialog, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
             print(f"Downloaded brief: {download.suggested_filename}")
             if not args.no_screenshots:
                 print(f"Screenshots and sample output: {args.output}")

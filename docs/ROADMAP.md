@@ -11,7 +11,7 @@ Blueprint Atlas is a build-to-ship system: original blueprint discovery, live de
 - Operating system and commercial strategy PR #2 merged; main CI passed.
 - JSON Workbench source package PR #1 merged.
 - JSON Workbench Chromium acceptance suite passed in GitHub Actions Run #11 on Ubuntu 24.04.
-- Eight catalogue records are concept-level specifications; JSON Workbench is the first automated-verified runnable kit.
+- Eight catalogue records remain concept-level specifications; JSON Workbench and Developer Tool Launch Kit are two automated-verified runnable kits.
 - No account, database, AI inference, payment, paid download entitlement, CLI/MCP or verified production deployment exists.
 
 ## Phase 1 — first runnable package (completed)
@@ -35,8 +35,8 @@ Exit: one runnable package and its Chromium acceptance suite exist. Human visual
 Exit: catalogue integration is merged and the static build contains the first real kit. Production publication remains pending until the Cloudflare target is verified.
 
 ## Phase 3 — first commercial-quality blueprint portfolio
-Prioritise three complete packages, not dozens of thin concepts:
-1. Developer tool launch kit: landing page, docs/quickstart, live demo, install path, pricing/limits and privacy.
+Two runnable packages now exist: JSON Workbench and Developer Tool Launch Kit (Hookscope). Prioritise three complete packages, not dozens of thin concepts:
+1. Developer tool launch kit: completed as a four-page Hookscope package with local event inspector, quickstart, sample pricing and changelog.
 2. Micro-SaaS marketing kit: problem-led positioning, product workflow, pricing, FAQ, trial/demo and trust.
 3. Service/agency lead-generation kit: service pages, case-study structure, scope/pricing, enquiry and local SEO.
 

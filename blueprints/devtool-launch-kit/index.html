@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A complete developer-tool launch website blueprint with a working webhook inspection demo, quickstart, pricing and changelog pages.">
+  <meta name="theme-color" content="#101a1d">
+  <title>Hookscope — Webhook visibility for developers</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Hookscope home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>hookscope</span><small>DEMO BRAND</small>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#product">Product</a>
+      <a href="./docs/quickstart.html">Docs</a>
+      <a href="./pricing.html">Pricing</a>
+      <a href="./changelog.html">Changelog</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-login" href="./docs/quickstart.html">Read the docs</a>
+      <a class="button button-small button-lime" href="#demo">Try the demo <span aria-hidden="true">↗</span></a>
+    </div>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="main">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> WEBHOOK OBSERVABILITY FOR DEVELOPERS</div>
+        <h1>Your webhooks,<br><em>without the guesswork.</em></h1>
+        <p class="hero-lede">Inspect every delivery, replay failed events, and trace what happened across your stack — without digging through scattered logs.</p>
+        <div class="hero-actions">
+          <a class="button button-lime" href="#demo">Explore the live demo <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="./docs/quickstart.html">Read the quickstart <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-proof">
+          <span><b>01</b> Inspect</span><span><b>02</b> Replay</span><span><b>03</b> Resolve</span>
+        </div>
+      </div>
+      <div class="hero-aside">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-note"><span class="note-index">FIELD NOTE / 001</span><strong>Every event has a story.</strong><span>Make the full delivery trail visible.</span></div>
+        <div class="hero-signal"><span class="signal-bars"><i></i><i></i><i></i><i></i><i></i></span><span>LOCAL DEMO · NO API REQUIRED</span></div>
+      </div>
+    </section>
+
+    <section class="demo-section section-shell" id="demo">
+      <div class="section-heading">
+        <div><div class="eyebrow">INTERACTIVE PRODUCT PREVIEW</div><h2>See what happened.<br><em>Then fix it.</em></h2></div>
+        <p>This is a browser-only simulation of an event inspector. Choose a delivery, inspect its payload and replay it. No network request is sent.</p>
+      </div>
+      <div class="app-window">
+        <div class="window-bar">
+          <div class="window-dots"><i></i><i></i><i></i></div>
+          <span>app.hookscope.dev / events</span>
+          <span class="window-live"><i></i> LOCAL PREVIEW</span>
+        </div>
+        <div class="app-toolbar">
+          <div><span class="workspace-label">WORKSPACE</span><strong>acme-production</strong></div>
+          <div class="toolbar-right"><span class="range-label">LAST 24 HOURS</span><button class="button button-mini button-outline" id="refresh-events">↻ Refresh</button></div>
+        </div>
+        <div class="app-grid">
+          <aside class="event-sidebar">
+            <div class="sidebar-heading"><span>RECENT DELIVERIES</span><span>03</span></div>
+            <button class="event-item selected" data-event="evt_01" aria-pressed="true">
+              <span class="event-status status-failed"></span><span class="event-main"><b>invoice.payment_failed</b><small>evt_01 · 2 min ago</small></span><span class="event-code">500</span>
+            </button>
+            <button class="event-item" data-event="evt_02" aria-pressed="false">
+              <span class="event-status status-ok"></span><span class="event-main"><b>customer.created</b><small>evt_02 · 18 min ago</small></span><span class="event-code">200</span>
+            </button>
+            <button class="event-item" data-event="evt_03" aria-pressed="false">
+              <span class="event-status status-ok"></span><span class="event-main"><b>checkout.completed</b><small>evt_03 · 42 min ago</small></span><span class="event-code">200</span>
+            </button>
+            <div class="sidebar-foot"><span class="tiny-check">✓</span> All events stored locally for this demo</div>
+          </aside>
+          <section class="payload-view" aria-label="Selected webhook event">
+            <div class="payload-heading"><div><span class="workspace-label">EVENT DETAILS</span><strong id="event-name">invoice.payment_failed</strong></div><span class="status-pill failed" id="event-status-pill">FAILED · 500</span></div>
+            <div class="payload-meta"><span>EVENT ID <b id="event-id">evt_demo_01</b></span><span>ENDPOINT <b>/api/webhooks/billing</b></span><span>ATTEMPTS <b id="event-attempts">3</b></span></div>
+            <div class="payload-code-head"><span>PAYLOAD / JSON</span><button class="copy-inline" data-copy="payload-json">Copy JSON ↗</button></div>
+            <pre class="payload-code" id="payload-json" tabindex="0">{
+  "id": "evt_demo_01",
+  "type": "invoice.payment_failed",
+  "created": "2026-12-02T10:42:18Z",
+  "data": {
+    "customer": "cus_8KQ2",
+    "invoice": "inv_1042",
+    "amount_due": 4900,
+    "currency": "usd"
+  }
+}</pre>
+            <div class="payload-footer"><span id="event-status" role="status">Endpoint returned 500 · timeout after 8s</span><button class="button button-mini button-lime" id="replay-event">↻ Replay event</button></div>
+          </section>
+        </div>
+      </div>
+      <div class="demo-caption"><span><i></i> SIMULATED INTERACTION</span><span>Payloads are sample data · no external service is contacted</span></div>
+    </section>
+
+    <section class="code-section section-shell" id="product">
+      <div class="code-copy">
+        <div class="eyebrow">FROM FIRST REQUEST TO FIRST INSIGHT</div>
+        <h2>One endpoint.<br><em>A clearer picture.</em></h2>
+        <p>Start with a single test event. Add the endpoint to your app, send a sample payload and see every delivery in one place.</p>
+        <a class="text-link" href="./docs/quickstart.html">Follow the 3-minute quickstart <span>→</span></a>
+      </div>
+      <div class="code-card">
+        <div class="code-card-head"><span>QUICKSTART / SEND A TEST EVENT</span><div class="code-tabs" role="tablist" aria-label="Code language"><button class="code-tab active" data-code="node" role="tab" aria-selected="true">Node</button><button class="code-tab" data-code="python" role="tab" aria-selected="false">Python</button><button class="code-tab" data-code="curl" role="tab" aria-selected="false">cURL</button></div></div>
+        <pre class="code-sample" id="code-sample"><span class="code-muted">// Send a sample event</span>
+<span class="code-purple">await</span> fetch(<span class="code-green">"https://api.example.dev/events"</span>, {
+  method: <span class="code-green">"POST"</span>,
+  headers: { <span class="code-green">"content-type"</span>: <span class="code-green">"application/json"</span> },
+  body: JSON.stringify({
+    type: <span class="code-green">"invoice.payment_failed"</span>,
+    customer: <span class="code-green">"cus_demo_01"</span>
+  })
+});</pre>
+        <div class="code-card-foot"><span id="code-language">NODE.JS · FETCH</span><button class="copy-code" data-copy="code-sample">Copy snippet <span>⧉</span></button></div>
+      </div>
+    </section>
+
+    <section class="features-section section-shell">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE WORKFLOW</div><h2>Less log diving.<br><em>More forward motion.</em></h2></div>
+        <p>A focused set of tools for the moments when an integration breaks, a delivery fails or a customer asks what happened.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-index">01 / CAPTURE</span><div class="feature-icon">⌁</div><h3>See every delivery</h3><p>Keep event type, endpoint, response code and attempt history together in one readable timeline.</p><span class="feature-foot">EVENT HISTORY</span></article>
+        <article class="feature-card"><span class="feature-index">02 / INSPECT</span><div class="feature-icon">{ }</div><h3>Understand the payload</h3><p>Read structured JSON with the context you need to reproduce a failing integration.</p><span class="feature-foot">PAYLOAD INSPECTOR</span></article>
+        <article class="feature-card"><span class="feature-index">03 / REPLAY</span><div class="feature-icon">↻</div><h3>Retry with confidence</h3><p>Replay a selected event after fixing the endpoint, without rebuilding the original request.</p><span class="feature-foot">CONTROLLED REPLAY</span></article>
+      </div>
+    </section>
+
+    <section class="workflow-section section-shell">
+      <div class="workflow-panel">
+        <div class="workflow-copy"><div class="eyebrow">BUILT AROUND THE DEBUGGING LOOP</div><h2>Find the break.<br><em>Close the loop.</em></h2><p>From the first failed request to a confirmed retry, keep the steps visible and the context intact.</p><a class="button button-lime" href="./docs/quickstart.html">Get started <span>↗</span></a></div>
+        <div class="workflow-steps">
+          <div class="workflow-step"><span>01</span><div><b>Capture</b><small>Receive the event and delivery metadata.</small></div><i>✓</i></div>
+          <div class="workflow-step"><span>02</span><div><b>Inspect</b><small>Read the payload and response details.</small></div><i>✓</i></div>
+          <div class="workflow-step"><span>03</span><div><b>Replay</b><small>Retry after correcting the endpoint.</small></div><i>↻</i></div>
+          <div class="workflow-step"><span>04</span><div><b>Resolve</b><small>Confirm a successful delivery.</small></div><i>→</i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-teaser section-shell">
+      <div><div class="eyebrow">SIMPLE, EXAMPLE PRICING</div><h2>Start free.<br><em>Scale when ready.</em></h2><p>Illustrative pricing for this blueprint. Replace the sample plans, limits and payment flow before launching a real product.</p></div>
+      <div class="price-preview"><div class="price-row"><span>FREE</span><b>$0 <small>/ month</small></b><i>For testing</i></div><div class="price-row"><span>PRO</span><b>$19 <small>/ month</small></b><i>For growing teams</i></div><a class="text-link" href="./pricing.html">View sample plans <span>→</span></a></div>
+    </section>
+
+    <section class="faq-section section-shell">
+      <div class="eyebrow">COMMON QUESTIONS</div><h2>Good to know <em>before you build.</em></h2>
+      <div class="faq-list">
+        <details><summary>Is this connected to a real webhook service?<span>＋</span></summary><p>No. This package is a front-end template with a local event simulation. Connect your own API, event store and replay worker before production use.</p></details>
+        <details><summary>Can I change the product name and visual style?<span>＋</span></summary><p>Yes. The brand, colors, typography, content and sample pricing are replaceable. See DESIGN.md and PROMPT.md in the package.</p></details>
+        <details><summary>Does the sample pricing include a working checkout?<span>＋</span></summary><p>No. The prices are illustrative content only. Add a hosted payment provider and your own terms, taxes, refunds and entitlements before accepting payments.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <a class="brand" href="./"><span class="brand-mark"><i></i><i></i><i></i></span><span>hookscope</span><small>DEMO BRAND</small></a>
+    <span>WEBHOOK VISIBILITY, WITHOUT THE GUESSWORK.</span>
+    <div><a href="./docs/quickstart.html">Docs</a><a href="./pricing.html">Pricing</a><a href="./changelog.html">Changelog</a></div>
+    <small>Sample website blueprint · Replace all demo content before launch.</small>
+  </footer>
+</body>
+</html>

@@ -20,10 +20,12 @@ Updated: 2026-12-02
 - PR #3 (first live package catalogue integration) merged as b6c56ac7b1d3aeff8d68ba7bcf5389b2085385b8. GitHub Actions Run #22 passed on its final head revision.
 - PR #4 (multi-tag AND and evidence filters) merged as 12af2267bfa68ff5583b6c1dd799c398909fe606. GitHub Actions Run #32 passed 9 unit tests, 10 HTTP smoke routes and both Chromium suites.
 - PR #5 (Cloudflare Pages release readiness and deployed smoke tests) merged as 4080916b3b196c2f2e181ae2034f0e0e117fdd98. GitHub Actions Run #40 passed 12 Node tests, 10 HTTP routes, both Chromium suites and uploaded desktop/mobile screenshot evidence.
+- PR #6 (Developer Tool Launch Kit) is ready to merge after GitHub Actions Run #55 passed: 13 Node tests, 15 HTTP smoke routes, JSON Workbench Chromium acceptance, four-page Hookscope Chromium acceptance and full-site Chromium regression. Branch head: 66da29b4d39949a1f46e06fa028b3e5213df045e.
+- Developer Tool Launch Kit manifest and catalogue both record automated-verified; human visual review and real-user evidence remain pending. The webhook inspector is a local simulation, not a production webhook service.
 
 ## Current product state
 - Eight catalogue entries remain concept-level starter specifications.
-- JSON Workbench is the first runnable package with automated-verified status.
+- JSON Workbench and Developer Tool Launch Kit are runnable packages with automated-verified status.
 - Main now includes the catalogue card, evidence label, detail-page live demo/source links, a static demo route at /blueprints/json-workbench/, build inclusion and HTTP smoke checks.
 - Search, category filters, 12 multi-select AND quick tags, evidence filtering, sorting, prompt copy and local Markdown brief generation are implemented.
 - No account, database, AI inference, checkout, paid download entitlement, CLI, MCP or production deployment exists.
@@ -43,10 +45,11 @@ Updated: 2026-12-02
 - Package and full-site automated checks pass. Run #22 passed 7 Node tests, 10 HTTP smoke routes, the package Chromium suite and the full-site Chromium regression.
 
 ## Next best task
-1. Complete the one-time Cloudflare Pages Git integration connection and verify the first preview/production URL.
-2. Run the deployed smoke test and record the live URL and commit.
-3. Perform a focused human visual review using the desktop/mobile Actions screenshot artifact.
-4. Build the next commercial-quality developer-tool launch kit, then micro-SaaS kit.
+1. Merge PR #6 after the final CI run and verify the merged main revision.
+2. Complete the one-time Cloudflare Pages Git integration connection and verify the first preview/production URL.
+3. Run the 15-route deployed smoke test and record the live URL and commit.
+4. Perform focused human visual review using the desktop/mobile Actions screenshot artifact.
+5. Build the micro-SaaS marketing kit as the next commercial-quality package.
 
 ## Product and engineering rules
 - Keep main releasable; use short-lived branches and coherent commits.

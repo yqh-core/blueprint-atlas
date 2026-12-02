@@ -5,6 +5,7 @@ import { verifyDeployment } from "../scripts/deploy-smoke.mjs";
 
 const html = (title, body = "") => `<!doctype html><html><head><title>${title}</title></head><body>${body}</body></html>`;
 const manifest = { id: "json-workbench", evidence: { level: "automated-verified" } };
+const devtoolManifest = { id: "devtool-launch-kit", evidence: { level: "automated-verified" } };
 
 async function withServer(handler, callback) {
   const server = createServer(handler);
@@ -17,12 +18,17 @@ async function withServer(handler, callback) {
   }
 }
 
-test("deployment smoke verifies the homepage, live package, manifest and methodology", async () => {
+test("deployment smoke verifies both packages, all core pages and methodology", async () => {
   await withServer((request, response) => {
     const routes = {
       "/": ["text/html; charset=utf-8", html("Blueprint Atlas", "Build from a better starting point")],
       "/blueprints/json-workbench/": ["text/html; charset=utf-8", html("JSON Workbench — Blueprint Atlas")],
       "/blueprints/json-workbench/manifest.json": ["application/json; charset=utf-8", JSON.stringify(manifest)],
+      "/blueprints/devtool-launch-kit/": ["text/html; charset=utf-8", html("Hookscope — Webhook visibility", "Your webhooks")],
+      "/blueprints/devtool-launch-kit/docs/quickstart.html": ["text/html; charset=utf-8", html("Quickstart — Hookscope", "Your first event")],
+      "/blueprints/devtool-launch-kit/pricing.html": ["text/html; charset=utf-8", html("Pricing — Hookscope", "Sample pricing only")],
+      "/blueprints/devtool-launch-kit/changelog.html": ["text/html; charset=utf-8", html("Changelog — Hookscope", "Sample changelog")],
+      "/blueprints/devtool-launch-kit/manifest.json": ["application/json; charset=utf-8", JSON.stringify(devtoolManifest)],
       "/methodology.html": ["text/html; charset=utf-8", html("Build methodology — Blueprint Atlas")]
     };
     const route = routes[request.url];
@@ -35,7 +41,7 @@ test("deployment smoke verifies the homepage, live package, manifest and methodo
     response.end(route[1]);
   }, async siteUrl => {
     const checked = await verifyDeployment(siteUrl);
-    assert.equal(checked.length, 4);
+    assert.equal(checked.length, 9);
   });
 });
 

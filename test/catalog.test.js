@@ -5,7 +5,7 @@ import { blueprints, categories, quickTags, filterBlueprints, buildBlueprintProm
 test("catalog has unique, complete blueprint records", () => {
   const ids = blueprints.map(item => item.id);
   assert.equal(new Set(ids).size, ids.length, "blueprint ids must be unique");
-  assert.ok(blueprints.length >= 9, "catalog should contain eight starter concepts and the first runnable kit");
+  assert.ok(blueprints.length >= 10, "catalog should contain eight concept records and two runnable packages");
   for (const item of blueprints) {
     for (const field of ["title", "category", "description", "audience", "goal", "revenue", "stack", "visual", "preview"]) {
       assert.ok(typeof item[field] === "string" && item[field].trim(), `${item.id} is missing ${field}`);
@@ -25,6 +25,15 @@ test("JSON Workbench is linked to a real automated-verified package", () => {
   assert.match(item.evidenceNote, /Chromium acceptance suite/);
 });
 
+test("Developer Tool Launch Kit is a complete multi-page built package", () => {
+  const item = blueprints.find(blueprint => blueprint.id === "devtool-launch-kit");
+  assert.ok(item, "Developer Tool Launch Kit should be in the catalogue");
+  assert.equal(item.evidenceLevel, "automated-verified");
+  assert.equal(item.demoUrl, "/blueprints/devtool-launch-kit/");
+  assert.match(item.sourceUrl, /github.com\/yqh-core\/blueprint-atlas/);
+  assert.ok(item.features.includes("Monthly/annual sample pricing toggle"));
+});
+
 test("category index matches actual catalog categories", () => {
   assert.equal(categories[0], "All");
   assert.deepEqual(new Set(categories.slice(1)), new Set(blueprints.map(item => item.category)));
@@ -32,6 +41,7 @@ test("category index matches actual catalog categories", () => {
 
 test("filters combine category and free-text query", () => {
   assert.equal(filterBlueprints(blueprints, { category: "SaaS" }).length, 2);
+  assert.equal(filterBlueprints(blueprints, { category: "Developer Tools" }).length, 2);
   assert.equal(filterBlueprints(blueprints, { query: "calendar" }).length, 1);
   assert.equal(filterBlueprints(blueprints, { query: "cart", category: "Commerce" })[0].id, "commerce-store");
   assert.equal(filterBlueprints(blueprints, { query: "not-a-real-query" }).length, 0);
@@ -48,15 +58,17 @@ test("quick tags are grounded in package metadata and combine with AND semantics
 });
 
 test("evidence filter separates concept specifications from verified packages", () => {
-  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 1);
+  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 2);
   assert.equal(filterBlueprints(blueprints, { evidence: "concept" }).length, 8);
+  assert.equal(filterBlueprints(blueprints, { evidence: "built" }).length, 0);
+  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).some(item => item.id === "devtool-launch-kit"), true);
   assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified", tags: ["JSON"] })[0].id, "json-workbench");
 });
 
 test("sort modes are deterministic", () => {
   assert.equal(filterBlueprints(blueprints, { sort: "featured" })[0].id, "json-workbench");
   assert.equal(filterBlueprints(blueprints, { sort: "alpha" })[0].title, "AI product launch page");
-  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "json-workbench");
+  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "devtool-launch-kit");
 });
 
 test("blueprint prompt contains business, implementation and acceptance criteria", () => {

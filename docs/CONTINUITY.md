@@ -112,3 +112,14 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 - CI pins shadcn CLI 4.23.1 to build the registry and dry-run/install the Service/Agency item in a clean temporary project.
 - `.github/workflows/release-blueprints.yml` publishes all package ZIPs/checksums from an immutable `blueprints-v<version>` tag. No tag/assets/download CTA exist yet.
 - Next: exact-head PR CI; if green, merge; create shared `blueprints-v0.1.0` release; then add download links only after verifying release assets/checksums. Agent Skill follows; remote MCP remains deferred.
+
+
+## 2026-12-02 — P1 merged; P2 visual/product batch active
+
+- Main after P1: `c76293bdb69ee30774dab8ae846d5622c03187d9` (PR #11 merged).
+- PR #11 exact-head CI Run #76 (`46907020253`) passed all steps, including package ZIP/SHA-256, clean extraction, shadcn registry dry-run/install, four package browser suites and full-site browser regression.
+- P2 active branch: `feat/blueprint-visual-product-experience`.
+- P2 code batch updates homepage proof/metrics, labels concept mockups honestly, prepares actual Playwright demo screenshots for four runnable packages, and expands package details with runtime requirements and direct README/PROMPT/DESIGN/manifest/licence/test/changelog links.
+- Next: run one full CI on the completed P2 batch; download its browser-evidence artifact; commit the four desktop screenshot assets under `assets/previews/`; add image-load assertions; then run the final exact-head CI once and merge if green.
+- P1 caveat: Release workflow is committed, but no immutable GitHub Release/tag/assets have been published yet. Do not add download CTAs until release assets and SHA-256 are verified. The current GitHub tool integration does not expose tag/release creation.
+- Do not poll intermediate heads. Run CI only after all P2 code/docs changes and screenshot capture are ready.

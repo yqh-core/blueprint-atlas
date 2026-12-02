@@ -96,3 +96,13 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - All portfolio projects, brand, pricing and service claims are explicitly fictional examples; no fabricated client proof, address, credential or results are used.
 - Integrated catalogue, build output, HTTP smoke and dedicated Chromium acceptance, including mobile screenshots.
 - Added reusable service-site method notes based on current agency-site research. Exact-head PR CI is the release gate.
+
+
+## 2026-12-02 — P4 source distribution prototype (active PR candidate)
+
+- Added generated root `registry.json` with one universal shadcn registry item per runnable package and explicit safe target paths.
+- Added registry generator and validator; static build and HTTP smoke now verify the registry is present and contains all four packages.
+- Added ZIP + SHA-256 packaging for all four kits, archive integrity checks and clean extraction. CI runs each package browser suite against the extracted ZIP source, not merely the repository folders.
+- Added pinned shadcn CLI 4.23.1 validation: build registry, dry-run install and clean-project install of the Service/Agency kit.
+- Added tag-triggered GitHub Release workflow for shared package versions. No release tag/assets or public download CTA have been published yet.
+- Exact-head PR CI remains the release gate. Public downloads will be linked only after a stable release asset and checksum are verified.

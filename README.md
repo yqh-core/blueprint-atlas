@@ -84,3 +84,8 @@ npm run smoke:deployed -- https://YOUR-PAGES-URL
 ```
 
 No production URL is claimed until a release is deployed and the live routes are checked.
+
+
+## Source distribution (prototype)
+
+The root `registry.json` is generated from the four runnable packages and uses the shadcn GitHub registry format. CI validates the registry, builds it with a pinned shadcn CLI, installs a package into a clean temporary project, and packages every kit as a ZIP with a SHA-256 checksum before running browser tests against the extracted archives. Public GitHub Release assets are not published yet; do not treat the temporary CI artifacts as permanent downloads.

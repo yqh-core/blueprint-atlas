@@ -25,6 +25,7 @@ try {
     ['/assets/favicon.svg', 'image/svg+xml'],
     ['/assets/og-blueprint-atlas.svg', 'image/svg+xml'],
     ['/robots.txt', 'text/plain'],
+    ['/registry.json', 'application/json'],
     ['/methodology.html', 'text/html'],
     ['/blueprints/json-workbench/', 'text/html'],
     ['/blueprints/json-workbench/manifest.json', 'application/json'],
@@ -71,6 +72,9 @@ try {
   const microManifest = await (await fetch(base + '/blueprints/micro-saas-marketing-kit/manifest.json')).json(); assert.equal(microManifest.id, 'micro-saas-marketing-kit');
   const agencyHome = await (await fetch(base + '/blueprints/service-agency-leadgen-kit/')).text(); assert.match(agencyHome, /Northline Studio/);
   const agencyManifest = await (await fetch(base + '/blueprints/service-agency-leadgen-kit/manifest.json')).json(); assert.equal(agencyManifest.id, 'service-agency-leadgen-kit');
+  const registry = await (await fetch(base + '/registry.json')).json();
+  assert.equal(registry.name, 'blueprint-atlas');
+  assert.equal(registry.items.length, 4);
   const internalDoc = await fetch(base + '/docs/CONTINUITY.md');
   assert.equal(internalDoc.status, 404, 'internal project continuity docs must not be published');
 

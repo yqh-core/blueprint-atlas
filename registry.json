@@ -4,60 +4,6 @@
   "homepage": "https://github.com/yqh-core/blueprint-atlas",
   "items": [
     {
-      "name": "json-workbench",
-      "type": "registry:item",
-      "title": "JSON Workbench",
-      "description": "A privacy-first browser utility for formatting, validating and minifying JSON.",
-      "meta": {
-        "version": "0.1.0",
-        "runtime": "Static HTML, CSS and browser JavaScript",
-        "evidenceLevel": "automated-verified",
-        "commercialLicense": "See LICENSE.md"
-      },
-      "files": [
-        {
-          "path": "blueprints/json-workbench/DESIGN.md",
-          "type": "registry:file",
-          "target": "blueprints/json-workbench/DESIGN.md"
-        },
-        {
-          "path": "blueprints/json-workbench/LICENSE.md",
-          "type": "registry:file",
-          "target": "blueprints/json-workbench/LICENSE.md"
-        },
-        {
-          "path": "blueprints/json-workbench/PROMPT.md",
-          "type": "registry:file",
-          "target": "blueprints/json-workbench/PROMPT.md"
-        },
-        {
-          "path": "blueprints/json-workbench/README.md",
-          "type": "registry:file",
-          "target": "blueprints/json-workbench/README.md"
-        },
-        {
-          "path": "blueprints/json-workbench/TESTING.md",
-          "type": "registry:file",
-          "target": "blueprints/json-workbench/TESTING.md"
-        },
-        {
-          "path": "blueprints/json-workbench/browser-check.py",
-          "type": "registry:file",
-          "target": "blueprints/json-workbench/browser-check.py"
-        },
-        {
-          "path": "blueprints/json-workbench/index.html",
-          "type": "registry:file",
-          "target": "blueprints/json-workbench/index.html"
-        },
-        {
-          "path": "blueprints/json-workbench/manifest.json",
-          "type": "registry:file",
-          "target": "blueprints/json-workbench/manifest.json"
-        }
-      ]
-    },
-    {
       "name": "devtool-launch-kit",
       "type": "registry:item",
       "title": "Developer Tool Launch Kit",
@@ -138,6 +84,60 @@
           "path": "blueprints/devtool-launch-kit/styles.css",
           "type": "registry:file",
           "target": "blueprints/devtool-launch-kit/styles.css"
+        }
+      ]
+    },
+    {
+      "name": "json-workbench",
+      "type": "registry:item",
+      "title": "JSON Workbench",
+      "description": "A privacy-first browser utility for formatting, validating and minifying JSON.",
+      "meta": {
+        "version": "0.1.0",
+        "runtime": "Static HTML, CSS and browser JavaScript",
+        "evidenceLevel": "automated-verified",
+        "commercialLicense": "See LICENSE.md"
+      },
+      "files": [
+        {
+          "path": "blueprints/json-workbench/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/DESIGN.md"
+        },
+        {
+          "path": "blueprints/json-workbench/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/LICENSE.md"
+        },
+        {
+          "path": "blueprints/json-workbench/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/PROMPT.md"
+        },
+        {
+          "path": "blueprints/json-workbench/README.md",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/README.md"
+        },
+        {
+          "path": "blueprints/json-workbench/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/TESTING.md"
+        },
+        {
+          "path": "blueprints/json-workbench/browser-check.py",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/browser-check.py"
+        },
+        {
+          "path": "blueprints/json-workbench/index.html",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/index.html"
+        },
+        {
+          "path": "blueprints/json-workbench/manifest.json",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/manifest.json"
         }
       ]
     },

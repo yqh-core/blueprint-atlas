@@ -145,3 +145,10 @@ Repository inspected: https://github.com/liyupi/vibefather (default branch maste
 - VibeFather separates free prompt/design access from paid runnable source and commercial-use rights. Atlas must define its own explicit licensing policy; never copy their licence text or assets.
 
 References: https://github.com/liyupi/vibefather/blob/master/skills/vibefather/SKILL.md ; https://github.com/liyupi/vibefather/blob/master/cli/README.md ; https://github.com/liyupi/vibefather/blob/master/cli/src/index.ts ; https://github.com/liyupi/vibefather/blob/master/docs/api.md ; https://ui.shadcn.com/docs/registry/github ; https://ui.shadcn.com/docs/registry/registry-item-json ; https://github.com/vercel-labs/skills/blob/main/docs/commands.md
+
+
+## Distribution implementation reference update
+
+The official shadcn CLI package is MIT-licensed and supports GitHub registries; current prototype target is pinned to 4.23.1. The registry schema supports `registry:item` universal bundles and `registry:file` entries with explicit targets, suitable for multi-file static website kits. The CLI supports dry-run, diff and overwrite controls. Atlas uses GitHub Release + shadcn registry transport first, rather than writing a custom CLI or remote MCP service.
+
+References: https://www.npmjs.com/package/shadcn ; https://ui.shadcn.com/docs/registry/registry-item-json ; https://ui.shadcn.com/docs/registry/github ; https://ui.shadcn.com/docs/cli.

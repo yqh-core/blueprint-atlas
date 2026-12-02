@@ -21,7 +21,8 @@
 - HTTP smoke test checks demo route and manifest evidence.
 - Card/detail UI surfaces evidence status and direct demo/source actions.
 - Updated catalogue unit and browser tests for nine total entries (eight concepts plus one runnable kit).
-- Full site CI has not yet run on this branch; PR and merge are pending.
+- Added docs/VISUAL-BENCHMARK.md with VibeFather discovery, visual hierarchy, detail-page and agent-workflow findings.
+- Full site CI is running on PR #3; the final workflow also includes the root site Playwright regression.
 
 ## Current limitations
 - Eight of nine catalogue entries remain concepts.

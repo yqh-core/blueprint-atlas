@@ -80,11 +80,11 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 10
 
             page.locator("#evidence-select").select_option("automated-verified")
-            assert page.locator(".blueprint-card").count() == 1
-            assert page.locator(".card-content h3").first.inner_text() == "JSON Workbench"
+            assert page.locator(".blueprint-card").count() == 2
+            verified_titles = page.locator(".card-content h3").all_inner_texts()
+            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles
             page.locator("#evidence-select").select_option("built")
-            assert page.locator(".blueprint-card").count() == 1
-            assert page.locator(".card-content h3").first.inner_text() == "Developer Tool Launch Kit"
+            assert page.locator(".blueprint-card").count() == 0
             page.locator("#evidence-select").select_option("All")
             assert page.locator(".blueprint-card").count() == 10
 

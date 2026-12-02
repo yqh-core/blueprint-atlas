@@ -4,7 +4,7 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
- > Current stage: static MVP with eight concept-level starter specifications and one runnable JSON Workbench package. Its Chromium acceptance suite passes in GitHub Actions; human review and real-user evidence remain pending.
+> Current stage: static MVP with eight concept-level starter specifications and one runnable JSON Workbench package. Its Chromium acceptance suite passes in GitHub Actions; human review and real-user evidence remain pending.
 
 ## Current product
 

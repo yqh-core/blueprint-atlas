@@ -49,7 +49,7 @@ There is no account system, database, AI inference, paid checkout, paid download
 
 ## Core documents
 
-See `docs/` for project charter, competitive research, product strategy, design system, package schema, quality gates, SEO/distribution, roadmap, engineering playbook, decisions, progress and continuity.
+See `docs/` for the project charter, master plan, dated VibeFather benchmark, product strategy, design system, package schema, release/quality gates, SEO/distribution, roadmap, engineering playbook, decisions, progress and continuity. The master plan defines the long-term product and monetisation sequence; the competitor benchmark records page/locale/date so inconsistent public counters are not mixed.
 
 ## Deployment direction
 

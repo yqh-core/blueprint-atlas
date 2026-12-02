@@ -71,6 +71,20 @@ def main() -> None:
             page.locator("#clear-filters").click()
             assert page.locator(".blueprint-card").count() == 9
 
+            page.locator('[data-tag="Lead capture"]').click()
+            assert page.locator(".blueprint-card").count() == 2
+            page.locator('[data-tag="Booking"]').click()
+            assert page.locator(".blueprint-card").count() == 1
+            assert page.locator(".card-content h3").first.inner_text() == "Local service booking site"
+            page.locator("[data-clear-tags]").click()
+            assert page.locator(".blueprint-card").count() == 9
+
+            page.locator("#evidence-select").select_option("automated-verified")
+            assert page.locator(".blueprint-card").count() == 1
+            assert page.locator(".card-content h3").first.inner_text() == "JSON Workbench"
+            page.locator("#evidence-select").select_option("All")
+            assert page.locator(".blueprint-card").count() == 9
+
             page.locator("#sort-select").select_option("newest")
             assert page.locator(".card-content h3").first.inner_text() == "JSON Workbench"
             page.locator("#sort-select").select_option("featured")

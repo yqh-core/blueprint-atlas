@@ -203,7 +203,7 @@ export const blueprints = [
     sourceUrl: "https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/json-workbench",
     licenseNote: "No commercial license is granted yet; see the package LICENSE.md before redistribution or paid use."
   },
-  ,{
+  {
     id: "devtool-launch-kit",
     title: "Developer Tool Launch Kit",
     category: "Developer Tools",

@@ -51,6 +51,7 @@ try {
   assert.match(devtoolQuickstart, /first event/);
   const devtoolManifest = await (await fetch(base + '/blueprints/devtool-launch-kit/manifest.json')).json();
   assert.equal(devtoolManifest.id, 'devtool-launch-kit');
+  assert.equal(devtoolManifest.evidence.level, 'automated-verified');
 
   const internalDoc = await fetch(base + '/docs/CONTINUITY.md');
   assert.equal(internalDoc.status, 404, 'internal project continuity docs must not be published');

@@ -602,9 +602,9 @@ h1, h2 { letter-spacing: -.065em; }
 
 
 /* Product-library refinement: actual demo captures for runnable kits. */
-.preview-live { background: #e9e6dc; }
-.preview-live .preview-topline { position: relative; z-index: 1; }
-.preview-sprite { width: 100%; height: calc(100% - 25px); background-image: url("/assets/previews/runnable-kits.svg"); background-size: 200% 200%; background-repeat: no-repeat; background-color: #fdfcf8; }
+.preview-live { background: #e9e6dc; padding: 0; }
+.preview-live .preview-topline { position: absolute; top: 9px; left: 12px; right: 12px; z-index: 2; color: #435466; text-shadow: 0 1px 3px rgba(255,255,255,.9); }
+.preview-sprite { width: 100%; height: 100%; background-image: url("/assets/previews/runnable-kits.svg"); background-size: 200% 200%; background-repeat: no-repeat; background-color: #fdfcf8; }
 .sprite-json-workbench { background-position: 0 0; }
 .sprite-devtool-launch-kit { background-position: 100% 0; }
 .sprite-micro-saas-marketing-kit { background-position: 0 100%; }

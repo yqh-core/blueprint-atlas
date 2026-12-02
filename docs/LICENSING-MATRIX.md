@@ -15,7 +15,7 @@ A public demo, public GitHub repository, generated ZIP, SHA-256 checksum or succ
 | SignalDesk / Micro-SaaS Marketing Kit | Fictional product; sample workflows and pricing are illustrative. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
 | Northline Studio / Service Agency Kit | Fictional studio and concept projects. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
 
-Read the root [LICENSE](../LICENSE) together with each package's own LICENSE.md. A package note does not override the root licence.
+Each package's LICENSE.md now includes the exact root [LICENSE](../LICENSE) text so the restriction travels with standalone ZIPs and registry installs. A package-specific note does not override the repository licence.
 
 ## What is not currently permitted
 

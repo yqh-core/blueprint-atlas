@@ -11,9 +11,9 @@ for (const field of ["id", "version", "title", "summary", "status", "evidence", 
   assert.ok(required.has(field), `Shared manifest contract must require ${field}`);
 }
 const skill = await readFile(path.join(root, "skills/blueprint-atlas/SKILL.md"), "utf8");
-assert.match(skill, /^---\\nname: blueprint-atlas\\ndescription: .+\\n---/);
-assert.match(skill, /commercial\\.commercialLicense: not granted/);
-assert.match(skill, /schemas\\/package-manifest\\.schema\\.v1\\.json/);
+assert.match(skill, /^---\nname: blueprint-atlas\ndescription: .+\n---/);
+assert.match(skill, /commercial\.commercialLicense: not granted/);
+assert.match(skill, /schemas\/package-manifest\.schema\.v1\.json/);
 const packageDirs = (await readdir(path.join(root, "blueprints"), { withFileTypes: true })).filter(entry => entry.isDirectory());
 const manifests = [];
 for (const dir of packageDirs) {
@@ -21,7 +21,7 @@ for (const dir of packageDirs) {
   let manifest;
   try { manifest = JSON.parse(await readFile(file, "utf8")); } catch { continue; }
   assert.equal(manifest.id, dir.name, `Manifest id must match folder: ${dir.name}`);
-  assert.match(manifest.version, /^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$/, `Invalid semantic version: ${dir.name}`);
+  assert.match(manifest.version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/, `Invalid semantic version: ${dir.name}`);
   assert.ok(["concept", "built", "automated-verified", "human-reviewed", "user-observed"].includes(manifest.status), `Invalid status: ${dir.name}`);
   assert.ok(manifest.evidence && ["concept", "built", "automated-verified", "human-reviewed", "user-observed"].includes(manifest.evidence.level), `Invalid evidence level: ${dir.name}`);
   assert.ok(typeof manifest.title === "string" && manifest.title.trim());

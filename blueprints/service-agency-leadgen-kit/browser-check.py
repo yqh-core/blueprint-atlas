@@ -20,8 +20,8 @@ def main():
     page.goto(base);assert "Northline Studio" in page.title();assert "Make your next" in page.locator("h1").inner_text()
     if args.output:args.output.mkdir(parents=True,exist_ok=True);page.screenshot(path=str(args.output/"agency-desktop.png"),full_page=True)
     page.goto(base+"work.html");assert page.locator(".case-grid article:visible").count()==3
-    page.locator('[data-filter="strategy"]').click();assert page.locator(".case-grid article:visible").count()==1
-    page.locator('[data-filter="all"]').click();assert page.locator(".case-grid article:visible").count()==3
+    page.locator('[data-filter="strategy"]').click();assert page.locator('[data-filter="strategy"]').get_attribute("aria-pressed")=="true";assert page.locator(".case-grid article:visible").count()==1
+    page.locator('[data-filter="all"]').click();assert page.locator('[data-filter="all"]').get_attribute("aria-pressed")=="true";assert page.locator(".case-grid article:visible").count()==3
     page.goto(base+"pricing.html");page.locator('[data-package="Foundation"]').click();assert "Foundation package" in page.locator("#package-title").inner_text();assert "Foundation" in page.locator("#package-link").get_attribute("href")
     page.locator('[data-package="Custom"]').click();assert "Custom scope" in page.locator("#package-title").inner_text()
     page.goto(base+"contact.html");assert page.locator("#project-form").count()==1

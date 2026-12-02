@@ -150,3 +150,11 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Full-site browser suite stopped at the same evidence-summary assertion, which still required the word `built` even though the accurate UI summary omits a zero-valued built category (`8 concepts · 4 CI-verified kits`).
 - Corrected the test to assert the two meaningful categories, not a zero-count label. No product code change was required.
 - One final exact-head CI is required before PR #12 can merge.
+
+
+### PR #12 — rights clarity and Actions runtime modernization
+- Run #91 passed all earlier stages and all four package browser suites; the full-site test exposed a strict-mode locator issue because the seven new package-document links plus source link all matched `a[href*="github.com"]`. Changed the assertion to inspect the first package link explicitly.
+- Surfaced the root All Rights Reserved boundary and package-specific no-external-use status in every runnable-kit detail; linked the root licence and retained package LICENSE.md links.
+- Added a dedicated licensing matrix. No package currently grants external personal, client-work, commercial, redistribution or resale rights.
+- Upgraded first-party GitHub Actions to Node 24-compatible majors: checkout@v7, setup-node@v7, setup-python@v7, cache@v6, upload-artifact@v6. Node project runtime remains pinned to 22.
+- Final exact-head CI is pending; do not merge until all checks pass.

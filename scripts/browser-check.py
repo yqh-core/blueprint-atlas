@@ -224,7 +224,7 @@ def main() -> None:
                 method_page.screenshot(path=args.output / "methodology-mobile-390w.png", full_page=True)
 
             assert not page_errors, f"Unexpected JavaScript errors: {page_errors}"
-            print("Browser checks passed: 12-card render, search, filters, sort, detail dialog, shareable deep links, Agent Skill onboarding, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
+            print("Browser checks passed: 12-card render, search, filters, sort, detail dialog, shareable deep links, Agent Skill onboarding, crawlable detail pages, responsive detail pages, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
             print(f"Downloaded brief: {download.suggested_filename}")
             if not args.no_screenshots:
                 print(f"Screenshots and sample output: {args.output}")

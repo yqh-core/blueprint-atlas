@@ -98,6 +98,16 @@ try {
     assert.ok(page.includes(`content="${robots}"`), `${item.id} should use ${robots}`);
   }
 
+  if (process.env.SITE_URL) {
+    const sitemap = await (await fetch(base + '/sitemap.xml')).text();
+    assert.equal((sitemap.match(/<url>/g) || []).length, 4, 'sitemap should contain only four runnable packages');
+    assert.ok(sitemap.includes(process.env.SITE_URL), 'sitemap should use the configured site origin');
+    const robots = await (await fetch(base + '/robots.txt')).text();
+    assert.ok(robots.includes(`Sitemap: ${process.env.SITE_URL}/sitemap.xml`));
+    const detail = await (await fetch(base + '/blueprint/json-workbench/')).text();
+    assert.ok(detail.includes(`rel="canonical" href="${process.env.SITE_URL}/blueprint/json-workbench/"`));
+  }
+
   const methodology = await (await fetch(base + '/methodology.html')).text();
   assert.match(methodology, /EVIDENCE LEVELS/i);
   assert.match(methodology, /Rights and provenance/);

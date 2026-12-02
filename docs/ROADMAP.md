@@ -11,7 +11,7 @@ Blueprint Atlas is a build-to-ship system: original blueprint discovery, live de
 - Operating system and commercial strategy PR #2 merged; main CI passed.
 - JSON Workbench source package PR #1 merged.
 - JSON Workbench Chromium acceptance suite passed in GitHub Actions Run #11 on Ubuntu 24.04.
-- Eight catalogue records remain concept-level specifications; JSON Workbench and Developer Tool Launch Kit are two automated-verified runnable kits.
+- Eight catalogue records remain concept-level specifications; three runnable kits are merged (JSON Workbench, Hookscope and SignalDesk). The Service/Agency kit is the fourth candidate on an active branch.
 - No account, database, AI inference, payment, paid download entitlement, CLI/MCP or verified production deployment exists.
 
 ## Phase 1 — first runnable package (completed)
@@ -37,8 +37,8 @@ Exit: catalogue integration is merged and the static build contains the first re
 ## Phase 3 — first commercial-quality blueprint portfolio
 Three runnable packages are merged: JSON Workbench, Developer Tool Launch Kit (Hookscope) and Micro-SaaS Marketing Kit (SignalDesk). Service & Agency Lead Generation Kit is the fourth candidate and awaits exact-head CI. Prioritise three complete packages, not dozens of thin concepts:
 1. Developer tool launch kit: completed and merged as PR #6 (`071735a`), a four-page Hookscope package with local event inspector, quickstart, sample pricing and changelog.
-2. Micro-SaaS marketing kit: implemented on the current feature branch as a five-page SignalDesk package; exact-head CI is the release gate.
-3. Service/agency lead-generation kit: implemented as a seven-page Northline Studio candidate; exact-head CI is the release gate.
+2. Micro-SaaS marketing kit: merged as PR #7; exact-head CI Run 46901394560 passed.
+3. Service/agency lead-generation kit: implemented as a seven-page Northline Studio candidate on feat/service-agency-leadgen-kit; exact-head CI is the release gate.
 
 Each package needs buyer research, original design, complete source, README, prompt, design system, manifest, licence note, tests, responsive evidence and changelog. Add commerce and creator packages after the first four prove the format.
 

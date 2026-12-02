@@ -54,7 +54,7 @@ test("quick tags are grounded in package metadata and combine with AND semantics
   for (const tag of quickTags) {
     assert.ok(blueprints.some(item => item.tags.includes(tag)), `quick tag ${tag} must exist on a real package`);
   }
-  assert.equal(filterBlueprints(blueprints, { tags: ["Lead capture"] }).length, 2);
+  assert.equal(filterBlueprints(blueprints, { tags: ["Lead capture"] }).length, 3);
   const combined = filterBlueprints(blueprints, { tags: ["Lead capture", "Booking"] });
   assert.equal(combined.length, 1);
   assert.equal(combined[0].id, "local-booking");

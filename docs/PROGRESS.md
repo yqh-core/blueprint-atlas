@@ -43,13 +43,13 @@
 - Cloudflare Pages project is not connected yet; no production URL is claimed.
 
 ## Current limitations
-- Eight of nine catalogue entries remain concepts.
+- Eight of eleven catalogue entries remain concepts.
 - JSON Workbench validates JSON syntax only; it is not JSON Schema validation.
 - No paid license, checkout, accounts, AI calls, paid entitlements, CLI/MCP or production deployment.
 - No real user, conversion or revenue evidence.
 
 ## Next
-Open PR for feat/first-live-blueprint-experience, pass full CI, merge, then perform a focused human visual review and verify Cloudflare Pages preview/production only when the target is configured.
+Current next: complete the Service & Agency Lead Generation Kit PR with one exact-head CI result; then prioritise prompt-to-demo reproducibility and source export before expanding the catalogue.
 
 
 ## 2026-12-02 — Developer Tool Launch Kit
@@ -80,7 +80,7 @@ Open PR for feat/first-live-blueprint-experience, pass full CI, merge, then perf
 - Pricing switch updates all three illustrative plan prices; quickstart copy, responsive navigation and explicit sample/legal boundaries are included.
 - Integrated the kit into catalogue, build output, route/content smoke checks and full-site browser regression; added dedicated Chromium acceptance.
 - Added README, implementation prompt, design system, manifest, licence boundary, testing guide and changelog.
-- Exact-head PR CI is the final automated evidence gate; human visual review and real-user evidence remain separate.
+- Exact-head PR CI Run 46901394560 passed and PR #7 merged; human visual review and real-user evidence remain separate.
 
 
 ## 2026-12-02 — Micro-SaaS Marketing Kit merged

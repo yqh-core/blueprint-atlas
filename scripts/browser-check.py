@@ -72,7 +72,7 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 11
 
             page.locator('[data-tag="Lead capture"]').click()
-            assert page.locator(".blueprint-card").count() == 2
+            assert page.locator(".blueprint-card").count() == 3
             page.locator('[data-tag="Booking"]').click()
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator(".card-content h3").first.inner_text() == "Local service booking site"

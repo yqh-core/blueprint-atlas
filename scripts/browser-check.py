@@ -120,7 +120,7 @@ def main() -> None:
             rights_text = page.locator("#dialog-content .dialog-rights").inner_text()
             assert "all rights reserved" in rights_text.lower(), f"Unexpected rights disclosure: {rights_text!r}"
             assert page.locator("#dialog-content .dialog-rights a[href$='/LICENSE']").count() == 1
-            page.evaluate("""() => { Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__copiedText = text; } } }); }""")
+            page.evaluate("""() => { Object.defineProperty(window, "isSecureContext", { configurable: true, value: true }); Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__copiedText = text; } } }); }""")
             page.locator('[data-share-blueprint="json-workbench"]').click()
             assert page.evaluate("window.__copiedText").endswith("?blueprint=json-workbench"), page.evaluate("window.__copiedText")
             assert "Copied" in page.locator("#toast").inner_text()

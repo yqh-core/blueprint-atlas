@@ -91,8 +91,10 @@ function renderCards() {
     evidence: evidenceSelect.value
   });
   resultsCount.textContent = `Showing ${items.length} of ${blueprints.length} blueprints`;
+  const conceptCount = blueprints.filter(item => !item.evidenceLevel || item.evidenceLevel === "concept").length;
+  const builtCount = blueprints.filter(item => item.evidenceLevel === "built").length;
   const verifiedCount = blueprints.filter(item => item.evidenceLevel === "automated-verified").length;
-  resultsStatus.textContent = `${blueprints.length - verifiedCount} concepts · ${verifiedCount} automated-verified ${verifiedCount === 1 ? "kit" : "kits"}`;
+  resultsStatus.textContent = `${conceptCount} concepts · ${builtCount} built · ${verifiedCount} automated-verified ${verifiedCount === 1 ? "kit" : "kits"}`;
   grid.innerHTML = items.map(item => `
     <article class="blueprint-card">
       ${previewMarkup(item.preview)}

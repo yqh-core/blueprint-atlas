@@ -1,0 +1,50 @@
+
+name: Release blueprint source bundles
+
+on:
+  push:
+    tags:
+      - "blueprints-v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Shared blueprint package version (for example 0.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout immutable release source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate registry and package versions
+        run: |
+          npm run registry:check
+          VERSION="${GITHUB_REF_NAME#blueprints-v}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then VERSION="${{ inputs.version }}"; fi
+          BLUEPRINT_RELEASE_VERSION="$VERSION" node scripts/package-blueprints.mjs
+          echo "BLUEPRINT_RELEASE_VERSION=$VERSION" >> "$GITHUB_ENV"
+      - name: Publish ZIPs and checksums
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="blueprints-v${BLUEPRINT_RELEASE_VERSION}"
+          NOTES="$(mktemp)"
+          cat > "$NOTES" <<EOF
+          Blueprint Atlas source bundle release ${BLUEPRINT_RELEASE_VERSION}.
+
+          Each archive contains a complete runnable package with its manifest, prompt, design system, README, tests, licence boundary and changelog. SHA-256 checksum files are attached beside each ZIP.
+
+          Verify before extraction with sha256sum -c <archive>.sha256.
+          Review each package LICENSE.md; source availability does not grant commercial redistribution rights.
+          EOF
+          gh release create "$TAG" /tmp/blueprint-atlas-packages/*.zip /tmp/blueprint-atlas-packages/*.sha256 --title "Blueprint Atlas source bundles ${BLUEPRINT_RELEASE_VERSION}" --notes-file "$NOTES"

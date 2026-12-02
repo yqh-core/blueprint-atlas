@@ -167,3 +167,10 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 ### Standalone package licence correction
 - Each of the four package LICENSE.md files now embeds the exact root All Rights Reserved licence text. This fixes the prior reference-to-root-only gap for standalone ZIP/registry consumers.
 - `scripts/package-blueprints.mjs` now asserts that every package LICENSE.md includes the root licence text before creating a ZIP. A future root licence change therefore fails packaging until all package copies are updated.
+
+
+### PR #12 Run #101 — case-sensitive assertion correction
+- Run #101 passed all stages through the four package Chromium suites, including package archive licence self-containment and registry installation.
+- Full-site browser test failed only because the assertion lowercased the displayed rights note but searched for a capitalised phrase. The disclosure is present; the test compared mismatched casing.
+- Corrected to compare lowercase on both sides and emit the actual text on failure. No product-code change.
+- Do not edit further unless the final exact-head CI demonstrates a real defect.

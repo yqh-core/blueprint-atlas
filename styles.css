@@ -567,3 +567,20 @@ h1, h2 { letter-spacing: -.065em; }
   .dialog-actions { flex-direction: column; }
   .dialog-action-buttons { width: 100%; justify-content: flex-start; }
 }
+
+
+/* Faceted discovery controls: tags combine with AND semantics. */
+.evidence-control { display: flex; align-items: center; gap: 10px; color: #979b92; font: 9px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+.evidence-control select { border: 0; background: transparent; color: var(--ink); font: 650 10px var(--sans); cursor: pointer; }
+.tag-filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: -7px 0 21px; }
+.tag-filter-label { margin-right: 4px; color: #979b92; font: 8px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.tag-filter { min-height: 27px; border: 1px solid #dedbd1; border-radius: 999px; padding: 0 10px; background: transparent; color: #7e857d; font: 9px var(--sans); cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease; }
+.tag-filter:hover { border-color: #9da89a; color: var(--ink); }
+.tag-filter.active { border-color: var(--ink); background: var(--ink); color: #f7f5ef; }
+.tag-filter-clear { min-height: 27px; border: 0; padding: 0 6px; background: transparent; color: #b26b57; font: 9px var(--mono); cursor: pointer; }
+@media (max-width: 760px) {
+  .library-toolbar { flex-wrap: wrap; }
+  .evidence-control { min-height: 32px; }
+  .tag-filter-row { gap: 6px; margin-top: -4px; }
+  .tag-filter { min-height: 30px; }
+}

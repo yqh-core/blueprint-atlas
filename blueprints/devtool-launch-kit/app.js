@@ -55,7 +55,7 @@ let replayCount = 0;
 
 function selectEvent(id) {
   const event = payloads[id];
-  if (!event) return;
+  if (!event || !eventName || !eventId || !eventAttempts || !eventStatus || !statusPill || !payloadJson) return;
   selectedEvent = id;
   replayCount = 0;
   eventButtons.forEach(button => {
@@ -166,4 +166,4 @@ if (menuToggle && mainNav) {
   });
 }
 
-selectEvent("evt_01");
+if (payloadJson) selectEvent("evt_01");

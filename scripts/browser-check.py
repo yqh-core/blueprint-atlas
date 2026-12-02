@@ -117,7 +117,8 @@ def main() -> None:
             assert package_links.filter(has_text="PROMPT.md").get_attribute("href").endswith("/PROMPT.md")
             assert page.locator('#dialog-content a[href="/blueprints/json-workbench/"]').count() == 1
             assert "github.com/yqh-core/blueprint-atlas" in package_links.first.get_attribute("href")
-            assert "All rights reserved" in page.locator("#dialog-content .dialog-rights").inner_text().lower()
+            rights_text = page.locator("#dialog-content .dialog-rights").inner_text()
+            assert "all rights reserved" in rights_text.lower(), f"Unexpected rights disclosure: {rights_text!r}"
             assert page.locator("#dialog-content .dialog-rights a[href$='/LICENSE']").count() == 1
             page.locator("[data-close-dialog]").click()
 

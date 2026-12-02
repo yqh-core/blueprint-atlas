@@ -217,3 +217,14 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Extended full-site Playwright regression for Agent Skill onboarding, install command copy, share-link copy and direct deep-link loading.
 - CI topology unchanged: one verify job; no new matrix or redundant workflow. Exact-head PR validation pending.
 - Rights and release remain explicit blockers: root All Rights Reserved, no external-use licence grant and no immutable public Release assets.
+
+
+## 2026-12-02 — Dedicated crawlable blueprint detail pages
+
+- Added a static generator for `/blueprint/<id>/` pages using the canonical catalogue and prompt builder.
+- Generated detail pages include unique title/description/Open Graph metadata, JSON-LD CreativeWork, outcome, audience, conversion path, feature list, page map, runtime, quick start, full prompt, source docs, evidence, rights, risks, variables, FAQ and related blueprints.
+- Four automated-verified runnable packages are indexable. Eight concept briefs are noindex until built; they are explicitly labelled as non-runnable.
+- Added full-page links to the homepage detail dialog.
+- Added HTTP smoke coverage for all 12 detail routes and browser coverage for desktop/mobile rendering, prompt copy, share copy, evidence/indexability and no overflow.
+- Optional `SITE_URL` controls canonical tags and sitemap/robots output. No canonical domain is invented while production hosting remains unverified.
+- Added reusable `docs/DETAIL-PAGE-SYSTEM.md`; expanded competitor research with VibeFather detail-page and pricing observations.

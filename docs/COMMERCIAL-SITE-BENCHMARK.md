@@ -52,6 +52,14 @@ Atlas should adopt the journey structure in stages. It must not claim a capabili
 - MCP server, CLI, hosted API or remote search.
 - Production deployment URL and real-user demand evidence.
 
+## Product-detail page benchmark findings
+
+VibeFather's live template detail page is a much stronger conversion surface than a modal: it provides a real demo and alternate build cases, a detailed product description, the exact prompt, standalone DESIGN.md, stack and page count, model/tool attribution, FAQ, related templates, and contextual actions for prompt, AI use and source access. The Pro paywall is placed after the buyer can inspect the demo and understand the product. See [a representative template detail page](https://vibefather.ai/templates/luxury-watch-brand-website).
+
+Its current pricing page separates a $0 personal/non-commercial tier from Pro at $9/month with source projects, full prompts and commercial/client rights, plus a $199 lifetime offer. It also publishes payment methods and a 7-day unused refund policy. These are competitor observations, not Atlas pricing recommendations; see [VibeFather pricing](https://vibefather.ai/pricing).
+
+Atlas now generates dedicated static routes at `/blueprint/<id>/` from the canonical catalogue. Runnable packages are indexable; concept-only briefs are marked `noindex,follow` until they become actual products. Pages include unique titles/descriptions, Open Graph metadata, JSON-LD CreativeWork data, a complete build brief, prompt copy, package files, evidence, rights, limitations, FAQs and related blueprints. Canonical URLs and a sitemap are emitted only when the production `SITE_URL` is configured; no domain is invented.
+
 ## Product backlog — prioritised by buyer value
 
 ### A. Catalogue and discovery
@@ -109,8 +117,8 @@ Atlas should adopt the journey structure in stages. It must not claim a capabili
 
 ## Next measurable slice
 
-1. Finish and pass automated tests for homepage Agent Skill onboarding and shareable blueprint URLs.
-2. Merge one coherent product-experience PR.
-3. Implement dedicated crawlable detail routes and a clean-project Agent Skill install test.
+1. Finish exact-head automated verification and merge Agent Skill onboarding, shareable links and dedicated detail routes.
+2. Verify the Agent Skill installer from a clean consumer project and record supported-agent behaviour.
+3. Set the real production `SITE_URL` after Cloudflare Pages is connected; verify canonical URLs and generated sitemap.
 4. Resolve licence-owner decisions and provenance review; only then publish immutable Release assets.
 5. Validate a one-off paid pilot before payment/account engineering.

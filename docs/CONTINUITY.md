@@ -254,3 +254,21 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 3. Verify the Agent Skill installer from a clean consumer project; document supported agent setup and version pinning.
 4. Resolve owner licence decisions, then publish versioned ZIP/SHA-256 Release assets.
 5. Validate one-off purchase demand before building checkout, accounts or entitlements.
+
+
+## 2026-12-02 — Dedicated crawlable blueprint pages (active branch)
+
+- Branch: `feat/crawlable-blueprint-detail-pages`, based on PR #14's Agent onboarding/share-link changes.
+- Added generator `scripts/generate-blueprint-pages.mjs`; build creates `/blueprint/<id>/` static routes from `src/catalog.mjs` and the canonical prompt builder.
+- All 12 entries receive detailed pages. Four runnable packages are indexable; eight concept briefs are `noindex,follow` and visibly marked as not runnable.
+- Pages contain unique metadata, Open Graph fields, JSON-LD CreativeWork, outcome, audience, conversion path, features, page map, stack/runtime, quick-start steps, full prompt, package file links, evidence, rights, risks, variables, FAQ and related blueprints.
+- Homepage detail modal links to the full static page; prompt and share actions work without requiring a server API.
+- Build emits canonical URLs, sitemap.xml and a sitemap line in robots.txt only when `SITE_URL` is supplied. Production URL is not yet verified; do not invent one.
+- Smoke tests cover all 12 routes, unique titles, metadata, JSON-LD, prompt/share elements and index/noindex status. Playwright covers runnable and concept page behaviour, prompt/share copy, desktop/mobile overflow and screenshots.
+- Added reusable standard `docs/DETAIL-PAGE-SYSTEM.md` and refreshed the VibeFather benchmark, including a live detail-page and pricing review.
+
+### Next
+1. Finish this branch's exact-head CI; merge only if all package, site, SEO route and browser tests pass.
+2. Run the Skills CLI installer in a clean temporary consumer project and verify the Skill is discovered and installed.
+3. Connect Cloudflare Pages Git integration, then set `SITE_URL` to the verified production origin and validate sitemap/canonical URLs.
+4. Resolve owner licence decisions and provenance review; only then publish immutable ZIP/SHA-256 Release assets and paid offer.

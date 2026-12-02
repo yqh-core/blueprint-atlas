@@ -181,3 +181,14 @@ The earlier phase notes above are historical. Current authoritative state:
 - P5 pricing/payment remain validation-first; no checkout or account system should be built before a one-off paid pilot.
 
 Next product slices: (1) merge this agent/share-link batch; (2) generate dedicated crawlable blueprint detail routes with unique metadata and canonical URLs; (3) validate Skill install from a clean project; (4) resolve owner-approved licence and provenance; (5) publish immutable release assets; (6) test one-off purchase demand.
+
+
+## 2026-12-02 — Dedicated product detail pages
+
+- Implemented static route generation at `/blueprint/<id>/` from the canonical catalogue; each page includes unique metadata, JSON-LD, outcome, audience, conversion path, capabilities, page map, runtime, prompt, source docs, evidence, rights, limitations, FAQ and related blueprints.
+- Runnable kits are `index,follow`; eight concept briefs are `noindex,follow` until they become real products.
+- Homepage detail dialogs link to the full page; modal remains a quick preview.
+- Build supports optional `SITE_URL` to emit canonical URLs, sitemap.xml and a sitemap reference in robots.txt. The real production origin must be set after Cloudflare Pages is connected.
+- Added HTTP smoke coverage for every generated detail route and Playwright desktop/mobile checks for prompt/share interactions and indexability.
+
+**Next:** exact-head CI, merge the page batch, verify Agent Skill install in a clean project, then configure Cloudflare Pages and `SITE_URL`. Formal release and commerce remain gated by owner-approved licence and provenance.

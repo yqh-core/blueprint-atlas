@@ -1,6 +1,6 @@
 # Blueprint Atlas — source distribution architecture
 
-**Status:** Proposed; tracked in GitHub Issue #9. No production download/install endpoint is live yet.
+**Status:** Prototype implemented on `feat/blueprint-source-distribution`; tracked in GitHub Issue #9. No public release asset or production download CTA is live yet.
 
 ## Objective
 Move from a catalogue of live demos and source links to a reproducible package that a developer or coding agent can safely obtain, inspect, install and rebuild.
@@ -16,9 +16,9 @@ Every release must include:
 - changelog and SHA-256 checksum
 
 ## Distribution order
-1. **Versioned ZIP:** create from an immutable Git commit/tag; include manifest and checksum. Publish as a GitHub Release asset.
-2. **Export verification:** verify checksum, unpack to a clean directory and run the same package browser suite against the exported source. ZIP and repository source must produce equivalent results.
-3. **GitHub registry prototype:** use the shadcn registry schema as a transport experiment. The registry supports arbitrary project files and universal registry items; a public GitHub repository can be used directly without operating a registry server. Validate every file target and clean-install behaviour before advertising it.
+1. **Versioned ZIP:** implemented as a CI candidate. The package script creates one ZIP per manifest version, SHA-256 sidecar, verifies archive integrity and extracts every package. Publish from an immutable Git commit/tag as a GitHub Release asset.
+2. **Export verification:** implemented in CI. Verify checksum, unpack to a clean directory and run the same package browser suite against the exported source. ZIP and repository source must produce equivalent results.
+3. **GitHub registry prototype:** implemented as a generated root `registry.json`; CI validates it and uses pinned shadcn CLI 4.23.1 to build the registry and install the Service/Agency package into a clean temporary project. The registry supports arbitrary project files and universal registry items; a public GitHub repository can be used directly without operating a registry server. Validate every file target and clean-install behaviour before advertising it.
 4. **Agent Skill:** implement only after search, prompt/design retrieval and source acquisition are stable. The agent flow should present 2–4 relevant choices, ask for variables once, then build in an empty workspace and run the documented checks.
 5. **Remote MCP:** defer until the catalogue/source API is stable, versioned and safe. Start with read-only search/get-template/get-prompt/get-design/get-source tools.
 

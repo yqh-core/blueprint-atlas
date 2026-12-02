@@ -1,0 +1,338 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "blueprint-atlas",
+  "homepage": "https://github.com/yqh-core/blueprint-atlas",
+  "items": [
+    {
+      "name": "devtool-launch-kit",
+      "type": "registry:item",
+      "title": "Developer Tool Launch Kit",
+      "description": "A multi-page developer-tool website with interactive event inspector, quickstart, sample pricing and changelog.",
+      "meta": {
+        "version": "0.1.0",
+        "runtime": "Static HTML, CSS and browser JavaScript",
+        "evidenceLevel": "automated-verified",
+        "commercialLicense": "not granted"
+      },
+      "files": [
+        {
+          "path": "blueprints/devtool-launch-kit/app.js",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/app.js"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/browser-check.py",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/browser-check.py"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/changelog.html",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/changelog.html"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/CHANGELOG.md"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/DESIGN.md"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/docs/quickstart.html",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/docs/quickstart.html"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/index.html",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/index.html"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/LICENSE.md"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/manifest.json",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/manifest.json"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/pricing.html",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/pricing.html"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/PROMPT.md"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/README.md",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/README.md"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/styles.css",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/styles.css"
+        },
+        {
+          "path": "blueprints/devtool-launch-kit/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/devtool-launch-kit/TESTING.md"
+        }
+      ]
+    },
+    {
+      "name": "json-workbench",
+      "type": "registry:item",
+      "title": "JSON Workbench",
+      "description": "A privacy-first browser utility for formatting, validating and minifying JSON.",
+      "meta": {
+        "version": "0.1.0",
+        "runtime": "Static HTML, CSS and browser JavaScript",
+        "evidenceLevel": "automated-verified",
+        "commercialLicense": "See LICENSE.md"
+      },
+      "files": [
+        {
+          "path": "blueprints/json-workbench/browser-check.py",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/browser-check.py"
+        },
+        {
+          "path": "blueprints/json-workbench/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/CHANGELOG.md"
+        },
+        {
+          "path": "blueprints/json-workbench/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/DESIGN.md"
+        },
+        {
+          "path": "blueprints/json-workbench/index.html",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/index.html"
+        },
+        {
+          "path": "blueprints/json-workbench/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/LICENSE.md"
+        },
+        {
+          "path": "blueprints/json-workbench/manifest.json",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/manifest.json"
+        },
+        {
+          "path": "blueprints/json-workbench/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/PROMPT.md"
+        },
+        {
+          "path": "blueprints/json-workbench/README.md",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/README.md"
+        },
+        {
+          "path": "blueprints/json-workbench/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/TESTING.md"
+        }
+      ]
+    },
+    {
+      "name": "micro-saas-marketing-kit",
+      "type": "registry:item",
+      "title": "Micro-SaaS Marketing Kit",
+      "description": "Product-led SaaS website with interactive workflow preview, pricing, quickstart, changelog and privacy page.",
+      "meta": {
+        "version": "0.1.0",
+        "runtime": "Static HTML, CSS and browser JavaScript",
+        "evidenceLevel": "automated-verified",
+        "commercialLicense": "not granted"
+      },
+      "files": [
+        {
+          "path": "blueprints/micro-saas-marketing-kit/app.js",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/app.js"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/browser-check.py",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/browser-check.py"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/changelog.html",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/changelog.html"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/CHANGELOG.md"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/DESIGN.md"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/docs/quickstart.html",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/docs/quickstart.html"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/index.html",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/index.html"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/LICENSE.md"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/manifest.json",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/manifest.json"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/pricing.html",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/pricing.html"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/privacy.html",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/privacy.html"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/PROMPT.md"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/README.md",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/README.md"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/styles.css",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/styles.css"
+        },
+        {
+          "path": "blueprints/micro-saas-marketing-kit/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/micro-saas-marketing-kit/TESTING.md"
+        }
+      ]
+    },
+    {
+      "name": "service-agency-leadgen-kit",
+      "type": "registry:item",
+      "title": "Service & Agency Lead Generation Kit",
+      "description": "An editorial seven-page service studio site with service detail, case-study filters, transparent sample packages, process and qualified enquiry.",
+      "meta": {
+        "version": "0.1.0",
+        "runtime": "Static HTML, CSS and browser JavaScript",
+        "evidenceLevel": "automated-verified",
+        "commercialLicense": "not granted"
+      },
+      "files": [
+        {
+          "path": "blueprints/service-agency-leadgen-kit/about.html",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/about.html"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/app.js",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/app.js"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/browser-check.py",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/browser-check.py"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/CHANGELOG.md"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/contact.html",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/contact.html"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/DESIGN.md"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/index.html",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/index.html"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/LICENSE.md"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/manifest.json",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/manifest.json"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/pricing.html",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/pricing.html"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/process.html",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/process.html"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/PROMPT.md"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/README.md",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/README.md"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/services.html",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/services.html"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/styles.css",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/styles.css"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/TESTING.md"
+        },
+        {
+          "path": "blueprints/service-agency-leadgen-kit/work.html",
+          "type": "registry:file",
+          "target": "blueprints/service-agency-leadgen-kit/work.html"
+        }
+      ]
+    }
+  ]
+}

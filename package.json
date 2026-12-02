@@ -10,10 +10,13 @@
     "preview": "node scripts/serve.mjs dist 4174",
     "test": "node --test",
     "smoke": "node scripts/smoke.mjs",
+    "registry:generate": "node scripts/generate-registry.mjs",
+    "registry:check": "node scripts/validate-registry.mjs",
+    "package:blueprints": "node scripts/package-blueprints.mjs",
     "smoke:deployed": "node scripts/deploy-smoke.mjs",
     "structure": "node scripts/structure.mjs",
-    "syntax": "node --check src/app.js && node --check src/catalog.mjs && node --check scripts/build.mjs && node --check scripts/serve.mjs && node --check scripts/smoke.mjs && node --check scripts/structure.mjs && node --check scripts/deploy-smoke.mjs && node --check blueprints/devtool-launch-kit/app.js",
-    "check": "npm run syntax && npm run test && npm run structure && npm run build && npm run smoke"
+    "syntax": "node --check src/app.js && node --check src/catalog.mjs && node --check scripts/build.mjs && node --check scripts/serve.mjs && node --check scripts/smoke.mjs && node --check scripts/structure.mjs && node --check scripts/deploy-smoke.mjs && node --check scripts/generate-registry.mjs && node --check scripts/validate-registry.mjs && node --check scripts/package-blueprints.mjs && node --check blueprints/devtool-launch-kit/app.js",
+    "check": "npm run syntax && npm run test && npm run structure && npm run build && npm run smoke && npm run registry:check"
   },
   "engines": {
     "node": ">=22"

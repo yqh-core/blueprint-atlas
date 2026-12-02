@@ -86,3 +86,11 @@ Accepted decisions are recorded here. Revisit only when evidence or constraints 
 - **Implementation order:** versioned ZIP + SHA-256 + immutable commit mapping; GitHub Release asset; prototype shadcn GitHub registry for arbitrary file bundles; Agent Skill; remote MCP only after the read-only catalogue and source API are stable.
 - **Reason:** More templates without a reliable way to obtain, install, reproduce and trust the source do not close the buyer journey. shadcn's registry supports universal file bundles and direct GitHub registries; VibeFather demonstrates Skill/MCP/CLI distribution.
 - **Guardrails:** Pin tags/commits, validate clean-project installs, never silently overwrite files, preserve licence/provenance and do not expose download/install CTAs without a verified release asset.
+
+
+## D-011 — Validate the package users actually receive
+
+- **Date:** 2026-12-02
+- **Decision:** CI packages every runnable blueprint as ZIP + SHA-256, extracts each archive and runs the existing browser acceptance suite against the extracted source. Registry install is validated with a pinned shadcn CLI version in a clean temporary project.
+- **Reason:** Testing only repository folders does not prove the downloadable artifact is complete or installable. Source export must be tested as a real delivery format.
+- **Consequence:** GitHub Release assets are published only from immutable version tags. No catalogue download CTA until the corresponding asset exists and checksum verification passes.

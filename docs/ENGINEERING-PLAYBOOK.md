@@ -195,3 +195,8 @@ Treat each blueprint as a versioned software package, not a directory of loose f
 4. Add an Agent Skill only after search, prompt retrieval, variable substitution and source acquisition are stable. Its workflow should show 2–4 relevant options, ask variables once and build in an empty workspace.
 5. Defer remote MCP until the catalogue and source endpoints are stable, versioned and safe to consume.
 6. Pin package tags/commits. A moving main branch is not a reproducible release.
+
+
+## 16. Distribution release gate
+
+Treat a blueprint ZIP as a release artifact, not a copy of a source folder. Generate it from a pinned package version, include all documentation and provenance, compute SHA-256, verify the archive, extract it to a clean directory and run the same browser tests there. Keep the registry descriptor generated from the package tree so file lists cannot drift. Validate registry installs with a pinned CLI and a clean consumer workspace. Publish via a GitHub Release tag; never show a download action before the asset exists.

@@ -102,3 +102,13 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 - PR #7 exact-head CI Run `46901394560` passed. PR #8 exact-head CI Run `46902760666` passed. The current main-push CI after merge was not polled; the PR head is the validated release gate.
 - Next priority: Issue #9 (versioned source distribution, ZIP + checksum, shadcn GitHub registry prototype, then Agent Skill). Next CI governance task: Issue #10 (verify main branch protection before removing duplicate push-to-main full CI).
 - Workflow discipline: one complete product slice per PR, one final exact-head CI result, no repeated polling of stale runs. Keep human visual review and real-user evidence distinct from automation.
+
+
+## 2026-12-02 — P4 source distribution prototype in progress
+
+- Active branch: `feat/blueprint-source-distribution`, based on main `cb182520b7a337b4921716a0550abc314682b066`.
+- Root `registry.json` contains one shadcn `registry:item` for each runnable package; `scripts/generate-registry.mjs` keeps it in sync with manifests and package files, while `scripts/validate-registry.mjs` checks schema shape, safe targets and complete file coverage.
+- `scripts/package-blueprints.mjs` creates versioned ZIPs and SHA-256 sidecars, verifies archive integrity, extracts each kit and validates its manifest/entrypoint. CI runs the existing browser suites against the extracted ZIPs.
+- CI pins shadcn CLI 4.23.1 to build the registry and dry-run/install the Service/Agency item in a clean temporary project.
+- `.github/workflows/release-blueprints.yml` publishes all package ZIPs/checksums from an immutable `blueprints-v<version>` tag. No tag/assets/download CTA exist yet.
+- Next: exact-head PR CI; if green, merge; create shared `blueprints-v0.1.0` release; then add download links only after verifying release assets/checksums. Agent Skill follows; remote MCP remains deferred.

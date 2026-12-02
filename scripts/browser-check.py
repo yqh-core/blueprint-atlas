@@ -173,6 +173,43 @@ def main() -> None:
             assert deep_link_page.locator("[data-share-blueprint='json-workbench']").count() == 1
             deep_link_page.close()
 
+
+            detail_page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+            detail_page.add_init_script("""Object.defineProperty(window, "isSecureContext", { configurable: true, value: true }); Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__copied = text; } } });""")
+            detail_html = (ROOT / "dist" / "blueprint" / "json-workbench" / "index.html").read_text(encoding="utf-8")
+            detail_html = detail_html.replace('<link rel="stylesheet" href="/styles.css">', "")
+            detail_errors: list[str] = []
+            detail_page.on("pageerror", lambda error: detail_errors.append(str(error)))
+            detail_page.set_content(detail_html, wait_until="domcontentloaded", timeout=10000)
+            detail_page.add_style_tag(content=css)
+            assert detail_page.title() == "JSON Workbench — Blueprint Atlas"
+            assert detail_page.get_by_role("heading", name="JSON Workbench", level=1).count() == 1
+            assert detail_page.locator('meta[name="robots"]').get_attribute("content") == "index,follow"
+            assert detail_page.locator(".detail-preview").count() == 1
+            assert detail_page.locator(".detail-prompt summary").count() == 1
+            detail_page.locator("[data-copy-prompt]").first.click()
+            assert "Build an original" in detail_page.evaluate("window.__copied")
+            assert "Copied" in detail_page.locator(".detail-feedback").inner_text()
+            detail_page.locator("[data-copy-link]").click()
+            assert "about:blank" in detail_page.evaluate("window.__copied")
+            assert not detail_errors, f"Detail page JavaScript errors: {detail_errors}"
+            if not args.no_screenshots:
+                detail_page.screenshot(path=args.output / "json-workbench-detail-desktop.png", full_page=True)
+            detail_page.set_viewport_size({"width": 390, "height": 844})
+            assert detail_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            if not args.no_screenshots:
+                detail_page.screenshot(path=args.output / "json-workbench-detail-mobile.png", full_page=True)
+            concept_page = browser.new_page(viewport={"width": 390, "height": 844})
+            concept_html = (ROOT / "dist" / "blueprint" / "saas-conversion" / "index.html").read_text(encoding="utf-8")
+            concept_html = concept_html.replace('<link rel="stylesheet" href="/styles.css">', "")
+            concept_page.set_content(concept_html, wait_until="domcontentloaded", timeout=10000)
+            concept_page.add_style_tag(content=css)
+            assert concept_page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow"
+            assert "not a runnable demo" in concept_page.locator(".detail-concept-art").inner_text().lower()
+            assert concept_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            concept_page.close()
+            detail_page.close()
+
             method_page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
             method_page.set_content(methodology, wait_until="domcontentloaded", timeout=10000)
             method_page.add_style_tag(content=css)

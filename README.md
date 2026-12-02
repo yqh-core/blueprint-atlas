@@ -8,7 +8,7 @@ Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-ass
 
 ## Current product
 
-- Search, category filters, sorting and detail views across eight concept specifications plus one runnable, browser-verified JSON Workbench kit.
+- Search, category filters, 12 quick tags with AND semantics, evidence-level filtering, sorting and detail views across eight concept specifications plus one runnable JSON Workbench kit.
 - Copyable implementation prompts and a local Markdown brief composer.
 - JSON Workbench is published at the static route /blueprints/json-workbench/ with source, manifest, documentation and browser acceptance test.
 - Research, commercial strategy, quality gates and long-term operating method stored in this repository.

@@ -604,7 +604,11 @@ h1, h2 { letter-spacing: -.065em; }
 /* Product-library refinement: actual demo captures for runnable kits. */
 .preview-live { background: #e9e6dc; }
 .preview-live .preview-topline { position: relative; z-index: 1; }
-.preview-image { display: block; width: 100%; height: calc(100% - 25px); object-fit: cover; object-position: top center; background: #fdfcf8; }
+.preview-sprite { width: 100%; height: calc(100% - 25px); background-image: url("/assets/previews/runnable-kits.svg"); background-size: 200% 200%; background-repeat: no-repeat; background-color: #fdfcf8; }
+.sprite-json-workbench { background-position: 0 0; }
+.sprite-devtool-launch-kit { background-position: 100% 0; }
+.sprite-micro-saas-marketing-kit { background-position: 0 100%; }
+.sprite-service-agency-leadgen-kit { background-position: 100% 100%; }
 .preview-live::after { content: ""; position: absolute; inset: 25px 0 0; pointer-events: none; background: linear-gradient(180deg, transparent 70%, rgba(29,43,59,.08)); }
 .preview-live { position: relative; }
 .blueprint-card:has(.preview-live) { border-color: #c8c9bb; }
@@ -619,9 +623,10 @@ h1, h2 { letter-spacing: -.065em; }
 .dialog-package li { color: #526171; font: 10px var(--mono); }
 .dialog-package li::before { content: "↳"; color: var(--coral); margin-right: 7px; }
 @media (max-width: 760px) { .dialog-package { grid-template-columns: 1fr; gap: 16px; padding: 18px; } .dialog-package ul { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 390px) { .preview-image { object-position: top left; } .dialog-package ul { grid-template-columns: 1fr; } }
+@media (max-width: 390px) { .dialog-package ul { grid-template-columns: 1fr; } }
 
 .dialog-preview { margin: 0 0 22px; overflow: hidden; border: 1px solid #dedbd1; border-radius: 8px; background: #fdfcf8; }
-.dialog-preview img { display: block; width: 100%; max-height: 360px; object-fit: cover; object-position: top center; }
+.dialog-preview { aspect-ratio: 7 / 5; }
+.dialog-sprite { height: 100%; }
 .dialog-package a { color: #526171; text-decoration: underline; text-decoration-color: #c9c4b8; text-underline-offset: 3px; }
 .dialog-package a:hover { color: var(--coral-dark); text-decoration-color: currentColor; }

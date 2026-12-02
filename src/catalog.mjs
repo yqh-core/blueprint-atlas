@@ -205,7 +205,9 @@ export const blueprints = [
     previewPosition: "json-workbench",
     demoUrl: "/blueprints/json-workbench/",
     sourceUrl: "https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/json-workbench",
-    licenseNote: "No commercial license is granted yet; see the package LICENSE.md before redistribution or paid use."
+    licenseNote: "The repository is All Rights Reserved. This package grants no external right to copy, modify, deploy, redistribute or use commercially. No third-party assets are bundled.",
+    licenseStatus: "All rights reserved — no external-use licence",
+    licenseUrl: "https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE"
   },
   {
     id: "devtool-launch-kit",
@@ -237,7 +239,9 @@ export const blueprints = [
     previewPosition: "devtool-launch-kit",
     demoUrl: "/blueprints/devtool-launch-kit/",
     sourceUrl: "https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/devtool-launch-kit",
-    licenseNote: "No commercial redistribution license is granted yet; sample brand, pricing and release notes must be replaced."
+    licenseNote: "The repository is All Rights Reserved. No external copy, modification, client-delivery, redistribution or commercial rights are granted. Hookscope branding, domains and sample claims are fictional.",
+    licenseStatus: "All rights reserved — no external-use licence",
+    licenseUrl: "https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE"
   },
   {
     id:"micro-saas-marketing-kit",title:"Micro-SaaS Marketing Kit",category:"SaaS",
@@ -260,7 +264,9 @@ export const blueprints = [
     previewImage: "/assets/previews/runnable-kits.svg",
     previewPosition: "micro-saas-marketing-kit",
     demoUrl:"/blueprints/micro-saas-marketing-kit/",sourceUrl:"https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/micro-saas-marketing-kit",
-    licenseNote:"No commercial redistribution licence is granted yet; replace the fictional product and review package rights before resale."
+    licenseNote:"The repository is All Rights Reserved. No external copy, modification, client-delivery, redistribution or commercial rights are granted. SignalDesk is a fictional product.",
+    licenseStatus:"All rights reserved — no external-use licence",
+    licenseUrl:"https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE"
   },
   {
     id:"service-agency-leadgen-kit",title:"Service & Agency Lead Generation Kit",category:"Services",
@@ -284,7 +290,9 @@ export const blueprints = [
     previewImage: "/assets/previews/runnable-kits.svg",
     previewPosition: "service-agency-leadgen-kit",
     demoUrl:"/blueprints/service-agency-leadgen-kit/",sourceUrl:"https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/service-agency-leadgen-kit",
-    licenseNote:"No commercial redistribution licence is granted; replace fictional brand and examples and review package rights before resale."
+    licenseNote:"The repository is All Rights Reserved. No external copy, modification, client-delivery, redistribution or commercial rights are granted. Northline Studio and its concept projects are fictional.",
+    licenseStatus:"All rights reserved — no external-use licence",
+    licenseUrl:"https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE"
   }
 ];
 

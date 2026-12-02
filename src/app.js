@@ -64,6 +64,8 @@ function previewMarkup(type) {
     ai: `<div class="preview-body">${line("dark")}${line()}<div class="p-row">${box()}${box()}</div></div>`,
     saas: `<div class="preview-body">${line("dark")}${line()}${line("accent")}<div class="p-row">${box()}${box("accent")}</div></div>`,
     json: `<div class="preview-body json-preview"><div class="json-mini-toolbar"><i></i><i></i><i></i><b>JSON</b></div><div class="json-mini-panes"><div>${line("dark")}${line()}${line()}${line()}</div><div>${line("accent")}${line()}${line()}${line()}</div></div></div>`,
+    micro: `<div class="preview-body micro-preview"><div class="micro-preview-head">${line("dark")}${line("accent")}</div><div class="micro-preview-grid"><div>${box("accent")}${line()}${line()}</div><div>${box()}${line("dark")}${line()}</div></div></div>`,
+    agency: `<div class="preview-body agency-preview"><div class="agency-preview-hero">${line("dark")}${line("accent")}</div><div class="agency-preview-grid">${box("accent")}${box()}${box()}</div></div>`,
     devtool: `<div class="preview-body devtool-preview"><div class="devtool-preview-top">${line("accent")}${line()}</div><div class="devtool-preview-grid"><div>${line("dark")}${line()}${line()}</div><div class="devtool-preview-terminal">${line("accent")}${line()}${line()}</div></div></div>`
   };
   return `<div class="preview preview-${type}"><div class="preview-topline"><span>BLUEPRINT / PREVIEW</span><span>BA–0${blueprints.findIndex(item => item.preview === type) + 1}</span></div><div class="preview-mini">${shared}${variants[type] || variants.saas}</div></div>`;

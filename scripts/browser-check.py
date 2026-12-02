@@ -69,7 +69,7 @@ def main() -> None:
             page.locator("#search-input").fill("no-such-blueprint")
             assert page.locator("#empty-state").is_visible()
             page.locator("#clear-filters").click()
-            assert page.locator(".blueprint-card").count() == 11
+            assert page.locator(".blueprint-card").count() == 12
 
             page.locator('[data-tag="Lead capture"]').click()
             assert page.locator(".blueprint-card").count() == 3
@@ -77,7 +77,7 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator(".card-content h3").first.inner_text() == "Local service booking site"
             page.locator("[data-clear-tags]").click()
-            assert page.locator(".blueprint-card").count() == 11
+            assert page.locator(".blueprint-card").count() == 12
 
             page.locator("#evidence-select").select_option("automated-verified")
             assert page.locator(".blueprint-card").count() == 4
@@ -86,7 +86,7 @@ def main() -> None:
             page.locator("#evidence-select").select_option("built")
             assert page.locator(".blueprint-card").count() == 0
             page.locator("#evidence-select").select_option("All")
-            assert page.locator(".blueprint-card").count() == 11
+            assert page.locator(".blueprint-card").count() == 12
 
             page.locator("#sort-select").select_option("newest")
             assert page.locator(".card-content h3").first.inner_text() == "Service & Agency Lead Generation Kit"

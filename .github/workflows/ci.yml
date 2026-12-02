@@ -44,7 +44,7 @@ jobs:
           test -n "$REGISTRY_ITEM"
           npx --yes shadcn@4.23.1 add "$REGISTRY_ITEM" --cwd /tmp/blueprint-atlas-registry-consumer --dry-run
           npx --yes shadcn@4.23.1 add "$REGISTRY_ITEM" --cwd /tmp/blueprint-atlas-registry-consumer --yes
-          test -s /tmp/blueprint-atlas-registry-consumer/blueprints/service-agency-leadgen-kit/manifest.json
+          test -s /tmp/blueprint-atlas-registry-consumer/src/blueprints/service-agency-leadgen-kit/manifest.json
       - name: Verify public pages and internal-document boundary
         run: test -s dist/methodology.html && test ! -e dist/docs/CONTINUITY.md
       - name: Set up Python for browser acceptance tests

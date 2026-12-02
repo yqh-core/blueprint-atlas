@@ -1,0 +1,32 @@
+# JSON Workbench
+
+A runnable, dependency-free JSON formatting utility. It is the first concrete Blueprint Atlas starter kit, not a claim that the wider catalogue is production-verified.
+
+## Run
+
+Open `index.html` in a modern browser. No build step, server, account, API key or package installation is required.
+
+## Included
+
+- Format JSON with two-space indentation
+- Minify JSON
+- Validate JSON syntax
+- Load a representative sample
+- Copy the result
+- Clear the workspace
+- Responsive two-pane layout with keyboard-visible focus states
+
+## Privacy
+
+Parsing and formatting use the browser's native `JSON.parse` and `JSON.stringify`. The page makes no network requests and does not persist input. Do not interpret this as a security guarantee for every browser extension or host environment.
+
+## Evidence status
+
+- Source package exists: yes
+- Runtime dependency count: zero
+- Build pipeline: not required; single static HTML file
+- Automated browser test: pending
+- Human review: pending
+- Real-user evidence: none
+
+See `manifest.json`, `DESIGN.md`, `PROMPT.md` and `LICENSE.md` before adapting or redistributing.

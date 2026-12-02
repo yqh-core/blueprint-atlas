@@ -11,8 +11,8 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,3 +27,13 @@ jobs:
         run: npm run check
       - name: Verify public pages and internal-document boundary
         run: test -s dist/methodology.html && test ! -e dist/docs/CONTINUITY.md
+      - name: Set up Python for browser acceptance tests
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright Chromium
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Verify JSON Workbench in Chromium
+        run: python blueprints/json-workbench/browser-check.py

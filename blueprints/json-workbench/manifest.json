@@ -1,0 +1,23 @@
+{
+  "id": "json-workbench",
+  "version": "0.1.0",
+  "title": "JSON Workbench",
+  "summary": "A privacy-first browser utility for formatting, validating and minifying JSON.",
+  "status": "built",
+  "evidence": {
+    "level": "built",
+    "automatedTests": "pending",
+    "humanReview": "pending",
+    "userObserved": false
+  },
+  "runtime": "Static HTML, CSS and browser JavaScript",
+  "dependencies": [],
+  "dataHandling": "All parsing and formatting happens locally in the browser. No network requests are made by the kit.",
+  "license": "See LICENSE.md",
+  "limitations": [
+    "No JSON Schema validation",
+    "No persisted history",
+    "No collaborative editing",
+    "Large-file performance depends on the user's browser and device"
+  ]
+}

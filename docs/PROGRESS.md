@@ -171,3 +171,17 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - The full-site browser test reached the rights disclosure assertion. The test lowercased the DOM text but compared it with a capitalised search string, so the assertion was case-inconsistent; the UI text itself is present.
 - Corrected the assertion to lowercase both sides and include the observed text in any failure message. No product-code change was needed.
 - One final exact-head CI remains before merge.
+
+
+## 2026-12-02 — PR #12 merged; P2/P3 foundation complete
+
+- PR #12 merged to main by squash: `bf00cc12a171d154948c79eb383440b1b3f8a758`.
+- Final exact-head CI Run #102 (`46915136819`) passed: syntax/tests/build/HTTP smoke; four ZIP + SHA-256 package checks; shadcn registry dry-run and clean-project install; public/internal-document boundary; all four package Chromium suites; full-site desktop/mobile Chromium regression; evidence upload.
+- Evidence artifact ID `15624392521` includes desktop/mobile full-site screenshots, methodology screenshots, four package desktop/mobile captures, versioned ZIPs and SHA-256 sidecars.
+- P2 complete: homepage metrics/proof copy corrected; four runnable cards use real pinned-CI screenshots; concept cards are labelled as layout studies; responsive library/detail presentation improved.
+- P3 foundation complete: detail pages show runtime, package contents, direct documentation/source links, evidence, limitations and rights status.
+- Reusable docs added/updated: `docs/PRODUCT-QUALITY-PLAYBOOK.md`, `docs/LICENSING-MATRIX.md`, competitive research addendum, operating system, commercial strategy, roadmap and continuity.
+- All four package LICENSE.md files bundle the exact root All Rights Reserved text. Package generation fails if any package omits it. Registry and JSON manifest state commercial rights are not granted.
+- CI modernised to Node 24-compatible Actions majors (checkout@v7, setup-node@v7, setup-python@v7, cache@v6, upload-artifact@v6). Node project runtime remains 22. Pinned Playwright Chromium cache hit restored ~267 MB in roughly 3 seconds.
+- Remaining P1 gate: no immutable GitHub Release/tag assets published; current repository integration has GET-only release/ref access, and external-use rights have not been granted.
+- P4 Skill/MCP/CLI and P5 paid offer/payment remain deferred until stable release assets and a legally approved external-use licence exist.

@@ -45,6 +45,8 @@ jobs:
         run: python blueprints/devtool-launch-kit/browser-check.py --output /tmp/devtool-launch-kit-evidence
       - name: Verify Micro-SaaS Marketing Kit in Chromium
         run: python blueprints/micro-saas-marketing-kit/browser-check.py
+      - name: Verify Service & Agency Lead Generation Kit in Chromium
+        run: python blueprints/service-agency-leadgen-kit/browser-check.py --output /tmp/service-agency-leadgen-evidence
       - name: Verify Blueprint Atlas site in Chromium
         run: python scripts/browser-check.py --output /tmp/blueprint-atlas-browser-evidence
       - name: Upload desktop and mobile browser evidence

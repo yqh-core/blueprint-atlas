@@ -97,3 +97,37 @@ These are narrow public signals, not representative customer research. They rein
 
 ## Limitations
 Public counters and prices change, may be cached or vary by locale. Vendor process descriptions are self-reported. No private conversion, traffic, customer, revenue or retention data was available. Do not infer competitor profitability from public prices or catalogue counts.
+
+
+## 2026-12-02 refresh — prompt-to-demo parity and service-site conversion
+
+### VibeFather product surface
+The current public homepage presents a searchable library of live websites, with type/use-case/role/style/effect discovery, model/tool labels, visual benchmarks, community picks, live demos and agent workflows. It describes prompt + DESIGN.md + built demo as one package, with source ZIPs and commercial rights in paid plans. Public homepage and pricing counters differ across snapshots; record the observation date and page, and never treat counters as audited market size.
+
+Its published build-process page says the demo is built from the same prompt the user receives, in a clean project, with no undisclosed additions. It describes a second variant for many prompts, plus desktop/mobile checks, console and network checks, dependency/font licence review and human visual review. These are vendor-reported practices, not independently audited facts. Our product gap is traceable evidence: prompt hash/version, source commit, test output, viewport screenshots, dependency/asset provenance and review state.
+
+### Agency and service-site benchmark
+Recent agency-site research consistently identifies the buyer journey as positioning → proof → service fit → process → commercial context → contact. The strongest useful patterns are:
+- A niche and outcome-led hero, not a generic full-service claim.
+- A small number of relevant case studies with challenge, approach, deliverables and verified outcome.
+- Service pages organised around buyer problems and clear deliverables.
+- A process page that explains stages, client responsibilities and decision points.
+- Pricing signals (fixed, starting-from or ranges) and explicit scope boundaries.
+- One consistent primary CTA and a short enquiry or real booking path.
+- Mobile performance and direct contact details where relevant.
+
+Do not copy the style or claims of any one studio. Adapt the buyer decision structure, and do not invent case-study outcomes, credentials, locations or testimonials.
+
+### Research sources
+- VibeFather homepage: https://vibefather.ai/
+- VibeFather pricing: https://vibefather.ai/pricing
+- VibeFather build process: https://vibefather.ai/how-we-make-templates
+- VibeFather public integration repository: https://github.com/liyupi/vibefather
+- Agency page architecture: https://designify.design/blog/agency-website-pages
+- Marketing agency positioning and proof: https://designify.design/blog/marketing-agency-website-design
+- Service landing page structure: https://designify.design/blog/agency-landing-page-examples
+- Service business website patterns: https://latte.dev/guide/service-business-website-examples
+- Agency landing-page clarity: https://leadpages.com/how-to/agency-landing-page
+- Playwright browser testing best practices: https://playwright.dev/docs/best-practices
+- Playwright CI guidance: https://playwright.dev/docs/ci
+- GitHub Actions concurrency: https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency

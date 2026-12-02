@@ -163,3 +163,23 @@ A commercial SaaS website should answer, in order: Is this for me? What problem 
 - Put trust copy near conversion actions: data categories, processing, retention, integrations, security boundaries and support.
 - Test the complete buyer journey and mobile navigation, not only the hero viewport.
 - Never represent a frontend simulation as a live integration, backend capability or customer result.
+
+
+## 13. Service and agency lead-generation pattern
+
+A service website should answer the buyer's sequence: Is this the right specialist? Do they understand my problem? Can they show relevant work? What will be delivered? How will the engagement run? What should I budget? What happens after I enquire?
+
+- Homepage: name the ideal customer and outcome, show credible proof, summarise offers and repeat one primary CTA.
+- Services: organise by buyer problem, not an internal list of capabilities. State audience fit, deliverables, exclusions and dependencies.
+- Case studies: use challenge → context → approach → deliverables → verified outcome → lesson. Label concept work; never invent metrics or testimonials.
+- Process: show stages, outputs, decision gates, client responsibilities, review rounds and handover.
+- Pricing: provide fixed packages, starting points or ranges where possible; explain scope boundaries, exclusions and change requests.
+- Contact: ask only the fields needed to qualify the first conversation; state response expectations only when operationally guaranteed.
+- Local SEO: create service-area pages and LocalBusiness structured data only for real locations and service areas with accurate NAP details. Do not fabricate a city or address to capture search traffic.
+- Keep the primary CTA consistent and contextualise it (book a call, request a scope review, send a project brief). Do not use a long form when a booking path is actually available.
+
+## 14. Competitor parity: prompt-to-demo traceability
+
+VibeFather's public build-process description says each demo is built from the published prompt in a clean project, then checked on desktop/mobile for console errors, external requests, dependency/font licensing and visual quality, with human review. Its product pairs live demos with prompt.md, DESIGN.md and downloadable source, and adds agent Skill/MCP/CLI distribution.
+
+Our release standard should converge on reproducibility rather than catalogue count: each package version should identify its prompt, design system, source commit, runtime, test report, screenshots, asset provenance and licence. For flagship packages, rebuild a second variant from the same prompt with changed brand/content variables to test adaptation. A package is not fully verified until prompt-to-source parity is tested and visual quality receives human review.

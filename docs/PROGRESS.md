@@ -81,3 +81,18 @@ Open PR for feat/first-live-blueprint-experience, pass full CI, merge, then perf
 - Integrated the kit into catalogue, build output, route/content smoke checks and full-site browser regression; added dedicated Chromium acceptance.
 - Added README, implementation prompt, design system, manifest, licence boundary, testing guide and changelog.
 - Exact-head PR CI is the final automated evidence gate; human visual review and real-user evidence remain separate.
+
+
+## 2026-12-02 — Micro-SaaS Marketing Kit merged
+
+- PR #7 merged by squash as `b217e33ed5f390ff4ef20ef4b8983cedef600b90`.
+- Exact PR head `b621399bfb4443c5045e49fc2944faed2221046b` passed GitHub Actions Run `46901394560` (single `verify` job). Node tests, build/HTTP smoke, JSON Workbench, Hookscope, Micro-SaaS browser acceptance and full-site Chromium regression all passed.
+- Third runnable package now merged. No production deploy, human visual review or real-user evidence is claimed.
+
+## 2026-12-02 — Service & Agency Lead Generation Kit (active PR candidate)
+
+- Added Northline Studio, a seven-page editorial service-agency website: homepage, services, work, process, pricing, about and contact.
+- Added filterable concept case studies, package selector, short qualified enquiry form, clear scope/deliverable language and local-only success feedback.
+- All portfolio projects, brand, pricing and service claims are explicitly fictional examples; no fabricated client proof, address, credential or results are used.
+- Integrated catalogue, build output, HTTP smoke and dedicated Chromium acceptance, including mobile screenshots.
+- Added reusable service-site method notes based on current agency-site research. Exact-head PR CI is the release gate.

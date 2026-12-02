@@ -82,3 +82,12 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 - Product count: 11 catalogue entries, 8 concepts and 3 runnable packages; third package evidence depends on exact-head CI.
 - Next package after merge: Service/agency lead-generation kit.
 - Working cadence: one coherent batch, one consolidated commit, one PR and one exact-head CI result. Do not poll cancelled or superseded runs.
+
+
+## 2026-12-02 — Micro-SaaS merged; Service/Agency next slice
+
+- PR #7 merged as `b217e33ed5f390ff4ef20ef4b8983cedef600b90`.
+- Exact PR head `b621399bfb4443c5045e49fc2944faed2221046b` passed Actions Run `46901394560`; all Node/build/smoke and four browser suites including Micro-SaaS passed.
+- Main now has 11 catalogue entries: 8 concepts and 3 runnable packages.
+- Active branch `feat/service-agency-leadgen-kit` adds the fourth package, Northline Studio, with seven pages and automated acceptance. Wait for one exact-head CI result; do not poll superseded runs.
+- Current next slice after merge: review VibeFather prompt-to-demo parity and add matched-prompt reproducibility, source export and agent workflow to the roadmap before expanding catalogue volume.

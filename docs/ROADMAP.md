@@ -35,12 +35,12 @@ Exit: one runnable package and its Chromium acceptance suite exist. Human visual
 Exit: catalogue integration is merged and the static build contains the first real kit. Production publication remains pending until the Cloudflare target is verified.
 
 ## Phase 3 — first commercial-quality blueprint portfolio
-Three runnable packages now exist: JSON Workbench, Developer Tool Launch Kit (Hookscope) and Micro-SaaS Marketing Kit (SignalDesk), subject to the current PR's exact-head CI. Prioritise three complete packages, not dozens of thin concepts:
+Three runnable packages are merged: JSON Workbench, Developer Tool Launch Kit (Hookscope) and Micro-SaaS Marketing Kit (SignalDesk). Service & Agency Lead Generation Kit is the fourth candidate and awaits exact-head CI. Prioritise three complete packages, not dozens of thin concepts:
 1. Developer tool launch kit: completed and merged as PR #6 (`071735a`), a four-page Hookscope package with local event inspector, quickstart, sample pricing and changelog.
 2. Micro-SaaS marketing kit: implemented on the current feature branch as a five-page SignalDesk package; exact-head CI is the release gate.
-3. **Next:** Service/agency lead-generation kit: service pages, case-study structure, scope/pricing, enquiry and local SEO.
+3. Service/agency lead-generation kit: implemented as a seven-page Northline Studio candidate; exact-head CI is the release gate.
 
-Each needs buyer research, original design, complete source, README, prompt, design system, manifest, license note, tests, responsive evidence and changelog. Add commerce and creator packages after the first three prove the format.
+Each package needs buyer research, original design, complete source, README, prompt, design system, manifest, licence note, tests, responsive evidence and changelog. Add commerce and creator packages after the first four prove the format.
 
 ## Phase 4 — repeatable quality and publishing pipeline
 - Manifest JSON Schema validation.

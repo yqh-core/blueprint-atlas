@@ -70,6 +70,14 @@ def main() -> None:
                 preview = page.locator(f".preview-sprite.sprite-{position}")
                 assert preview.count() == 1
                 assert "data:image/svg+xml;base64," in preview.evaluate("element => getComputedStyle(element).backgroundImage")
+            image_size = page.evaluate("""async () => {
+                const source = getComputedStyle(document.querySelector(".preview-sprite")).backgroundImage.slice(5, -2);
+                const image = new Image();
+                image.src = source;
+                await image.decode();
+                return [image.naturalWidth, image.naturalHeight];
+            }""")
+            assert image_size == [480, 342], f"Unexpected screenshot sprite dimensions: {image_size}"
 
 
             page.locator("#search-input").fill("calendar")
@@ -100,7 +108,7 @@ def main() -> None:
             assert page.locator(".card-content h3").first.inner_text() == "Service & Agency Lead Generation Kit"
             page.locator("#sort-select").select_option("featured")
             evidence_summary = page.locator("#results-status").inner_text().strip()
-            assert "concepts" in evidence_summary.lower() and "built" in evidence_summary.lower() and "automated-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"
+            assert "concepts" in evidence_summary.lower() and "built" in evidence_summary.lower() and "ci-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"
 
             page.locator('[data-open-blueprint="json-workbench"]').click()
             assert "CI verified" in page.locator("#dialog-content").inner_text()

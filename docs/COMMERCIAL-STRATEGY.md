@@ -1,0 +1,61 @@
+# Commercial Strategy — Blueprint Atlas
+
+Updated: 2026-12-02. All prices and revenue streams below are hypotheses; no checkout or paid offer is live.
+
+## What customers pay for
+Do not charge merely for prompt text. Paid value should save meaningful time and reduce delivery risk:
+- Complete runnable source projects rather than snippets.
+- Tested, versioned packages with setup, evidence and known limitations.
+- Commercial/client-work rights that are easy to understand.
+- Brand/brief adaptation and export workflows.
+- Updates, compatibility notes and support.
+- Team reuse and consistent client handoff for studios.
+
+The free experience must still solve a useful first task and demonstrate trust.
+
+## Candidate revenue streams
+1. Individual Pro subscription: full verified library, source downloads, commercial use under a clear license, updates and agent exports.
+2. One-off project kits: focused package for users who do not want a subscription; likely a lower-friction first paid product.
+3. Studio/agency plan: multi-project client workflow, team seats, private briefs, handoff and license records. Do not sell this before the features exist.
+4. Customisation services: fixed-scope implementation only if support capacity and delivery economics are viable.
+5. Contributor marketplace: vetted original packages with rights warranties, quality review, takedown process and transparent revenue share; not an MVP dependency.
+
+## Free-to-paid boundary
+Free: search, category discovery, real previews, honest descriptions, public evidence summaries, selected complete starter kits, local brief composer and docs.
+Paid candidates: full source for premium kits, commercial/client-use grants, version updates, agency workflow, private collections and premium exports.
+Do not hide basic information, fake scarcity or make unbuilt features appear purchasable.
+
+## Price discovery
+Earlier planning hypotheses were around US$9/month individual and US$24/month studio. These are not live prices. Test willingness to pay with 8–12 structured interviews, a concrete package demonstration and a small paid pilot or one-off kit. Record actual purchases, objections, refund reasons and support time. Estimate margin after payment fees, storage, bandwidth, support and content production.
+
+Delay lifetime access: it creates indefinite update/support obligations and can cannibalise recurring revenue before retention is understood.
+
+## Payment readiness
+Before checkout:
+- Confirm seller entity, jurisdiction, payout eligibility and tax obligations.
+- Compare payment provider and merchant-of-record coverage for the actual seller location.
+- Use hosted checkout; never store card details.
+- Implement signed webhook verification, idempotency, entitlement revocation, refunds/chargebacks and download controls.
+- Publish privacy, terms, refund, renewal, cancellation, support and license terms.
+- Test success, failure, duplicate webhook, refund, cancellation and expired entitlement.
+- Keep an auditable license grant/version and customer receipt.
+
+VibeFather publicly uses Stripe, but its availability and suitability cannot be assumed for our seller jurisdiction.
+
+## License design
+Address personal learning/non-commercial use, one commercial project, one client delivery, multiple client projects, agency seats, SaaS embedding, paid end-user access, source redistribution, resale as a template, attribution, third-party assets, updates and termination.
+
+A license to use a finished site commercially does not automatically permit redistribution of the underlying kit. Explain this distinction on the product page and receipt. Obtain qualified legal review before granting paid commercial rights.
+
+## Funnel and metrics
+Track qualified landing visits, search/filter, detail views, preview interaction, prompt copy, brief export, source download, successful build (only when reported or consent-instrumented), checkout start, paid conversion, refunds, renewal/churn, support minutes and gross margin.
+
+Define event names and deduplication before analytics. Never count internal QA as customer activity. Publish no metric without source, date range, denominator and collection method.
+
+## Launch sequence
+1. Ship a useful free package with a working browser workflow and evidence.
+2. Add source ZIP download and reliable versioning.
+3. Publish a clear license matrix and test commercial interest.
+4. Sell one paid kit or run a small paid pilot.
+5. Add subscription when customers value ongoing updates and library breadth.
+6. Add studio and marketplace only when repeated demand and support economics justify them.

@@ -1,0 +1,96 @@
+# Blueprint Atlas Operating System
+
+Updated: 2026-12-02
+
+## Product thesis
+Blueprint Atlas is a build-to-ship system for AI-assisted websites, not a prompt directory. A customer should move from a business job to a chosen blueprint, inspect the real experience, generate or download a working implementation, validate it, and understand exactly what they may do with it.
+
+The durable product asset is the chain:
+
+buyer job → commercial outcome → research → information architecture → art direction → prompt and variables → source project → automated evidence → rights → release and maintenance.
+
+## Customer focus
+Start with builders who have an immediate project and an economic reason to finish it:
+1. Solo founders and developers launching a micro-SaaS or developer tool.
+2. Freelancers and small studios delivering client websites.
+3. Small businesses needing a credible lead-generation or booking site.
+4. Product and design practitioners using coding agents.
+
+Do not optimise first for casual browsing or an enormous catalogue. Optimise for a user successfully completing one useful build.
+
+## Core journey
+1. Discover by business goal, website type, visual direction, stack or capability.
+2. Compare real previews and inspect fit, scope, limitations, evidence and license.
+3. Customise a structured brief: brand, audience, offer, content, CTA, stack and integrations.
+4. Choose a workflow: copy prompt, download kit, create a GitHub repository, or later use CLI/MCP/Skill.
+5. Run locally, follow the README, run tests and inspect the report.
+6. Adapt, deploy and return for updates or a related kit.
+
+Primary activation is a successful package application, not a page view or prompt copy.
+
+## Blueprint package contract
+Every production package must contain:
+- manifest.json: stable ID, semantic version, category, stack, status, compatibility, dependencies, license ID, source commit and evidence references.
+- README.md: prerequisites, exact setup/run/build/test/deploy commands, expected output and troubleshooting.
+- PROMPT.md: task, constraints, variables, architecture, page map and acceptance criteria.
+- DESIGN.md: original art direction, tokens, typography, layout, components, interaction states, motion, responsive and accessibility rules.
+- LICENSE.md: permitted uses, prohibited redistribution, client work, SaaS embedding, seats/domains and attribution.
+- Source and assets: complete runnable implementation; no missing placeholders represented as finished features.
+- Tests: meaningful unit, integration and browser tests for the main journey.
+- Evidence: test report, viewport captures, dependency/asset provenance, browser/runtime versions and timestamp.
+- CHANGELOG.md: changes, compatibility notes, migration and known issues.
+
+Evidence levels: concept, draft, built, automated-verified, human-reviewed and user-observed. Never skip levels or imply automated tests establish visual quality or demand.
+
+## Release quality gates
+A. Source integrity: clean checkout, lockfile install, deterministic build, no secrets, no missing assets.
+B. Functionality: primary actions and valid/invalid/empty/loading/success/error states; no inert controls.
+C. Responsive and accessibility: 390×844, 768×1024 and 1440×900; keyboard, focus, labels, contrast, semantics, zoom, reduced motion and no horizontal overflow.
+D. Runtime and security: console/page errors, failed requests, external calls, unsafe HTML, dependency advisories, secrets, forms and data retention.
+E. Performance and SEO: output size, route status, metadata, canonical URLs, sitemap eligibility and performance checks.
+F. Rights and provenance: dependencies, fonts, icons, images, demo data and inspiration references.
+G. Human release review: visual coherence, usefulness, copy accuracy, mobile usability, commercial fit and limitations.
+
+Automate repeatable checks. Reserve human effort for originality, aesthetics, legal interpretation, buyer fit and judgement. A green CI badge is not a production deployment.
+
+## Research-to-build loop
+1. Find 3–5 products serving the same buyer job.
+2. Inspect homepage, pricing, onboarding, workflow, export, docs, support, reviews and terms.
+3. Separate observed facts, vendor claims, independent evidence and hypotheses.
+4. Identify an underserved job and minimum useful differentiator.
+5. Define conversion and monetisation before implementation.
+6. Create an original design brief; do not copy code, copy, brand, screenshots, assets or distinctive layouts.
+7. Build the smallest complete vertical slice.
+8. Test reproducibly in real browser sizes.
+9. Publish only evidence obtained.
+10. Review usage, support burden and paid intent before expanding.
+
+## Prioritisation
+Score candidate work from 1–5 on buyer pain, revenue/activation impact, evidence strength, reuse, implementation cost, support burden and risk. Prefer complete user journeys and reusable infrastructure. Avoid vanity catalogue expansion, speculative backend work and cosmetic redesign without user impact.
+
+## Engineering workflow
+- Keep main releasable; use short-lived feature branches.
+- Make coherent commits with clear messages.
+- Keep CI deterministic and cheap; cache dependencies.
+- Use preview deployment for UI changes when configured.
+- Run automated tests before merge; add browser regression tests for important workflows.
+- Merge only green changes; verify deployed URL and rollback path.
+- Never overwrite user work or force-push without a specific reason.
+- Update progress, continuity, roadmap and decisions after meaningful changes.
+
+## Automation roadmap
+1. Node syntax/unit/HTML structure/HTTP smoke.
+2. Playwright Chromium end-to-end and desktop/mobile captures.
+3. axe-core automation plus manual keyboard review.
+4. Dependency and secret scanning; license inventory.
+5. Lighthouse CI on representative routes.
+6. Manifest schema validation and reproducible ZIP export.
+7. Preview deploy and production smoke test.
+8. Evidence bundle with commit SHA, timestamp, tool versions and results.
+
+Keep fast CI useful. Run expensive browser/performance suites on PRs and releases, not every documentation-only change.
+
+## Continuity protocol
+At the end of a meaningful work block, record exact branch, commit, PR and CI state; files changed; commands/results; implemented versus pending work; the single next task and acceptance criteria; new decisions and sources.
+
+New sessions read in order: README, CONTINUITY, ROADMAP, PROGRESS, then relevant strategy/research and open PRs.

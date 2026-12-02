@@ -133,7 +133,7 @@ def main() -> None:
 
             assert page.locator("#agents").is_visible()
             assert "npx skills add" in page.locator("#agents .agent-command").inner_text()
-            page.locator("#agents .agent-copy").click()
+            page.locator("#agents [data-copy-command]").click()
             assert "skills add" in page.evaluate("window.__copiedText")
 
             page.locator("#brief-brand").fill("Browser Check Project")

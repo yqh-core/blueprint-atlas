@@ -206,3 +206,14 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - The package contract validator is included in the existing `npm run check`; no additional workflow, matrix or parallel job was introduced.
 - Release workflow now blocks while external-use licence is not granted. Draft tier proposal covers Personal, Commercial Single-Project, Client Delivery, Agency and Extended/OEM; it is not an operative licence.
 - Next gate is owner approval and legal/provenance review. Release assets, download CTA, MCP/CLI and payment remain gated by the decisions recorded in `docs/CONTINUITY.md`.
+
+
+## 2026-12-02 — Commercial product experience: Agent onboarding and shareable blueprints
+
+- Refreshed live competitor research: VibeFather homepage and /ai integration journey, public integration repository, SaaSFrame, Framer Marketplace, Cruip and Vercel Skills CLI.
+- Added `docs/COMMERCIAL-SITE-BENCHMARK.md`, documenting competitor strengths, product gaps, staged priorities and reusable design/delivery rules.
+- Added homepage Agent Skill onboarding with exact `npx skills add` command, install steps, Skill source link and copy-command interaction. Linked from desktop/mobile navigation and footer.
+- Added shareable detail links: each blueprint dialog can copy a URL with `?blueprint=<id>`; loading that URL opens the corresponding blueprint detail.
+- Extended full-site Playwright regression for Agent Skill onboarding, install command copy, share-link copy and direct deep-link loading.
+- CI topology unchanged: one verify job; no new matrix or redundant workflow. Exact-head PR validation pending.
+- Rights and release remain explicit blockers: root All Rights Reserved, no external-use licence grant and no immutable public Release assets.

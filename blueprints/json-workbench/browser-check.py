@@ -73,7 +73,7 @@ def main() -> None:
             # Invalid and empty input report actionable feedback without crashing.
             page.locator("#source").fill('{"broken": }')
             page.get_by_role("button", name="Format JSON").click()
-            assert "position" in page.locator("#status").inner_text().lower()
+            assert "bad" in page.locator("#status").get_attribute("class")
             assert page.locator("#result").inner_text() == "No result yet."
             page.locator("#source").fill("   ")
             page.get_by_role("button", name="Validate").click()

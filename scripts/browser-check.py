@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "evidence" / "mvp-preview"
 
 
-def source_bundle() -> tuple[str, str, str]:
+def source_bundle() -> tuple[str, str, str, str]:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     methodology = (ROOT / "methodology.html").read_text(encoding="utf-8")
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
@@ -62,7 +62,7 @@ def main() -> None:
             page.add_script_tag(content=script)
 
             assert page.title() == "Blueprint Atlas — Build from a better starting point"
-            assert page.locator(".blueprint-card").count() == 8
+            assert page.locator(".blueprint-card").count() == 9
 
             page.locator("#search-input").fill("calendar")
             assert page.locator(".blueprint-card").count() == 1
@@ -72,8 +72,15 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 8
 
             page.locator("#sort-select").select_option("newest")
-            assert page.locator(".card-content h3").first.inner_text() == "SaaS conversion system"
+            assert page.locator(".card-content h3").first.inner_text() == "JSON Workbench"
             page.locator("#sort-select").select_option("featured")
+            assert page.locator("#results-status").inner_text() == "8 concepts · 1 automated-verified kit"
+
+            page.locator('[data-open-blueprint="json-workbench"]').click()
+            assert "Automated verified" in page.locator("#dialog-content").inner_text()
+            assert page.locator('#dialog-content a[href="/blueprints/json-workbench/"]').count() == 1
+            assert "github.com/yqh-core/blueprint-atlas" in page.locator("#dialog-content").inner_text()
+            page.locator("[data-close-dialog]").click()
 
             page.locator('[data-open-blueprint="saas-conversion"]').click()
             assert page.locator("#blueprint-dialog").evaluate("element => element.open")

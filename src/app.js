@@ -5,6 +5,7 @@ const filterRow = document.querySelector("#filter-row");
 const searchInput = document.querySelector("#search-input");
 const sortSelect = document.querySelector("#sort-select");
 const resultsCount = document.querySelector("#results-count");
+const resultsStatus = document.querySelector("#results-status");
 const emptyState = document.querySelector("#empty-state");
 const dialog = document.querySelector("#blueprint-dialog");
 const dialogContent = document.querySelector("#dialog-content");
@@ -58,7 +59,8 @@ function previewMarkup(type) {
     tool: `<div class="preview-body">${line("dark")}${line()}${line("accent")}<div class="p-row">${box()}${box()}</div></div>`,
     local: `<div class="preview-body">${line("dark")}${line()}${line("accent")}<div class="p-row">${box()}${box("accent")}</div></div>`,
     ai: `<div class="preview-body">${line("dark")}${line()}<div class="p-row">${box()}${box()}</div></div>`,
-    saas: `<div class="preview-body">${line("dark")}${line()}${line("accent")}<div class="p-row">${box()}${box("accent")}</div></div>`
+    saas: `<div class="preview-body">${line("dark")}${line()}${line("accent")}<div class="p-row">${box()}${box("accent")}</div></div>`,
+    json: `<div class="preview-body json-preview"><div class="json-mini-toolbar"><i></i><i></i><i></i><b>JSON</b></div><div class="json-mini-panes"><div>${line("dark")}${line()}${line()}${line()}</div><div>${line("accent")}${line()}${line()}${line()}</div></div></div>`
   };
   return `<div class="preview preview-${type}"><div class="preview-topline"><span>BLUEPRINT / PREVIEW</span><span>BA–0${blueprints.findIndex(item => item.preview === type) + 1}</span></div><div class="preview-mini">${shared}${variants[type] || variants.saas}</div></div>`;
 }
@@ -78,11 +80,13 @@ function renderCards() {
     sort: sortSelect.value
   });
   resultsCount.textContent = `Showing ${items.length} of ${blueprints.length} blueprints`;
+  const verifiedCount = blueprints.filter(item => item.evidenceLevel === "automated-verified").length;
+  resultsStatus.textContent = `${blueprints.length - verifiedCount} concepts · ${verifiedCount} automated-verified kit`;
   grid.innerHTML = items.map(item => `
     <article class="blueprint-card">
       ${previewMarkup(item.preview)}
       <div class="card-content">
-        <div class="card-meta"><span>${escapeHTML(item.category)} · ${escapeHTML(item.complexity)}</span><span class="card-number">BA–${String(blueprints.indexOf(item) + 1).padStart(3, "0")}</span></div>
+        <div class="card-meta"><span>${escapeHTML(item.category)} · ${escapeHTML(item.complexity)}</span><span class="card-evidence${item.evidenceLevel === "automated-verified" ? " is-verified" : ""}">${escapeHTML(item.evidenceLabel || "Concept")}</span><span class="card-number">BA–${String(blueprints.indexOf(item) + 1).padStart(3, "0")}</span></div>
         <h3>${escapeHTML(item.title)}</h3>
         <p>${escapeHTML(item.description)}</p>
         <div class="card-footer">
@@ -121,7 +125,7 @@ function openBlueprint(id) {
         <div class="dialog-stat"><span>Revenue model</span><b>${escapeHTML(item.revenue)}</b></div>
         <div class="dialog-stat"><span>Suggested stack</span><b>${escapeHTML(item.stack)}</b></div>
       </div>
-      <div class="dialog-note"><strong>Evidence label:</strong> Starter specification and illustrative visual concept. This is not a claim of a completed production build, benchmark result or real-user conversion.</div>
+      <div class="dialog-note"><strong>Evidence:</strong> ${escapeHTML(item.evidenceNote || "Concept specification with illustrative preview only. No completed build or real-user outcome is claimed.")}</div>
       <div class="dialog-columns">
         <div>
           <section class="dialog-block"><h3>Who it serves</h3><p>${escapeHTML(item.audience)}</p></section>
@@ -134,7 +138,7 @@ function openBlueprint(id) {
           <section class="dialog-block"><h3>Customisation variables</h3>${list(item.variables)}</section>
         </div>
       </div>
-      <div class="dialog-actions"><span>Original starter brief · Adapt before shipping</span><button class="button button-primary" type="button" data-copy-blueprint="${escapeHTML(item.id)}">Copy implementation prompt <span>⧉</span></button></div>
+      <div class="dialog-actions"><span>${escapeHTML(item.evidenceLabel || "Concept")} · ${escapeHTML(item.licenseNote || "Check package rights before commercial use.")}</span><div class="dialog-action-buttons">${item.demoUrl ? `<a class="button button-primary" href="${escapeHTML(item.demoUrl)}" target="_blank" rel="noopener">Open live demo <span>↗</span></a>` : ""}${item.sourceUrl ? `<a class="button button-quiet" href="${escapeHTML(item.sourceUrl)}" target="_blank" rel="noopener">Source package <span>↗</span></a>` : ""}<button class="button button-quiet" type="button" data-copy-blueprint="${escapeHTML(item.id)}">Copy implementation prompt <span>⧉</span></button></div></div>
     </div>`;
   dialog.showModal();
 }

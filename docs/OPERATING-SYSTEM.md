@@ -97,3 +97,15 @@ Keep fast CI useful. Run expensive browser/performance suites on PRs and release
 At the end of a meaningful work block, record exact branch, commit, PR and CI state; files changed; commands/results; implemented versus pending work; the single next task and acceptance criteria; new decisions and sources.
 
 New sessions read in order: README, CONTINUITY, ROADMAP, PROGRESS, then relevant strategy/research and open PRs.
+
+
+## Product presentation and evidence rules (2026-12-02)
+- Discovery cards are product interfaces, not decoration: use a real, current browser capture for runnable demos; label conceptual mockups as concepts.
+- The first screen must state the buyer job, product category, next action and credible proof without inflated metrics.
+- Detail pages follow a fixed scan order: outcome → audience → live demo → included deliverables → stack/runtime → workflow/features → evidence → limitations → rights → next action.
+- Prefer short task-oriented copy. Use exact technical distinctions: syntax validation vs schema validation; local simulation vs backend processing; enquiry request vs confirmed booking; sample pricing vs live commercial offer.
+- Link to exact source artifacts (README, prompt, design system, manifest, tests, licence, changelog) rather than a generic repository root.
+- Keep one shared visual system for Atlas chrome (type, spacing, warm neutral canvas, ink and restrained coral), while allowing each blueprint preview to express its own product identity.
+- Browser screenshots must be produced by the same pinned Playwright suite that checks the package. Store the screenshot, source commit, viewport and capture date together. Do not hand-draw a fake product screenshot.
+- A CI screenshot proves a rendered state at a specific commit and viewport; it does not prove usability with real users, production deployment, conversion or commercial rights.
+- Prefer a coherent batch: implementation + tests + docs + evidence capture → one PR → one exact-head full CI → one final evidence inspection. Never create commits merely to trigger CI.

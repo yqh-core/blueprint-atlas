@@ -30,7 +30,7 @@ def source_bundle() -> tuple[str, str, str, str]:
     html = html.replace('  <script type="module" src="/src/app.js"></script>', "")
     catalog = catalog.replace("export const ", "const ").replace("export function ", "function ")
     app = app.replace(
-        'import { blueprints, categories, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";',
+        'import { blueprints, categories, quickTags, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";',
         "",
     )
     return html, methodology, css, catalog + "\n" + app

@@ -7,49 +7,46 @@ Blueprint Atlas is a build-to-ship system: original blueprint discovery, live de
 
 ## Current baseline
 - Public repository: yqh-core/blueprint-atlas.
-- Main branch source import: 23db3e9acf061e5977a227606f5c8be3fb4db7c2.
-- Main branch CI success was reported and checked by the project owner.
-- PR #1 is open as Draft: first runnable JSON Workbench kit, 6 files, 200 additions, head 17589311f609fae4538a7094f57bac2f6ea64816.
-- The eight existing catalogue entries are concept-level starter specifications, not eight finished templates.
-- No account, database, AI inference, payment, paid download entitlement, CLI/MCP, or verified production deployment exists.
+- Main source import: 23db3e9acf061e5977a227606f5c8be3fb4db7c2.
+- Operating system and commercial strategy PR #2 merged; main CI passed.
+- JSON Workbench source package PR #1 merged.
+- JSON Workbench Chromium acceptance suite passed in GitHub Actions Run #11 on Ubuntu 24.04.
+- Eight catalogue records are concept-level specifications; JSON Workbench is the first automated-verified runnable kit.
+- No account, database, AI inference, payment, paid download entitlement, CLI/MCP or verified production deployment exists.
 
-## Phase 1 — finish the first real package (now)
-1. Add dedicated browser-level acceptance tests for JSON Workbench.
-2. Verify format, minify, validate, sample, clear, copy, malformed JSON, empty input, keyboard use and 390px mobile layout.
-3. Record automated test output and limitations in the manifest/evidence.
-4. Run independent review of source, privacy, accessibility and original design.
-5. Merge PR #1 only when its dedicated checks are green.
-6. Add the kit to the public catalogue with an accurate evidence level and working preview/download.
-7. Verify the package ZIP from a clean extraction and exact documented commands.
+## Phase 1 — first runnable package (completed)
+- Created a standalone, dependency-free JSON utility.
+- Added README, prompt, design system, manifest, license note, browser test and verification instructions.
+- Automated format, minify, syntax validation, sample, copy, clear, invalid/empty state, keyboard and 390px viewport checks.
+- Pinned CI browser runner to Ubuntu 24.04 for reproducible Playwright support.
+- Recorded automated verification in the manifest.
 
-Exit: one complete, reproducible package is discoverable and can be used without relying on an undocumented local setup.
+Exit: one runnable package and its Chromium acceptance suite exist. Human visual review and real-user evidence remain separate.
 
-## Phase 2 — turn the catalogue into a working product
-- Replace concept-only card previews with real preview links or captures where available.
-- Add filters for website/job, commercial outcome, stack, complexity and evidence level.
-- Upgrade detail pages with preview, page map, stack, version, source contents, test report, rights and known limitations.
-- Add package download with versioned ZIP, manifest and checksum.
-- Make brief composer export actual package variables/config rather than a generic prompt only.
-- Improve mobile discovery, comparison and CTA hierarchy.
-- Keep the visual shell original; each blueprint has its own art direction.
+## Phase 2 — turn the catalogue into a working product (in progress)
+- Integrate JSON Workbench as a real catalogue entry with evidence label.
+- Publish its standalone demo under /blueprints/json-workbench/.
+- Add live demo and source package actions to the detail view.
+- Include package files in static build output and assert routes/manifest in HTTP smoke checks.
+- Keep the eight concept entries clearly labelled.
+- Improve card evidence cues and mobile detail actions.
+- Run full site CI and one human visual review before production deployment.
 
-Exit: visitor can discover, compare, inspect, customise and download the first real kit.
+Exit: visitor can discover, inspect, run and retrieve the first real kit from the public site.
 
 ## Phase 3 — first commercial-quality blueprint portfolio
 Prioritise three complete packages, not dozens of thin concepts:
-1. Developer tool launch kit: landing page, docs/quickstart, live demo state, install path, pricing/limits and privacy.
+1. Developer tool launch kit: landing page, docs/quickstart, live demo, install path, pricing/limits and privacy.
 2. Micro-SaaS marketing kit: problem-led positioning, product workflow, pricing, FAQ, trial/demo and trust.
 3. Service/agency lead-generation kit: service pages, case-study structure, scope/pricing, enquiry and local SEO.
 
-Add commerce and creator packages after the first three prove the package format. Each package needs buyer research, original design, complete source, README, prompt, design system, manifest, license note, tests, responsive evidence and changelog.
-
-Exit: three packages meet automated gates and human review; no invented performance, revenue or user proof.
+Each needs buyer research, original design, complete source, README, prompt, design system, manifest, license note, tests, responsive evidence and changelog. Add commerce and creator packages after the first three prove the format.
 
 ## Phase 4 — repeatable quality and publishing pipeline
 - Manifest JSON Schema validation.
 - Playwright Chromium E2E and screenshots at 390×844, 768×1024 and 1440×900.
 - Accessibility automation plus manual keyboard review.
-- Console/network request capture, link checking and responsive overflow detection.
+- Console/network capture, link checking and responsive overflow detection.
 - Dependency, secret and license inventory.
 - Lighthouse/performance checks on representative routes.
 - Reproducible package ZIP and checksum.
@@ -59,27 +56,19 @@ Exit: three packages meet automated gates and human review; no invented performa
 Exit: every package release produces a reproducible report; green CI never substitutes for human review.
 
 ## Phase 5 — agent distribution
-Order:
-1. Stable Markdown/ZIP package export.
-2. GitHub repository/template export with explicit user authorisation.
-3. Read-only package search/detail API.
-4. CLI: search, add, inspect, verify.
-5. MCP: search, get package, fetch prompt/design, export package.
-6. Agent Skill that guides a supported coding agent through discovery, variables, build and comparison against the demo.
-
-All interfaces consume the same package schema and enforce the same rights.
+Order: stable Markdown/ZIP export; GitHub repository export with explicit user authorisation; read-only package API; CLI; MCP; agent Skill. All interfaces consume one versioned package schema and enforce the same rights.
 
 ## Phase 6 — monetisation
-- Start with free discovery and one useful free kit.
-- Test a one-off paid kit or paid pilot before building a subscription platform.
-- Validate seller jurisdiction, payout, tax and payment provider availability.
+- Keep free discovery useful and ship one useful free kit.
+- Test a one-off paid kit or paid pilot before building subscriptions.
+- Verify seller jurisdiction, payouts, taxes and payment provider.
 - Publish privacy, terms, refund, cancellation, support and commercial license.
-- Use hosted checkout, verified webhooks, idempotent entitlement updates and download controls.
-- Add Pro subscription only when recurring updates/library value are demonstrated.
+- Use hosted checkout, signed webhooks, idempotent entitlements and download controls.
+- Add Pro only when recurring update/library value is demonstrated.
 - Add Studio only when team workflows exist.
-- Delay lifetime access and creator marketplace until retention, support and legal economics are understood.
+- Delay lifetime access and marketplace until retention, support and legal economics are understood.
 
-Earlier price ideas (about US$9/month individual and US$24/month studio) remain internal hypotheses, not live prices.
+Earlier ideas (about US$9/month individual and US$24/month studio) remain internal hypotheses, not live prices.
 
 ## Phase 7 — sustainable scale
 - Maintained package updates and compatibility notices.

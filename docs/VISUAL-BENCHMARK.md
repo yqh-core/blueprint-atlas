@@ -1,0 +1,124 @@
+# Visual and Interaction Benchmark — VibeFather
+
+Research date: 2026-12-02. Scope: homepage, template index, pricing page, AI integrations and public build-process description.
+
+## 1. What is actually being sold
+
+VibeFather's visual shell is a discovery layer over a deeper product. The primary promise is "copy the prompt, get the website", and each template is represented by a live demo plus the prompt/design instructions and, for Pro, downloadable source and commercial rights. The visual experience repeatedly points the visitor toward inspecting a real result rather than buying an abstract idea.
+
+The current public pages expose:
+- Homepage search and Featured / Popular / Latest discovery.
+- A 346-template index with multi-tag filtering; its page copy says each additional tag must match too (AND semantics).
+- Taxonomy dimensions: type, use case, role, style and effect.
+- Card-level short functional descriptions, model/tool provenance, category/style tags and Popular/Pro labels.
+- A detailed AI integrations page for Skill, remote MCP, CLI and app-builder handoff.
+- A pricing comparison separating free personal/non-commercial access from Pro source access and commercial rights.
+- Model visual benchmarks and a community AI Picks experience with publicly described voter counts and credits.
+
+Counters and prices vary between page snapshots and locale/toggle state. Use the dated commercial research addendum for exact observations; never hard-code these changing claims.
+
+## 2. Visual hierarchy and composition
+
+Observed functional pattern:
+1. One clear, outcome-led headline and a search field near the top.
+2. Fast paths into the library through popular categories and filters.
+3. A visual-first grid where the preview image carries most of the card's weight.
+4. Short, concrete descriptions that explain what the demo does.
+5. Compact metadata: model/tool provenance, type, style/effect tags and access status.
+6. Clear detail and demo destinations; premium rights are disclosed before the user reaches checkout.
+7. Dedicated sections for agent workflow, pricing, model comparisons and community signals.
+
+The template designs themselves are intentionally diverse: cinematic product stories, quiet-luxury commerce, warm editorial SaaS, playful interactive toys, 3D explainers, dashboards, games and lead-generation sites. The product shell should make that variety easy to explore without imposing one generic visual style on every package.
+
+This is an analysis of information hierarchy and interaction, not a claim that we pixel-measured every color or copied a proprietary design system.
+
+## 3. Blueprint Atlas design decision
+
+Keep our own warm editorial field-notes identity: warm paper, dark ink, restrained coral and sage, serif display type, clean sans-serif UI and monospaced technical labels. Do not clone VibeFather's logo, copy, screenshots, exact layout or assets.
+
+Change the way we present package quality:
+- Concept records remain clearly labelled Concept and use illustrative preview art only.
+- Runnable packages use real screenshots captured from the actual build, with viewport and date recorded.
+- Automated verification, human review and user-observed evidence remain separate.
+- Show the live demo and source package actions directly in the detail view.
+- Use compact evidence chips, not decorative stars or invented Popular badges.
+- Keep package-specific art direction independent of the Atlas catalogue shell.
+
+## 4. Target card specification
+
+For a runnable package:
+- Real screenshot at a consistent desktop viewport; mobile capture available in detail.
+- Status/access label (Concept, Free, Pro only after a real entitlement exists).
+- Title and one-sentence user outcome.
+- Type/category and a small number of useful tags.
+- Stack/model provenance only when it is known and relevant.
+- Evidence level with a link to the dated report.
+- A direct preview action; no fake usage, popularity or review metrics.
+
+For a concept-only entry:
+- Label the preview as illustrative.
+- Do not present a mock screenshot as a running demo.
+- Keep the card useful for discovery, but avoid a download or verified badge.
+
+## 5. Target detail-page structure
+
+1. Live demo / real preview with mobile and desktop captures.
+2. Summary: target buyer, job, primary outcome and revenue model.
+3. Package facts: version, stack, dependencies, page count, build date and source commit.
+4. Build instructions: prompt, variables, DESIGN.md, README and export.
+5. Evidence: test environment, passing/failing checks, screenshots and human-review notes.
+6. Rights: personal use, own commercial project, one client, multiple clients, SaaS embedding and redistribution.
+7. Limitations, known issues, changelog and compatibility.
+8. Agent actions: copy prompt now; later CLI/MCP/Skill and GitHub export.
+
+The page must explain whether a demo is live, whether source is downloadable, what evidence exists and what rights apply before the visitor takes action.
+
+## 6. Discovery model to implement
+
+Adopt VibeFather's useful taxonomy concept but keep our own data model:
+- Type: landing page, ecommerce, dashboard, web app, interactive explainer, portfolio, developer utility.
+- Use case: lead generation, bookings, product launch, selling online, documentation, waitlist, data and metrics.
+- Role: small business, creator, developer, designer, founder, freelancer, educator.
+- Style: minimal, editorial, dark, playful, Swiss, luxury, brutalist, glass.
+- Effect: micro-interaction, scroll animation, 3D/WebGL, drag/physics, canvas, text animation.
+
+The next implementation should support multi-select filters with AND semantics and show selected filters clearly. Start with tags already grounded in package data; do not create counts until they are computed from the actual catalogue.
+
+Search should cover title, outcome, audience, stack, capabilities and tags. Sort options should be honest: Featured is editorial ordering; Newest uses a real added date; Popular requires real usage or voting data and must not be simulated.
+
+## 7. Agent experience
+
+Build a single canonical package schema first. Expose it in increasing order of complexity:
+1. Copy prompt and download Markdown/source package.
+2. Machine-readable catalogue index and per-package Markdown.
+3. CLI search/add/inspect/verify.
+4. MCP search/get/export tools.
+5. Agent Skill that explains the package workflow.
+
+Do not claim compatibility with an agent until the exact integration has been tested and documented. A thin read-only integration is preferable to a large account/backend build before demand is proven.
+
+## 8. Implementation priorities
+
+### P0 — current
+- Real JSON Workbench demo route and source link.
+- Evidence status and package manifest visible in catalogue/detail.
+- Browser regression and HTTP smoke coverage.
+- Real screenshots after a human visual pass.
+
+### P1 — next
+- Multi-tag AND filters and taxonomy dimensions.
+- Evidence filter and clear selected-filter controls.
+- Detail page with real preview, version, source, test report and rights.
+- Consistent screenshot/evidence generation.
+
+### P2 — after multiple real packages
+- Searchable agent-readable index and per-package Markdown.
+- Model/tool provenance and matched build comparisons.
+- Build output and download package checksum.
+- More diverse original packages with distinct art direction.
+
+### P3 — only with real participation and sufficient moderation
+- Community picks/voting, user reviews and creator submissions.
+- Credits/rewards, popularity rankings and contributor payouts.
+
+Community voting is not an MVP feature: it needs anti-abuse, eligibility, sample-size disclosure, moderation and clear separation from objective quality evidence.

@@ -25,13 +25,21 @@ try {
     ['/assets/favicon.svg', 'image/svg+xml'],
     ['/assets/og-blueprint-atlas.svg', 'image/svg+xml'],
     ['/robots.txt', 'text/plain'],
-    ['/methodology.html', 'text/html']
+    ['/methodology.html', 'text/html'],
+    ['/blueprints/json-workbench/', 'text/html'],
+    ['/blueprints/json-workbench/manifest.json', 'application/json']
   ];
   for (const [route, expected] of routes) {
     const response = await fetch(base + route);
     assert.equal(response.status, 200, `${route} should return 200`);
     assert.ok((response.headers.get('content-type') || '').includes(expected), `${route} should have ${expected} content type`);
   }
+  const demoHtml = await (await fetch(base + '/blueprints/json-workbench/')).text();
+  assert.match(demoHtml, /JSON Workbench/);
+  const packageManifest = await (await fetch(base + '/blueprints/json-workbench/manifest.json')).json();
+  assert.equal(packageManifest.id, 'json-workbench');
+  assert.equal(packageManifest.evidence.level, 'automated-verified');
+
   const internalDoc = await fetch(base + '/docs/CONTINUITY.md');
   assert.equal(internalDoc.status, 404, 'internal project continuity docs must not be published');
 

@@ -174,6 +174,34 @@ export const blueprints = [
     accent: "sand",
     added: 1,
     featured: 8
+  },
+  {
+    id: "json-workbench",
+    title: "JSON Workbench",
+    category: "Developer Tools",
+    description: "Format, minify and validate JSON syntax locally in your browser, without uploading payloads.",
+    audience: "Developers, platform engineers and technical teams inspecting API payloads and configuration files",
+    goal: "Help a developer inspect, validate and transform JSON in one quick browser workflow",
+    revenue: "Free developer utility; future premium workflow ideas remain unvalidated",
+    complexity: "Low",
+    stack: "Static HTML, CSS and browser-native JavaScript",
+    visual: "Quiet developer utility with a clear two-pane workspace",
+    tags: ["JSON", "Local processing", "Developer utility", "Privacy"],
+    features: ["Format nested JSON with readable indentation", "Minify JSON for compact transfer", "Validate JSON syntax and show actionable errors", "Load a representative sample", "Copy results and clear the workspace", "Responsive editor and result panes"],
+    sections: ["Input and output workspace", "Format / minify / validate actions", "Sample and clear controls", "Status and error feedback", "Privacy and limitations"],
+    conversionPath: "Developer search → open the live tool → format or validate a payload → copy the result → return for repeated use",
+    risks: ["Syntax validation is not JSON Schema validation", "Large files are constrained by browser memory and device performance", "No persisted history, collaboration or schema registry"],
+    variables: ["Sample JSON fixture", "Future indentation and editor preferences", "Future schema validation and comparison features"],
+    preview: "json",
+    accent: "blue",
+    added: 9,
+    featured: 0,
+    evidenceLevel: "automated-verified",
+    evidenceLabel: "Automated verified",
+    evidenceNote: "The standalone source package and Chromium acceptance suite pass in GitHub Actions. Human visual review and real-user evidence remain pending.",
+    demoUrl: "/blueprints/json-workbench/",
+    sourceUrl: "https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/json-workbench",
+    licenseNote: "No commercial license is granted yet; see the package LICENSE.md before redistribution or paid use."
   }
 ];
 

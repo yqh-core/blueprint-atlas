@@ -29,7 +29,7 @@ Run the repeatable Chromium acceptance test from the repository root using the s
 - Source package exists: yes
 - Runtime dependency count: zero
 - Build pipeline: not required; single static HTML file
-- Automated browser test: pending
+- Automated browser test: passed in GitHub Actions Run #11 (Chromium on Ubuntu 24.04)
 - Human review: pending
 - Real-user evidence: none
 

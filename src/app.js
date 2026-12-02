@@ -75,7 +75,7 @@ function renderCardPreview(item) {
   if (item.previewImage) {
     return `<div class="preview preview-live">
       <div class="preview-topline"><span>LIVE DEMO / BROWSER CAPTURE</span><span>↗</span></div>
-      <img class="preview-image" src="${escapeHTML(item.previewImage)}" alt="${escapeHTML(item.title)} live demo screenshot" loading="lazy" decoding="async">
+      <div class="preview-sprite sprite-${escapeHTML(item.previewPosition)}" role="img" aria-label="${escapeHTML(item.title)} live demo screenshot"></div>
     </div>`;
   }
   return previewMarkup(item.preview);
@@ -145,7 +145,7 @@ function openBlueprint(id) {
       <p>${escapeHTML(item.description)}</p>
     </div>
     <div class="dialog-body">
-      ${item.previewImage ? `<figure class="dialog-preview"><img src="${escapeHTML(item.previewImage)}" alt="${escapeHTML(item.title)} browser-captured demo" loading="lazy"></figure>` : ""}
+      ${item.previewImage ? `<figure class="dialog-preview"><div class="preview-sprite dialog-sprite sprite-${escapeHTML(item.previewPosition)}" role="img" aria-label="${escapeHTML(item.title)} browser-captured demo"></div></figure>` : ""}
       <div class="dialog-stats">
         <div class="dialog-stat"><span>Primary goal</span><b>${escapeHTML(item.goal)}</b></div>
         <div class="dialog-stat"><span>Revenue model</span><b>${escapeHTML(item.revenue)}</b></div>

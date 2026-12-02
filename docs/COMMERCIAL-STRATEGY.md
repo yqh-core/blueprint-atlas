@@ -59,3 +59,16 @@ Define event names and deduplication before analytics. Never count internal QA a
 4. Sell one paid kit or run a small paid pilot.
 5. Add subscription when customers value ongoing updates and library breadth.
 6. Add studio and marketplace only when repeated demand and support economics justify them.
+
+
+## Rights gate — current state (2026-12-02)
+
+The repository root licence is All Rights Reserved. All four runnable kits explicitly withhold external-use and commercial permissions. Public visibility, browser demos, ZIP generation and registry installation do not grant users a right to copy, modify, deploy, redistribute, use for client work or resell the source.
+
+Until a separate licence is approved and attached to each release:
+- Do not offer paid downloads or advertise commercial-use rights.
+- Do not describe the kits as open source or permissively licensed.
+- Do not imply that a free demo grants permission to reuse the code.
+- Keep the root licence and package-specific rights notes visible in every product detail.
+
+The licence matrix is documented in `docs/LICENSING-MATRIX.md`. Obtain legal review before introducing any external-use grant.

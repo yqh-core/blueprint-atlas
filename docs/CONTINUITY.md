@@ -112,3 +112,65 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 - CI pins shadcn CLI 4.23.1 to build the registry and dry-run/install the Service/Agency item in a clean temporary project.
 - `.github/workflows/release-blueprints.yml` publishes all package ZIPs/checksums from an immutable `blueprints-v<version>` tag. No tag/assets/download CTA exist yet.
 - Next: exact-head PR CI; if green, merge; create shared `blueprints-v0.1.0` release; then add download links only after verifying release assets/checksums. Agent Skill follows; remote MCP remains deferred.
+
+
+## 2026-12-02 — P1 merged; P2 visual/product batch active
+
+- Main after P1: `c76293bdb69ee30774dab8ae846d5622c03187d9` (PR #11 merged).
+- PR #11 exact-head CI Run #76 (`46907020253`) passed all steps, including package ZIP/SHA-256, clean extraction, shadcn registry dry-run/install, four package browser suites and full-site browser regression.
+- P2 active branch: `feat/blueprint-visual-product-experience`.
+- P2 code batch updates homepage proof/metrics, labels concept mockups honestly, prepares actual Playwright demo screenshots for four runnable packages, and expands package details with runtime requirements and direct README/PROMPT/DESIGN/manifest/licence/test/changelog links.
+- Next: run one full CI on the completed P2 batch; download its browser-evidence artifact; commit the four desktop screenshot assets under `assets/previews/`; add image-load assertions; then run the final exact-head CI once and merge if green.
+- P1 caveat: Release workflow is committed, but no immutable GitHub Release/tag/assets have been published yet. Do not add download CTAs until release assets and SHA-256 are verified. The current GitHub tool integration does not expose tag/release creation.
+- Do not poll intermediate heads. Run CI only after all P2 code/docs changes and screenshot capture are ready.
+
+
+## PR #12 — P2 visual/product experience
+
+- PR: https://github.com/yqh-core/blueprint-atlas/pull/12
+- Branch: `feat/blueprint-visual-product-experience`
+- Head before this continuity update: `7366e79ddc31100b7f766486fffb73ed253891bb`
+- Batch scope: homepage proof and metrics; concept-vs-runnable preview labels; real Playwright screenshot capture for four runnable packages; package runtime and file-level documentation links; visual detail layout; competitive research and reusable quality playbook.
+- CI has not yet been confirmed for the PR head. Do not infer success from PR creation. The next meaningful code action is one final screenshot capture/asset materialisation batch, then one exact-head CI.
+
+
+### PR #12 screenshot asset and verification update
+- Added `assets/previews/runnable-kits.svg`: a compact 2×2 sprite of four real browser captures (JSON Workbench, Hookscope, SignalDesk, Northline Studio). Provenance and viewport details are in `assets/previews/README.md`.
+- Catalogue now crops the correct sprite quadrant for each runnable package. The build requires the asset; the full-site browser check verifies all four preview backgrounds and all seven direct package-document links.
+- The first two captures were made locally with Playwright 1.57.0 from the exact v0.1.0 package archives; Hookscope and Northline captures came from CI Run #76 with Playwright 1.56.0. PR #12 CI is configured to regenerate all four captures with pinned Playwright 1.56.0 for a consistent final evidence set.
+
+
+### PR #12 run #87 diagnosis and final batch
+- Run #87 failed only at the full-site browser assertion for evidence summary text: the UI correctly emitted `8 CONCEPTS · 4 CI-VERIFIED KITS`, while the test still expected the retired `automated-verified` label.
+- All earlier stages passed: syntax/tests/build/HTTP smoke, all four package ZIP + SHA-256 checks, clean shadcn registry dry-run/install, and all four package browser acceptance suites.
+- Corrected the test expectation; full-site browser check now decodes the embedded SVG screenshot asset and verifies 480×342 dimensions; detail checks verify seven direct source-file links.
+- Replaced mixed-version preview images with four desktop captures from Run #87, pinned Playwright 1.56.0 / Chromium 141.0.7390.37. Updated asset provenance.
+- Screenshot layout now fills card preview surfaces without inner padding distortion.
+- Final PR #12 head after these changes must receive one complete green CI before merge. Avoid further code edits unless that run demonstrates a concrete defect.
+
+
+### PR #12 Run #90 — stale summary expectation
+- Run #90 again passed every stage through the four package Chromium suites.
+- The full-site test had one remaining stale expectation: it required the word "built" even when there are zero built-only entries. The product correctly displays `8 concepts · 4 CI-verified kits`.
+- Updated the assertion to require the meaningful concept and CI-verified categories only. The screenshot asset decode and direct package-file link checks remain in the same browser suite.
+- No further changes planned before final exact-head validation.
+
+
+### PR #12 final quality and rights batch
+- Run #91 failure was a Playwright strict-mode test issue: the generic GitHub-link locator matched eight valid links after adding direct package-file links. The assertion now checks the first package link, and a dedicated rights note/root licence link is tested.
+- Each runnable package detail now states the All Rights Reserved / no external-use boundary explicitly. Root and package-specific licence documents remain linked.
+- New `docs/LICENSING-MATRIX.md` records the current restriction and future licence decisions. No paid or commercial rights are implied.
+- CI action majors upgraded to Node 24-compatible versions (checkout@v7, setup-node@v7, setup-python@v7, cache@v6, upload-artifact@v6). Node 22 remains the project runtime.
+- Run one final exact-head CI; merge only if all stages pass.
+
+
+### Standalone package licence correction
+- Each of the four package LICENSE.md files now embeds the exact root All Rights Reserved licence text. This fixes the prior reference-to-root-only gap for standalone ZIP/registry consumers.
+- `scripts/package-blueprints.mjs` now asserts that every package LICENSE.md includes the root licence text before creating a ZIP. A future root licence change therefore fails packaging until all package copies are updated.
+
+
+### PR #12 Run #101 — case-sensitive assertion correction
+- Run #101 passed all stages through the four package Chromium suites, including package archive licence self-containment and registry installation.
+- Full-site browser test failed only because the assertion lowercased the displayed rights note but searched for a capitalised phrase. The disclosure is present; the test compared mismatched casing.
+- Corrected to compare lowercase on both sides and emit the actual text on failure. No product-code change.
+- Do not edit further unless the final exact-head CI demonstrates a real defect.

@@ -599,3 +599,39 @@ h1, h2 { letter-spacing: -.065em; }
 .devtool-preview-terminal .p-line { height: 3px; }
 
 .preview-micro .micro-preview-head,.preview-agency .agency-preview-hero{display:flex;gap:7px;padding:8px}.preview-micro .micro-preview-grid,.preview-agency .agency-preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:8px}.preview-micro .micro-preview-grid>div{display:grid;gap:5px}.preview-agency .agency-preview-grid .p-box{min-height:34px;background:#eee7da;border-radius:5px}.preview-agency .agency-preview-hero{background:#e7e0d4;min-height:55px}
+
+
+/* Product-library refinement: actual demo captures for runnable kits. */
+.preview-live { background: #e9e6dc; padding: 0; }
+.preview-live .preview-topline { position: absolute; top: 9px; left: 12px; right: 12px; z-index: 2; color: #435466; text-shadow: 0 1px 3px rgba(255,255,255,.9); }
+.preview-sprite { width: 100%; height: 100%; background-image: url("/assets/previews/runnable-kits.svg"); background-size: 200% 200%; background-repeat: no-repeat; background-color: #fdfcf8; }
+.sprite-json-workbench { background-position: 0 0; }
+.sprite-devtool-launch-kit { background-position: 100% 0; }
+.sprite-micro-saas-marketing-kit { background-position: 0 100%; }
+.sprite-service-agency-leadgen-kit { background-position: 100% 100%; }
+.preview-live::after { content: ""; position: absolute; inset: 25px 0 0; pointer-events: none; background: linear-gradient(180deg, transparent 70%, rgba(29,43,59,.08)); }
+.preview-live { position: relative; }
+.blueprint-card:has(.preview-live) { border-color: #c8c9bb; }
+.blueprint-card:has(.preview-live) .card-evidence.is-verified { color: #365d48; }
+.card-content h3 { text-wrap: balance; }
+.card-content p { line-height: 1.7; }
+.dialog-package { display: grid; grid-template-columns: minmax(0,1fr) minmax(250px,.8fr); gap: 28px; padding: 22px 24px; margin: 0 0 25px; border: 1px solid #dedbd1; border-radius: 8px; background: #f6f4ee; }
+.dialog-kicker { color: #9b806e; font: 8px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+.dialog-package h3 { margin: 9px 0 7px; font-size: 17px; letter-spacing: -.025em; }
+.dialog-package p { margin: 0; color: #687684; font-size: 11px; line-height: 1.7; }
+.dialog-package ul { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; margin: 0; padding: 0; list-style: none; align-content: center; }
+.dialog-package li { color: #526171; font: 10px var(--mono); }
+.dialog-package li::before { content: "↳"; color: var(--coral); margin-right: 7px; }
+@media (max-width: 760px) { .dialog-package { grid-template-columns: 1fr; gap: 16px; padding: 18px; } .dialog-package ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 390px) { .dialog-package ul { grid-template-columns: 1fr; } }
+
+.dialog-preview { margin: 0 0 22px; overflow: hidden; border: 1px solid #dedbd1; border-radius: 8px; background: #fdfcf8; }
+.dialog-preview { aspect-ratio: 7 / 5; }
+.dialog-sprite { height: 100%; }
+.dialog-package a { color: #526171; text-decoration: underline; text-decoration-color: #c9c4b8; text-underline-offset: 3px; }
+.dialog-package a:hover { color: var(--coral-dark); text-decoration-color: currentColor; }
+
+.dialog-rights { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #dedbd1; color: #687684; font-size: 10px; line-height: 1.65; }
+.dialog-rights strong { display: inline-block; margin-bottom: 4px; color: #9b4e38; font-size: 9px; letter-spacing: .04em; text-transform: uppercase; }
+.dialog-rights a { display: inline-block; margin-top: 5px; color: #526171; text-decoration: underline; text-decoration-color: #c9c4b8; text-underline-offset: 3px; }
+.dialog-rights a:hover { color: var(--coral-dark); }

@@ -36,7 +36,7 @@ The check chain runs syntax checks, unit tests, HTML/selector structure validati
 ## Repository layout
 
 ```text
-assets/                 Brand and social preview artwork
+assets/                 Brand, social artwork and browser-captured demo previews
 src/                    Catalogue data and browser application
 blueprints/             Runnable, versioned website packages
 scripts/                Build, server, smoke and optional browser checks
@@ -55,6 +55,8 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [Product strategy](docs/PRODUCT-STRATEGY.md)
 - [Commercial strategy](docs/COMMERCIAL-STRATEGY.md)
 - [Operating system and reusable methodology](docs/OPERATING-SYSTEM.md)
+- [Product quality and presentation playbook](docs/PRODUCT-QUALITY-PLAYBOOK.md)
+- [Licensing and rights matrix](docs/LICENSING-MATRIX.md)
 - [Design system](docs/DESIGN-SYSTEM.md)
 - [Blueprint package schema](docs/BLUEPRINT-SCHEMA.md)
 - [Quality gates](docs/QUALITY-GATES.md)

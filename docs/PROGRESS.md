@@ -106,3 +106,68 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Added pinned shadcn CLI 4.23.1 validation: build registry, dry-run install and clean-project install of the Service/Agency kit.
 - Added tag-triggered GitHub Release workflow for shared package versions. No release tag/assets or public download CTA have been published yet.
 - Exact-head PR CI remains the release gate. Public downloads will be linked only after a stable release asset and checksum are verified.
+
+
+## 2026-12-02 — P1 source distribution merged; P2 visual/product experience batch
+
+- PR #11 merged by squash as `c76293bdb69ee30774dab8ae846d5622c03187d9`.
+- Exact PR head `2f79e4022d9b934bbea981327cfd23664f147af2` passed Actions Run #76 (`46907020253`), including Node/syntax/tests/build/HTTP smoke, four versioned ZIP + SHA-256 packages, archive extraction, shadcn 4.23.1 dry-run + clean-project install, four package Chromium suites, full-site Chromium regression and desktop/mobile evidence upload.
+- Added Playwright Chromium cache. Run #76 completed successfully; cache benefit still needs comparison across repeat runs, not claimed from one sample.
+- Public GitHub Release assets are not yet created: the release workflow exists, but this GitHub integration has no tag/release creation action. No download CTA is shown until a real immutable asset and checksum are available.
+- P2 branch: `feat/blueprint-visual-product-experience`. Updated homepage metrics and evidence copy; added real-browser screenshot metadata for all four runnable kits; improved runnable-kit detail with runtime requirements and linked package files; retained CSS layout studies only for concept cards.
+- Extended JSON Workbench and SignalDesk Chromium acceptance to capture desktop/mobile package screenshots; CI uploads all four kits' screenshot evidence. Screenshot assets must be materialised from the successful CI artifact into `assets/previews/` before merging this visual batch.
+- Research update: VibeFather's product advantage is the end-to-end chain (live demo, exact prompt, DESIGN.md, source ZIP, commercial rights, agent Skill/MCP/CLI); SaaSFrame contributes real-screen taxonomy and user-flow research; Framer and Cruip show strong template discovery, preview, stack variants and clear product packaging. These are design/process references, not assets to copy.
+
+
+## PR #12 — P2 visual/product experience
+
+- PR #12 opened: https://github.com/yqh-core/blueprint-atlas/pull/12
+- Branch: `feat/blueprint-visual-product-experience`; head at PR creation `7366e79ddc31100b7f766486fffb73ed253891bb`.
+- Homepage counts/proof copy are corrected for 12 total blueprints and four runnable kits; concept CSS previews are labelled as layout studies.
+- Four runnable package records now expose real screenshot paths, exact package contents and static-runtime guidance. Detail views link to package README, prompt, design system, manifest, licence, test guide and changelog.
+- JSON Workbench and SignalDesk browser acceptance now generate desktop/mobile screenshot evidence; CI uploads screenshots from all four kits.
+- Reusable product quality playbook and fresh competitor research added.
+- Not merged; screenshot assets and final exact-head CI are outstanding.
+
+
+### PR #12 — screenshot assets and detail verification added
+- Added one optimised SVG sprite containing actual screenshots of the four runnable demos; source capture provenance is recorded in `assets/previews/README.md`.
+- Card and detail views use the correct sprite crop; concept cards retain clearly labelled layout studies.
+- Build now requires the screenshot asset. Full-site Chromium acceptance checks all four screenshot styles and verifies all seven direct source-document links for JSON Workbench.
+- Updated user-facing evidence label to “CI verified”; catalogue filter and result summary use concise, accurate wording.
+- Exact PR #12 head after this batch: pending final branch inspection. CI status has not yet been observed for this PR.
+
+
+### PR #12 validation correction
+- First full PR run #87 (commit `230f56b83d084cf9c7103727f81522cd4c1eac14`) passed syntax/tests/build/HTTP smoke, all four ZIP + SHA-256 checks, clean shadcn registry install, and all four package Chromium suites.
+- The full-site browser check failed on a stale test expectation: it still expected the previous wording `automated-verified` after the UI was correctly changed to `CI-verified`. This was a test assertion mismatch, not a product/browser failure.
+- Corrected the assertion, added actual SVG image decode verification, regenerated all four preview captures from Run #87 using pinned Playwright 1.56.0 / Chromium 141.0.7390.37, and adjusted card screenshot layout to fill the preview area.
+- Final exact-head validation is pending; do not merge until it passes.
+
+
+### PR #12 Run #90 — second stale assertion corrected
+- Run #90 passed syntax/tests/build/HTTP smoke, all four ZIP + SHA-256 package checks, clean shadcn registry install, all four package browser suites, and screenshot sprite decode prerequisites.
+- Full-site browser suite stopped at the same evidence-summary assertion, which still required the word `built` even though the accurate UI summary omits a zero-valued built category (`8 concepts · 4 CI-verified kits`).
+- Corrected the test to assert the two meaningful categories, not a zero-count label. No product code change was required.
+- One final exact-head CI is required before PR #12 can merge.
+
+
+### PR #12 — rights clarity and Actions runtime modernization
+- Run #91 passed all earlier stages and all four package browser suites; the full-site test exposed a strict-mode locator issue because the seven new package-document links plus source link all matched `a[href*="github.com"]`. Changed the assertion to inspect the first package link explicitly.
+- Surfaced the root All Rights Reserved boundary and package-specific no-external-use status in every runnable-kit detail; linked the root licence and retained package LICENSE.md links.
+- Added a dedicated licensing matrix. No package currently grants external personal, client-work, commercial, redistribution or resale rights.
+- Upgraded first-party GitHub Actions to Node 24-compatible majors: checkout@v7, setup-node@v7, setup-python@v7, cache@v6, upload-artifact@v6. Node project runtime remains pinned to 22.
+- Final exact-head CI is pending; do not merge until all checks pass.
+
+
+### P1/P5 rights packaging safeguard
+- Found that package LICENSE.md files referred to the root All Rights Reserved licence, but the root text was not included inside each standalone ZIP/registry payload.
+- Bundled the exact root licence text into all four package LICENSE.md files.
+- Updated package generation to fail if a package licence does not contain the root licence text. This makes ZIP and registry deliveries self-contained on rights terms.
+
+
+### PR #12 Run #101 — final rights assertion correction
+- Run #101 passed syntax/tests/build/HTTP smoke, package ZIP + SHA-256 verification (including root licence self-containment), clean registry installation, and all four package Chromium suites.
+- The full-site browser test reached the rights disclosure assertion. The test lowercased the DOM text but compared it with a capitalised search string, so the assertion was case-inconsistent; the UI text itself is present.
+- Corrected the assertion to lowercase both sides and include the observed text in any failure message. No product-code change was needed.
+- One final exact-head CI remains before merge.

@@ -9,6 +9,7 @@ scripts/smoke.mjs. Install Python Playwright and a Chromium browser separately.
 from __future__ import annotations
 
 import argparse
+import base64
 import os
 import shutil
 from pathlib import Path
@@ -23,6 +24,8 @@ def source_bundle() -> tuple[str, str, str, str]:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     methodology = (ROOT / "methodology.html").read_text(encoding="utf-8")
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    preview_svg = base64.b64encode((ROOT / "assets" / "previews" / "runnable-kits.svg").read_bytes()).decode("ascii")
+    css = css.replace('url("/assets/previews/runnable-kits.svg")', f'url("data:image/svg+xml;base64,{preview_svg}")')
     catalog = (ROOT / "src" / "catalog.mjs").read_text(encoding="utf-8")
     app = (ROOT / "src" / "app.js").read_text(encoding="utf-8")
 
@@ -63,6 +66,19 @@ def main() -> None:
 
             assert page.title() == "Blueprint Atlas — Build from a better starting point"
             assert page.locator(".blueprint-card").count() == 12
+            for position in ["json-workbench", "devtool-launch-kit", "micro-saas-marketing-kit", "service-agency-leadgen-kit"]:
+                preview = page.locator(f".preview-sprite.sprite-{position}")
+                assert preview.count() == 1
+                assert "data:image/svg+xml;base64," in preview.evaluate("element => getComputedStyle(element).backgroundImage")
+            image_size = page.evaluate("""async () => {
+                const source = getComputedStyle(document.querySelector(".preview-sprite")).backgroundImage.slice(5, -2);
+                const image = new Image();
+                image.src = source;
+                await image.decode();
+                return [image.naturalWidth, image.naturalHeight];
+            }""")
+            assert image_size == [480, 342], f"Unexpected screenshot sprite dimensions: {image_size}"
+
 
             page.locator("#search-input").fill("calendar")
             assert page.locator(".blueprint-card").count() == 1
@@ -92,12 +108,18 @@ def main() -> None:
             assert page.locator(".card-content h3").first.inner_text() == "Service & Agency Lead Generation Kit"
             page.locator("#sort-select").select_option("featured")
             evidence_summary = page.locator("#results-status").inner_text().strip()
-            assert "concepts" in evidence_summary.lower() and "built" in evidence_summary.lower() and "automated-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"
+            assert "concepts" in evidence_summary.lower() and "ci-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"
 
             page.locator('[data-open-blueprint="json-workbench"]').click()
-            assert "Automated verified" in page.locator("#dialog-content").inner_text()
+            assert "CI verified" in page.locator("#dialog-content").inner_text()
+            package_links = page.locator("#dialog-content .dialog-package ul a")
+            assert package_links.count() == 7
+            assert package_links.filter(has_text="PROMPT.md").get_attribute("href").endswith("/PROMPT.md")
             assert page.locator('#dialog-content a[href="/blueprints/json-workbench/"]').count() == 1
-            assert "github.com/yqh-core/blueprint-atlas" in page.locator('#dialog-content a[href*="github.com"]').get_attribute("href")
+            assert "github.com/yqh-core/blueprint-atlas" in package_links.first.get_attribute("href")
+            rights_text = page.locator("#dialog-content .dialog-rights").inner_text()
+            assert "all rights reserved" in rights_text.lower(), f"Unexpected rights disclosure: {rights_text!r}"
+            assert page.locator("#dialog-content .dialog-rights a[href$='/LICENSE']").count() == 1
             page.locator("[data-close-dialog]").click()
 
             page.locator('[data-open-blueprint="saas-conversion"]').click()

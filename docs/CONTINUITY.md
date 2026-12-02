@@ -53,6 +53,7 @@ Updated: 2026-12-02
 ## Research and operating documents
 - docs/COMPETITIVE-RESEARCH.md
 - docs/COMPETITIVE-RESEARCH-ADDENDUM.md
+- docs/VISUAL-BENCHMARK.md
 - docs/PRODUCT-STRATEGY.md
 - docs/COMMERCIAL-STRATEGY.md
 - docs/OPERATING-SYSTEM.md

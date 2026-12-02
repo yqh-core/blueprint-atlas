@@ -63,11 +63,11 @@ jobs:
           python -m pip install playwright==1.56.0
           python -m playwright install chromium
       - name: Verify JSON Workbench in Chromium
-        run: python /tmp/blueprint-atlas-packages/extracted/json-workbench/browser-check.py
+        run: python /tmp/blueprint-atlas-packages/extracted/json-workbench/browser-check.py --output /tmp/json-workbench-evidence
       - name: Verify Developer Tool Launch Kit in Chromium
         run: python /tmp/blueprint-atlas-packages/extracted/devtool-launch-kit/browser-check.py --output /tmp/devtool-launch-kit-evidence
       - name: Verify Micro-SaaS Marketing Kit in Chromium
-        run: python /tmp/blueprint-atlas-packages/extracted/micro-saas-marketing-kit/browser-check.py
+        run: python /tmp/blueprint-atlas-packages/extracted/micro-saas-marketing-kit/browser-check.py --output /tmp/micro-saas-marketing-kit-evidence
       - name: Verify Service & Agency Lead Generation Kit in Chromium
         run: python /tmp/blueprint-atlas-packages/extracted/service-agency-leadgen-kit/browser-check.py --output /tmp/service-agency-leadgen-evidence
       - name: Verify Blueprint Atlas site in Chromium
@@ -79,6 +79,8 @@ jobs:
           name: blueprint-atlas-browser-evidence
           path: |
             /tmp/blueprint-atlas-browser-evidence/*.png
+            /tmp/json-workbench-evidence/*.png
+            /tmp/micro-saas-marketing-kit-evidence/*.png
             /tmp/devtool-launch-kit-evidence/*.png
             /tmp/service-agency-leadgen-evidence/*.png
             /tmp/blueprint-atlas-packages/*.zip

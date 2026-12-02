@@ -234,3 +234,23 @@ Complete the Skill/schema CI batch, merge if green, then resolve the actual righ
 4. Validate a one-off paid pilot before implementing accounts, hosted checkout, webhook entitlements or download controls.
 
 Do not describe the draft licence as permission, the CI artifact as a permanent release, or a green CI run as a production deployment.
+
+
+## 2026-12-02 — Commercial experience and Agent onboarding batch
+
+- Latest main before this batch: `36a2990bd8469c3f5cb9d676a3829681a16acd80`.
+- Active PR branch: `feat/agent-onboarding-shareable-blueprints`.
+- Competitive research refreshed against the live VibeFather site, its `/ai` integration guide and public integration repository; compared with SaaSFrame, Framer Marketplace, Cruip and the open-source Vercel Skills CLI.
+- Added `docs/COMMERCIAL-SITE-BENCHMARK.md` with the competitor journey, Atlas gap analysis, staged product backlog and reusable design/delivery rules.
+- Homepage now includes an Agent Skill onboarding section with the tested Skills CLI command and a copy action; main and mobile navigation plus footer link to it.
+- Blueprint detail dialogs now have a share action that copies a stable `?blueprint=<id>` URL; loading the URL opens the matching detail dialog.
+- Browser acceptance suite extended for share-link copy, direct deep-link loading and Agent Skill onboarding.
+- CI remains one verify job, Ubuntu 24.04, Node 22 project runtime, Node 24-compatible Actions, 15-minute timeout, PR concurrency cancellation and cached Playwright Chromium. No extra matrix or workflow was added.
+- Public Release and all external-use rights remain blocked. Licence tier proposal is not operative; owner approval and qualified legal/provenance review are required.
+
+### Next
+1. Finish exact-head automated CI for this coherent PR and merge only if all checks pass.
+2. Next product slice: generate dedicated crawlable detail pages with unique title/description/canonical metadata and preserve the modal as a fast in-page preview.
+3. Verify the Agent Skill installer from a clean consumer project; document supported agent setup and version pinning.
+4. Resolve owner licence decisions, then publish versioned ZIP/SHA-256 Release assets.
+5. Validate one-off purchase demand before building checkout, accounts or entitlements.

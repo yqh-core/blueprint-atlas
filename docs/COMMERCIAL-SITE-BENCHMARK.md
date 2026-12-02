@@ -1,0 +1,116 @@
+# Commercial Site Benchmark — Blueprint Atlas
+
+Updated: 2026-12-02  
+Scope: Blueprint Atlas product experience, distribution and commercial readiness.
+
+## Executive decision
+
+Blueprint Atlas should compete as an evidence-led **build-to-ship blueprint product**, not as a high-volume prompt directory. The differentiator is the complete chain:
+
+**Discover → inspect a real demo → understand the build brief → check evidence and rights → install with an Agent → implement → verify → obtain a licensed source package.**
+
+Do not imitate competitor branding, wording, visual assets, template source or distinctive compositions. Reproduce the underlying customer value with Atlas's own warm editorial identity.
+
+## Live competitor benchmark
+
+| Product | Proven product pattern | What Atlas should learn | Atlas gap / next action |
+|---|---|---|---|
+| [VibeFather](https://vibefather.ai/) | Large browsable template catalogue; featured/popular/latest; multi-dimensional discovery; live demos; exact prompts; DESIGN.md; source ZIP; commercial Pro; Agent Skill, MCP and CLI; model comparisons and community voting | One continuous prompt-to-demo-to-source-to-agent workflow; show real output before asking for commitment; clear free/paid distinction | Atlas has 12 catalogue entries but only four runnable packages; modal detail only; no formal release assets, active licence or paid offer. Agent Skill exists and now has a site onboarding surface. |
+| [SaaSFrame](https://www.saasframe.io/) | Curated product UI references and patterns; screenshot-led browsing; screens and flows as discovery units | Organise by the job/screen a buyer needs, not only broad website categories | Build a consistent pattern taxonomy from actual package metadata; do not add empty tag categories before catalogue coverage exists. |
+| [Framer Marketplace](https://www.framer.com/marketplace/templates/) | Template previews, category discovery, creator attribution and clear purchase/use expectations | Make the preview, included files, support and licence understandable before a transaction | Detail views need stable shareable URLs and eventually version-specific release/rights information. |
+| [Cruip](https://cruip.com/) | Polished template presentation, product screenshots, reusable UI systems and implementation context | Treat design consistency, responsive screenshots and code quality as one product | Keep browser-captured product evidence and extend it with task-oriented onboarding and accessibility checks. |
+| [Vercel Skills CLI](https://github.com/vercel-labs/skills) | Open installer for Agent Skills from repositories and direct skill paths | Use the established installer rather than inventing an Atlas-specific install manager | Atlas exposes the first Skill with a copyable install command; pin a release/commit once immutable releases are available. |
+
+## VibeFather's customer journey to benchmark
+
+1. **Discovery:** search plus Featured / Popular / Latest and filters for type, use case, role, style and effect.
+2. **Evaluation:** concise promise, real live demo, meaningful tags, model/tool context and clear free/Pro distinction.
+3. **Implementation:** exact prompt and standalone design system, plus source files and README.
+4. **Agent adoption:** one-command Skill installation, remote MCP discovery and CLI package retrieval.
+5. **Monetisation:** Pro packages, source projects and commercial permission are bundled as explicit buyer value.
+6. **Retention and engagement:** new templates, model comparisons, visual benchmarks and community voting.
+
+Atlas should adopt the journey structure in stages. It must not claim a capability simply because the competitor has it.
+
+## Current Atlas state
+
+### Shipped
+- Twelve catalogue records: eight concept briefs and four runnable, Chromium-verified packages.
+- Real browser-captured previews for the four runnable kits.
+- Package details expose audience, outcome, conversion path, page map, runtime, package files, evidence, limitations and rights.
+- Search, categories, tag AND filters, evidence filters and sorting.
+- Local brief builder with Markdown export.
+- Four reproducible ZIPs with SHA-256 and clean Registry installation checks.
+- First portable Agent Skill and shared Package Manifest Schema v1.0.0.
+- Agent Skill onboarding section on the homepage with an install command.
+- Shareable blueprint deep links using `?blueprint=<id>` and copy-link action (this implementation batch).
+
+### Not shipped / not verified
+- Immutable public GitHub Release assets and tag.
+- External-use licence, source reuse rights or client-delivery permission.
+- Paid offer, checkout, accounts, entitlements or refunds.
+- MCP server, CLI, hosted API or remote search.
+- Production deployment URL and real-user demand evidence.
+
+## Product backlog — prioritised by buyer value
+
+### A. Catalogue and discovery
+- Keep all counts derived from the catalogue; do not hand-maintain claims.
+- Add Popular / Latest only when backed by real usage or verified publication dates.
+- Extend filters only when package metadata supports them. Preferred future facets: site type, buyer use case, audience, visual direction and interaction pattern.
+- Provide stable deep links for every blueprint (implemented); next step is dedicated crawlable detail routes with unique metadata and canonical URLs.
+- Add empty-state guidance and preserve active filters in the URL only if user behaviour supports it.
+
+### B. Product detail and onboarding
+- Every runnable package detail should answer: what outcome, who it is for, what is included, how to run it, what was tested, what is not included, what rights apply and how to get help.
+- Put the real demo before source acquisition.
+- Add a concise quick-start sequence: preview → copy prompt → install Skill → adapt variables → run tests.
+- Use one-click copy for prompts, commands and share URLs; show success/failure feedback.
+- Separate automated test evidence from human review, production operation and real-user evidence.
+- Provide a text-first fallback for agents and crawlers (package Markdown files already form the foundation).
+
+### C. Agent distribution
+- First adapter: Agent Skill, using the open Agent Skills format and shared manifest.
+- Next: test the installer from a clean project and record supported-agent behaviour.
+- Only add MCP when users need remote, interactive catalogue search or prompt retrieval from inside an agent.
+- Only add CLI when repeated local package installation/update workflows are evidenced.
+- Keep every adapter read-only until rights and source-delivery policy are approved.
+
+### D. Commercial system
+- Finalise the licence before checkout. Define personal, single commercial project, client delivery, agency and extended/OEM rights separately.
+- A completed website handoff and redistribution of the reusable source kit are different permissions.
+- Test one-off purchase intent with one concrete offer and explicit rights, included files, updates and support.
+- Only build hosted checkout, signed/idempotent webhooks, versioned entitlements, refunds and download controls after a paid pilot validates demand.
+- Subscriptions require recurring value such as maintained updates or a growing library; do not assume recurring billing is the default.
+
+## Reusable design and delivery rules
+
+1. Lead with the buyer's job and outcome, not the implementation technology.
+2. Show real running output, not decorative CSS mockups, for anything labelled as built.
+3. Use a strong editorial hierarchy: one clear headline, short explanatory copy, meaningful section labels, restrained accent colour and deliberate whitespace.
+4. Keep technical instructions task-oriented: prerequisites, command, expected result, troubleshooting and limits.
+5. Use exact terms: syntax validation vs schema validation; local simulation vs live integration; source access vs licence; automated verification vs human review.
+6. Every control must do what its label promises and provide visible feedback.
+7. Mobile is a first-class layout, not a scaled desktop screenshot.
+8. Every package has a manifest, version, changelog, licence, reproducible checks and provenance.
+9. Batch implementation into coherent PRs; run one exact-head CI after the batch; do not poll superseded runs.
+10. Publish only when the automated acceptance suite passes and release/rights gates are satisfied.
+
+## Research sources
+
+- VibeFather homepage and product journey: https://vibefather.ai/
+- VibeFather agent workflow: https://vibefather.ai/ai
+- VibeFather public integration repository: https://github.com/liyupi/vibefather
+- SaaSFrame: https://www.saasframe.io/
+- Framer Marketplace: https://www.framer.com/marketplace/templates/
+- Cruip: https://cruip.com/
+- Agent Skills open specification: https://agentskills.io/specification
+- Skills CLI command reference: https://github.com/vercel-labs/skills/blob/main/docs/commands.md
+
+## Next measurable slice
+
+1. Finish and pass automated tests for homepage Agent Skill onboarding and shareable blueprint URLs.
+2. Merge one coherent product-experience PR.
+3. Implement dedicated crawlable detail routes and a clean-project Agent Skill install test.
+4. Resolve licence-owner decisions and provenance review; only then publish immutable Release assets.
+5. Validate a one-off paid pilot before payment/account engineering.

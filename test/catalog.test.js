@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { blueprints, categories, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "../src/catalog.mjs";
+import { blueprints, categories, quickTags, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "../src/catalog.mjs";
 
 test("catalog has unique, complete blueprint records", () => {
   const ids = blueprints.map(item => item.id);
@@ -35,6 +35,22 @@ test("filters combine category and free-text query", () => {
   assert.equal(filterBlueprints(blueprints, { query: "calendar" }).length, 1);
   assert.equal(filterBlueprints(blueprints, { query: "cart", category: "Commerce" })[0].id, "commerce-store");
   assert.equal(filterBlueprints(blueprints, { query: "not-a-real-query" }).length, 0);
+});
+
+test("quick tags are grounded in package metadata and combine with AND semantics", () => {
+  for (const tag of quickTags) {
+    assert.ok(blueprints.some(item => item.tags.includes(tag)), `quick tag ${tag} must exist on a real package`);
+  }
+  assert.equal(filterBlueprints(blueprints, { tags: ["Lead capture"] }).length, 2);
+  const combined = filterBlueprints(blueprints, { tags: ["Lead capture", "Booking"] });
+  assert.equal(combined.length, 1);
+  assert.equal(combined[0].id, "local-booking");
+});
+
+test("evidence filter separates concept specifications from verified packages", () => {
+  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 1);
+  assert.equal(filterBlueprints(blueprints, { evidence: "concept" }).length, 8);
+  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified", tags: ["JSON"] })[0].id, "json-workbench");
 });
 
 test("sort modes are deterministic", () => {

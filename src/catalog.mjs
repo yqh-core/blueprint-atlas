@@ -174,8 +174,7 @@ export const blueprints = [
     accent: "sand",
     added: 1,
     featured: 8
-  }
-
+  },
   {
     id: "json-workbench",
     title: "JSON Workbench",

@@ -37,3 +37,5 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Verify JSON Workbench in Chromium
         run: python blueprints/json-workbench/browser-check.py
+      - name: Verify Blueprint Atlas site in Chromium
+        run: python scripts/browser-check.py --no-screenshots

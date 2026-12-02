@@ -18,12 +18,13 @@ Updated: 2026-12-02
 - Dedicated JSON Workbench Chromium acceptance test passed in GitHub Actions Run #11 on Ubuntu 24.04: https://github.com/yqh-core/blueprint-atlas/actions/runs/46872910113.
 - Package automated evidence is recorded in blueprints/json-workbench/manifest.json. Human review and real-user evidence remain pending.
 - PR #3 (first live package catalogue integration) merged as b6c56ac7b1d3aeff8d68ba7bcf5389b2085385b8. GitHub Actions Run #22 passed on its final head revision.
+- PR #4 (multi-tag AND and evidence filters) merged as 12af2267bfa68ff5583b6c1dd799c398909fe606. GitHub Actions Run #32 passed 9 unit tests, 10 HTTP smoke routes and both Chromium suites.
 
 ## Current product state
 - Eight catalogue entries remain concept-level starter specifications.
 - JSON Workbench is the first runnable package with automated-verified status.
 - Main now includes the catalogue card, evidence label, detail-page live demo/source links, a static demo route at /blueprints/json-workbench/, build inclusion and HTTP smoke checks.
-- Search, category filters, sorting, prompt copy and local Markdown brief generation remain.
+- Search, category filters, 12 multi-select AND quick tags, evidence filtering, sorting, prompt copy and local Markdown brief generation are implemented.
 - No account, database, AI inference, checkout, paid download entitlement, CLI, MCP or production deployment exists.
 - No real-user usage, conversion or revenue evidence is available.
 - Commercial use rights are not granted by the current JSON Workbench license note.
@@ -34,9 +35,9 @@ Updated: 2026-12-02
 - Package and full-site automated checks pass. Run #22 passed 7 Node tests, 10 HTTP smoke routes, the package Chromium suite and the full-site Chromium regression.
 
 ## Next best task
-1. Add multi-tag AND filters and an evidence-level filter; cover them with unit and browser tests.
+1. Add the Cloudflare Pages post-CI deployment workflow and a live HTTP smoke test; deployment remains gated on repository secrets/variables and an existing Pages project.
 2. Perform one human visual pass on desktop and phone; record any defects.
-3. Verify the Cloudflare Pages project/build target and publish only through the Cloudflare-first path; verify live URL, routes and headers after release.
+3. Publish through Cloudflare Pages once the project settings are supplied; verify live URL, routes and headers after release.
 4. Build the next commercial-quality developer-tool launch kit, then micro-SaaS kit.
 
 ## Product and engineering rules

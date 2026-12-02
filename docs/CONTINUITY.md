@@ -215,3 +215,22 @@ Resolve the P1 release-write and licence gates. Once approved, publish the immut
 
 ### Next best action
 Complete the Skill/schema CI batch, merge if green, then resolve the actual rights-owner decisions and legal review. Once approved, use the existing release workflow from main to create immutable v0.1.0 assets and verify each ZIP/checksum. Do not start MCP/CLI until repeated user demand is evidenced; do not start payment systems before a one-off purchase test.
+
+
+## 2026-12-02 — PR #13 merged; first Agent Skill complete
+
+- Current main merge commit: `dacc2275c6f61fa72b91d033b35a74cfa09eaedd`.
+- PR #13: https://github.com/yqh-core/blueprint-atlas/pull/13 — merged.
+- Exact-head CI Run #108: https://github.com/yqh-core/blueprint-atlas/actions/runs/46917776352 — passed. The single verify job completed syntax/tests/build/HTTP smoke, all four ZIP/SHA and clean extraction checks, shadcn clean-project installation, all four package Chromium suites, full-site Chromium regression and evidence upload.
+- First Agent Skill: `skills/blueprint-atlas/SKILL.md`.
+- Shared package schema: `schemas/package-manifest.schema.v1.json`, v1.0.0; dependency-free contract checks are part of `npm run check`.
+- Release workflow is hardened and intentionally blocks while any package declares `commercialLicense: not granted`.
+- Licence tier proposal exists, but root `LICENSE` remains All Rights Reserved. No personal, commercial, client delivery, agency, redistribution or resale rights are currently granted.
+
+### Next best action
+1. Complete owner decisions and qualified legal/provenance review for the Personal, Commercial Single-Project, Client Delivery, Agency and Extended/OEM tiers.
+2. After approved licence text is included in package archives/manifests, trigger the existing release workflow from main and verify all four immutable ZIP/SHA-256 assets.
+3. Only after release, measure real install/use/support demand; build MCP or CLI only if the Skill/ZIP path proves insufficient.
+4. Validate a one-off paid pilot before implementing accounts, hosted checkout, webhook entitlements or download controls.
+
+Do not describe the draft licence as permission, the CI artifact as a permanent release, or a green CI run as a production deployment.

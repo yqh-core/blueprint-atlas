@@ -157,3 +157,14 @@ Earlier ideas (about US$9/month individual and US$24/month studio) remain intern
 5. Validate one-off purchase intent before accounts, hosted checkout, entitlements or payment infrastructure.
 
 **Current status:** Agent Skill implementation is ready for CI; public Release remains gated by the unapproved external-use licence. MCP/CLI and payment remain intentionally out of scope.
+
+
+### Delivery update — PR #13 merged
+
+**Status: First Agent Skill and package contract complete.**
+- PR #13 merged as `dacc2275c6f61fa72b91d033b35a74cfa09eaedd`.
+- Exact-head CI Run #108 (`46917776352`) passed, including syntax, unit tests, build, HTTP smoke, ZIP/SHA extraction, shadcn clean-project install, four package Chromium suites, full-site Chromium regression and evidence upload.
+- Shared schema v1.0.0 and the first portable Agent Skill are in main.
+- The licence tier proposal is documented but not operative. Release workflow now blocks until external-use rights are actually granted.
+
+**Next:** resolve owner licence decisions and legal/provenance review; then create and verify immutable Release assets. MCP/CLI follow only if real use demonstrates a need. One-off purchase validation precedes payment/account engineering.

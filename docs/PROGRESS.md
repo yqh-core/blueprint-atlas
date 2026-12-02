@@ -196,3 +196,13 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Added `docs/AGENT-SKILL.md` and draft licence tier proposal for Personal, Commercial Single-Project, Client Delivery, Agency and Extended/OEM.
 - Rights remain All Rights Reserved / not granted. The tier proposal is not an operative licence; no public release or paid CTA is enabled. Owner decisions and qualified legal review remain required.
 - CI pending on this coherent branch. Next gate is one exact-head PR run; do not poll superseded runs.
+
+
+## 2026-12-02 — PR #13 merged; Agent Skill and schema verified
+
+- PR #13 merged to main: `dacc2275c6f61fa72b91d033b35a74cfa09eaedd`.
+- Exact-head GitHub Actions Run #108 (`46917776352`) passed. The single verify job completed every stage, including all package and full-site Chromium suites and browser evidence upload.
+- First Agent Skill and shared package schema v1.0.0 are now in main.
+- The package contract validator is included in the existing `npm run check`; no additional workflow, matrix or parallel job was introduced.
+- Release workflow now blocks while external-use licence is not granted. Draft tier proposal covers Personal, Commercial Single-Project, Client Delivery, Agency and Extended/OEM; it is not an operative licence.
+- Next gate is owner approval and legal/provenance review. Release assets, download CTA, MCP/CLI and payment remain gated by the decisions recorded in `docs/CONTINUITY.md`.

@@ -41,7 +41,7 @@ test("category index matches actual catalog categories", () => {
 });
 
 test("filters combine category and free-text query", () => {
-  assert.equal(filterBlueprints(blueprints, { category: "SaaS" }).length, 2);
+  assert.equal(filterBlueprints(blueprints, { category: "SaaS" }).length, 3);
   assert.equal(filterBlueprints(blueprints, { category: "Developer Tools" }).length, 2);
   assert.equal(filterBlueprints(blueprints, { query: "calendar" }).length, 1);
   assert.equal(filterBlueprints(blueprints, { query: "cart", category: "Commerce" })[0].id, "commerce-store");
@@ -69,7 +69,7 @@ test("evidence filter separates concept specifications from verified packages", 
 test("sort modes are deterministic", () => {
   assert.equal(filterBlueprints(blueprints, { sort: "featured" })[0].id, "json-workbench");
   assert.equal(filterBlueprints(blueprints, { sort: "alpha" })[0].title, "AI product launch page");
-  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "devtool-launch-kit");
+  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "micro-saas-marketing-kit");
 });
 
 test("blueprint prompt contains business, implementation and acceptance criteria", () => {

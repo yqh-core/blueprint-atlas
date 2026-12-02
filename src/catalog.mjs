@@ -207,12 +207,20 @@ export const blueprints = [
 
 export const categories = ["All", ...new Set(blueprints.map(item => item.category))];
 
-export function filterBlueprints(items, { query = "", category = "All", sort = "featured" } = {}) {
+export const quickTags = [
+  "Lead capture", "Product tour", "Commerce", "Developer tool",
+  "Portfolio", "Booking", "Dashboard", "Waitlist",
+  "Knowledge base", "JSON", "Privacy", "Local processing"
+];
+
+export function filterBlueprints(items, { query = "", category = "All", sort = "featured", tags = [], evidence = "All" } = {}) {
   const normalizedQuery = query.trim().toLowerCase();
   const result = items.filter(item => {
     const categoryMatch = category === "All" || item.category === category;
+    const tagsMatch = tags.every(tag => item.tags.includes(tag));
+    const evidenceMatch = evidence === "All" || (item.evidenceLevel || "concept") === evidence;
     const haystack = [item.title, item.description, item.audience, item.goal, item.revenue, item.category, item.stack, item.visual, item.complexity, ...item.tags, ...item.features].join(" ").toLowerCase();
-    return categoryMatch && (!normalizedQuery || haystack.includes(normalizedQuery));
+    return categoryMatch && tagsMatch && evidenceMatch && (!normalizedQuery || haystack.includes(normalizedQuery));
   });
   if (sort === "alpha") result.sort((a, b) => a.title.localeCompare(b.title));
   else if (sort === "newest") result.sort((a, b) => b.added - a.added || a.title.localeCompare(b.title));

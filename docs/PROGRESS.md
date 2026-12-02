@@ -143,3 +143,10 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - The full-site browser check failed on a stale test expectation: it still expected the previous wording `automated-verified` after the UI was correctly changed to `CI-verified`. This was a test assertion mismatch, not a product/browser failure.
 - Corrected the assertion, added actual SVG image decode verification, regenerated all four preview captures from Run #87 using pinned Playwright 1.56.0 / Chromium 141.0.7390.37, and adjusted card screenshot layout to fill the preview area.
 - Final exact-head validation is pending; do not merge until it passes.
+
+
+### PR #12 Run #90 — second stale assertion corrected
+- Run #90 passed syntax/tests/build/HTTP smoke, all four ZIP + SHA-256 package checks, clean shadcn registry install, all four package browser suites, and screenshot sprite decode prerequisites.
+- Full-site browser suite stopped at the same evidence-summary assertion, which still required the word `built` even though the accurate UI summary omits a zero-valued built category (`8 concepts · 4 CI-verified kits`).
+- Corrected the test to assert the two meaningful categories, not a zero-count label. No product code change was required.
+- One final exact-head CI is required before PR #12 can merge.

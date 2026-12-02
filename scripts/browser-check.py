@@ -72,12 +72,12 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 11
 
             page.locator('[data-tag="Lead capture"]').click()
-            assert page.locator(".blueprint-card").count() == 3
+            assert page.locator(".blueprint-card").count() == 2
             page.locator('[data-tag="Booking"]').click()
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator(".card-content h3").first.inner_text() == "Local service booking site"
             page.locator("[data-clear-tags]").click()
-            assert page.locator(".blueprint-card").count() == 10
+            assert page.locator(".blueprint-card").count() == 11
 
             page.locator("#evidence-select").select_option("automated-verified")
             assert page.locator(".blueprint-card").count() == 3
@@ -86,7 +86,7 @@ def main() -> None:
             page.locator("#evidence-select").select_option("built")
             assert page.locator(".blueprint-card").count() == 0
             page.locator("#evidence-select").select_option("All")
-            assert page.locator(".blueprint-card").count() == 10
+            assert page.locator(".blueprint-card").count() == 11
 
             page.locator("#sort-select").select_option("newest")
             assert page.locator(".card-content h3").first.inner_text() == "Micro-SaaS Marketing Kit"

@@ -285,3 +285,9 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Proof overlay is limited to supported facts: four runnable source kits and Chromium-checked browser captures.
 - Added desktop/tablet/mobile styling and browser assertions for all four destination links and preview tiles.
 - Design principle: show genuine product output above the fold, not a fake screenshot or unsupported traction metric.
+
+
+## 2026-12-03 — Product terminology and competitor research refinement
+- Detail-page evidence badge wording corrected from "Automated verified" to "CI verified", matching the actual automated evidence level.
+- Agent onboarding copy now names the "Blueprint Atlas Agent Skill" without implying an open-source licence grant.
+- Refreshed the VibeFather benchmark against its current homepage, representative template detail page and pricing page; recorded dated counts, tier inclusions, alternate-build/variable pattern, prompt/DESIGN exposure and FAQ coverage.

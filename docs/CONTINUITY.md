@@ -336,3 +336,9 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - Homepage hero now shows four actual browser-captured product previews instead of the abstract CSS mockup.
 - Each tile deep-links to its own crawlable detail page; the 2×2 board adapts to mobile and retains Atlas's warm editorial identity.
 - Chromium acceptance checks all four preview destinations and tile count. The evidence caption claims only runnable kits and browser checks.
+
+
+## 2026-12-03 — Terminology and benchmark refresh
+- Detail badge now says "CI verified", not "Automated verified". This is the precise evidence label; it does not imply human review, production deployment or real-user validation.
+- Agent panel uses "Blueprint Atlas Agent Skill" instead of "open Agent Skill" to avoid confusion with the repository's All Rights Reserved licence.
+- Competitive benchmark refreshed from current VibeFather homepage, real template detail page and pricing page; exact dated findings and implications are in docs/COMMERCIAL-SITE-BENCHMARK.md.

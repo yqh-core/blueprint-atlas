@@ -211,3 +211,9 @@ Next product slices: (1) merge this agent/share-link batch; (2) generate dedicat
 ## Homepage proof and discovery refinement — 2026-12-03
 - The first viewport now surfaces four real runnable-kit captures, each linked to its detail route, rather than a decorative pseudo-product mockup.
 - Keep first-screen proof grounded in shipped artifacts and automated evidence; do not use unverified traffic, revenue or user counts.
+
+
+## Evidence and competitive-copy refinement — 2026-12-03
+- Use "CI verified" for automated browser/build evidence; reserve "human reviewed", "production deployed" and "real-user validated" for their own evidence.
+- Agent distribution copy must name the Blueprint Atlas Agent Skill and never imply open-source rights from public availability.
+- VibeFather counts and prices are recorded only as dated competitor observations; do not copy its price or catalogue scale as Atlas targets.

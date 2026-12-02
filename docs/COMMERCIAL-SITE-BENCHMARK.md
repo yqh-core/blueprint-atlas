@@ -132,3 +132,26 @@ The detail page now uses a persistent "On this page" index for long-form evaluat
 ## Homepage first-screen proof improvement — 2026-12-03
 
 The hero's abstract website mockup has been replaced with a four-tile collage of actual browser-captured previews from the four runnable kits. Each tile links directly to its crawlable detail page and names the product category. The overlay states the verified scope (four runnable source kits) and capture evidence without claiming users, sales or production deployment. This applies VibeFather's strongest discovery lesson—show the real product before asking visitors to evaluate it—while retaining Blueprint Atlas's warm editorial palette and composition.
+
+
+## Fresh competitor review — 2026-12-03
+
+### Homepage and catalogue
+The live homepage currently presents 346 templates, 740 source projects, 14 AI models and 101 Pro prompts. Discovery begins with search, Featured / Popular / Latest and a taxonomy spanning site type, use case, role, style and interaction effect. Each catalogue card leads with a concise outcome-led description and uses real preview imagery. Treat these counters as a dated competitor snapshot, not a target to imitate or a claim Atlas can make.
+
+### Detail page anatomy
+A representative VibeFather detail page now exposes:
+- Live demo preview and alternate builds made from the same prompt with different variables.
+- A long-form description of the buyer, goal, interaction design and page flow.
+- The full implementation prompt and a standalone DESIGN.md design system.
+- Editable variables, page count, stack, AI model and coding-tool attribution.
+- FAQ that answers adaptation, technical behaviour, mobile support and commercial-use questions.
+- Contextual actions for prompt, AI-agent use, source access and terminal installation.
+
+Atlas should preserve the useful sequence—show the output, explain the job, disclose the implementation, then present the next action. Do not invent model/tool provenance or alternate builds when no reproducible evidence exists. For the current four Atlas kits, the correct equivalent is to show the real demo, package contents, runtime, automated evidence, limitations, rights and a clear install/copy path.
+
+### Pricing and licence presentation
+As checked on 2026-12-03, VibeFather lists Free at $0 for personal/non-commercial use, Pro at $9/month with full Pro prompts, source projects and commercial/client rights, and Lifetime at $199. It also lists card, Apple Pay, Google Pay, Link, Alipay and WeChat Pay, plus a 7-day unused refund guarantee. Prices, included quotas and payment availability can change; verify the live page before using them in future comparisons. Atlas must not copy these price points. Its own All Rights Reserved licence remains in force until a separate rights decision and legal/provenance review are complete.
+
+### Language and evidence terminology
+Atlas detail badges now use "CI verified" rather than the awkward "Automated verified". This label describes the actual evidence type and must not be confused with human design review, production deployment or real-user validation. The detail page also calls the product integration "Blueprint Atlas Agent Skill" rather than "open Agent Skill", avoiding any implication that the repository licence grants open-source reuse rights.

@@ -14,7 +14,7 @@ const sourceDocs = ["README.md", "PROMPT.md", "DESIGN.md", "manifest.json", "LIC
 
 function renderPage(item) {
   const runnable = item.evidenceLevel === "automated-verified";
-  const status = runnable ? "Automated verified" : "Concept brief";
+  const status = runnable ? "CI verified" : "Concept brief";
   const description = (item.description || item.goal || item.title).slice(0, 155);
   const canonical = siteUrl ? `<link rel="canonical" href="${siteUrl}/blueprint/${item.id}/">` : "";
   const ogUrl = siteUrl ? `<meta property="og:url" content="${siteUrl}/blueprint/${item.id}/">` : "";
@@ -118,7 +118,7 @@ function renderPage(item) {
         <section class="detail-side-card"><span class="detail-side-kicker">RIGHTS & PROVENANCE</span><h2>${escapeHtml(item.licenseStatus || "Rights not specified")}</h2><p>${escapeHtml(rights)}</p><a href="${escapeHtml(item.licenseUrl || "https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE")}" target="_blank" rel="noopener">Read the current licence ↗</a></section>
         <section class="detail-side-card"><span class="detail-side-kicker">RISKS TO RESOLVE</span><ul>${list(item.risks)}</ul></section>
         <section class="detail-side-card"><span class="detail-side-kicker">CUSTOMISATION</span><ul>${list(item.variables)}</ul></section>
-        <section class="detail-side-card detail-agent-card"><span class="detail-side-kicker">FOR CODING AGENTS</span><h2>Use the Atlas Skill</h2><p>Install the open Agent Skill to help a compatible coding agent inspect blueprints, evidence and rights.</p><code>npx skills add https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas</code><button class="detail-button detail-button-secondary" type="button" data-copy-skill-command>Copy install command <span>⧉</span></button><a href="/#agents">Installation guide ↗</a></section>
+        <section class="detail-side-card detail-agent-card"><span class="detail-side-kicker">FOR CODING AGENTS</span><h2>Use the Atlas Skill</h2><p>Install the Blueprint Atlas Agent Skill to help a compatible coding agent inspect blueprints, evidence and rights.</p><code>npx skills add https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas</code><button class="detail-button detail-button-secondary" type="button" data-copy-skill-command>Copy install command <span>⧉</span></button><a href="/#agents">Installation guide ↗</a></section>
       </aside>
     </section>
     <section class="detail-faq shell" id="questions"><div class="detail-section-heading"><span>08 / QUESTIONS</span><h2>Before you build</h2></div>

@@ -236,3 +236,10 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - The first browser run exposed a strict Playwright locator collision because both the Agent section wrapper and its copy button shared the `agent-copy` class. The test now targets the actual `data-copy-command` button.
 - A workflow file edit briefly produced malformed YAML in an intermediate branch head; the CI workflow was rebuilt from the known-good main version and the clean-consumer Skill install plus test-only `SITE_URL` checks were re-added.
 - Current PR #15 exact-head CI is pending after the workflow correction. No merge until the complete single-job verification passes.
+
+
+## 2026-12-02 — PR #16 consolidated release candidate
+
+- PR #16 is the active candidate against main; PR #14 and PR #15 are closed as superseded, with their implementation retained.
+- The final workflow definition was reconstructed from the known-good main workflow and includes the pinned Skills CLI clean-install check plus a test-only `SITE_URL` for sitemap/canonical validation.
+- Waiting for an exact-head PR check on commit after the final workflow correction; do not merge without a complete green verify job.

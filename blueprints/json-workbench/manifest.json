@@ -16,6 +16,9 @@
   "dependencies": [],
   "dataHandling": "All parsing and formatting happens locally in the browser. No network requests are made by the kit.",
   "license": "See LICENSE.md",
+  "commercial": {
+    "commercialLicense": "not granted"
+  },
   "limitations": [
     "No JSON Schema validation",
     "No persisted history",

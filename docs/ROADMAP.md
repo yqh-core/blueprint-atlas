@@ -23,16 +23,16 @@ Blueprint Atlas is a build-to-ship system: original blueprint discovery, live de
 
 Exit: one runnable package and its Chromium acceptance suite exist. Human visual review and real-user evidence remain separate.
 
-## Phase 2 — turn the catalogue into a working product (in progress)
+## Phase 2 — turn the catalogue into a working product (implementation merged; release follow-up pending)
 - Integrate JSON Workbench as a real catalogue entry with evidence label.
 - Publish its standalone demo under /blueprints/json-workbench/.
 - Add live demo and source package actions to the detail view.
 - Include package files in static build output and assert routes/manifest in HTTP smoke checks.
 - Keep the eight concept entries clearly labelled.
 - Improve card evidence cues and mobile detail actions.
-- Run full site CI and one human visual review before production deployment.
+- Full-site CI passed in Run #22; human visual review and Cloudflare deployment verification remain.
 
-Exit: visitor can discover, inspect, run and retrieve the first real kit from the public site.
+Exit: catalogue integration is merged and the static build contains the first real kit. Production publication remains pending until the Cloudflare target is verified.
 
 ## Phase 3 — first commercial-quality blueprint portfolio
 Prioritise three complete packages, not dozens of thin concepts:

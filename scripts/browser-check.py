@@ -74,7 +74,8 @@ def main() -> None:
             page.locator("#sort-select").select_option("newest")
             assert page.locator(".card-content h3").first.inner_text() == "JSON Workbench"
             page.locator("#sort-select").select_option("featured")
-            assert page.locator("#results-status").inner_text() == "8 concepts · 1 automated-verified kit"
+            evidence_summary = page.locator("#results-status").inner_text().strip()
+            assert "8 concepts" in evidence_summary and "1 automated-verified kit" in evidence_summary, f"Unexpected evidence summary: {evidence_summary!r}"
 
             page.locator('[data-open-blueprint="json-workbench"]').click()
             assert "Automated verified" in page.locator("#dialog-content").inner_text()

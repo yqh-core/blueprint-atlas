@@ -147,3 +147,10 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 - Replaced mixed-version preview images with four desktop captures from Run #87, pinned Playwright 1.56.0 / Chromium 141.0.7390.37. Updated asset provenance.
 - Screenshot layout now fills card preview surfaces without inner padding distortion.
 - Final PR #12 head after these changes must receive one complete green CI before merge. Avoid further code edits unless that run demonstrates a concrete defect.
+
+
+### PR #12 Run #90 — stale summary expectation
+- Run #90 again passed every stage through the four package Chromium suites.
+- The full-site test had one remaining stale expectation: it required the word "built" even when there are zero built-only entries. The product correctly displays `8 concepts · 4 CI-verified kits`.
+- Updated the assertion to require the meaningful concept and CI-verified categories only. The screenshot asset decode and direct package-file link checks remain in the same browser suite.
+- No further changes planned before final exact-head validation.

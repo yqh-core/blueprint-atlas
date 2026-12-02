@@ -152,3 +152,37 @@ References: https://github.com/liyupi/vibefather/blob/master/skills/vibefather/S
 The official shadcn CLI package is MIT-licensed and supports GitHub registries; current prototype target is pinned to 4.23.1. The registry schema supports `registry:item` universal bundles and `registry:file` entries with explicit targets, suitable for multi-file static website kits. The CLI supports dry-run, diff and overwrite controls. Atlas uses GitHub Release + shadcn registry transport first, rather than writing a custom CLI or remote MCP service.
 
 References: https://www.npmjs.com/package/shadcn ; https://ui.shadcn.com/docs/registry/registry-item-json ; https://ui.shadcn.com/docs/registry/github ; https://ui.shadcn.com/docs/cli.
+
+
+## Commercial product and design-library benchmark refresh — 2026-12-02
+
+### VibeFather — direct product benchmark
+Current public positioning leads with finished live demos, exact prompts, full demo source ZIPs and commercial licensing. Its agent workflow spans Skill, MCP and CLI; the open-source integration repository documents template search, metadata, prompt/design retrieval and source access. The product lesson is to make the same package useful to a human browsing the website and an agent operating in a coding environment. Treat vendor claims about prompt-to-demo parity as claims to verify, not independent evidence.
+
+### SaaSFrame — research and information architecture benchmark
+SaaSFrame describes a library of real SaaS marketing pages, product screens and multi-step flows. Its taxonomy separates page/screen type from reusable interaction pattern and groups captures by product. Search extends into visible screenshot text; agent/MCP integration and Figma exports are positioned as paid workflow value. Atlas should adopt the research structure (screen type, pattern, industry, flow, product identity) without copying its screenshots or protected designs.
+
+### Framer Marketplace — visual discovery benchmark
+Framer's marketplace exposes broad categories (portfolio, software, agency, commerce, services and more) and makes preview/remix and template imagery central to browsing. Its creator workflow includes title, description, images, categories, styles, features, preview/remix URLs and payment settings. Atlas should make preview media and metadata useful before a user opens the detail view, then show exact deliverables and rights on the detail view.
+
+### Cruip — source/package clarity benchmark
+Cruip's product positioning makes coded formats and design files explicit, with live demos and clear per-template purchase information. Atlas should state stack, runtime, dependencies and included files rather than asking users to infer these from screenshots or a source tree.
+
+### Decisions applied to Blueprint Atlas
+1. Real browser captures for all four runnable kits; CSS-only layout studies remain only for concept entries and are labelled as such.
+2. Homepage proof copy and counts must reflect actual catalogue and CI evidence.
+3. Detail views link directly to README, PROMPT, DESIGN, manifest, licence, tests and changelog.
+4. Agent integrations follow after stable versioned packages and release assets, not before.
+5. Preserve Atlas's warm editorial identity; borrow information hierarchy and workflow patterns, not brand visuals or assets.
+
+### Sources
+- VibeFather live product: https://vibefather.ai/
+- VibeFather integration source: https://github.com/liyupi/vibefather
+- VibeFather agent workflow: https://vibefather.ai/ai
+- SaaSFrame library: https://www.saasframe.io/
+- SaaSFrame patterns: https://www.saasframe.io/patterns
+- SaaSFrame product taxonomy: https://www.saasframe.io/docs/getting-started
+- Framer Marketplace: https://www.framer.com/marketplace/templates/
+- Framer creator publishing workflow: https://www.framer.com/help/articles/how-to-publish-a-template/
+- Cruip templates: https://cruip.com/
+- Cruip documentation and supported code formats: https://cruip.com/docs/

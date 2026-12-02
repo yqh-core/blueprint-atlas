@@ -269,3 +269,11 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Kept the single Ubuntu 24.04 verify job, pinned Node/Action versions, Chromium cache and main safety trigger. No matrix, sharding or broad path filters were added.
 - Added docs/DELIVERY-EFFICIENCY.md as the reusable batch-first delivery and CI policy.
 - Validation still required: one full exact-head PR CI after this consolidated commit. Do not manually dispatch if GitHub already created the PR synchronize run.
+
+
+## 2026-12-03 — Detail-page usability batch (in progress)
+- Added stable anchor targets and an "On this page" index across the long-form blueprint detail route.
+- Desktop navigation is sticky; tablet/mobile navigation becomes a compact responsive grid.
+- Added a one-click copy action for the Agent Skill install command on each detail page, with the existing accessible feedback status.
+- Extended Chromium acceptance to check anchor navigation and the exact copied install-command prefix.
+- This batch improves scanability and task completion without changing the warm editorial design language or overstating concept evidence.

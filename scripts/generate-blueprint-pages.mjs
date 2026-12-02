@@ -45,7 +45,7 @@ function renderPage(item) {
     : "";
   const related = blueprints.filter(other => other.id !== item.id && other.category === item.category).slice(0, 3);
   const relatedHtml = related.length
-    ? `<section class="detail-section"><div class="detail-section-heading"><span>KEEP EXPLORING</span><h2>Related blueprints</h2></div><div class="detail-related-grid">${related.map(other => `<a href="/blueprint/${escapeHtml(other.id)}/"><strong>${escapeHtml(other.title)}</strong><span>${escapeHtml(other.description)}</span><small>${escapeHtml(other.evidenceLabel || "Concept brief")} ↗</small></a>`).join("")}</div></section>`
+    ? `<section class="detail-section" id="related-blueprints"><div class="detail-section-heading"><span>KEEP EXPLORING</span><h2>Related blueprints</h2></div><div class="detail-related-grid">${related.map(other => `<a href="/blueprint/${escapeHtml(other.id)}/"><strong>${escapeHtml(other.title)}</strong><span>${escapeHtml(other.description)}</span><small>${escapeHtml(other.evidenceLabel || "Concept brief")} ↗</small></a>`).join("")}</div></section>`
     : "";
   const prompt = buildBlueprintPrompt(item);
   const rights = item.licenseNote || "Review the repository licence before any reuse. Public access does not itself grant copying, modification, deployment, client-delivery or resale rights.";
@@ -99,23 +99,29 @@ function renderPage(item) {
     </section>
     <section class="detail-content shell">
       <div class="detail-main-column">
-        <section class="detail-section"><div class="detail-section-heading"><span>01 / THE BRIEF</span><h2>What this blueprint is designed to do</h2></div><p>${escapeHtml(item.description)}</p><div class="detail-callout"><span>CONVERSION PATH</span><p>${escapeHtml(item.conversionPath)}</p></div></section>
-        <section class="detail-section"><div class="detail-section-heading"><span>02 / CAPABILITIES</span><h2>What the experience includes</h2></div><ul class="detail-feature-list">${list(item.features)}</ul></section>
-        <section class="detail-section"><div class="detail-section-heading"><span>03 / STRUCTURE</span><h2>Page and workflow map</h2></div><ol class="detail-page-map">${(item.sections || []).map((section, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><strong>${escapeHtml(section)}</strong></li>`).join("")}</ol></section>
-        <section class="detail-section"><div class="detail-section-heading"><span>04 / IMPLEMENTATION</span><h2>Build requirements</h2></div><div class="detail-requirements"><div><span>Suggested stack</span><p>${escapeHtml(item.stack)}</p></div><div><span>Runtime</span><p>${escapeHtml(item.runtime || "Select a maintainable runtime based on the project requirements.")}</p></div><div><span>Visual direction</span><p>${escapeHtml(item.visual)}</p></div></div></section>
-        <section class="detail-section"><div class="detail-section-heading"><span>05 / GET STARTED</span><h2>How to use this blueprint</h2></div>${quickStart}</section>
-        <section class="detail-section"><div class="detail-section-heading"><span>06 / BUILD PROMPT</span><h2>A structured starting brief</h2></div><p>The prompt below describes the intended outcome, design direction, required capabilities and release checks. Adapt the variables to your own product before implementation.</p><details class="detail-prompt"><summary>View full implementation prompt <span>＋</span></summary><pre id="implementation-prompt">${escapeHtml(prompt)}</pre><button class="detail-button detail-button-secondary" type="button" data-copy-prompt>Copy full prompt <span>⧉</span></button></details></section>
-        <section class="detail-section"><div class="detail-section-heading"><span>07 / SOURCE FILES</span><h2>Package contents</h2></div>${docsHtml}</section>
+        <section class="detail-section" id="brief"><div class="detail-section-heading"><span>01 / THE BRIEF</span><h2>What this blueprint is designed to do</h2></div><p>${escapeHtml(item.description)}</p><div class="detail-callout"><span>CONVERSION PATH</span><p>${escapeHtml(item.conversionPath)}</p></div></section>
+        <section class="detail-section" id="capabilities"><div class="detail-section-heading"><span>02 / CAPABILITIES</span><h2>What the experience includes</h2></div><ul class="detail-feature-list">${list(item.features)}</ul></section>
+        <section class="detail-section" id="structure"><div class="detail-section-heading"><span>03 / STRUCTURE</span><h2>Page and workflow map</h2></div><ol class="detail-page-map">${(item.sections || []).map((section, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><strong>${escapeHtml(section)}</strong></li>`).join("")}</ol></section>
+        <section class="detail-section" id="implementation"><div class="detail-section-heading"><span>04 / IMPLEMENTATION</span><h2>Build requirements</h2></div><div class="detail-requirements"><div><span>Suggested stack</span><p>${escapeHtml(item.stack)}</p></div><div><span>Runtime</span><p>${escapeHtml(item.runtime || "Select a maintainable runtime based on the project requirements.")}</p></div><div><span>Visual direction</span><p>${escapeHtml(item.visual)}</p></div></div></section>
+        <section class="detail-section" id="quick-start"><div class="detail-section-heading"><span>05 / GET STARTED</span><h2>How to use this blueprint</h2></div>${quickStart}</section>
+        <section class="detail-section" id="build-prompt"><div class="detail-section-heading"><span>06 / BUILD PROMPT</span><h2>A structured starting brief</h2></div><p>The prompt below describes the intended outcome, design direction, required capabilities and release checks. Adapt the variables to your own product before implementation.</p><details class="detail-prompt"><summary>View full implementation prompt <span>＋</span></summary><pre id="implementation-prompt">${escapeHtml(prompt)}</pre><button class="detail-button detail-button-secondary" type="button" data-copy-prompt>Copy full prompt <span>⧉</span></button></details></section>
+        <section class="detail-section" id="package-contents"><div class="detail-section-heading"><span>07 / SOURCE FILES</span><h2>Package contents</h2></div>${docsHtml}</section>
       </div>
       <aside class="detail-sidebar">
+        <nav class="detail-toc" aria-label="On this page">
+          <span class="detail-side-kicker">ON THIS PAGE</span>
+          <div class="detail-toc-links">
+            <a href="#brief">Overview</a><a href="#capabilities">Capabilities</a><a href="#structure">Page map</a><a href="#implementation">Build requirements</a><a href="#quick-start">Quick start</a><a href="#build-prompt">Build prompt</a><a href="#package-contents">Package contents</a><a href="#questions">Questions</a>
+          </div>
+        </nav>
         <section class="detail-side-card"><span class="detail-side-kicker">QUALITY EVIDENCE</span><h2>${escapeHtml(status)}</h2><p>${escapeHtml(item.evidenceNote || "This entry is a concept specification. No completed build, automated verification or real-user outcome is claimed.")}</p><p class="detail-rights-note">Automated checks do not establish human design review, production deployment or market demand.</p></section>
         <section class="detail-side-card"><span class="detail-side-kicker">RIGHTS & PROVENANCE</span><h2>${escapeHtml(item.licenseStatus || "Rights not specified")}</h2><p>${escapeHtml(rights)}</p><a href="${escapeHtml(item.licenseUrl || "https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE")}" target="_blank" rel="noopener">Read the current licence ↗</a></section>
         <section class="detail-side-card"><span class="detail-side-kicker">RISKS TO RESOLVE</span><ul>${list(item.risks)}</ul></section>
         <section class="detail-side-card"><span class="detail-side-kicker">CUSTOMISATION</span><ul>${list(item.variables)}</ul></section>
-        <section class="detail-side-card detail-agent-card"><span class="detail-side-kicker">FOR CODING AGENTS</span><h2>Use the Atlas Skill</h2><p>Install the open Agent Skill to help a compatible coding agent inspect blueprints, evidence and rights.</p><code>npx skills add https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas</code><a href="/#agents">Installation guide ↗</a></section>
+        <section class="detail-side-card detail-agent-card"><span class="detail-side-kicker">FOR CODING AGENTS</span><h2>Use the Atlas Skill</h2><p>Install the open Agent Skill to help a compatible coding agent inspect blueprints, evidence and rights.</p><code>npx skills add https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas</code><button class="detail-button detail-button-secondary" type="button" data-copy-skill-command>Copy install command <span>⧉</span></button><a href="/#agents">Installation guide ↗</a></section>
       </aside>
     </section>
-    <section class="detail-faq shell"><div class="detail-section-heading"><span>08 / QUESTIONS</span><h2>Before you build</h2></div>
+    <section class="detail-faq shell" id="questions"><div class="detail-section-heading"><span>08 / QUESTIONS</span><h2>Before you build</h2></div>
       <details><summary>Is this a finished, runnable product?</summary><p>${runnable ? "Yes. This package has a runnable demo and its automated verification status is recorded above. Review the limitations before adapting it." : "No. This entry is a concept brief and illustrative layout study. It is not a runnable source package."}</p></details>
       <details><summary>Does automated verification mean real users have tested it?</summary><p>No. Automated browser checks establish only the tested behaviours and environments. They do not prove human review, production operation or real-world adoption.</p></details>
       <details><summary>Can I copy this source into a commercial or client project?</summary><p>${escapeHtml(rights)} The current repository licence governs unless a separate written licence explicitly grants the required rights.</p></details>
@@ -127,6 +133,7 @@ function renderPage(item) {
   <script>
     const prompt = document.querySelector("#implementation-prompt").textContent;
     const feedback = document.querySelector(".detail-feedback");
+    const skillCommand = "npx skills add https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas";
     async function copyValue(value) {
       try {
         if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
@@ -141,6 +148,7 @@ function renderPage(item) {
       } catch { feedback.textContent = "Copy was blocked. Select the text and copy it manually."; }
     }
     document.querySelectorAll("[data-copy-prompt]").forEach(button => button.addEventListener("click", () => copyValue(prompt)));
+    document.querySelector("[data-copy-skill-command]").addEventListener("click", () => copyValue(skillCommand));
     document.querySelector("[data-copy-link]").addEventListener("click", () => copyValue(window.location.href));
   </script>
 </body>

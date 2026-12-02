@@ -122,3 +122,8 @@ Atlas now generates dedicated static routes at `/blueprint/<id>/` from the canon
 3. Set the real production `SITE_URL` after Cloudflare Pages is connected; verify canonical URLs and generated sitemap.
 4. Resolve licence-owner decisions and provenance review; only then publish immutable Release assets.
 5. Validate a one-off paid pilot before payment/account engineering.
+
+
+## Detail-page usability improvement — 2026-12-03
+
+The detail page now uses a persistent "On this page" index for long-form evaluation, with stable anchors to the brief, capabilities, page map, requirements, quick start, prompt, package contents and FAQ. The navigation stays visible on desktop and becomes a compact link grid on smaller screens. The Agent Skill panel also gains a one-click install-command copy action with live feedback. This applies the competitor lesson that rich product information must remain scannable and actionable—not merely comprehensive.

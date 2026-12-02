@@ -197,11 +197,19 @@ def main() -> None:
             assert detail_page.locator('meta[name="robots"]').get_attribute("content") == "index,follow"
             assert detail_page.locator(".detail-preview").count() == 1
             assert detail_page.locator(".detail-prompt summary").count() == 1
+            toc_links = detail_page.locator(".detail-toc a")
+            assert toc_links.count() == 8
+            assert toc_links.filter(has_text="Quick start").get_attribute("href") == "#quick-start"
+            toc_links.filter(has_text="Package contents").click()
+            assert detail_page.evaluate("window.location.hash") == "#package-contents"
             detail_page.locator("[data-copy-prompt]").first.click()
             assert "Build an original" in detail_page.evaluate("window.__copied")
             assert "Copied" in detail_page.locator(".detail-feedback").inner_text()
             detail_page.locator("[data-copy-link]").click()
             assert "about:blank" in detail_page.evaluate("window.__copied")
+            detail_page.locator("[data-copy-skill-command]").click()
+            assert detail_page.evaluate("window.__copied").startswith("npx skills add ")
+            assert "Copied" in detail_page.locator(".detail-feedback").inner_text()
             assert not detail_errors, f"Detail page JavaScript errors: {detail_errors}"
             if not args.no_screenshots:
                 detail_page.screenshot(path=args.output / "json-workbench-detail-desktop.png", full_page=True)

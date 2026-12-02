@@ -62,3 +62,12 @@ Every blueprint needs a stable, crawlable page that explains the buyer outcome a
 ## Release boundary
 
 A crawlable page is not a licence grant. Public source visibility, prompt copy, Skill installation and package metadata do not permit external source reuse, commercial deployment, client delivery, redistribution or resale. The current All Rights Reserved terms remain in force until a separate written licence is approved and included in the package release.
+
+
+## Long-page navigation and agent action (2026-12-03)
+
+- Use stable section IDs for the brief, capabilities, structure, implementation, quick start, prompt, package contents and FAQ.
+- Provide a labelled "On this page" navigation in the detail sidebar. Keep it sticky on desktop and convert it to a compact responsive grid on tablet/mobile.
+- Every navigation link must target a real section and preserve visible keyboard focus.
+- The Agent Skill card must offer a one-click copy action for the exact install command and provide visible success/failure feedback.
+- Browser acceptance verifies anchor targets, responsive overflow and the copied command payload.

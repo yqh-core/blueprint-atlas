@@ -724,3 +724,13 @@ h1, h2 { letter-spacing: -.065em; }
 .detail-related-grid span{font-size:.75rem;line-height:1.55;color:#666056}.detail-related-grid small{font:600 .63rem/1.4 var(--font-mono,monospace);color:#9a543f}
 @media(max-width:900px){.detail-hero-grid{grid-template-columns:1fr}.detail-hero-media{max-width:760px}.detail-content{grid-template-columns:1fr}.detail-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.detail-hero{padding-top:1.3rem}.detail-breadcrumb{margin-bottom:1.5rem}.detail-hero-copy h1{font-size:clamp(2.7rem,13vw,4rem)}.detail-facts{gap:1rem}.detail-feature-list,.detail-file-list,.detail-related-grid,.detail-sidebar{grid-template-columns:1fr}.detail-requirements>div{grid-template-columns:1fr;gap:.35rem}.detail-actions .detail-button{flex:1 1 calc(50% - .6rem)}.detail-preview-wrap{padding:.4rem}.detail-content{padding-top:2rem}}
+
+/* Long-form detail navigation and agent command affordance */
+.detail-toc{position:sticky;top:96px;padding:1.1rem 1.2rem;background:#f1ede4;border:1px solid #ded6c9;z-index:2}
+.detail-toc-links{display:grid;grid-template-columns:1fr;gap:.15rem;margin-top:.65rem}
+.detail-toc-links a{display:block;padding:.48rem .55rem;color:#5e594f;text-decoration:none;font-size:.76rem;line-height:1.35;border-left:2px solid transparent}
+.detail-toc-links a:hover,.detail-toc-links a:focus-visible{color:#8f4d39;background:#e8e1d6;border-left-color:#a65d45}
+.detail-agent-card .detail-button{width:100%;margin:.1rem 0 .65rem;font-size:.68rem}
+.detail-content [id],.detail-faq[id]{scroll-margin-top:104px}
+@media(max-width:900px){.detail-toc{position:static;grid-column:1/-1}.detail-toc-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:.25rem}}
+@media(max-width:600px){.detail-toc-links{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-toc-links a{font-size:.72rem;padding:.55rem .45rem}}

@@ -322,3 +322,11 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 3. If green, merge PR #17. If red, fix the underlying failing test/product defect in one batch and rerun once.
 4. Next product batch: audit all 12 detail pages against VibeFather's real detail-page journey and improve the four runnable kit pages first—demo prominence, outcome-first copy, deliverable preview, exact quick-start, troubleshooting and related-product discovery. Keep concept pages clearly noindex and non-runnable.
 5. Continue with licence/release gate and verified Pages deployment only after their prerequisites are resolved.
+
+
+## 2026-12-03 — Detail-page navigation and agent action batch
+- Implemented a responsive in-page contents index for long detail pages, with stable anchors for every major buyer question and section.
+- Desktop index remains visible while scrolling; smaller layouts use a compact grid.
+- Agent Skill detail card now copies the install command in one click and reports the result.
+- Browser suite covers all eight navigation links, a real anchor jump, and the copied command.
+- Next: finish the broader product/detail batch before one exact-head full CI. Do not manually dispatch while PR synchronize CI exists.

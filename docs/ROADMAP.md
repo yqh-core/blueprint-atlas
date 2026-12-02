@@ -200,3 +200,9 @@ Next product slices: (1) merge this agent/share-link batch; (2) generate dedicat
 - PR #17 remains open pending one exact-head green CI. Its latest previously confirmed head is cc185dd761b7c935fdb1cb5b55331b7980439649; the clipboard test fix is committed but not yet validated by a newer full run.
 - CI remains a single verify job; the observed run duration (~1m24s) does not justify matrix/sharding. Improve actual waste via coherent commits, one automatic PR run per completed batch, branch-shared concurrency cancellation, pinned npx caching and testing the Skill from the checked-out PR source.
 - After PR #17 merges, next product slice is a VibeFather-informed detail-page conversion pass for the four runnable kits: above-the-fold live demo, outcome and buyer, visible deliverables, precise stack/runtime, concise quick start, known limitations, proof and contextual next action. Keep concepts honestly labelled and noindex.
+
+
+## Detail-page UX refinement — 2026-12-03
+- Improve long-page scanability with responsive in-page navigation and stable section anchors.
+- Make agent onboarding actionable at the point of product evaluation with a one-click copy command.
+- Keep this as part of the standard detail-page contract and Chromium acceptance suite.

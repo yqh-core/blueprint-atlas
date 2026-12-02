@@ -136,3 +136,10 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Build now requires the screenshot asset. Full-site Chromium acceptance checks all four screenshot styles and verifies all seven direct source-document links for JSON Workbench.
 - Updated user-facing evidence label to “CI verified”; catalogue filter and result summary use concise, accurate wording.
 - Exact PR #12 head after this batch: pending final branch inspection. CI status has not yet been observed for this PR.
+
+
+### PR #12 validation correction
+- First full PR run #87 (commit `230f56b83d084cf9c7103727f81522cd4c1eac14`) passed syntax/tests/build/HTTP smoke, all four ZIP + SHA-256 checks, clean shadcn registry install, and all four package Chromium suites.
+- The full-site browser check failed on a stale test expectation: it still expected the previous wording `automated-verified` after the UI was correctly changed to `CI-verified`. This was a test assertion mismatch, not a product/browser failure.
+- Corrected the assertion, added actual SVG image decode verification, regenerated all four preview captures from Run #87 using pinned Playwright 1.56.0 / Chromium 141.0.7390.37, and adjusted card screenshot layout to fill the preview area.
+- Final exact-head validation is pending; do not merge until it passes.

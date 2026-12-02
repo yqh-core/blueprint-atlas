@@ -106,6 +106,8 @@ def main() -> None:
             )
 
             if args.output:
+                page.get_by_role("button", name="Load sample").click()
+                page.get_by_role("button", name="Format JSON").click()
                 page.set_viewport_size({"width": 1440, "height": 1000})
                 page.screenshot(path=str(args.output / "json-workbench-desktop.png"))
                 page.set_viewport_size({"width": 390, "height": 844})

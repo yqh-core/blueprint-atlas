@@ -32,6 +32,16 @@
 - Added unit and browser tests for Lead capture + Booking returning the Local service booking site, and for the single automated-verified JSON Workbench.
 - GitHub Actions Run #32 passed: 9 Node tests, 10 HTTP routes, JSON Workbench Chromium acceptance and full-site Chromium regression.
 
+## 2026-12-02 — Cloudflare Pages release readiness
+- PR #5 merged as 4080916b3b196c2f2e181ae2034f0e0e117fdd98.
+- Added post-deployment HTTP smoke checks for homepage, JSON Workbench demo, package manifest evidence and methodology route; remote HTTP requires HTTPS and requests have bounded timeouts.
+- Added 3 Node tests for valid deployment, invalid package evidence and insecure remote URL.
+- Added npm run smoke:deployed -- <url>.
+- Documented Cloudflare Pages Git integration settings: Node 22, build command npm run check, output dist, production branch main, PR previews.
+- GitHub Actions Run #40 passed 12 Node tests, 10 HTTP smoke routes, JSON Workbench browser acceptance and full-site Chromium regression.
+- CI now archives desktop and mobile screenshots as a 14-day artifact for visual review.
+- Cloudflare Pages project is not connected yet; no production URL is claimed.
+
 ## Current limitations
 - Eight of nine catalogue entries remain concepts.
 - JSON Workbench validates JSON syntax only; it is not JSON Schema validation.

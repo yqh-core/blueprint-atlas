@@ -186,3 +186,9 @@ Cruip's product positioning makes coded formats and design files explicit, with 
 - Framer creator publishing workflow: https://www.framer.com/help/articles/how-to-publish-a-template/
 - Cruip templates: https://cruip.com/
 - Cruip documentation and supported code formats: https://cruip.com/docs/
+
+
+### Visual QA learning from the first P2 CI run
+- The four package browser suites passed and generated the first uniform desktop/mobile evidence set using pinned Playwright 1.56.0.
+- The full-site suite correctly caught stale copy assertions after the evidence label changed. Keep UI copy and test expectations in the same change batch; do not weaken the test.
+- Browser evidence now comes from the same pinned CI environment for all four runnable demos. The SVG sprite is decoded by the site browser test, not merely checked for a CSS URL string.

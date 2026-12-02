@@ -123,3 +123,12 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 - Next: run one full CI on the completed P2 batch; download its browser-evidence artifact; commit the four desktop screenshot assets under `assets/previews/`; add image-load assertions; then run the final exact-head CI once and merge if green.
 - P1 caveat: Release workflow is committed, but no immutable GitHub Release/tag/assets have been published yet. Do not add download CTAs until release assets and SHA-256 are verified. The current GitHub tool integration does not expose tag/release creation.
 - Do not poll intermediate heads. Run CI only after all P2 code/docs changes and screenshot capture are ready.
+
+
+## PR #12 — P2 visual/product experience
+
+- PR: https://github.com/yqh-core/blueprint-atlas/pull/12
+- Branch: `feat/blueprint-visual-product-experience`
+- Head before this continuity update: `7366e79ddc31100b7f766486fffb73ed253891bb`
+- Batch scope: homepage proof and metrics; concept-vs-runnable preview labels; real Playwright screenshot capture for four runnable packages; package runtime and file-level documentation links; visual detail layout; competitive research and reusable quality playbook.
+- CI has not yet been confirmed for the PR head. Do not infer success from PR creation. The next meaningful code action is one final screenshot capture/asset materialisation batch, then one exact-head CI.

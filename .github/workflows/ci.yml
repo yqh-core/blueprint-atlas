@@ -51,6 +51,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # GitHub-hosted runners are fresh each time. Reuse the pinned Chromium
+      # browser download across PR heads; cache misses still install normally.
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-chromium-1.56.0
       - name: Install Playwright Chromium
         run: |
           python -m pip install playwright==1.56.0

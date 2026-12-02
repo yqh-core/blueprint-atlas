@@ -28,7 +28,7 @@ test("JSON Workbench is linked to a real automated-verified package", () => {
 test("Developer Tool Launch Kit is a complete multi-page built package", () => {
   const item = blueprints.find(blueprint => blueprint.id === "devtool-launch-kit");
   assert.ok(item, "Developer Tool Launch Kit should be in the catalogue");
-  assert.equal(item.evidenceLevel, "built");
+  assert.equal(item.evidenceLevel, "automated-verified");
   assert.equal(item.demoUrl, "/blueprints/devtool-launch-kit/");
   assert.match(item.sourceUrl, /github.com\/yqh-core\/blueprint-atlas/);
   assert.ok(item.features.includes("Monthly/annual sample pricing toggle"));
@@ -58,9 +58,10 @@ test("quick tags are grounded in package metadata and combine with AND semantics
 });
 
 test("evidence filter separates concept specifications from verified packages", () => {
-  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 1);
+  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 2);
   assert.equal(filterBlueprints(blueprints, { evidence: "concept" }).length, 8);
-  assert.equal(filterBlueprints(blueprints, { evidence: "built" })[0].id, "devtool-launch-kit");
+  assert.equal(filterBlueprints(blueprints, { evidence: "built" }).length, 0);
+  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).some(item => item.id === "devtool-launch-kit"), true);
   assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified", tags: ["JSON"] })[0].id, "json-workbench");
 });
 

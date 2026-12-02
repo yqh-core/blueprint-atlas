@@ -117,3 +117,14 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - P2 branch: `feat/blueprint-visual-product-experience`. Updated homepage metrics and evidence copy; added real-browser screenshot metadata for all four runnable kits; improved runnable-kit detail with runtime requirements and linked package files; retained CSS layout studies only for concept cards.
 - Extended JSON Workbench and SignalDesk Chromium acceptance to capture desktop/mobile package screenshots; CI uploads all four kits' screenshot evidence. Screenshot assets must be materialised from the successful CI artifact into `assets/previews/` before merging this visual batch.
 - Research update: VibeFather's product advantage is the end-to-end chain (live demo, exact prompt, DESIGN.md, source ZIP, commercial rights, agent Skill/MCP/CLI); SaaSFrame contributes real-screen taxonomy and user-flow research; Framer and Cruip show strong template discovery, preview, stack variants and clear product packaging. These are design/process references, not assets to copy.
+
+
+## PR #12 — P2 visual/product experience
+
+- PR #12 opened: https://github.com/yqh-core/blueprint-atlas/pull/12
+- Branch: `feat/blueprint-visual-product-experience`; head at PR creation `7366e79ddc31100b7f766486fffb73ed253891bb`.
+- Homepage counts/proof copy are corrected for 12 total blueprints and four runnable kits; concept CSS previews are labelled as layout studies.
+- Four runnable package records now expose real screenshot paths, exact package contents and static-runtime guidance. Detail views link to package README, prompt, design system, manifest, licence, test guide and changelog.
+- JSON Workbench and SignalDesk browser acceptance now generate desktop/mobile screenshot evidence; CI uploads screenshots from all four kits.
+- Reusable product quality playbook and fresh competitor research added.
+- Not merged; screenshot assets and final exact-head CI are outstanding.

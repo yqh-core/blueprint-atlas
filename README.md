@@ -51,6 +51,7 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [Project charter](docs/PROJECT-CHARTER.md)
 - [Competitive research](docs/COMPETITIVE-RESEARCH.md)
 - [Competitive research addendum](docs/COMPETITIVE-RESEARCH-ADDENDUM.md)
+- [Visual and interaction benchmark](docs/VISUAL-BENCHMARK.md)
 - [Product strategy](docs/PRODUCT-STRATEGY.md)
 - [Commercial strategy](docs/COMMERCIAL-STRATEGY.md)
 - [Operating system and reusable methodology](docs/OPERATING-SYSTEM.md)

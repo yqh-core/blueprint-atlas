@@ -95,7 +95,7 @@ def main() -> None:
                 assert "$15" in page.locator(".plan-card.featured .plan-price").inner_text()
                 page.wait_for_function("document.querySelector('#billing-label')?.textContent.includes('Annual billing')", timeout=3000)
                 billing_label = page.locator("#billing-label").text_content() or ""
-                assert "Annual billing" in billing_label, f"Expected annual label, got {billing_label!r}"
+                assert "annual billing" in billing_label.lower(), f"Expected annual label, got {billing_label!r}"
 
                 # Quickstart copy controls and page navigation.
                 page.goto(base + "docs/quickstart.html", wait_until="domcontentloaded")

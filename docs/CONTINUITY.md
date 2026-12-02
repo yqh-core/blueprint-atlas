@@ -17,12 +17,12 @@ Updated: 2026-12-02
 - PR #1 (JSON Workbench source kit) merged; merge commit e9b1d930bd4439285a0bdd350429672caeef4de5.
 - Dedicated JSON Workbench Chromium acceptance test passed in GitHub Actions Run #11 on Ubuntu 24.04: https://github.com/yqh-core/blueprint-atlas/actions/runs/46872910113.
 - Package automated evidence is recorded in blueprints/json-workbench/manifest.json. Human review and real-user evidence remain pending.
-- Current active branch: feat/first-live-blueprint-experience. It integrates the real package into the catalogue and static build. Its PR and final CI result are pending.
+- PR #3 (first live package catalogue integration) merged as b6c56ac7b1d3aeff8d68ba7bcf5389b2085385b8. GitHub Actions Run #22 passed on its final head revision.
 
 ## Current product state
 - Eight catalogue entries remain concept-level starter specifications.
 - JSON Workbench is the first runnable package with automated-verified status.
-- The feature branch adds its catalogue card, evidence label, detail-page live demo/source links, a static demo route at /blueprints/json-workbench/, build inclusion and HTTP smoke checks.
+- Main now includes the catalogue card, evidence label, detail-page live demo/source links, a static demo route at /blueprints/json-workbench/, build inclusion and HTTP smoke checks.
 - Search, category filters, sorting, prompt copy and local Markdown brief generation remain.
 - No account, database, AI inference, checkout, paid download entitlement, CLI, MCP or production deployment exists.
 - No real-user usage, conversion or revenue evidence is available.
@@ -31,15 +31,13 @@ Updated: 2026-12-02
 ## Current branch implementation
 - Branch: feat/first-live-blueprint-experience.
 - Changes include src/catalog.mjs, src/app.js, index.html, styles.css, scripts/build.mjs, scripts/smoke.mjs, scripts/structure.mjs, scripts/browser-check.py, test/catalog.test.js, README and project docs.
-- Before opening/merging its PR, run GitHub Actions and fix all failures. The package's own browser suite has already passed; the full site integration suite must now pass.
+- Package and full-site automated checks pass. Run #22 passed 7 Node tests, 10 HTTP smoke routes, the package Chromium suite and the full-site Chromium regression.
 
 ## Next best task
-1. Open PR for feat/first-live-blueprint-experience and run the full CI suite.
-2. Confirm catalogue discovery, detail actions, package static route, manifest and browser checks.
-3. Merge only when checks are green.
-4. Perform one human visual pass on desktop and phone; record any defects.
-5. Configure Cloudflare Pages preview/deployment only when the target project is available; verify live URL, routes and headers after release.
-6. Build the next commercial-quality developer-tool launch kit, then micro-SaaS kit.
+1. Add multi-tag AND filters and an evidence-level filter; cover them with unit and browser tests.
+2. Perform one human visual pass on desktop and phone; record any defects.
+3. Verify the Cloudflare Pages project/build target and publish only through the Cloudflare-first path; verify live URL, routes and headers after release.
+4. Build the next commercial-quality developer-tool launch kit, then micro-SaaS kit.
 
 ## Product and engineering rules
 - Keep main releasable; use short-lived branches and coherent commits.

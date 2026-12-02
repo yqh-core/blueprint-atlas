@@ -78,6 +78,9 @@ Score candidate work from 1–5 on buyer pain, revenue/activation impact, eviden
 - Never overwrite user work or force-push without a specific reason.
 - Update progress, continuity, roadmap and decisions after meaningful changes.
 
+## Cloudflare Pages release
+For static products using Cloudflare Pages Git integration, keep the build reproducible and testable: Node 22, build command npm run check, output dist, production branch main, PR previews enabled. After deployment, run the repository's HTTPS-only smoke checker against the actual Pages URL. Do not switch the project to Wrangler Direct Upload after choosing Git integration.
+
 ## Automation roadmap
 1. Node syntax/unit/HTML structure/HTTP smoke.
 2. Playwright Chromium end-to-end and desktop/mobile captures.

@@ -106,7 +106,7 @@ function renderCards() {
   const conceptCount = blueprints.filter(item => !item.evidenceLevel || item.evidenceLevel === "concept").length;
   const builtCount = blueprints.filter(item => item.evidenceLevel === "built").length;
   const verifiedCount = blueprints.filter(item => item.evidenceLevel === "automated-verified").length;
-  resultsStatus.textContent = `${conceptCount} concepts · ${builtCount} built · ${verifiedCount} CI-verified kits`;
+  resultsStatus.textContent = `${conceptCount} concepts · ${builtCount ? `${builtCount} built · ` : ""}${verifiedCount} CI-verified kits`;
   grid.innerHTML = items.map(item => `
     <article class="blueprint-card">
       ${renderCardPreview(item)}

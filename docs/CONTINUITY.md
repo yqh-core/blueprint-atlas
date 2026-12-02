@@ -174,3 +174,28 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 - Full-site browser test failed only because the assertion lowercased the displayed rights note but searched for a capitalised phrase. The disclosure is present; the test compared mismatched casing.
 - Corrected to compare lowercase on both sides and emit the actual text on failure. No product-code change.
 - Do not edit further unless the final exact-head CI demonstrates a real defect.
+
+
+## Current handoff — 2026-12-02 (main)
+
+**Main commit:** `bf00cc12a171d154948c79eb383440b1b3f8a758`  
+**Latest merged delivery:** PR #12 — P2 visual/product experience + P3 detail foundation  
+**Final CI:** Run #102 (`46915136819`) green  
+**Evidence artifact:** `15624392521` (desktop/mobile site + methodology screenshots, four package screenshots, four ZIPs and SHA-256 sidecars)
+
+### Completed
+- P1 engineering: four versioned source ZIPs, extraction checks, SHA-256 sidecars and clean-project shadcn Registry installation pass. Each package LICENSE.md now includes the exact root All Rights Reserved text; packaging fails if it drifts.
+- P2: home metrics/proof copy accurate; four runnable kits show actual browser screenshots; concept cards labelled as concept/layout studies; desktop/mobile layouts checked.
+- P3 foundation: package details include audience/outcome, runtime, source package contents, direct README/PROMPT/DESIGN/manifest/LICENSE/TESTING/CHANGELOG links, evidence, limitations and explicit rights boundary.
+- Competitive and reusable method: VibeFather/SaaSFrame/Framer/Cruip research; Product Quality & Presentation Playbook; licensing matrix; updated operating method and commercial strategy.
+- CI: Node24-compatible first-party Actions majors; Playwright 1.56.0 Chromium cache hit (~267 MB, ~3 sec restore); full exact-head CI passed.
+
+### Open gates — do not misrepresent as complete
+1. **P1 public release:** immutable GitHub Release/tag and downloadable ZIP/checksum assets are not published. The connected GitHub integration only exposes GET for release/tag refs, not creation. No download CTA is enabled.
+2. **External-use licence:** root repository is All Rights Reserved. No personal, commercial, client-work, redistribution or resale rights are granted. The licensing matrix records decisions required; legal approval is still needed.
+3. **P4 Agent Skill/MCP/CLI:** defer until release and licence boundaries are approved. Start with one thin Skill consuming the versioned package manifest; no MCP/CLI until demand justifies maintenance.
+4. **P5 commercial:** no paid offer, checkout, account or entitlement system. Validate licence and one-off kit demand before implementation.
+5. **Issue #10 CI governance:** keep `push main` safety trigger. Branch-protection read returned 403 from the integration; do not remove the main-push trigger until required checks and direct-push restrictions are independently verified.
+
+### Next action
+Resolve the P1 release-write and licence gates. Once approved, publish the immutable v0.1.0 package assets, then implement the first Agent Skill. Do not start payment/marketplace work before rights and demand are validated.

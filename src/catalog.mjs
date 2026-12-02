@@ -224,9 +224,9 @@ export const blueprints = [
     accent: "lime",
     added: 10,
     featured: 0,
-    evidenceLevel: "built",
-    evidenceLabel: "Built · tests pending",
-    evidenceNote: "Four static pages and interactive local demo are implemented. Dedicated Chromium acceptance and human review are pending.",
+    evidenceLevel: "automated-verified",
+    evidenceLabel: "Automated verified",
+    evidenceNote: "Four-page package passed dedicated Chromium acceptance and full-site regression. Human visual review and real-user evidence remain pending.",
     demoUrl: "/blueprints/devtool-launch-kit/",
     sourceUrl: "https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/devtool-launch-kit",
     licenseNote: "No commercial redistribution license is granted yet; sample brand, pricing and release notes must be replaced."

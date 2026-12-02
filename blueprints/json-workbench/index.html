@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Format, validate and minify JSON locally in your browser. No upload, no account, no dependencies.">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>JSON Workbench — Blueprint Atlas</title>
+  <style>
+    :root{color-scheme:light;--paper:#f5f2eb;--panel:#fffefa;--ink:#20231f;--muted:#70766e;--line:#deded4;--accent:#c95f49;--green:#456b55;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,textarea{font:inherit}button{cursor:pointer}
+    .shell{max-width:1180px;margin:auto;padding:32px 24px 64px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font-size:13px;font-weight:800;letter-spacing:.12em}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.055em;line-height:1.02;margin:30px 0 12px}.intro{max-width:650px;color:var(--muted);line-height:1.65;margin:0 0 28px}
+    .privacy{display:inline-flex;gap:8px;align-items:center;border:1px solid #c8d5c9;background:#edf3ec;color:#31543d;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:650}
+    .workspace{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pane{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}.pane-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}.pane-title{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .editor{display:block;width:100%;min-height:390px;resize:vertical;border:0;outline:0;padding:18px;background:transparent;color:var(--ink);font:13px/1.7 var(--mono);tab-size:2}.output{white-space:pre;overflow:auto;min-height:390px;margin:0;padding:18px;font:13px/1.7 var(--mono);color:#394b40}
+    .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 14px;border-radius:8px;font-size:13px;font-weight:700}.btn.primary{background:var(--ink);border-color:var(--ink);color:white}.btn:hover{border-color:var(--accent)}.btn:focus-visible,textarea:focus-visible{outline:3px solid #e8a092;outline-offset:2px}
+    .status{min-height:26px;color:var(--muted);font-size:13px}.status.good{color:var(--green)}.status.bad{color:#a33d2c}.foot{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:760px){.shell{padding:22px 15px 44px}.workspace{grid-template-columns:1fr}.editor,.output{min-height:270px}.top{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><div class="brand">BLUEPRINT ATLAS</div><div class="eyebrow">Runnable starter · 01</div></header>
+    <p class="eyebrow" style="margin:30px 0 0">Developer utility / JSON</p>
+    <h1>Make JSON<br>make sense.</h1>
+    <p class="intro">Format, validate and minify JSON without sending it anywhere. A small, dependable utility that runs entirely in your browser.</p>
+    <p class="privacy"><span aria-hidden="true">●</span> Local processing · No upload · No account</p>
+    <div class="toolbar" role="group" aria-label="JSON actions">
+      <button class="btn primary" id="format">Format JSON</button>
+      <button class="btn" id="minify">Minify</button>
+      <button class="btn" id="validate">Validate</button>
+      <button class="btn" id="sample">Load sample</button>
+      <button class="btn" id="clear">Clear</button>
+    </div>
+    <div class="workspace">
+      <section class="pane" aria-labelledby="input-label"><div class="pane-head"><span class="pane-title" id="input-label">Input</span><span class="eyebrow">Editable</span></div><textarea class="editor" id="source" spellcheck="false" aria-label="JSON input" placeholder='Paste JSON here, for example: {"name":"Atlas"}'></textarea></section>
+      <section class="pane" aria-labelledby="output-label"><div class="pane-head"><span class="pane-title" id="output-label">Result</span><button class="btn" id="copy" type="button">Copy result</button></div><pre class="output" id="result" aria-live="polite">Your formatted JSON will appear here.</pre></section>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite">Ready. Paste JSON or load the sample to begin.</p>
+    <footer class="foot"><span>JSON Workbench · Blueprint Atlas starter kit</span><span>Runs locally in your browser. No analytics or external requests.</span></footer>
+  </main>
+  <script>
+    const source=document.querySelector("#source"),result=document.querySelector("#result"),status=document.querySelector("#status");
+    const sample={project:"Blueprint Atlas",version:1,private:true,features:["format","validate","minify"],metadata:{created:"2026-12-02",tags:["json","developer-tools"]}};
+    function parse(){const raw=source.value.trim();if(!raw)throw new Error("Add JSON to the input first.");try{return JSON.parse(raw)}catch(error){const match=/position (\d+)/i.exec(error.message);if(match){const pos=Number(match[1]),line=raw.slice(0,pos).split("\n").length,column=pos-raw.lastIndexOf("\n",pos-1);throw new Error(error.message+" (line "+line+", column "+column+")")}throw error}}
+    function show(value,message,kind="good"){result.textContent=value;status.textContent=message;status.className="status "+kind}
+    function run(mode){try{const data=parse();const text=mode==="minify"?JSON.stringify(data):JSON.stringify(data,null,2);show(text,mode==="validate"?"Valid JSON. No syntax errors found.":mode==="minify"?"JSON minified successfully.":"JSON formatted successfully.")}catch(error){show("No result yet.",error.message,"bad")}}
+    document.querySelector("#format").addEventListener("click",()=>run("format"));
+    document.querySelector("#minify").addEventListener("click",()=>run("minify"));
+    document.querySelector("#validate").addEventListener("click",()=>{try{parse();show("Valid JSON","Valid JSON. No syntax errors found.")}catch(error){show("No result yet.",error.message,"bad")}});
+    document.querySelector("#sample").addEventListener("click",()=>{source.value=JSON.stringify(sample,null,2);run("format")});
+    document.querySelector("#clear").addEventListener("click",()=>{source.value="";result.textContent="Your formatted JSON will appear here.";status.textContent="Cleared. Paste JSON or load the sample to begin.";status.className="status"});
+    document.querySelector("#copy").addEventListener("click",async()=>{const text=result.textContent;if(!text||text==="Your formatted JSON will appear here."||text==="No result yet."){status.textContent="There is no result to copy.";status.className="status bad";return}try{await navigator.clipboard.writeText(text);status.textContent="Result copied to clipboard.";status.className="status good"}catch{status.textContent="Clipboard access was blocked. Select the result and copy it manually.";status.className="status bad"}});
+  </script>
+</body>
+</html>

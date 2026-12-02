@@ -110,12 +110,19 @@ def main() -> None:
                 # Responsive navigation and no horizontal overflow.
                 page.goto(base, wait_until="domcontentloaded")
                 page.set_viewport_size({"width": 390, "height": 844})
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.locator("#menu-toggle").click()
                 assert page.locator("#menu-toggle").get_attribute("aria-expanded") == "true"
                 assert "open" in page.locator(".main-nav").get_attribute("class")
                 if args.output:
                     page.screenshot(path=str(args.output / "devtool-home-mobile.png"), full_page=True)
+                overflow = page.evaluate("""() => [...document.querySelectorAll("body *")]
+                  .filter(element => {
+                    const rect = element.getBoundingClientRect();
+                    return rect.width > 0 && (rect.left < -1 || rect.right > window.innerWidth + 1);
+                  })
+                  .slice(0, 12)
+                  .map(element => ({ tag: element.tagName, className: String(element.className), text: (element.innerText || "").slice(0, 70), right: Math.round(element.getBoundingClientRect().right) }))""")
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"Horizontal overflow elements: {overflow}"
 
                 assert not page_errors, f"Unexpected browser errors: {page_errors}"
                 assert not external_requests, f"Unexpected external requests: {external_requests}"

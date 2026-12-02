@@ -154,3 +154,11 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 - The full-site test had one remaining stale expectation: it required the word "built" even when there are zero built-only entries. The product correctly displays `8 concepts · 4 CI-verified kits`.
 - Updated the assertion to require the meaningful concept and CI-verified categories only. The screenshot asset decode and direct package-file link checks remain in the same browser suite.
 - No further changes planned before final exact-head validation.
+
+
+### PR #12 final quality and rights batch
+- Run #91 failure was a Playwright strict-mode test issue: the generic GitHub-link locator matched eight valid links after adding direct package-file links. The assertion now checks the first package link, and a dedicated rights note/root licence link is tested.
+- Each runnable package detail now states the All Rights Reserved / no external-use boundary explicitly. Root and package-specific licence documents remain linked.
+- New `docs/LICENSING-MATRIX.md` records the current restriction and future licence decisions. No paid or commercial rights are implied.
+- CI action majors upgraded to Node 24-compatible versions (checkout@v7, setup-node@v7, setup-python@v7, cache@v6, upload-artifact@v6). Node 22 remains the project runtime.
+- Run one final exact-head CI; merge only if all stages pass.

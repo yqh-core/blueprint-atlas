@@ -120,9 +120,16 @@ def main() -> None:
             rights_text = page.locator("#dialog-content .dialog-rights").inner_text()
             assert "all rights reserved" in rights_text.lower(), f"Unexpected rights disclosure: {rights_text!r}"
             assert page.locator("#dialog-content .dialog-rights a[href$='/LICENSE']").count() == 1
-            page.evaluate("""() => { Object.defineProperty(window, "isSecureContext", { configurable: true, value: true }); Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__copiedText = text; } } }); }""")
+            page.evaluate("""() => {
+                window.__clipboardWrites = [];
+                Object.defineProperty(window, "isSecureContext", { configurable: true, value: true });
+                Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+                    writeText: async text => { window.__clipboardWrites.push(text); window.__copiedText = text; }
+                } });
+            }""")
             page.locator('[data-share-blueprint="json-workbench"]').click()
-            assert page.evaluate("window.__copiedText").endswith("?blueprint=json-workbench"), page.evaluate("window.__copiedText")
+            page.wait_for_function("window.__clipboardWrites.length >= 1")
+            assert page.evaluate("window.__clipboardWrites.at(-1)").endswith("?blueprint=json-workbench"), page.evaluate("window.__clipboardWrites")
             assert "Copied" in page.locator("#toast").inner_text()
             page.locator("[data-close-dialog]").click()
 
@@ -133,8 +140,11 @@ def main() -> None:
 
             assert page.locator("#agents").is_visible()
             assert "npx skills add" in page.locator("#agents .agent-command").inner_text()
+            writes_before_agent_copy = page.evaluate("window.__clipboardWrites.length")
             page.locator("#agents [data-copy-command]").click()
-            assert "skills add" in page.evaluate("window.__copiedText")
+            page.wait_for_function("(count) => window.__clipboardWrites.length > count", writes_before_agent_copy)
+            copied_agent_command = page.evaluate("window.__clipboardWrites.at(-1)")
+            assert copied_agent_command.startswith("npx skills add "), f"Unexpected Agent Skill copy payload: {copied_agent_command!r}"
 
             page.locator("#brief-brand").fill("Browser Check Project")
             page.locator("#brief-form button[type=submit]").click()

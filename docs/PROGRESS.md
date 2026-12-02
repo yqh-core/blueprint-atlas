@@ -277,3 +277,11 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Added a one-click copy action for the Agent Skill install command on each detail page, with the existing accessible feedback status.
 - Extended Chromium acceptance to check anchor navigation and the exact copied install-command prefix.
 - This batch improves scanability and task completion without changing the warm editorial design language or overstating concept evidence.
+
+
+## 2026-12-03 — Homepage first-screen proof batch
+- Replaced the decorative hero mockup with a responsive collage of four real browser-captured kit previews.
+- Each preview links to its dedicated detail route and includes a concise product/category label.
+- Proof overlay is limited to supported facts: four runnable source kits and Chromium-checked browser captures.
+- Added desktop/tablet/mobile styling and browser assertions for all four destination links and preview tiles.
+- Design principle: show genuine product output above the fold, not a fake screenshot or unsupported traction metric.

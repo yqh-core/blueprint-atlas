@@ -206,3 +206,8 @@ Next product slices: (1) merge this agent/share-link batch; (2) generate dedicat
 - Improve long-page scanability with responsive in-page navigation and stable section anchors.
 - Make agent onboarding actionable at the point of product evaluation with a one-click copy command.
 - Keep this as part of the standard detail-page contract and Chromium acceptance suite.
+
+
+## Homepage proof and discovery refinement — 2026-12-03
+- The first viewport now surfaces four real runnable-kit captures, each linked to its detail route, rather than a decorative pseudo-product mockup.
+- Keep first-screen proof grounded in shipped artifacts and automated evidence; do not use unverified traffic, revenue or user counts.

@@ -330,3 +330,9 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - Agent Skill detail card now copies the install command in one click and reports the result.
 - Browser suite covers all eight navigation links, a real anchor jump, and the copied command.
 - Next: finish the broader product/detail batch before one exact-head full CI. Do not manually dispatch while PR synchronize CI exists.
+
+
+## 2026-12-03 — Homepage hero evidence update
+- Homepage hero now shows four actual browser-captured product previews instead of the abstract CSS mockup.
+- Each tile deep-links to its own crawlable detail page; the 2×2 board adapts to mobile and retains Atlas's warm editorial identity.
+- Chromium acceptance checks all four preview destinations and tile count. The evidence caption claims only runnable kits and browser checks.

@@ -127,3 +127,8 @@ Atlas now generates dedicated static routes at `/blueprint/<id>/` from the canon
 ## Detail-page usability improvement — 2026-12-03
 
 The detail page now uses a persistent "On this page" index for long-form evaluation, with stable anchors to the brief, capabilities, page map, requirements, quick start, prompt, package contents and FAQ. The navigation stays visible on desktop and becomes a compact link grid on smaller screens. The Agent Skill panel also gains a one-click install-command copy action with live feedback. This applies the competitor lesson that rich product information must remain scannable and actionable—not merely comprehensive.
+
+
+## Homepage first-screen proof improvement — 2026-12-03
+
+The hero's abstract website mockup has been replaced with a four-tile collage of actual browser-captured previews from the four runnable kits. Each tile links directly to its crawlable detail page and names the product category. The overlay states the verified scope (four runnable source kits) and capture evidence without claiming users, sales or production deployment. This applies VibeFather's strongest discovery lesson—show the real product before asking visitors to evaluate it—while retaining Blueprint Atlas's warm editorial palette and composition.

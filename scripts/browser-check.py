@@ -66,6 +66,15 @@ def main() -> None:
 
             assert page.title() == "Blueprint Atlas — Build from a better starting point"
             assert page.locator(".blueprint-card").count() == 12
+            hero_tiles = page.locator(".hero-preview-tile")
+            assert hero_tiles.count() == 4
+            assert [hero_tiles.nth(index).get_attribute("href") for index in range(4)] == [
+                "/blueprint/json-workbench/",
+                "/blueprint/devtool-launch-kit/",
+                "/blueprint/micro-saas-marketing-kit/",
+                "/blueprint/service-agency-leadgen-kit/",
+            ]
+            assert page.locator(".hero-preview-image").count() == 4
             for position in ["json-workbench", "devtool-launch-kit", "micro-saas-marketing-kit", "service-agency-leadgen-kit"]:
                 preview = page.locator(f".preview-sprite.sprite-{position}")
                 assert preview.count() == 1

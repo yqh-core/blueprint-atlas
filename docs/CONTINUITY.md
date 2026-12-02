@@ -132,3 +132,9 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 - Head before this continuity update: `7366e79ddc31100b7f766486fffb73ed253891bb`
 - Batch scope: homepage proof and metrics; concept-vs-runnable preview labels; real Playwright screenshot capture for four runnable packages; package runtime and file-level documentation links; visual detail layout; competitive research and reusable quality playbook.
 - CI has not yet been confirmed for the PR head. Do not infer success from PR creation. The next meaningful code action is one final screenshot capture/asset materialisation batch, then one exact-head CI.
+
+
+### PR #12 screenshot asset and verification update
+- Added `assets/previews/runnable-kits.svg`: a compact 2×2 sprite of four real browser captures (JSON Workbench, Hookscope, SignalDesk, Northline Studio). Provenance and viewport details are in `assets/previews/README.md`.
+- Catalogue now crops the correct sprite quadrant for each runnable package. The build requires the asset; the full-site browser check verifies all four preview backgrounds and all seven direct package-document links.
+- The first two captures were made locally with Playwright 1.57.0 from the exact v0.1.0 package archives; Hookscope and Northline captures came from CI Run #76 with Playwright 1.56.0. PR #12 CI is configured to regenerate all four captures with pinned Playwright 1.56.0 for a consistent final evidence set.

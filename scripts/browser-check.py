@@ -9,6 +9,7 @@ scripts/smoke.mjs. Install Python Playwright and a Chromium browser separately.
 from __future__ import annotations
 
 import argparse
+import base64
 import os
 import shutil
 from pathlib import Path
@@ -23,6 +24,8 @@ def source_bundle() -> tuple[str, str, str, str]:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     methodology = (ROOT / "methodology.html").read_text(encoding="utf-8")
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    preview_svg = base64.b64encode((ROOT / "assets" / "previews" / "runnable-kits.svg").read_bytes()).decode("ascii")
+    css = css.replace('url("/assets/previews/runnable-kits.svg")', f'url("data:image/svg+xml;base64,{preview_svg}")')
     catalog = (ROOT / "src" / "catalog.mjs").read_text(encoding="utf-8")
     app = (ROOT / "src" / "app.js").read_text(encoding="utf-8")
 
@@ -63,6 +66,11 @@ def main() -> None:
 
             assert page.title() == "Blueprint Atlas — Build from a better starting point"
             assert page.locator(".blueprint-card").count() == 12
+            for position in ["json-workbench", "devtool-launch-kit", "micro-saas-marketing-kit", "service-agency-leadgen-kit"]:
+                preview = page.locator(f".preview-sprite.sprite-{position}")
+                assert preview.count() == 1
+                assert "data:image/svg+xml;base64," in preview.evaluate("element => getComputedStyle(element).backgroundImage")
+
 
             page.locator("#search-input").fill("calendar")
             assert page.locator(".blueprint-card").count() == 1

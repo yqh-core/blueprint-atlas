@@ -17,6 +17,18 @@ The public integration page documents:
 
 Strategic lesson: the website is a catalogue, but the product is also a distribution layer inside the coding environment. Our future API/CLI/MCP should be thin interfaces over one versioned package schema.
 
+### Agent interaction contract observed in the public Skill and API docs
+- Search returns 2–4 options with live demo links and asks the user to choose unless the user delegated selection.
+- The agent reads a Variables section, asks for values in one message (the Skill says at most five questions), and keeps defaults for skipped answers.
+- The agent follows the published prompt closely, builds in a clean folder, starts the site, opens it and compares its output with the live demo when screenshots are available.
+- The user can apply DESIGN.md to an existing project without rewriting content or routing.
+- MCP exposes search_templates, get_template, get_prompt, get_design_md, list_tags and get_source, plus build_website and apply_design prompts.
+- The REST API provides JSON search/detail and Markdown prompt/design endpoints. Anonymous users can access free templates; personal tokens provide dedicated rate limits and access to unlocked/Pro content.
+- The CLI supports search, add, design-only, open, source, login, whoami, logout, skill and MCP setup. It is published as a zero-dependency Node CLI (Node 18+).
+- get_source returns a short-lived (five-minute) signed download URL. The public API docs describe rate limits for anonymous, free-account and Pro users, including unique-template caps to discourage bulk scraping.
+
+Strategic lesson: an agent workflow is not simply a button that copies a prompt. It is a guided transaction: discover → shortlist → user choice → collect variables once → build → compare with the demo → explain license. We should implement the same job flow with our own package schema and UX, and keep access control on source downloads.
+
 ## Quality promise
 VibeFather says demos are built from the published prompt in an empty project, then checked on desktop/mobile for console errors, external requests, dependency/font licensing and visual quality, with human review. It also describes original work and inspiration attribution. These are vendor-described processes, not independently audited facts. Our differentiation should be public, downloadable, commit-linked evidence for each release.
 
@@ -24,6 +36,8 @@ VibeFather says demos are built from the published prompt in an empty project, t
 The pricing page was reopened on 2026-12-02 and its currently rendered snapshot showed 346 templates, 740 source projects, 14 AI models and 101 Pro prompts. With the Monthly toggle selected it displayed Pro at US$9/month billed monthly and Lifetime at US$199; the homepage's yearly-plan banner displayed a starting equivalent of US$5.75/month. It also displayed a one-month RMB66 option and RMB888 Lifetime option for Mainland China ID wallets, with a Yearly toggle advertising 36% off. An earlier search snapshot showed an annual-billing equivalent of US$8.25/month billed at US$99/year. Treat these as page snapshots, not a stable price list: locale, toggle state, cached variants and checkout eligibility can change the displayed offer. Recheck the actual checkout and seller locale before any price comparison.
 
 VibeFather terms state free templates are for personal/non-commercial use under CC BY-NC 4.0; active Pro/Lifetime grants commercial use for own projects and client work. Terms prohibit reselling or redistributing Pro prompts/Build Kits as templates or prompt packs. Sites launched while a subscription is active may remain online after it ends. Public terms identify Stripe as processor. These are competitor-specific terms, not terms we should copy.
+
+The public refund policy offers a seven-day refund on a first Pro purchase if no more than five source packages have been downloaded. Subscriptions can be cancelled from the account page and remain active until the paid period ends; a refund ends the Pro access but does not affect already launched sites. The terms also describe one-person accounts and fair-use download limits. This is useful operational detail: source access, account sharing, refunds, subscription expiry and rights to already deployed work all need explicit rules.
 
 ## Adjacent licensing benchmark: Envato / ThemeForest
 ThemeForest distinguishes a Regular License for one end product distributed free to end users from an Extended License for one end product that can be sold to end users. Its FAQ explains freelancer service fees can be charged under the applicable license, but licenses do not become unlimited multi-client or source-redistribution rights.
@@ -65,8 +79,21 @@ Blueprint Atlas should retain its own calm editorial visual language and make ea
 - Template detail: https://vibefather.ai/templates/web-design-studio-website
 - Build process: https://vibefather.ai/how-we-make-templates
 - Public integration repository: https://github.com/liyupi/vibefather
+- VibeFather CLI timeout pull request: https://github.com/liyupi/vibefather/pull/1
+- DeepSeek Harness integration request: https://github.com/liyupi/vibefather/issues/2
+- Refund policy: https://vibefather.ai/refund
+- Public API reference: https://github.com/liyupi/vibefather/blob/main/docs/api.md
+- Agent Skill: https://github.com/liyupi/vibefather/blob/main/skills/vibefather/SKILL.md
 - Envato Regular License: https://themeforest.net/licenses/terms/regular
 - Envato license overview/FAQ: https://themeforest.net/licenses/standard and https://themeforest.net/licenses/faq
+
+## Public developer-community signals
+
+A direct GitHub issue/PR review found two small but useful integration signals:
+- An open CLI pull request from 2026-11-21 proposed a 15-second timeout for API requests because a stalled fetch could hang an agent session indefinitely. The patch adds shared HTTP helpers and Node tests for timeout, normal responses and 404 handling.
+- A user issue from 2026-11-24 requested a DeepSeek Harness plugin-market integration; the issue was closed on 2026-11-26.
+
+These are narrow public signals, not representative customer research. They reinforce two product requirements: every remote CLI/API call needs bounded timeouts and actionable failure output, and agent compatibility is an ongoing distribution surface. Searches for independent Reddit/Hacker News reviews did not surface relevant, credible VibeFather user discussions in this research pass; do not infer satisfaction or dissatisfaction from the lack of results.
 
 ## Limitations
 Public counters and prices change, may be cached or vary by locale. Vendor process descriptions are self-reported. No private conversion, traffic, customer, revenue or retention data was available. Do not infer competitor profitability from public prices or catalogue counts.

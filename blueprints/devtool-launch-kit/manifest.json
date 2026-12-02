@@ -3,10 +3,12 @@
   "version": "0.1.0",
   "title": "Developer Tool Launch Kit",
   "summary": "A multi-page developer-tool website with interactive event inspector, quickstart, sample pricing and changelog.",
-  "status": "built",
+  "status": "automated-verified",
   "evidence": {
-    "level": "built",
-    "automatedTests": "pending",
+    "level": "automated-verified",
+    "automatedTests": "passed: GitHub Actions Run #55; 13 Node tests, 15 HTTP smoke routes, JSON Workbench Chromium acceptance, Hookscope four-page Chromium acceptance and full-site Chromium regression",
+    "browser": "Chromium 141.0.7390.37",
+    "runUrl": "https://github.com/yqh-core/blueprint-atlas/actions/runs/46879837716",
     "humanReview": "pending",
     "userObserved": false
   },

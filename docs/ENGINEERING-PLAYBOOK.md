@@ -1,0 +1,120 @@
+# Engineering Playbook — reusable website delivery method
+
+This playbook turns the team's prior DigDevBox/Cloudflare Pages development lessons into a reusable method for Blueprint Atlas and future websites. It is deliberately practical and evidence-focused.
+
+## 1. Project boundaries and source of truth
+
+- One product has one canonical repository, one documented deployment target and a clear domain map.
+- Do not mix a product's source with another site's repository merely because the same organisation owns both.
+- The repository README, project charter, decision log and continuity note are the source of truth for product intent and current state.
+- Keep generated build output out of source control unless the deployment architecture explicitly requires it.
+- Keep credentials in local environment variables or provider secret storage; never commit `.env`, tokens, access keys, private customer data or production exports.
+
+## 2. Research before implementation
+
+For a new site or major feature:
+
+1. Identify the buyer/user and the task they need to complete.
+2. Review direct competitors and adjacent products, including product pages, pricing, docs, terms, changelogs and user complaints where available.
+3. Separate a competitor's verified feature from its marketing claim and from our interpretation.
+4. Find the smallest useful wedge and define its monetisation path before adding features.
+5. Write the user journey and acceptance criteria before coding.
+6. Make the design original: study hierarchy, rhythm, interaction and information architecture; do not reuse protected code, copy, logos, images or distinctive brand treatment.
+
+Research records must contain source URLs and the date checked. Recheck time-sensitive pricing, technical docs and platform recommendations before implementation.
+
+## 3. Repository and Git discipline
+
+- Confirm repository owner/name, default branch, deployment binding and current HEAD before any mutation.
+- Inspect working-tree status before editing. Preserve uncommitted work and unrelated branches.
+- Use a task-specific branch for non-trivial or risky work.
+- Stage only intended files. Do not use blanket `git add -A` in a repository that may contain unrelated work-in-progress.
+- Keep commits small and descriptive; include docs/tests alongside meaningful product changes.
+- Record the commit SHA and what was tested. A successful CI result does not prove that production deployed the intended commit.
+- Do not force-push, rewrite history, delete branches or overwrite frozen production assets without explicit need and recovery plan.
+
+## 4. Implementation defaults
+
+- Prefer a small, maintainable stack matched to the use case, not the newest framework by default.
+- Build the core user path before admin panels, analytics dashboards or integrations.
+- Keep data/configuration separate from presentation.
+- Isolate external APIs behind adapters and document credentials, CORS, failure modes, rate limits and privacy.
+- Every visible control must perform a real action. Include loading, empty, invalid, success and error states as relevant.
+- Use semantic HTML, labels, keyboard support, visible focus, contrast and reduced motion.
+- Avoid unnecessary dependencies. Record why each package exists and audit licenses before distribution.
+- Use progressive enhancement: browsing and core product information should remain available if optional services fail.
+
+## 5. Automated test pyramid
+
+### Required for every static site
+
+- Clean install or explicit zero-dependency environment.
+- Unit tests for data transformations, pricing/formatting, filters and other business logic.
+- Production build from clean source.
+- Static output checks: required files, routes, metadata, asset references and absence of development-only endpoints.
+- HTTP smoke checks against the built output, including content types, 404 behaviour and key page landmarks.
+
+### Required for interactive journeys
+
+- Playwright/Cypress browser test for the highest-value path (search → detail → copy/download, or equivalent).
+- Keyboard navigation and focus state checks.
+- Mobile viewport and desktop viewport screenshots.
+- Automated accessibility scan plus human keyboard/screen-reader review.
+- Validate form errors, empty states, network failures and browser refresh/deep-link behaviour.
+
+### Risk-based additional checks
+
+- Lighthouse/PageSpeed and Core Web Vitals for public pages.
+- Dependency audit and SBOM/license inventory.
+- API contract, authz, rate-limit and webhook idempotency tests.
+- Visual regression for stable components, with controlled screenshot environment.
+- Load tests only when actual usage or architecture justifies them.
+
+Automation should be fast, deterministic and durable. Keep slow, flaky visual/production suites separate from the quick pull-request checks if necessary, but don't silently skip required gates.
+
+## 6. Release sequence
+
+`local tests → production build → local preview smoke → PR CI → hosted preview → manual critical path → production deploy → production HTTP/browser verification → record SHA and evidence`.
+
+For Cloudflare deployments:
+- A static site can use Cloudflare Pages Git integration; Pages supports automatic builds and preview deployments.
+- Cloudflare's current guidance for new static/full-stack projects increasingly points to Workers with Static Assets and Workers Builds. Choose based on actual project needs and account support; do not migrate an existing stable Pages project without a clear benefit.
+- Decide Git integration vs Direct Upload before launch. Confirm preview URLs, branch rules, build output path, rollback method and custom domain.
+- Never report “deployed” based on a green build alone. Verify the actual URL and key routes.
+
+## 7. SEO and discovery checklist
+
+- One clear search intent per landing page; avoid thin duplicate pages.
+- Human-useful titles/descriptions, unique page copy and canonical strategy.
+- Crawlable navigation and internal links; XML sitemap only for real indexable routes.
+- Structured data only when it accurately describes visible content.
+- Avoid autogenerated pages without unique value.
+- Measure Search Console impressions/clicks and actual product activation separately.
+- For internationalisation, use properly translated page content, locale metadata and an explicit hreflang strategy; do not machine-translate at scale without review.
+
+## 8. Analytics discipline
+
+- Define events around real user outcomes (for interactive tools, distinguish start from successful completion).
+- Prefer aggregate, privacy-conscious metrics; document consent and retention.
+- Do not infer external/real-user traffic from internal tests or developer sessions.
+- Exclude health checks and internal previews when analysing commercial usage.
+- Record event schema versions and validate event firing before using reports.
+- Use funnel stages: acquisition → discovery → activation → task success → repeat use → paid conversion.
+
+## 9. Documentation and continuity
+
+A meaningful change updates:
+- README if running/build/release workflow changed.
+- Architecture/strategy docs if product or technical direction changed.
+- Tests and acceptance criteria for new functionality.
+- Changelog/progress after a vertical slice ships.
+- Decision log for an accepted tradeoff.
+- Continuity handoff with current commit, tested commands, known issues and exact next task.
+
+## 10. Definition of done
+
+A task is done when the user-visible behaviour works, automated checks pass, its scope is documented, no unrelated WIP was overwritten, the relevant preview or production environment is verified when applicable, and the next person can continue without reconstructing hidden context.
+
+### Optional Playwright browser suite
+
+For a static site whose browser navigation is restricted by the test environment, Playwright can set the source HTML, CSS and JavaScript into an in-memory page and test user interactions without network navigation. Keep a separate HTTP smoke test for the actual built asset paths. The Blueprint Atlas `scripts/browser-check.py` demonstrates this pattern; it is optional and requires Python Playwright plus Chromium. Do not mistake the in-memory browser harness for a production deployment check.

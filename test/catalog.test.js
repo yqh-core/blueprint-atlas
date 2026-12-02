@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { blueprints, categories, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "../src/catalog.mjs";
+
+test("catalog has unique, complete blueprint records", () => {
+  const ids = blueprints.map(item => item.id);
+  assert.equal(new Set(ids).size, ids.length, "blueprint ids must be unique");
+  assert.ok(blueprints.length >= 8, "starter catalog should contain at least eight examples");
+  for (const item of blueprints) {
+    for (const field of ["title", "category", "description", "audience", "goal", "revenue", "stack", "visual", "preview"]) {
+      assert.ok(typeof item[field] === "string" && item[field].trim(), `${item.id} is missing ${field}`);
+    }
+    assert.ok(item.features.length > 0, `${item.id} should define features`);
+    assert.ok(item.sections.length > 0, `${item.id} should define a page map`);
+    assert.ok(item.risks.length > 0, `${item.id} should define risks`);
+  }
+});
+
+test("category index matches actual catalog categories", () => {
+  assert.equal(categories[0], "All");
+  assert.deepEqual(new Set(categories.slice(1)), new Set(blueprints.map(item => item.category)));
+});
+
+test("filters combine category and free-text query", () => {
+  assert.equal(filterBlueprints(blueprints, { category: "SaaS" }).length, 2);
+  assert.equal(filterBlueprints(blueprints, { query: "calendar" }).length, 1);
+  assert.equal(filterBlueprints(blueprints, { query: "cart", category: "Commerce" })[0].id, "commerce-store");
+  assert.equal(filterBlueprints(blueprints, { query: "not-a-real-query" }).length, 0);
+});
+
+test("sort modes are deterministic", () => {
+  assert.equal(filterBlueprints(blueprints, { sort: "featured" })[0].id, "saas-conversion");
+  assert.equal(filterBlueprints(blueprints, { sort: "alpha" })[0].title, "AI product launch page");
+  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "saas-conversion");
+});
+
+test("blueprint prompt contains business, implementation and acceptance criteria", () => {
+  const prompt = buildBlueprintPrompt(blueprints[0]);
+  assert.match(prompt, /Product outcome/);
+  assert.match(prompt, /Conversion path/);
+  assert.match(prompt, /Release requirements/);
+  assert.match(prompt, /Do not invent customers/);
+  assert.match(prompt, /Definition of done/);
+});
+
+test("custom brief applies safe defaults and includes release gates", () => {
+  const prompt = buildCustomBrief({ type: "Developer tool", audience: "Developers", goal: "Start a free trial", revenue: "Subscription", style: "Technical", stack: "Vite + TypeScript" });
+  assert.match(prompt, /\[Brand name\]/);
+  assert.match(prompt, /Recommend the smallest useful feature set/);
+  assert.match(prompt, /Clean install and repeatable production build/);
+  assert.match(prompt, /Report automated results separately/);
+});

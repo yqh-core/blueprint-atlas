@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Optional Playwright browser checks for the static MVP.
+
+The source HTML/CSS/JS is assembled in memory so the test does not depend on
+network access or a local HTTP navigation policy. HTTP delivery is covered by
+scripts/smoke.mjs. Install Python Playwright and a Chromium browser separately.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_OUTPUT = ROOT / "evidence" / "mvp-preview"
+
+
+def source_bundle() -> tuple[str, str, str]:
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    methodology = (ROOT / "methodology.html").read_text(encoding="utf-8")
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    catalog = (ROOT / "src" / "catalog.mjs").read_text(encoding="utf-8")
+    app = (ROOT / "src" / "app.js").read_text(encoding="utf-8")
+
+    html = html.replace('<link rel="stylesheet" href="/styles.css">', "")
+    html = html.replace('  <script type="module" src="/src/app.js"></script>', "")
+    catalog = catalog.replace("export const ", "const ").replace("export function ", "function ")
+    app = app.replace(
+        'import { blueprints, categories, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";',
+        "",
+    )
+    return html, methodology, css, catalog + "\n" + app
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run the optional Blueprint Atlas browser checks")
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Screenshot and sample output directory")
+    parser.add_argument("--no-screenshots", action="store_true", help="Skip full-page desktop/mobile screenshots")
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+
+    html, methodology, css, script = source_bundle()
+    executable = os.environ.get("PLAYWRIGHT_CHROMIUM_PATH") or shutil.which("chromium") or shutil.which("chromium-browser")
+
+    with sync_playwright() as playwright:
+        launch_args = ["--no-sandbox", "--disable-dev-shm-usage"] if os.name == "posix" else []
+        browser_options = {"headless": True, "args": launch_args}
+        if executable:
+            browser_options["executable_path"] = executable
+        browser = playwright.chromium.launch(**browser_options)
+        try:
+            page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+            page.set_default_timeout(6000)
+            page_errors: list[str] = []
+            page.on("pageerror", lambda error: page_errors.append(str(error)))
+            page.set_content(html, wait_until="domcontentloaded", timeout=10000)
+            page.add_style_tag(content=css)
+            page.add_script_tag(content=script)
+
+            assert page.title() == "Blueprint Atlas — Build from a better starting point"
+            assert page.locator(".blueprint-card").count() == 8
+
+            page.locator("#search-input").fill("calendar")
+            assert page.locator(".blueprint-card").count() == 1
+            page.locator("#search-input").fill("no-such-blueprint")
+            assert page.locator("#empty-state").is_visible()
+            page.locator("#clear-filters").click()
+            assert page.locator(".blueprint-card").count() == 8
+
+            page.locator("#sort-select").select_option("newest")
+            assert page.locator(".card-content h3").first.inner_text() == "SaaS conversion system"
+            page.locator("#sort-select").select_option("featured")
+
+            page.locator('[data-open-blueprint="saas-conversion"]').click()
+            assert page.locator("#blueprint-dialog").evaluate("element => element.open")
+            assert "Subscription" in page.locator("#dialog-content").inner_text()
+            page.locator("[data-close-dialog]").click()
+
+            page.locator("#brief-brand").fill("Browser Check Project")
+            page.locator("#brief-form button[type=submit]").click()
+            assert not page.locator("#prompt-output").evaluate("element => element.hidden")
+            generated = page.locator("#generated-prompt").input_value()
+            assert "Browser Check Project" in generated
+            assert "Acceptance criteria" in generated
+
+            with page.expect_download() as download_info:
+                page.locator("#download-generated").click()
+            download = download_info.value
+            download.save_as(args.output / "sample-generated-brief.md")
+            page.locator("#close-output").click()
+
+            if not args.no_screenshots:
+                page.evaluate("window.scrollTo(0, 0)")
+                page.screenshot(path=args.output / "desktop-fullpage-1440w.png", full_page=True)
+
+            page.set_viewport_size({"width": 390, "height": 844})
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            page.locator(".mobile-nav-toggle").click()
+            assert page.locator(".mobile-nav-toggle").get_attribute("aria-expanded") == "true"
+            page.locator(".mobile-nav-toggle").click()
+            if not args.no_screenshots:
+                page.evaluate("window.scrollTo(0, 0)")
+                page.screenshot(path=args.output / "mobile-fullpage-390w.png", full_page=True)
+
+            method_page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+            method_page.set_content(methodology, wait_until="domcontentloaded", timeout=10000)
+            method_page.add_style_tag(content=css)
+            assert method_page.title() == "Build methodology — Blueprint Atlas"
+            assert method_page.get_by_role("heading", name="From a useful idea to a build you can trust.").count() == 1
+            assert method_page.get_by_text("Rights and provenance", exact=True).count() == 1
+            if not args.no_screenshots:
+                method_page.screenshot(path=args.output / "methodology-desktop-1440w.png", full_page=True)
+            method_page.set_viewport_size({"width": 390, "height": 844})
+            assert method_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            if not args.no_screenshots:
+                method_page.screenshot(path=args.output / "methodology-mobile-390w.png", full_page=True)
+
+            assert not page_errors, f"Unexpected JavaScript errors: {page_errors}"
+            print("Browser checks passed: 8-card render, search, empty state, clear, sort, detail dialog, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
+            print(f"Downloaded brief: {download.suggested_filename}")
+            if not args.no_screenshots:
+                print(f"Screenshots and sample output: {args.output}")
+        finally:
+            browser.close()
+
+
+if __name__ == "__main__":
+    main()

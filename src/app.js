@@ -1,0 +1,224 @@
+import { blueprints, categories, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";
+
+const grid = document.querySelector("#blueprint-grid");
+const filterRow = document.querySelector("#filter-row");
+const searchInput = document.querySelector("#search-input");
+const sortSelect = document.querySelector("#sort-select");
+const resultsCount = document.querySelector("#results-count");
+const emptyState = document.querySelector("#empty-state");
+const dialog = document.querySelector("#blueprint-dialog");
+const dialogContent = document.querySelector("#dialog-content");
+const toast = document.querySelector("#toast");
+let activeCategory = "All";
+let toastTimer;
+
+const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+})[char]);
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("visible");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2300);
+}
+
+async function copyText(value) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+    } else {
+      const helper = document.createElement("textarea");
+      helper.value = value;
+      helper.setAttribute("readonly", "");
+      helper.className = "clipboard-helper";
+      document.body.append(helper);
+      helper.select();
+      const copied = document.execCommand("copy");
+      helper.remove();
+      if (!copied) throw new Error("Clipboard unavailable");
+    }
+    showToast("Copied. Ready for your coding agent.");
+    return true;
+  } catch {
+    showToast("Copy was blocked by the browser. Select the text and copy it manually.");
+    return false;
+  }
+}
+
+function previewMarkup(type) {
+  const shared = `<div class="preview-mini-head"><i></i><i></i><i></i></div>`;
+  const line = (extra = "") => `<div class="p-line ${extra}"></div>`;
+  const box = extra => `<div class="p-box ${extra || ""}"></div>`;
+  const variants = {
+    commerce: `<div class="preview-body"><div class="shop-img"></div><div class="shop-info">${line("dark")}${line()}${line()}${line("accent")}</div></div>`,
+    portfolio: `<div class="preview-body">${line("dark")}${line()}<div class="p-row">${box()}${box()}${box()}</div></div>`,
+    dashboard: `<div class="preview-body">${line()}${box()}${box()}${box()}<div class="chart"></div></div>`,
+    docs: `<div class="preview-body"><div class="docs-side">${line()}${line()}${line()}${line()}</div><div class="docs-main">${line("dark")}${line()}${line()}${box()}</div></div>`,
+    tool: `<div class="preview-body">${line("dark")}${line()}${line("accent")}<div class="p-row">${box()}${box()}</div></div>`,
+    local: `<div class="preview-body">${line("dark")}${line()}${line("accent")}<div class="p-row">${box()}${box("accent")}</div></div>`,
+    ai: `<div class="preview-body">${line("dark")}${line()}<div class="p-row">${box()}${box()}</div></div>`,
+    saas: `<div class="preview-body">${line("dark")}${line()}${line("accent")}<div class="p-row">${box()}${box("accent")}</div></div>`
+  };
+  return `<div class="preview preview-${type}"><div class="preview-topline"><span>BLUEPRINT / PREVIEW</span><span>BA–0${blueprints.findIndex(item => item.preview === type) + 1}</span></div><div class="preview-mini">${shared}${variants[type] || variants.saas}</div></div>`;
+}
+
+function renderFilters() {
+  filterRow.innerHTML = categories.map(category => {
+    const count = category === "All" ? blueprints.length : blueprints.filter(item => item.category === category).length;
+    const active = activeCategory === category;
+    return `<button class="filter-chip${active ? " active" : ""}" type="button" data-category="${escapeHTML(category)}" aria-pressed="${active}">${category === "All" ? "All patterns" : escapeHTML(category)} <span>${String(count).padStart(2, "0")}</span></button>`;
+  }).join("");
+}
+
+function renderCards() {
+  const items = filterBlueprints(blueprints, {
+    query: searchInput.value,
+    category: activeCategory,
+    sort: sortSelect.value
+  });
+  resultsCount.textContent = `Showing ${items.length} of ${blueprints.length} blueprints`;
+  grid.innerHTML = items.map(item => `
+    <article class="blueprint-card">
+      ${previewMarkup(item.preview)}
+      <div class="card-content">
+        <div class="card-meta"><span>${escapeHTML(item.category)} · ${escapeHTML(item.complexity)}</span><span class="card-number">BA–${String(blueprints.indexOf(item) + 1).padStart(3, "0")}</span></div>
+        <h3>${escapeHTML(item.title)}</h3>
+        <p>${escapeHTML(item.description)}</p>
+        <div class="card-footer">
+          <div class="card-tags">${item.tags.slice(0, 2).map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div>
+          <button class="card-open" type="button" data-open-blueprint="${escapeHTML(item.id)}" aria-label="Explore ${escapeHTML(item.title)}">↗</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+  emptyState.hidden = items.length > 0;
+  grid.hidden = items.length === 0;
+}
+
+function renderLibrary() {
+  renderFilters();
+  renderCards();
+}
+
+function list(items) {
+  return `<ul>${items.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>`;
+}
+
+function openBlueprint(id) {
+  const item = blueprints.find(blueprint => blueprint.id === id);
+  if (!item) return;
+  const prompt = buildBlueprintPrompt(item);
+  dialogContent.innerHTML = `
+    <div class="dialog-head">
+      <div class="dialog-head-top"><span>${escapeHTML(item.category)} / ${escapeHTML(item.complexity)} COMPLEXITY</span><button class="dialog-close" type="button" data-close-dialog aria-label="Close details">×</button></div>
+      <h2 id="dialog-title">${escapeHTML(item.title)}</h2>
+      <p>${escapeHTML(item.description)}</p>
+    </div>
+    <div class="dialog-body">
+      <div class="dialog-stats">
+        <div class="dialog-stat"><span>Primary goal</span><b>${escapeHTML(item.goal)}</b></div>
+        <div class="dialog-stat"><span>Revenue model</span><b>${escapeHTML(item.revenue)}</b></div>
+        <div class="dialog-stat"><span>Suggested stack</span><b>${escapeHTML(item.stack)}</b></div>
+      </div>
+      <div class="dialog-note"><strong>Evidence label:</strong> Starter specification and illustrative visual concept. This is not a claim of a completed production build, benchmark result or real-user conversion.</div>
+      <div class="dialog-columns">
+        <div>
+          <section class="dialog-block"><h3>Who it serves</h3><p>${escapeHTML(item.audience)}</p></section>
+          <section class="dialog-block"><h3>Conversion path</h3><p>${escapeHTML(item.conversionPath)}</p></section>
+          <section class="dialog-block"><h3>Page map</h3>${list(item.sections)}</section>
+        </div>
+        <div>
+          <section class="dialog-block"><h3>Core capabilities</h3>${list(item.features)}</section>
+          <section class="dialog-block"><h3>Risks to resolve</h3>${list(item.risks)}</section>
+          <section class="dialog-block"><h3>Customisation variables</h3>${list(item.variables)}</section>
+        </div>
+      </div>
+      <div class="dialog-actions"><span>Original starter brief · Adapt before shipping</span><button class="button button-primary" type="button" data-copy-blueprint="${escapeHTML(item.id)}">Copy implementation prompt <span>⧉</span></button></div>
+    </div>`;
+  dialog.showModal();
+}
+
+filterRow.addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+  activeCategory = button.dataset.category;
+  renderLibrary();
+});
+searchInput.addEventListener("input", renderCards);
+sortSelect.addEventListener("change", renderCards);
+document.querySelector("#clear-filters").addEventListener("click", () => {
+  activeCategory = "All";
+  searchInput.value = "";
+  sortSelect.value = "featured";
+  renderLibrary();
+});
+grid.addEventListener("click", event => {
+  const button = event.target.closest("[data-open-blueprint]");
+  if (button) openBlueprint(button.dataset.openBlueprint);
+});
+dialog.addEventListener("click", event => {
+  if (event.target === dialog || event.target.closest("[data-close-dialog]")) dialog.close();
+  const copyButton = event.target.closest("[data-copy-blueprint]");
+  if (copyButton) {
+    const item = blueprints.find(blueprint => blueprint.id === copyButton.dataset.copyBlueprint);
+    if (item) copyText(buildBlueprintPrompt(item));
+  }
+});
+
+document.querySelector("#brief-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = Object.fromEntries(new FormData(form).entries());
+  const prompt = buildCustomBrief(data);
+  document.querySelector("#generated-prompt").value = prompt;
+  document.querySelector("#prompt-output").hidden = false;
+  document.querySelector("#output-status").textContent = "Review your assumptions and acceptance criteria before building. No external AI request was made.";
+  document.querySelector("#prompt-output").scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "start"
+  });
+});
+document.querySelector("#copy-generated").addEventListener("click", () => copyText(document.querySelector("#generated-prompt").value));
+document.querySelector("#close-output").addEventListener("click", () => { document.querySelector("#prompt-output").hidden = true; });
+document.querySelector("#prompt-output").addEventListener("click", event => {
+  if (event.target.closest("#download-generated")) downloadBrief();
+});
+
+function downloadBrief() {
+  const content = document.querySelector("#generated-prompt").value;
+  const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "blueprint-atlas-build-brief.md";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const mobileToggle = document.querySelector(".mobile-nav-toggle");
+const mobileNav = document.querySelector(".mobile-nav");
+mobileToggle.addEventListener("click", () => {
+  const isOpen = mobileToggle.getAttribute("aria-expanded") === "true";
+  mobileToggle.setAttribute("aria-expanded", String(!isOpen));
+  mobileNav.hidden = isOpen;
+  mobileToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+});
+mobileNav.addEventListener("click", event => {
+  if (event.target.closest("a")) {
+    mobileNav.hidden = true;
+    mobileToggle.setAttribute("aria-expanded", "false");
+    mobileToggle.setAttribute("aria-label", "Open navigation");
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName) && !dialog.open) {
+    event.preventDefault();
+    searchInput.focus();
+  }
+});
+
+renderLibrary();

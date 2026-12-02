@@ -1,0 +1,51 @@
+import { strict as assert } from 'node:assert';
+import { spawn } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const port = 4187;
+const server = spawn(process.execPath, ['scripts/serve.mjs', 'dist', String(port)], { stdio: 'ignore' });
+const base = `http://127.0.0.1:${port}`;
+
+try {
+  let ready = false;
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    try {
+      const response = await fetch(base);
+      if (response.ok) { ready = true; break; }
+    } catch {}
+    await delay(100);
+  }
+  assert.equal(ready, true, 'preview server should start');
+
+  const routes = [
+    ['/', 'text/html'],
+    ['/styles.css', 'text/css'],
+    ['/src/app.js', 'javascript'],
+    ['/src/catalog.mjs', 'javascript'],
+    ['/assets/favicon.svg', 'image/svg+xml'],
+    ['/assets/og-blueprint-atlas.svg', 'image/svg+xml'],
+    ['/robots.txt', 'text/plain'],
+    ['/methodology.html', 'text/html']
+  ];
+  for (const [route, expected] of routes) {
+    const response = await fetch(base + route);
+    assert.equal(response.status, 200, `${route} should return 200`);
+    assert.ok((response.headers.get('content-type') || '').includes(expected), `${route} should have ${expected} content type`);
+  }
+  const internalDoc = await fetch(base + '/docs/CONTINUITY.md');
+  assert.equal(internalDoc.status, 404, 'internal project continuity docs must not be published');
+
+  const missing = await fetch(base + '/missing-route');
+  assert.equal(missing.status, 404, 'unknown route should not return a false success');
+
+  const html = await (await fetch(base)).text();
+  assert.match(html, /id="blueprint-grid"/);
+  assert.match(html, /id="brief-form"/);
+  assert.match(html, /quality-section/);
+  const methodology = await (await fetch(base + '/methodology.html')).text();
+  assert.match(methodology, /EVIDENCE LEVELS/i);
+  assert.match(methodology, /Rights and provenance/);
+  console.log(`Smoke OK: ${routes.length} routes and core page landmarks`);
+} finally {
+  server.kill('SIGTERM');
+}

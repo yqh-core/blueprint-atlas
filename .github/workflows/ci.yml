@@ -19,9 +19,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -48,13 +48,13 @@ jobs:
       - name: Verify public pages and internal-document boundary
         run: test -s dist/methodology.html && test ! -e dist/docs/CONTINUITY.md
       - name: Set up Python for browser acceptance tests
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       # GitHub-hosted runners are fresh each time. Reuse the pinned Chromium
       # browser download across PR heads; cache misses still install normally.
       - name: Cache Playwright Chromium
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-chromium-1.56.0
@@ -74,7 +74,7 @@ jobs:
         run: python scripts/browser-check.py --output /tmp/blueprint-atlas-browser-evidence
       - name: Upload desktop and mobile browser evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: blueprint-atlas-browser-evidence
           path: |

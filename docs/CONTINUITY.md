@@ -47,10 +47,10 @@ Updated: 2026-12-02
 
 ## Next best task
 1. Complete the Micro-SaaS Marketing Kit PR using one exact-head CI result; do not poll superseded runs.
-2. Next product slice: Service/agency lead-generation kit.
-2. Keep Cloudflare Pages Git integration as the release-enablement task; no account configuration or production URL is verified yet.
-3. After the Pages connection is authorized, verify the first preview/production URL and run the 15-route deployed smoke test.
-4. Review the screenshot evidence for JSON Workbench and Hookscope; automated verification is not human visual approval.
+3. Next product slice after Micro-SaaS merge: Service/agency lead-generation kit.
+4. Keep Cloudflare Pages Git integration as the release-enablement task; no account configuration or production URL is verified yet.
+5. After the Pages connection is authorized, verify the first preview/production URL and run the 15-route deployed smoke test.
+6. Review the screenshot evidence for JSON Workbench and Hookscope; automated verification is not human visual approval.
 
 ## Product and engineering rules
 - Keep main releasable; use short-lived branches and coherent commits.

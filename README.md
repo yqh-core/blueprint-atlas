@@ -61,6 +61,7 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [SEO and distribution](docs/SEO-AND-DISTRIBUTION.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Engineering playbook](docs/ENGINEERING-PLAYBOOK.md)
+- [Cloudflare Pages release setup](docs/CLOUDFLARE-PAGES-SETUP.md)
 - [Decision log](docs/DECISIONS.md)
 - [Progress log](docs/PROGRESS.md)
 - [Continuity handoff](docs/CONTINUITY.md)

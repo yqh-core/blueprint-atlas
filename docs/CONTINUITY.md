@@ -138,3 +138,12 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 - Added `assets/previews/runnable-kits.svg`: a compact 2×2 sprite of four real browser captures (JSON Workbench, Hookscope, SignalDesk, Northline Studio). Provenance and viewport details are in `assets/previews/README.md`.
 - Catalogue now crops the correct sprite quadrant for each runnable package. The build requires the asset; the full-site browser check verifies all four preview backgrounds and all seven direct package-document links.
 - The first two captures were made locally with Playwright 1.57.0 from the exact v0.1.0 package archives; Hookscope and Northline captures came from CI Run #76 with Playwright 1.56.0. PR #12 CI is configured to regenerate all four captures with pinned Playwright 1.56.0 for a consistent final evidence set.
+
+
+### PR #12 run #87 diagnosis and final batch
+- Run #87 failed only at the full-site browser assertion for evidence summary text: the UI correctly emitted `8 CONCEPTS · 4 CI-VERIFIED KITS`, while the test still expected the retired `automated-verified` label.
+- All earlier stages passed: syntax/tests/build/HTTP smoke, all four package ZIP + SHA-256 checks, clean shadcn registry dry-run/install, and all four package browser acceptance suites.
+- Corrected the test expectation; full-site browser check now decodes the embedded SVG screenshot asset and verifies 480×342 dimensions; detail checks verify seven direct source-file links.
+- Replaced mixed-version preview images with four desktop captures from Run #87, pinned Playwright 1.56.0 / Chromium 141.0.7390.37. Updated asset provenance.
+- Screenshot layout now fills card preview surfaces without inner padding distortion.
+- Final PR #12 head after these changes must receive one complete green CI before merge. Avoid further code edits unless that run demonstrates a concrete defect.

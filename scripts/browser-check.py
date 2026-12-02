@@ -103,7 +103,10 @@ def main() -> None:
             assert "concepts" in evidence_summary.lower() and "built" in evidence_summary.lower() and "automated-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"
 
             page.locator('[data-open-blueprint="json-workbench"]').click()
-            assert "Automated verified" in page.locator("#dialog-content").inner_text()
+            assert "CI verified" in page.locator("#dialog-content").inner_text()
+            package_links = page.locator("#dialog-content .dialog-package a")
+            assert package_links.count() == 7
+            assert package_links.filter(has_text="PROMPT.md").get_attribute("href").endswith("/PROMPT.md")
             assert page.locator('#dialog-content a[href="/blueprints/json-workbench/"]').count() == 1
             assert "github.com/yqh-core/blueprint-atlas" in page.locator('#dialog-content a[href*="github.com"]').get_attribute("href")
             page.locator("[data-close-dialog]").click()

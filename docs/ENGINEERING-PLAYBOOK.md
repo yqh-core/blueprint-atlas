@@ -118,3 +118,34 @@ A task is done when the user-visible behaviour works, automated checks pass, its
 ### Optional Playwright browser suite
 
 For a static site whose browser navigation is restricted by the test environment, Playwright can set the source HTML, CSS and JavaScript into an in-memory page and test user interactions without network navigation. Keep a separate HTTP smoke test for the actual built asset paths. The Blueprint Atlas `scripts/browser-check.py` demonstrates this pattern; it is optional and requires Python Playwright plus Chromium. Do not mistake the in-memory browser harness for a production deployment check.
+
+
+## 11. Efficient GitHub Actions cadence (Blueprint Atlas)
+
+The goal is fast feedback without turning every edit into a hosted workflow run.
+
+### Evidence from this repository
+
+- The current CI topology is one `verify` job: one checkout, one lockfile install, one Node test/build/smoke chain, one Python/Playwright setup, then the JSON Workbench, Hookscope and Atlas browser suites. This is appropriately simple for a small static repository.
+- The latest exact-head CI completed in about 64 seconds. A recent Actions snapshot showed many runs cancelled on superseded heads during a short period. This indicates commit/push churn; it does not establish that GitHub runner queues are saturated.
+- The concurrency group is PR-scoped and `cancel-in-progress: true`; retain it so stale commit heads do not consume a full run.
+
+### Working agreement
+
+1. Research and define the whole vertical slice before touching the remote branch.
+2. Implement product UI, content, package manifest, tests, catalogue/build/smoke wiring and documentation together.
+3. Run fast local checks when a local checkout is available; do not use GitHub Actions as an interactive test runner.
+4. Push one consolidated commit for the complete candidate and open one PR.
+5. Let the single exact-head CI finish. Do not repeatedly query run status; inspect once after the expected completion window or when the user asks.
+6. If CI fails, retrieve only the failed job log, fix all confirmed causes in one consolidated follow-up commit, and wait for the new exact-head run.
+7. Merge only when the exact PR head has the required green checks. Verify the merge SHA and update continuity once.
+
+### Workflow design decisions
+
+- Keep Node/unit/build/HTTP smoke and browser acceptance in one PR gate for now; the current runtime is short and there is no demonstrated need for a matrix.
+- Reuse one Playwright installation for all browser suites. Do not reinstall Chromium per package.
+- Keep screenshot upload as a single optional evidence artifact; avoid separate workflow triggers for screenshots or documentation.
+- Do not trigger CI on every non-PR documentation branch push with extra workflows. The PR gate is the release boundary.
+- Use path filters only for genuinely independent, low-risk documentation-only changes. Never let path filters skip a package's own test, build, browser or security checks.
+- Keep `pull_request` validation and PR-scoped cancellation. Avoid scheduled reruns, polling loops and workflow-dispatch as a substitute for correct triggers.
+- A green PR check proves the tested commit, not deployment, human visual quality, buyer demand or commercial readiness.

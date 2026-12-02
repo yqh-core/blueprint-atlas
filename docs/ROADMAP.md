@@ -36,8 +36,8 @@ Exit: catalogue integration is merged and the static build contains the first re
 
 ## Phase 3 — first commercial-quality blueprint portfolio
 Two runnable packages now exist: JSON Workbench and Developer Tool Launch Kit (Hookscope). Prioritise three complete packages, not dozens of thin concepts:
-1. Developer tool launch kit: completed as a four-page Hookscope package with local event inspector, quickstart, sample pricing and changelog.
-2. Micro-SaaS marketing kit: problem-led positioning, product workflow, pricing, FAQ, trial/demo and trust.
+1. Developer tool launch kit: completed and merged as PR #6 (`071735a`), a four-page Hookscope package with local event inspector, quickstart, sample pricing and changelog.
+2. **Micro-SaaS marketing kit — next active slice:** a distinct, product-led site with a clear user/problem promise, credible in-product sample UI, a guided workflow, transparent illustrative pricing, onboarding/quickstart and trust/policy boundaries.
 3. Service/agency lead-generation kit: service pages, case-study structure, scope/pricing, enquiry and local SEO.
 
 Each needs buyer research, original design, complete source, README, prompt, design system, manifest, license note, tests, responsive evidence and changelog. Add commerce and creator packages after the first three prove the format.

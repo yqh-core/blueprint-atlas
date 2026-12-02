@@ -46,3 +46,18 @@ Accepted decisions are recorded here. Revisit only when evidence or constraints 
 - **Decision:** Do not claim a remote GitHub repository was created. Prepare a complete local source tree and docs; record exact connector blocker.
 - **Reason:** Authenticated GitHub identity is `helloLincoln-cell`; no org or repository is visible to the connector; prior known `yqh-core/dev-tools` and `yqh-core/digimg` lookups returned 404; available GitHub actions do not include repository creation.
 - **Next resolution:** Ensure the desired GitHub account/organisation is connected and visible, create the empty `blueprint-atlas` repository using GitHub's normal repository creation UI, then push/import this package and enable CI. Never assume this app connection is the same account as the user's historical `yqh-core` organisation.
+
+
+## 2026-12-02 — Consolidated feature batches over frequent Actions runs
+
+**Decision:** Keep the current single-job CI topology and reduce remote push frequency through the development process rather than adding workflow complexity.
+
+**Evidence:** The latest exact PR #6 head completed CI in about 64 seconds. A recent Actions snapshot showed multiple runs cancelled on superseded SHAs during rapid branch updates. This is commit/push churn; there is no evidence from this snapshot that runner queue saturation is the primary bottleneck.
+
+**Consequences:**
+- Build a complete vertical slice (UI, copy, tests, package metadata, docs, catalogue and smoke routes) before pushing.
+- Use one consolidated commit and one PR per feature slice.
+- Keep PR-scoped `cancel-in-progress: true`; stale runs should be cancelled.
+- Run the full exact-head CI once; inspect only the failed job when red.
+- Do not weaken automated coverage or split the small CI pipeline into more workflows without measured need.
+- Keep automated evidence distinct from human visual review and real-user evidence.

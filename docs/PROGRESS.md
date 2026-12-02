@@ -60,3 +60,14 @@ Open PR for feat/first-live-blueprint-experience, pass full CI, merge, then perf
 - GitHub Actions Run #55 passed: 13 Node tests, 15 HTTP smoke routes, JSON Workbench Chromium acceptance, four-page Hookscope Chromium acceptance and full-site Chromium regression; desktop/mobile evidence artifact uploaded.
 - Package manifest and catalogue now record automated-verified. Human visual review and real-user validation remain pending.
 - PR #6 is open and ready for merge: https://github.com/yqh-core/blueprint-atlas/pull/6.
+
+
+## 2026-12-02 — Developer Tool Launch Kit merged; CI cadence corrected
+
+- PR #6 merged by squash as `071735ac98f533385839c5eabca0e7f023ebcac0`.
+- Exact PR head `e35023c3086bd18b91f48e237776ab9a7d1200e2` passed CI Run `46883116409`; one verify job completed in approximately 64 seconds. The preceding full run #55 recorded 13 Node tests, 15 HTTP routes and all three Chromium suites.
+- The PR's recent Actions history showed repeated cancelled runs on superseded commit heads. This is consistent with excessive push/commit frequency, not evidence by itself of runner queue saturation.
+- CI is already a single verification job with one Node install, one Python/Playwright setup and three browser suites. Keep this topology; it is not worth splitting into more workflows or adding matrices for the current repository size.
+- New operating rule: finish a coherent feature batch before updating the remote branch; make one consolidated implementation commit, open one PR, and wait for one exact-head CI result. If a fix is needed, consolidate all demonstrated fixes into one follow-up commit. Never poll cancelled/superseded runs.
+- Concurrency remains PR-scoped with `cancel-in-progress: true`, which correctly cancels stale heads when a new head is genuinely pushed. Do not disable cancellation or weaken the gates.
+- Next product slice: Micro-SaaS Marketing Kit. Cloudflare Pages Git integration remains an external authorization/release task; no production deployment is claimed.

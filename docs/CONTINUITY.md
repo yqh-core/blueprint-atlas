@@ -20,7 +20,7 @@ Updated: 2026-12-02
 - PR #3 (first live package catalogue integration) merged as b6c56ac7b1d3aeff8d68ba7bcf5389b2085385b8. GitHub Actions Run #22 passed on its final head revision.
 - PR #4 (multi-tag AND and evidence filters) merged as 12af2267bfa68ff5583b6c1dd799c398909fe606. GitHub Actions Run #32 passed 9 unit tests, 10 HTTP smoke routes and both Chromium suites.
 - PR #5 (Cloudflare Pages release readiness and deployed smoke tests) merged as 4080916b3b196c2f2e181ae2034f0e0e117fdd98. GitHub Actions Run #40 passed 12 Node tests, 10 HTTP routes, both Chromium suites and uploaded desktop/mobile screenshot evidence.
-- PR #6 (Developer Tool Launch Kit) is ready to merge after GitHub Actions Run #55 passed: 13 Node tests, 15 HTTP smoke routes, JSON Workbench Chromium acceptance, four-page Hookscope Chromium acceptance and full-site Chromium regression. Branch head: 66da29b4d39949a1f46e06fa028b3e5213df045e.
+- PR #6 (Developer Tool Launch Kit) merged by squash as `071735ac98f533385839c5eabca0e7f023ebcac0`. Exact PR head `e35023c3086bd18b91f48e237776ab9a7d1200e2` passed GitHub Actions CI Run `46883116409` (single verify job, 64 seconds). The preceding Run #55 also recorded 13 Node tests, 15 HTTP smoke routes, JSON Workbench Chromium acceptance, four-page Hookscope Chromium acceptance and full-site Chromium regression.
 - Developer Tool Launch Kit manifest and catalogue both record automated-verified; human visual review and real-user evidence remain pending. The webhook inspector is a local simulation, not a production webhook service.
 
 ## Current product state
@@ -45,11 +45,10 @@ Updated: 2026-12-02
 - Package and full-site automated checks pass. Run #22 passed 7 Node tests, 10 HTTP smoke routes, the package Chromium suite and the full-site Chromium regression.
 
 ## Next best task
-1. Merge PR #6 after the final CI run and verify the merged main revision.
-2. Complete the one-time Cloudflare Pages Git integration connection and verify the first preview/production URL.
-3. Run the 15-route deployed smoke test and record the live URL and commit.
-4. Perform focused human visual review using the desktop/mobile Actions screenshot artifact.
-5. Build the micro-SaaS marketing kit as the next commercial-quality package.
+1. Build the Micro-SaaS Marketing Kit as the next complete package; keep implementation, tests, docs, catalogue and release wiring in one feature batch.
+2. Keep Cloudflare Pages Git integration as the release-enablement task; no account configuration or production URL is verified yet.
+3. After the Pages connection is authorized, verify the first preview/production URL and run the 15-route deployed smoke test.
+4. Review the screenshot evidence for JSON Workbench and Hookscope; automated verification is not human visual approval.
 
 ## Product and engineering rules
 - Keep main releasable; use short-lived branches and coherent commits.

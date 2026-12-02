@@ -41,7 +41,7 @@ npm run check executes:
 - Node unit tests
 - HTML/selector structure checks
 - Static build into dist
-- HTTP smoke checks for ten routes, including the JSON Workbench demo and manifest
+- HTTP smoke checks for 15 routes, including JSON Workbench and Developer Tool Launch Kit pages and manifests
 - Internal-document publication boundary checks
 
 GitHub Actions additionally runs the Playwright Chromium package test and full-site browser regression. The merge process requires those checks to pass before code reaches main. Cloudflare Pages then rebuilds the merged main branch.
@@ -58,8 +58,8 @@ npm run smoke:deployed -- https://YOUR-PAGES-URL
 
 The script checks:
 - Homepage returns 200 and the Blueprint Atlas title.
-- JSON Workbench live demo returns 200.
-- JSON Workbench manifest is present and marked automated-verified.
+- JSON Workbench live demo and manifest return 200 with automated-verified evidence.
+- Developer Tool Launch Kit landing page, quickstart, pricing, changelog and manifest return 200 with automated-verified evidence.
 - Build methodology page returns 200.
 - Remote deployment uses HTTPS.
 

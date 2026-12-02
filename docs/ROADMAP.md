@@ -114,28 +114,28 @@ Earlier ideas (about US$9/month individual and US$24/month studio) remain intern
 ## Delivery status update — 2026-12-02
 
 ### P2 — commercial-grade catalogue and detail experience
-<badge>Complete</badge>
+**Status: Complete**
 - Four runnable package cards use real Playwright 1.56.0 desktop captures; concept-only cards remain labelled as layout studies.
 - Homepage metrics, proof copy and evidence labels corrected.
 - Desktop/mobile browser acceptance passed on final PR #12 head.
 
 ### P3 — product detail and onboarding
-<badge>Foundation complete</badge>
+**Status: Foundation complete**
 - Runtime, source contents, direct docs links, automated evidence, limitations and rights are visible.
 - All four package rights notices are explicit and self-contained.
 - Further onboarding copy can evolve as real users reveal questions.
 
 ### P1 — source release
-<badge>Engineering complete; publication gated</badge>
+**Status: Engineering complete; publication gated**
 - ZIP, SHA-256, extraction and registry installation checks pass.
 - GitHub Release/tag assets are not yet published. Root licence is All Rights Reserved; no external-use grant exists. Do not enable download or purchase CTAs until both release write access and approved rights are in place.
 
 ### P4 — Agent distribution
-<badge>Deferred</badge>
+**Status: Deferred**
 - Next: one versioned Agent Skill using the shared package manifest after the release/licence gate.
 - MCP, CLI and GitHub export remain later options, not MVP dependencies.
 
 ### P5 — commercial readiness
-<badge>Research foundation complete</badge>
+**Status: Research foundation complete**
 - Commercial model and rights matrix documented.
 - No pricing, paid checkout, entitlement, refund or payment flow is live. Validate legal rights and willingness to pay before implementation.

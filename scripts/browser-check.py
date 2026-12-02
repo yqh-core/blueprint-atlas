@@ -164,9 +164,9 @@ def main() -> None:
 
 
             deep_link_page = browser.new_page(viewport={"width": 1280, "height": 900})
-            deep_link_page.set_content(html, wait_until="domcontentloaded", timeout=10000)
+            deep_link_page.route("https://atlas-test.example/**", lambda route: route.fulfill(status=200, content_type="text/html", body=html))
+            deep_link_page.goto("https://atlas-test.example/?blueprint=json-workbench", wait_until="domcontentloaded")
             deep_link_page.add_style_tag(content=css)
-            deep_link_page.evaluate("history.replaceState({}, '', '/?blueprint=json-workbench')")
             deep_link_page.add_script_tag(content=script)
             assert deep_link_page.locator("#blueprint-dialog").evaluate("element => element.open")
             assert "JSON Workbench" in deep_link_page.locator("#dialog-content").inner_text()

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -13,6 +14,11 @@ HTML = (ROOT / "index.html").read_text(encoding="utf-8")
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=None)
+    args = parser.parse_args()
+    if args.output:
+        args.output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         try:
@@ -98,6 +104,12 @@ def main() -> None:
             assert page.locator(".workspace").evaluate(
                 "element => getComputedStyle(element).gridTemplateColumns.split(' ').length === 1"
             )
+
+            if args.output:
+                page.set_viewport_size({"width": 1440, "height": 1000})
+                page.screenshot(path=str(args.output / "json-workbench-desktop.png"))
+                page.set_viewport_size({"width": 390, "height": 844})
+                page.screenshot(path=str(args.output / "json-workbench-mobile.png"))
 
             assert not page_errors, f"Unexpected browser errors: {page_errors}"
             assert not requests, f"Unexpected network requests: {requests}"

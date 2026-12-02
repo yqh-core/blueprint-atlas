@@ -62,9 +62,9 @@ h1 em, h2 em { color: var(--lime); font-style: normal; }
 .hero-proof { display: flex; gap: 26px; margin-top: 55px; padding-top: 20px; border-top: 1px solid var(--line); color: #84958d; font: 9px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
 .hero-proof b { color: var(--lime); font-weight: 500; margin-right: 7px; }
 .hero-aside { min-height: 380px; display: flex; align-items: center; justify-content: center; }
-.orbit { position: absolute; border: 1px solid rgba(200,243,107,.16); border-radius: 50%; transform: rotate(-26deg); }
+.orbit { position: absolute; top: 50%; left: 50%; border: 1px solid rgba(200,243,107,.16); border-radius: 50%; transform: translate(-50%, -50%) rotate(-26deg); }
 .orbit-one { width: 350px; height: 210px; }
-.orbit-two { width: 450px; height: 280px; transform: rotate(32deg); border-color: rgba(120,200,163,.13); }
+.orbit-two { width: 450px; height: 280px; transform: translate(-50%, -50%) rotate(32deg); border-color: rgba(120,200,163,.13); }
 .hero-note { position: relative; z-index: 1; width: 280px; padding: 28px; background: linear-gradient(145deg, #1c2d2e, #172426); border: 1px solid rgba(200,243,107,.28); box-shadow: 0 22px 70px rgba(0,0,0,.25); transform: rotate(-4deg); }
 .note-index, .hero-signal { color: var(--muted-2); font: 8px var(--mono); letter-spacing: .12em; }
 .hero-note strong { display: block; margin: 27px 0 7px; font: 700 24px/1.15 var(--display); letter-spacing: -.05em; }

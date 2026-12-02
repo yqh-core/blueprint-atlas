@@ -164,3 +164,10 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Found that package LICENSE.md files referred to the root All Rights Reserved licence, but the root text was not included inside each standalone ZIP/registry payload.
 - Bundled the exact root licence text into all four package LICENSE.md files.
 - Updated package generation to fail if a package licence does not contain the root licence text. This makes ZIP and registry deliveries self-contained on rights terms.
+
+
+### PR #12 Run #101 — final rights assertion correction
+- Run #101 passed syntax/tests/build/HTTP smoke, package ZIP + SHA-256 verification (including root licence self-containment), clean registry installation, and all four package Chromium suites.
+- The full-site browser test reached the rights disclosure assertion. The test lowercased the DOM text but compared it with a capitalised search string, so the assertion was case-inconsistent; the UI text itself is present.
+- Corrected the assertion to lowercase both sides and include the observed text in any failure message. No product-code change was needed.
+- One final exact-head CI remains before merge.

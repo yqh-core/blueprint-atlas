@@ -41,6 +41,8 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Verify JSON Workbench in Chromium
         run: python blueprints/json-workbench/browser-check.py
+      - name: Verify Developer Tool Launch Kit in Chromium
+        run: python blueprints/devtool-launch-kit/browser-check.py --output /tmp/devtool-launch-kit-evidence
       - name: Verify Blueprint Atlas site in Chromium
         run: python scripts/browser-check.py --output /tmp/blueprint-atlas-browser-evidence
       - name: Upload desktop and mobile browser evidence
@@ -48,6 +50,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: blueprint-atlas-browser-evidence
-          path: /tmp/blueprint-atlas-browser-evidence/*.png
+          path: |
+            /tmp/blueprint-atlas-browser-evidence/*.png
+            /tmp/devtool-launch-kit-evidence/*.png
           if-no-files-found: warn
           retention-days: 14

@@ -23,7 +23,7 @@ Blueprint Atlas is a build-to-ship system: original blueprint discovery, live de
 
 Exit: one runnable package and its Chromium acceptance suite exist. Human visual review and real-user evidence remain separate.
 
-## Phase 2 — turn the catalogue into a working product (implementation merged; release follow-up pending)
+## Phase 2 — turn the catalogue into a working product (implementation merged; Cloudflare connection pending)
 - Integrate JSON Workbench as a real catalogue entry with evidence label.
 - Publish its standalone demo under /blueprints/json-workbench/.
 - Add live demo and source package actions to the detail view.

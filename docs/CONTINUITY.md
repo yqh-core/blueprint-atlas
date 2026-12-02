@@ -25,7 +25,8 @@ Updated: 2026-12-02
 
 ## Current product state
 - Eight catalogue entries remain concept-level starter specifications.
-- JSON Workbench and Developer Tool Launch Kit are runnable packages with automated-verified status.
+- JSON Workbench and Developer Tool Launch Kit are merged runnable packages with prior automated-verified evidence.
+- Micro-SaaS Marketing Kit (SignalDesk) is implemented on `feat/micro-saas-kit-batch`; exact-head PR CI is its final automated verification gate.
 - Main now includes the catalogue card, evidence label, detail-page live demo/source links, a static demo route at /blueprints/json-workbench/, build inclusion and HTTP smoke checks.
 - Search, category filters, 12 multi-select AND quick tags, evidence filtering, sorting, prompt copy and local Markdown brief generation are implemented.
 - No account, database, AI inference, checkout, paid download entitlement, CLI, MCP or production deployment exists.
@@ -45,10 +46,11 @@ Updated: 2026-12-02
 - Package and full-site automated checks pass. Run #22 passed 7 Node tests, 10 HTTP smoke routes, the package Chromium suite and the full-site Chromium regression.
 
 ## Next best task
-1. Build the Micro-SaaS Marketing Kit as the next complete package; keep implementation, tests, docs, catalogue and release wiring in one feature batch.
-2. Keep Cloudflare Pages Git integration as the release-enablement task; no account configuration or production URL is verified yet.
-3. After the Pages connection is authorized, verify the first preview/production URL and run the 15-route deployed smoke test.
-4. Review the screenshot evidence for JSON Workbench and Hookscope; automated verification is not human visual approval.
+1. Complete the Micro-SaaS Marketing Kit PR using one exact-head CI result; do not poll superseded runs.
+3. Next product slice after Micro-SaaS merge: Service/agency lead-generation kit.
+4. Keep Cloudflare Pages Git integration as the release-enablement task; no account configuration or production URL is verified yet.
+5. After the Pages connection is authorized, verify the first preview/production URL and run the 15-route deployed smoke test.
+6. Review the screenshot evidence for JSON Workbench and Hookscope; automated verification is not human visual approval.
 
 ## Product and engineering rules
 - Keep main releasable; use short-lived branches and coherent commits.
@@ -71,3 +73,12 @@ Updated: 2026-12-02
 
 ## Start a new session
 Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect open PRs and current GitHub Actions before changing code. Treat GitHub as the source of truth.
+
+
+## 2026-12-02 — Micro-SaaS Marketing Kit feature batch
+
+- Branch: `feat/micro-saas-kit-batch`, based on main `f25cd4c0f006da78f68bda9a393a825de2a115cc`.
+- Added five-page SignalDesk package and integrated it into catalogue, static build, HTTP smoke and Chromium acceptance.
+- Product count: 11 catalogue entries, 8 concepts and 3 runnable packages; third package evidence depends on exact-head CI.
+- Next package after merge: Service/agency lead-generation kit.
+- Working cadence: one coherent batch, one consolidated commit, one PR and one exact-head CI result. Do not poll cancelled or superseded runs.

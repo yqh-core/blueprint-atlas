@@ -199,6 +199,9 @@ export const blueprints = [
     evidenceLevel: "automated-verified",
     evidenceLabel: "Automated verified",
     evidenceNote: "The standalone source package and Chromium acceptance suite pass in GitHub Actions. Human visual review and real-user evidence remain pending.",
+    packageFiles: ["README.md", "PROMPT.md", "DESIGN.md", "manifest.json", "LICENSE.md", "TESTING.md", "CHANGELOG.md"],
+    runtime: "Static HTML, CSS and browser-native JavaScript. No package installation or build step is required; serve the folder with a local HTTP server.",
+    previewImage: "/assets/previews/json-workbench.png",
     demoUrl: "/blueprints/json-workbench/",
     sourceUrl: "https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/json-workbench",
     licenseNote: "No commercial license is granted yet; see the package LICENSE.md before redistribution or paid use."
@@ -227,6 +230,9 @@ export const blueprints = [
     evidenceLevel: "automated-verified",
     evidenceLabel: "Automated verified",
     evidenceNote: "Four-page package passed dedicated Chromium acceptance and full-site regression. Human visual review and real-user evidence remain pending.",
+    packageFiles: ["README.md", "PROMPT.md", "DESIGN.md", "manifest.json", "LICENSE.md", "TESTING.md", "CHANGELOG.md"],
+    runtime: "Static HTML, CSS and browser-native JavaScript. No package installation or build step is required; serve the folder with a local HTTP server.",
+    previewImage: "/assets/previews/devtool-launch-kit.png",
     demoUrl: "/blueprints/devtool-launch-kit/",
     sourceUrl: "https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/devtool-launch-kit",
     licenseNote: "No commercial redistribution license is granted yet; sample brand, pricing and release notes must be replaced."
@@ -247,6 +253,9 @@ export const blueprints = [
     variables:["Primary buyer and recurring problem","Real product workflow and integrations","Verified customer evidence and publication permission","Value metric, plan limits and billing terms","Data categories, processors, retention and deletion policy"],
     preview:"micro",accent:"sage",added:11,featured:0,evidenceLevel:"automated-verified",evidenceLabel:"Automated verified",
     evidenceNote:"Five-page package includes dedicated Chromium acceptance and full-site regression; final evidence is tied to the current PR head. Human review and real-user evidence remain separate.",
+    packageFiles: ["README.md", "PROMPT.md", "DESIGN.md", "manifest.json", "LICENSE.md", "TESTING.md", "CHANGELOG.md"],
+    runtime: "Static HTML, CSS and browser-native JavaScript. No package installation or build step is required; serve the folder with a local HTTP server.",
+    previewImage: "/assets/previews/micro-saas-marketing-kit.png",
     demoUrl:"/blueprints/micro-saas-marketing-kit/",sourceUrl:"https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/micro-saas-marketing-kit",
     licenseNote:"No commercial redistribution licence is granted yet; replace the fictional product and review package rights before resale."
   },
@@ -267,6 +276,9 @@ export const blueprints = [
     variables:["Actual agency niche, ideal customer profile and offer","Verified team biographies, credentials and service geography","Authorised case studies with challenge, approach and measurable results","Real service deliverables, exclusions, timelines and acceptance criteria","Validated price ranges, change-control and payment terms","Form endpoint, privacy notice, spam controls and response SLA"],
     preview:"agency",accent:"orange",added:12,featured:0,evidenceLevel:"automated-verified",evidenceLabel:"Automated verified",
     evidenceNote:"Seven-page package includes dedicated Chromium acceptance and full-site regression; final evidence is tied to the current PR head. Human visual review and real-user evidence remain separate.",
+    packageFiles: ["README.md", "PROMPT.md", "DESIGN.md", "manifest.json", "LICENSE.md", "TESTING.md", "CHANGELOG.md"],
+    runtime: "Static HTML, CSS and browser-native JavaScript. No package installation or build step is required; serve the folder with a local HTTP server.",
+    previewImage: "/assets/previews/service-agency-leadgen-kit.png",
     demoUrl:"/blueprints/service-agency-leadgen-kit/",sourceUrl:"https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/service-agency-leadgen-kit",
     licenseNote:"No commercial redistribution licence is granted; replace fictional brand and examples and review package rights before resale."
   }

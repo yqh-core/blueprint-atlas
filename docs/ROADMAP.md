@@ -84,3 +84,28 @@ Earlier ideas (about US$9/month individual and US$24/month studio) remain intern
 - Update DECISIONS when product, architecture or commercial boundaries change.
 - Maintain one next-best-slice and measurable acceptance criteria.
 - Automate repetitive QA; spend human review on design, usefulness, originality, rights and customer experience.
+
+
+## P2 — commercial-grade catalogue and detail experience (active)
+- Replace CSS-only pseudo previews on runnable kits with screenshots captured by the same Playwright browser acceptance suite that verifies the demos.
+- Keep concept cards explicitly labelled as layout studies; never imply a concept is a built demo.
+- Keep homepage counts, evidence labels and hero proof copy data-accurate.
+- Detail view must answer: who it serves, primary outcome, conversion path, page map, capabilities, runtime requirements, included source files, automated evidence, known limitations, rights boundary and next action.
+- Mobile acceptance covers navigation, 390px overflow and legibility; desktop captures are used for visual regression.
+- Exit: four real demo screenshots load in the library; detail links open exact package docs; all package routes and search/filter/detail/brief workflows pass Chromium and Node/HTTP checks.
+
+## P3 — product detail and onboarding
+- Extend each runnable package detail with exact README, PROMPT, DESIGN, manifest, licence, testing and changelog links.
+- Use task-oriented instructions and accurate technical terms; distinguish local simulation, API/backend integration, schema validation, real checkout and production operations.
+- Concepts show the brief and limitations only; do not show source/demo claims where no runnable package exists.
+
+## P4 — agent distribution
+- Complete Markdown/ZIP source delivery and immutable GitHub Release assets first.
+- Then one thin Agent Skill using the shared versioned package manifest.
+- MCP and CLI only after install telemetry/support demand justifies maintaining networked interfaces.
+- All interfaces must consume the same package schema and licence/evidence fields.
+
+## P5 — commercial validation
+- Publish an explicit rights matrix before accepting payment.
+- Validate one-off kit demand with a concrete package and small paid pilot.
+- Only then implement accounts, hosted checkout, signed webhooks, entitlements, refunds and download controls.

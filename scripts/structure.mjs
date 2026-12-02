@@ -10,7 +10,7 @@ assert.equal(uniqueIds.size, ids.length, 'HTML id attributes must be unique');
 
 const requiredIds = [
   'blueprint-grid', 'filter-row', 'search-input', 'sort-select', 'results-count',
-  'empty-state', 'blueprint-dialog', 'dialog-content', 'toast', 'brief-form',
+  'empty-state', 'results-status', 'blueprint-dialog', 'dialog-content', 'toast', 'brief-form',
   'generated-prompt', 'prompt-output', 'output-status', 'copy-generated', 'close-output'
 ];
 for (const id of requiredIds) assert.ok(uniqueIds.has(id), `HTML is missing required id: ${id}`);

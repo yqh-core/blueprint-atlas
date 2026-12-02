@@ -82,7 +82,7 @@ Adopt VibeFather's useful taxonomy concept but keep our own data model:
 - Style: minimal, editorial, dark, playful, Swiss, luxury, brutalist, glass.
 - Effect: micro-interaction, scroll animation, 3D/WebGL, drag/physics, canvas, text animation.
 
-PR #4 implements 12 package-grounded quick tags with multi-select AND semantics, plus an evidence-level filter; its unit and browser tests are the merge gate. Selected filters must remain visible and clearable. Future taxonomy facets should use real package metadata and computed counts, never invented popularity.
+PR #4 merged 12 package-grounded quick tags with multi-select AND semantics, plus an evidence-level filter. GitHub Actions Run #32 passed the unit and browser tests. Selected filters must remain visible and clearable. Future taxonomy facets should use real package metadata and computed counts, never invented popularity.
 
 Search should cover title, outcome, audience, stack, capabilities and tags. Sort options should be honest: Featured is editorial ordering; Newest uses a real added date; Popular requires real usage or voting data and must not be simulated.
 
@@ -105,7 +105,7 @@ Do not claim compatibility with an agent until the exact integration has been te
 - Browser regression and HTTP smoke coverage.
 - Real screenshots after a human visual pass.
 
-### P1 — active in PR #4
+### P1 — merged in PR #4
 - Multi-tag AND filters grounded in package metadata.
 - Evidence filter and clear selected-filter controls.
 - Detail page with real preview, version, source, test report and rights.

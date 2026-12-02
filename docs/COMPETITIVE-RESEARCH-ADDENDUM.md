@@ -131,3 +131,17 @@ Do not copy the style or claims of any one studio. Adapt the buyer decision stru
 - Playwright browser testing best practices: https://playwright.dev/docs/best-practices
 - Playwright CI guidance: https://playwright.dev/docs/ci
 - GitHub Actions concurrency: https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency
+
+
+## VibeFather open-source integration review — source repository inspection
+
+Repository inspected: https://github.com/liyupi/vibefather (default branch master), including README, Agent Skill, CLI README/implementation and API documentation.
+
+- The Agent Skill describes an explicit flow: search, show 2–4 live demo options, fetch the exact prompt, ask for [VARIABLES] once, build in an empty folder, run/preview and compare a screenshot. It also has an apply-design-only path that preserves existing content and routing.
+- The CLI is intentionally zero-dependency Node.js built on fetch/fs/child_process. It supports search, add, source, skill, mcp, login, whoami and logout. It stores tokens with restrictive 0600 permissions and downloads source through a short-lived presigned URL.
+- The remote MCP service is stateless Streamable HTTP. The documented tools are search_templates, get_template, get_prompt, get_design_md, list_tags and get_source; prompts include build_website and apply_design. The public integration repo documents the hosted server; it does not include the server implementation.
+- The API exposes multi-facet tags (type, usecase, role, style, effect, stack, industry), demo variants, model/tool metadata, media/screenshots and credits. This is stronger discovery metadata than a flat category list.
+- VibeFather README states the demos are built from exactly the published prompt, with no manual additions. Treat this as vendor-described process, not independent proof. Its prompt-to-demo parity is a product standard worth adopting and testing.
+- VibeFather separates free prompt/design access from paid runnable source and commercial-use rights. Atlas must define its own explicit licensing policy; never copy their licence text or assets.
+
+References: https://github.com/liyupi/vibefather/blob/master/skills/vibefather/SKILL.md ; https://github.com/liyupi/vibefather/blob/master/cli/README.md ; https://github.com/liyupi/vibefather/blob/master/cli/src/index.ts ; https://github.com/liyupi/vibefather/blob/master/docs/api.md ; https://ui.shadcn.com/docs/registry/github ; https://ui.shadcn.com/docs/registry/registry-item-json ; https://github.com/vercel-labs/skills/blob/main/docs/commands.md

@@ -183,3 +183,15 @@ A service website should answer the buyer's sequence: Is this the right speciali
 VibeFather's public build-process description says each demo is built from the published prompt in a clean project, then checked on desktop/mobile for console errors, external requests, dependency/font licensing and visual quality, with human review. Its product pairs live demos with prompt.md, DESIGN.md and downloadable source, and adds agent Skill/MCP/CLI distribution.
 
 Our release standard should converge on reproducibility rather than catalogue count: each package version should identify its prompt, design system, source commit, runtime, test report, screenshots, asset provenance and licence. For flagship packages, rebuild a second variant from the same prompt with changed brand/content variables to test adaptation. A package is not fully verified until prompt-to-source parity is tested and visual quality receives human review.
+
+
+## 15. Source distribution and agent delivery
+
+Treat each blueprint as a versioned software package, not a directory of loose files. The canonical package contract includes manifest, exact prompt, design system, source, runtime/dependency declaration, tests, evidence, screenshots, asset provenance, licence and changelog.
+
+1. Publish a versioned ZIP from an immutable commit; include a manifest and SHA-256 checksum.
+2. Verify the checksum, unpack into a clean workspace and run the same build/browser suite against the exported files.
+3. Prototype a GitHub-native registry before writing a custom CLI. shadcn's registry can distribute pages, files, docs, workflows and other project assets; a public GitHub repo can act as the source registry. Use universal registry items where appropriate and test target paths, dry-run, diff and overwrite behaviour.
+4. Add an Agent Skill only after search, prompt retrieval, variable substitution and source acquisition are stable. Its workflow should show 2–4 relevant options, ask variables once and build in an empty workspace.
+5. Defer remote MCP until the catalogue and source endpoints are stable, versioned and safe to consume.
+6. Pin package tags/commits. A moving main branch is not a reproducible release.

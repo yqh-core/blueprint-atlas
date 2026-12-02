@@ -43,7 +43,7 @@
 - Cloudflare Pages project is not connected yet; no production URL is claimed.
 
 ## Current limitations
-- Eight of eleven catalogue entries remain concepts.
+- Eight of twelve catalogue entries remain concepts.
 - JSON Workbench validates JSON syntax only; it is not JSON Schema validation.
 - No paid license, checkout, accounts, AI calls, paid entitlements, CLI/MCP or production deployment.
 - No real user, conversion or revenue evidence.
@@ -89,7 +89,7 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Exact PR head `b621399bfb4443c5045e49fc2944faed2221046b` passed GitHub Actions Run `46901394560` (single `verify` job). Node tests, build/HTTP smoke, JSON Workbench, Hookscope, Micro-SaaS browser acceptance and full-site Chromium regression all passed.
 - Third runnable package now merged. No production deploy, human visual review or real-user evidence is claimed.
 
-## 2026-12-02 — Service & Agency Lead Generation Kit (active PR candidate)
+## 2026-12-02 — Service & Agency Lead Generation Kit merged
 
 - Added Northline Studio, a seven-page editorial service-agency website: homepage, services, work, process, pricing, about and contact.
 - Added filterable concept case studies, package selector, short qualified enquiry form, clear scope/deliverable language and local-only success feedback.

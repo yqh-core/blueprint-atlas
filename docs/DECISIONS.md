@@ -77,3 +77,12 @@ Accepted decisions are recorded here. Revisit only when evidence or constraints 
 - **Decision:** The Service & Agency package uses fictional concept projects, explicit sample pricing and a local-only enquiry interaction. It must not invent client logos, metrics, testimonials, addresses, credentials or response-time promises.
 - **Reason:** Service buyers need relevant proof and a clear next step, but fabricated proof creates legal and trust risk. A starter must demonstrate the information architecture without pretending to be a live agency.
 - **Consequence:** Before commercial use, replace every sample with authorised evidence and connect a secure server-side enquiry endpoint with validation, spam controls, privacy notice and response ownership.
+
+
+## D-010 — Distribution before catalogue expansion
+
+- **Date:** 2026-12-02
+- **Decision:** After four complete runnable packages, prioritise reproducible source distribution and prompt-to-demo traceability before adding more catalogue entries.
+- **Implementation order:** versioned ZIP + SHA-256 + immutable commit mapping; GitHub Release asset; prototype shadcn GitHub registry for arbitrary file bundles; Agent Skill; remote MCP only after the read-only catalogue and source API are stable.
+- **Reason:** More templates without a reliable way to obtain, install, reproduce and trust the source do not close the buyer journey. shadcn's registry supports universal file bundles and direct GitHub registries; VibeFather demonstrates Skill/MCP/CLI distribution.
+- **Guardrails:** Pin tags/commits, validate clean-project installs, never silently overwrite files, preserve licence/provenance and do not expose download/install CTAs without a verified release asset.

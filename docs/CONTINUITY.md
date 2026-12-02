@@ -21,6 +21,7 @@ Updated: 2026-12-02
 - PR #4 (multi-tag AND and evidence filters) merged as 12af2267bfa68ff5583b6c1dd799c398909fe606. GitHub Actions Run #32 passed 9 unit tests, 10 HTTP smoke routes and both Chromium suites.
 - PR #5 (Cloudflare Pages release readiness and deployed smoke tests) merged as 4080916b3b196c2f2e181ae2034f0e0e117fdd98. GitHub Actions Run #40 passed 12 Node tests, 10 HTTP routes, both Chromium suites and uploaded desktop/mobile screenshot evidence.
 - PR #7 (Micro-SaaS Marketing Kit) merged by squash as `b217e33ed5f390ff4ef20ef4b8983cedef600b90`; exact PR head `b621399bfb4443c5045e49fc2944faed2221046b` passed Actions Run `46901394560`.
+- PR #8 (Service & Agency Lead Generation Kit) merged by squash as `f52e3b52c72e25242cc3900b102c4df7364fa64e`; exact PR head `b0736eeb7e4341bec2c0c936257684f4aba74fd6` passed Actions Run `46902760666`.
 - PR #6 (Developer Tool Launch Kit) merged by squash as `071735ac98f533385839c5eabca0e7f023ebcac0`. Exact PR head `e35023c3086bd18b91f48e237776ab9a7d1200e2` passed GitHub Actions CI Run `46883116409` (single verify job, 64 seconds). The preceding Run #55 also recorded 13 Node tests, 15 HTTP smoke routes, JSON Workbench Chromium acceptance, four-page Hookscope Chromium acceptance and full-site Chromium regression.
 - Developer Tool Launch Kit manifest and catalogue both record automated-verified; human visual review and real-user evidence remain pending. The webhook inspector is a local simulation, not a production webhook service.
 
@@ -28,7 +29,7 @@ Updated: 2026-12-02
 - Eight catalogue entries remain concept-level starter specifications.
 - JSON Workbench and Developer Tool Launch Kit are merged runnable packages with prior automated-verified evidence.
 - Micro-SaaS Marketing Kit (SignalDesk) is merged and automated-verified by PR #7 / Run 46901394560.
-- Service & Agency Lead Generation Kit (Northline Studio) is the fourth package candidate on `feat/service-agency-leadgen-kit`; exact-head PR CI is pending.
+- Service & Agency Lead Generation Kit (Northline Studio) is merged and automated-verified by PR #8 / Run 46902760666.
 - Main now includes the catalogue card, evidence label, detail-page live demo/source links, a static demo route at /blueprints/json-workbench/, build inclusion and HTTP smoke checks.
 - Search, category filters, 12 multi-select AND quick tags, evidence filtering, sorting, prompt copy and local Markdown brief generation are implemented.
 - No account, database, AI inference, checkout, paid download entitlement, CLI, MCP or production deployment exists.
@@ -90,6 +91,14 @@ Read README.md, this file, docs/ROADMAP.md and docs/PROGRESS.md. Then inspect op
 
 - PR #7 merged as `b217e33ed5f390ff4ef20ef4b8983cedef600b90`.
 - Exact PR head `b621399bfb4443c5045e49fc2944faed2221046b` passed Actions Run `46901394560`; all Node/build/smoke and four browser suites including Micro-SaaS passed.
-- Main now has 11 catalogue entries: 8 concepts and 3 runnable packages.
-- Active branch `feat/service-agency-leadgen-kit` adds the fourth package, Northline Studio, with seven pages and automated acceptance. Wait for one exact-head CI result; do not poll superseded runs.
-- Current next slice after merge: review VibeFather prompt-to-demo parity and add matched-prompt reproducibility, source export and agent workflow to the roadmap before expanding catalogue volume.
+- Main now has 12 catalogue entries: 8 concepts and 4 runnable packages.
+- Next strategic task: GitHub Issue #9 — reproducible source distribution (versioned ZIP + SHA-256 + registry prototype). Issue #10 tracks branch protection and removal of duplicate post-merge CI after required checks are verified.
+
+
+## 2026-12-02 — Current handoff after PR #8
+
+- Main commit: `f52e3b52c72e25242cc3900b102c4df7364fa64e`.
+- Four runnable blueprint packages are merged and automated-verified; eight remaining catalogue entries are concept specifications.
+- PR #7 exact-head CI Run `46901394560` passed. PR #8 exact-head CI Run `46902760666` passed. The current main-push CI after merge was not polled; the PR head is the validated release gate.
+- Next priority: Issue #9 (versioned source distribution, ZIP + checksum, shadcn GitHub registry prototype, then Agent Skill). Next CI governance task: Issue #10 (verify main branch protection before removing duplicate push-to-main full CI).
+- Workflow discipline: one complete product slice per PR, one final exact-head CI result, no repeated polling of stale runs. Keep human visual review and real-user evidence distinct from automation.

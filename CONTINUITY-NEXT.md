@@ -1,33 +1,40 @@
-# Continuity handoff — 2026-12-02
+# Continuity handoff — 2026-12-02 (refreshed)
 
-## Repository
+## Repository and authority
+- Repository: https://github.com/yqh-core/blueprint-atlas
+- Default branch: main
+- GitHub identity has admin/push permission; do not ask for reauthorization.
+- Latest documentation commit: 8d9458defa7b3878415d2a2e34c8af2c8eb170ff
+- Latest product strategy: `docs/COMPETITIVE-STRATEGY-2026-12-02.md`
+- Latest verified execution state: `docs/EXECUTION-STATUS-2026-12-02.md`
 
-- GitHub: https://github.com/yqh-core/blueprint-atlas
-- Default branch: `main`
-- Latest verified documentation commit: `e91df9b72226aafaa4f130193836d63b51a133bd`
-- Connected GitHub identity has admin/push permission.
-- New strategy documents:
-  - `docs/COMPETITOR-RESEARCH-2026-12-02-REFRESH.md`
-  - `docs/COMPETITIVE-ADVANTAGE-PLAN.md`
-  - `docs/BUILD-METHODOLOGY.md`
-  - `docs/PROGRESS-2026-12-02.md`
+## Immediate blocker: complete source import
+The full runnable source package is at `/mnt/data/blueprint-atlas-source.zip` (52 files, 2,167,139 bytes). Fresh local checks on a clean extraction pass:
+- 6/6 unit tests
+- syntax checks
+- 33 unique HTML IDs/selectors
+- production build
+- HTTP smoke across 8 routes
 
-## Immediate issue
+The GitHub tree still contains documentation only; the full website source tree and binary screenshots have not been imported. GitHub connector supports text Git blobs but does not expose a direct local-file/binary ZIP bridge. Container direct GitHub access has failed DNS resolution. Do not claim source import, Actions success or deployment. Exhaust transfer mechanisms before requesting a single user action.
 
-The GitHub repository currently has the previous small documentation/bootstrap tree. The complete runnable source ZIP exists in the working environment at `/mnt/data/blueprint-atlas-source.zip`, but the current mounted folder `/mnt/data/blueprint-atlas` has no Git metadata and is not a complete source checkout. Do not assume the whole application is in GitHub yet. Do not overwrite the repo with a reconstructed partial folder.
+## Product direction
+Blueprint Atlas helps users move from idea to a website that can be built, run, tested, deployed, maintained and commercially used. Compete on reproducibility, functional quality, evidence transparency, rights clarity and operations—not catalogue count or imitation.
 
-The earlier environment's direct `git push` failed because it could not resolve `github.com`; the current connector can create Git blobs/trees/commits and update refs. This Git Data API route may allow the full source import, including binary evidence assets, if the archive can be read and its files uploaded as blobs. For binary files, use base64 blob encoding; preserve exact paths and modes. Exclude generated `dist/` unless deliberately publishing a deploy artifact. Verify the final tree and fetch key files after commit.
+VibeFather benchmark: discovery facets + live demos + prompt/DESIGN.md + model attribution/comparisons + Skill/MCP/CLI + source downloads + free/Pro commercial licensing + recurring catalogue additions. Its pages currently show inconsistent catalogue counts/prices by locale/page/time; treat each as a dated snapshot. Study the product journey and quality process, never copy its protected code, prompts, visual compositions, copy or assets.
 
-## Product strategy
+## Execution sequence
+1. Complete source-tree import and verify paths/hashes against the ZIP.
+2. Run GitHub Actions on the real source tree; fix failures.
+3. Deploy static MVP after CI passes and production artifact is checked.
+4. Upgrade one flagship blueprint end-to-end: detail page, live demo, prompt, DESIGN.md, runnable source, manifest, license/provenance, clean-clone verification.
+5. Improve search/filter/detail conversion and add guided brief-to-blueprint.
+6. Add Agent Skill and read-only MCP once schema/export are stable.
+7. Add checkout/entitlements only after one paid kit and its license/refund/support policy are real.
+8. Add recurring/team/creator models only after actual demand and unit economics support them.
 
-Blueprint Atlas competes with VibeFather on the same user job: help a person move from website idea to a shippable result with less guesswork. The intended advantage is a trustworthy, reproducible website system: business logic + visual system + agent prompt + source + functional checks + deployment/maintenance guidance + explicit rights + versioned evidence.
-
-Do not compete on raw catalogue count. First create one genuinely useful developer-tool website package, test it from a clean clone and label its evidence honestly. Then extend to micro-SaaS, local booking, e-commerce and creator portfolio.
-
-## Working rules
-
-- Continue autonomously on low-risk product and documentation work.
-- No changes to unrelated `dev-tools`, `digimg` or other user projects.
-- No deployment, payment activation, legal commitments or irreversible account changes without appropriate explicit approval.
-- Keep decisions, progress, evidence and next actions in GitHub.
-- Avoid repetitive audits; use a repeatable automated release gate and spend effort on real product value.
+## Scope discipline
+- This project only. Do not modify DigDevBox, digimg, ArrowLab, OpsProof or unrelated repos.
+- Low-risk product, research, docs and automated tests can proceed autonomously.
+- Do not activate payments, make legal guarantees or perform irreversible account changes without explicit approval.
+- Keep this file, execution status, decisions, roadmap and evidence current for seamless continuation.

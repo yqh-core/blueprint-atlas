@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 
 :root {
   --bg: #101a1d;
@@ -12,9 +12,9 @@
   --lime-dark: #a8d94c;
   --mint: #78c8a3;
   --coral: #f09a78;
-  --mono: "DM Mono", ui-monospace, monospace;
-  --sans: "DM Sans", system-ui, sans-serif;
-  --display: "Manrope", var(--sans);
+  --mono: "SFMono-Regular", Consolas, ui-monospace, monospace;
+  --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --display: "Aptos Display", "Segoe UI", var(--sans);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }

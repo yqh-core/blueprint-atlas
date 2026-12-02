@@ -109,3 +109,11 @@ New sessions read in order: README, CONTINUITY, ROADMAP, PROGRESS, then relevant
 - Browser screenshots must be produced by the same pinned Playwright suite that checks the package. Store the screenshot, source commit, viewport and capture date together. Do not hand-draw a fake product screenshot.
 - A CI screenshot proves a rendered state at a specific commit and viewport; it does not prove usability with real users, production deployment, conversion or commercial rights.
 - Prefer a coherent batch: implementation + tests + docs + evidence capture → one PR → one exact-head full CI → one final evidence inspection. Never create commits merely to trigger CI.
+
+
+## GitHub Actions runtime maintenance (2026-12-02)
+- GitHub-hosted runners no longer provide Node 20 for JavaScript actions; use first-party action majors that run on Node 24.
+- Current CI baseline: checkout@v7, setup-node@v7, setup-python@v7, cache@v6, upload-artifact@v6.
+- Runner is pinned to ubuntu-24.04; Node project runtime remains explicitly Node 22. Action runtime and project runtime are separate.
+- Chromium cache is keyed by OS + pinned Playwright/Chromium version. Preserve the single-job topology: the package/browser suites are short and share one runner; splitting into matrix jobs would add runner queue/setup overhead without demonstrated throughput benefit.
+- Keep PR-scoped cancellation. Do not remove the main-push safety trigger until branch protection and required checks are independently confirmed.

@@ -272,3 +272,11 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 2. Run the Skills CLI installer in a clean temporary consumer project and verify the Skill is discovered and installed.
 3. Connect Cloudflare Pages Git integration, then set `SITE_URL` to the verified production origin and validate sitemap/canonical URLs.
 4. Resolve owner licence decisions and provenance review; only then publish immutable ZIP/SHA-256 Release assets and paid offer.
+
+
+### PR #15 validation note — 2026-12-02
+
+- PR #14 closed as superseded; PR #15 consolidates Agent onboarding, share links and generated detail pages in one PR against main.
+- The initial full-site browser failure was a strict locator ambiguity (`.agent-copy` matched both a container and its button); fixed by selecting `[data-copy-command]`.
+- Intermediate workflow YAML was malformed during an automated edit; it has been reconstructed from the known-good main workflow, with the clean-project Skills CLI install and test-only `SITE_URL` steps restored.
+- Do not merge until PR #15's latest exact-head CI has one complete green verify job, including clean Skill installation, generated sitemap/canonical checks and desktop/mobile detail-page browser tests.

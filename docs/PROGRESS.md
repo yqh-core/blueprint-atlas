@@ -228,3 +228,11 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Added HTTP smoke coverage for all 12 detail routes and browser coverage for desktop/mobile rendering, prompt copy, share copy, evidence/indexability and no overflow.
 - Optional `SITE_URL` controls canonical tags and sitemap/robots output. No canonical domain is invented while production hosting remains unverified.
 - Added reusable `docs/DETAIL-PAGE-SYSTEM.md`; expanded competitor research with VibeFather detail-page and pricing observations.
+
+
+## 2026-12-02 — Consolidated PR #15 validation setup
+
+- PR #14 was superseded and closed; its complete Agent Skill onboarding and shareable-link changes are retained in PR #15.
+- The first browser run exposed a strict Playwright locator collision because both the Agent section wrapper and its copy button shared the `agent-copy` class. The test now targets the actual `data-copy-command` button.
+- A workflow file edit briefly produced malformed YAML in an intermediate branch head; the CI workflow was rebuilt from the known-good main version and the clean-consumer Skill install plus test-only `SITE_URL` checks were re-added.
+- Current PR #15 exact-head CI is pending after the workflow correction. No merge until the complete single-job verification passes.

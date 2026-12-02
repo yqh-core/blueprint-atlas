@@ -24,6 +24,14 @@
 - Added docs/VISUAL-BENCHMARK.md with VibeFather discovery, visual hierarchy, detail-page and agent-workflow findings.
 - Full site CI is running on PR #3; the final workflow also includes the root site Playwright regression.
 
+## 2026-12-02 — Faceted discovery and evidence filters
+- PR #4 merged as 12af2267bfa68ff5583b6c1dd799c398909fe606.
+- Added 12 curated tags grounded in actual package metadata; selected tags combine with AND semantics.
+- Added All / Concept / Automated verified evidence filtering.
+- Category, search, sort, tags and evidence filters compose and can be cleared.
+- Added unit and browser tests for Lead capture + Booking returning the Local service booking site, and for the single automated-verified JSON Workbench.
+- GitHub Actions Run #32 passed: 9 Node tests, 10 HTTP routes, JSON Workbench Chromium acceptance and full-site Chromium regression.
+
 ## Current limitations
 - Eight of nine catalogue entries remain concepts.
 - JSON Workbench validates JSON syntax only; it is not JSON Schema validation.

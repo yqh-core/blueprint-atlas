@@ -175,8 +175,6 @@ filterRow.addEventListener("click", event => {
   if (!button) return;
   activeCategory = button.dataset.category;
   renderLibrary();
-const sharedBlueprint = new URLSearchParams(window.location.search).get("blueprint");
-if (sharedBlueprint && blueprints.some(item => item.id === sharedBlueprint)) openBlueprint(sharedBlueprint);
 });
 tagFilterRow.addEventListener("click", event => {
   const clearButton = event.target.closest("[data-clear-tags]");
@@ -277,3 +275,5 @@ document.addEventListener("keydown", event => {
 });
 
 renderLibrary();
+const sharedBlueprint = new URLSearchParams(window.location.search).get("blueprint");
+if (sharedBlueprint && blueprints.some(item => item.id === sharedBlueprint)) openBlueprint(sharedBlueprint);

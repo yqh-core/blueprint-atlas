@@ -20,6 +20,10 @@ Open `index.html` in a modern browser. No build step, server, account, API key o
 
 Parsing and formatting use the browser's native `JSON.parse` and `JSON.stringify`. The page makes no network requests and does not persist input. Do not interpret this as a security guarantee for every browser extension or host environment.
 
+## Automated browser check
+
+Run the repeatable Chromium acceptance test from the repository root using the steps in [TESTING.md](./TESTING.md). CI runs the same test on pull requests.
+
 ## Evidence status
 
 - Source package exists: yes

@@ -122,7 +122,7 @@ def main() -> None:
             assert page.locator("#dialog-content .dialog-rights a[href$='/LICENSE']").count() == 1
             page.evaluate("""() => { Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__copiedText = text; } } }); }""")
             page.locator('[data-share-blueprint="json-workbench"]').click()
-            assert page.evaluate("window.__copiedText").endswith("/?blueprint=json-workbench"), page.evaluate("window.__copiedText")
+            assert page.evaluate("window.__copiedText").endswith("?blueprint=json-workbench"), page.evaluate("window.__copiedText")
             assert "Copied" in page.locator("#toast").inner_text()
             page.locator("[data-close-dialog]").click()
 

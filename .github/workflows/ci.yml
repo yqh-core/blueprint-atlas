@@ -34,8 +34,12 @@ jobs:
       - name: Build shadcn registry and install into a clean project
         run: |
           npx --yes shadcn@4.23.1 build --output /tmp/blueprint-atlas-registry
-          mkdir -p /tmp/blueprint-atlas-registry-consumer
-          printf '{\"$schema\":\"https://ui.shadcn.com/schema.json\",\"style\":\"new-york\",\"rsc\":false,\"tsx\":false,\"tailwind\":{\"config\":\"\",\"css\":\"\",\"baseColor\":\"neutral\",\"cssVariables\":true,\"prefix\":\"\"},\"aliases\":{\"components\":\"./components\",\"utils\":\"./lib/utils\",\"ui\":\"./components/ui\",\"lib\":\"./lib\",\"hooks\":\"./hooks\"}}' > /tmp/blueprint-atlas-registry-consumer/components.json
+          mkdir -p /tmp/blueprint-atlas-registry-consumer/src
+          printf '{"name":"atlas-registry-consumer","version":"1.0.0","private":true,"type":"module"}' > /tmp/blueprint-atlas-registry-consumer/package.json
+          printf '{"compilerOptions":{"baseUrl":".","paths":{"@/*":["./*"]}}}' > /tmp/blueprint-atlas-registry-consumer/tsconfig.json
+          printf 'export default {};' > /tmp/blueprint-atlas-registry-consumer/tailwind.config.ts
+          printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;' > /tmp/blueprint-atlas-registry-consumer/src/index.css
+          printf '{"$schema":"https://ui.shadcn.com/schema.json","style":"new-york","rsc":false,"tsx":false,"tailwind":{"config":"tailwind.config.ts","css":"src/index.css","baseColor":"neutral","cssVariables":true,"prefix":""},"aliases":{"components":"@/components","utils":"@/lib/utils","ui":"@/components/ui","lib":"@/lib","hooks":"@/hooks"}}' > /tmp/blueprint-atlas-registry-consumer/components.json
           REGISTRY_ITEM=$(find /tmp/blueprint-atlas-registry -type f -name 'service-agency-leadgen-kit.json' -print -quit)
           test -n "$REGISTRY_ITEM"
           npx --yes shadcn@4.23.1 add "$REGISTRY_ITEM" --cwd /tmp/blueprint-atlas-registry-consumer --dry-run

@@ -68,7 +68,17 @@ function previewMarkup(type) {
     agency: `<div class="preview-body agency-preview"><div class="agency-preview-hero">${line("dark")}${line("accent")}</div><div class="agency-preview-grid">${box("accent")}${box()}${box()}</div></div>`,
     devtool: `<div class="preview-body devtool-preview"><div class="devtool-preview-top">${line("accent")}${line()}</div><div class="devtool-preview-grid"><div>${line("dark")}${line()}${line()}</div><div class="devtool-preview-terminal">${line("accent")}${line()}${line()}</div></div></div>`
   };
-  return `<div class="preview preview-${type}"><div class="preview-topline"><span>BLUEPRINT / PREVIEW</span><span>BA–0${blueprints.findIndex(item => item.preview === type) + 1}</span></div><div class="preview-mini">${shared}${variants[type] || variants.saas}</div></div>`;
+  return `<div class="preview preview-${type}"><div class="preview-topline"><span>CONCEPT / LAYOUT STUDY</span><span>BA–0${blueprints.findIndex(item => item.preview === type) + 1}</span></div><div class="preview-mini">${shared}${variants[type] || variants.saas}</div></div>`;
+}
+
+function renderCardPreview(item) {
+  if (item.previewImage) {
+    return `<div class="preview preview-live">
+      <div class="preview-topline"><span>LIVE DEMO / BROWSER CAPTURE</span><span>↗</span></div>
+      <img class="preview-image" src="${escapeHTML(item.previewImage)}" alt="${escapeHTML(item.title)} live demo screenshot" loading="lazy" decoding="async">
+    </div>`;
+  }
+  return previewMarkup(item.preview);
 }
 
 function renderFilters() {
@@ -96,10 +106,10 @@ function renderCards() {
   const conceptCount = blueprints.filter(item => !item.evidenceLevel || item.evidenceLevel === "concept").length;
   const builtCount = blueprints.filter(item => item.evidenceLevel === "built").length;
   const verifiedCount = blueprints.filter(item => item.evidenceLevel === "automated-verified").length;
-  resultsStatus.textContent = `${conceptCount} concepts · ${builtCount} built · ${verifiedCount} automated-verified ${verifiedCount === 1 ? "kit" : "kits"}`;
+  resultsStatus.textContent = `${conceptCount} concepts · ${builtCount} built · ${verifiedCount} CI-verified kits`;
   grid.innerHTML = items.map(item => `
     <article class="blueprint-card">
-      ${previewMarkup(item.preview)}
+      ${renderCardPreview(item)}
       <div class="card-content">
         <div class="card-meta"><span>${escapeHTML(item.category)} · ${escapeHTML(item.complexity)}</span><span class="card-evidence${item.evidenceLevel === "automated-verified" ? " is-verified" : ""}">${escapeHTML(item.evidenceLabel || "Concept")}</span><span class="card-number">BA–${String(blueprints.indexOf(item) + 1).padStart(3, "0")}</span></div>
         <h3>${escapeHTML(item.title)}</h3>
@@ -141,6 +151,7 @@ function openBlueprint(id) {
         <div class="dialog-stat"><span>Suggested stack</span><b>${escapeHTML(item.stack)}</b></div>
       </div>
       <div class="dialog-note"><strong>Evidence:</strong> ${escapeHTML(item.evidenceNote || "Concept specification with illustrative preview only. No completed build or real-user outcome is claimed.")}</div>
+      ${item.packageFiles ? `<section class="dialog-package"><div><span class="dialog-kicker">SOURCE PACKAGE</span><h3>Everything needed to continue the build</h3><p>${escapeHTML(item.runtime)}</p></div><ul>${item.packageFiles.map(file => `<li>${escapeHTML(file)}</li>`).join("")}</ul></section>` : ""}
       <div class="dialog-columns">
         <div>
           <section class="dialog-block"><h3>Who it serves</h3><p>${escapeHTML(item.audience)}</p></section>

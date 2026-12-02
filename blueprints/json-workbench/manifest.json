@@ -8,7 +8,9 @@
     "level": "automated-verified",
     "automatedTests": "passed: GitHub Actions Run #11, Chromium on Ubuntu 24.04, commit b375f2abbed6a56bdeeb1a49c80b88b1b7f91ef6",
     "humanReview": "pending",
-    "userObserved": false
+    "userObserved": false,
+    "siteIntegrationTests": "passed: GitHub Actions Run #22, 7 Node tests, 10-route HTTP smoke and full-site Chromium regression on Ubuntu 24.04, commit a174ee0174133d74e697f922ab4b2430871e1200",
+    "integrationRunUrl": "https://github.com/yqh-core/blueprint-atlas/actions/runs/46874318463"
   },
   "runtime": "Static HTML, CSS and browser JavaScript",
   "dependencies": [],

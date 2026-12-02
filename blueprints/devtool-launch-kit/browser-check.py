@@ -93,7 +93,8 @@ def main() -> None:
                 assert "$19" in page.locator(".plan-card.featured .plan-price").inner_text()
                 page.locator("#billing-toggle").check()
                 assert "$15" in page.locator(".plan-card.featured .plan-price").inner_text()
-                assert "Annual billing" in page.locator("#billing-label").inner_text()
+                billing_label = page.locator("#billing-label").inner_text()
+                assert "Annual billing" in billing_label, f"Expected annual label, got {billing_label!r}"
 
                 # Quickstart copy controls and page navigation.
                 page.goto(base + "docs/quickstart.html", wait_until="domcontentloaded")

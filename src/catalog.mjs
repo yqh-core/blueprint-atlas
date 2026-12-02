@@ -202,6 +202,34 @@ export const blueprints = [
     demoUrl: "/blueprints/json-workbench/",
     sourceUrl: "https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/json-workbench",
     licenseNote: "No commercial license is granted yet; see the package LICENSE.md before redistribution or paid use."
+  },
+  ,{
+    id: "devtool-launch-kit",
+    title: "Developer Tool Launch Kit",
+    category: "Developer Tools",
+    description: "A multi-page developer-tool launch site with an interactive webhook inspector, quickstart documentation, sample pricing and changelog.",
+    audience: "Developer-tool founders, API product teams, indie hackers and technical marketers",
+    goal: "Launch a credible developer-tool website that explains the product, demonstrates the workflow and guides developers to integration",
+    revenue: "Illustrative SaaS pricing page; sample plans only and no checkout",
+    complexity: "Medium",
+    stack: "Static HTML, CSS and browser-native JavaScript",
+    visual: "Dark technical editorial with lime actions, readable code and a light product console",
+    tags: ["Developer tool", "Product tour", "Docs", "Pricing", "Changelog", "Webhook"],
+    features: ["Outcome-led product landing page", "Interactive local event inspector and payload viewer", "Simulated replay state with attempt feedback", "Node, Python and cURL code tabs with copy", "Three-step quickstart documentation", "Monthly/annual sample pricing toggle", "Public changelog page", "Responsive mobile navigation and FAQ"],
+    sections: ["Product landing and hero", "Interactive event inspector", "Code integration examples", "Workflow and capabilities", "Pricing and FAQ", "Quickstart docs", "Changelog"],
+    conversionPath: "Developer search → inspect the workflow demo → read quickstart → compare plans → start integration",
+    risks: ["Event inspector is a local simulation, not a real webhook backend", "Pricing and product copy are placeholders", "No accounts, API, event storage, security controls or checkout"],
+    variables: ["Product brand and target developer", "Real event sources, SDKs and integrations", "Actual plan limits, prices and payment path", "Security, retention and compliance commitments", "Support, uptime and compatibility evidence"],
+    preview: "devtool",
+    accent: "lime",
+    added: 10,
+    featured: 0,
+    evidenceLevel: "built",
+    evidenceLabel: "Built · tests pending",
+    evidenceNote: "Four static pages and interactive local demo are implemented. Dedicated Chromium acceptance and human review are pending.",
+    demoUrl: "/blueprints/devtool-launch-kit/",
+    sourceUrl: "https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/devtool-launch-kit",
+    licenseNote: "No commercial redistribution license is granted yet; sample brand, pricing and release notes must be replaced."
   }
 ];
 

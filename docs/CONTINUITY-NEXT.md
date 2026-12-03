@@ -49,6 +49,13 @@ Scope: Blueprint Atlas only.
 - Do not split into a matrix or add overlapping workflows without measured evidence. Do not weaken browser acceptance.
 - Keep production smoke separate from PR CI and bind it to the deployed source SHA.
 
+## Active homepage improvement batch
+
+- Current main baseline: 8c8b3f067702f4a1833805f592c44e54126bc5d7 (homepage refresh commit, exact-head CI and online acceptance succeeded).
+- Branch: feat/homepage-first-screen-v2, based on that exact main SHA.
+- Scope: stronger first-screen promise, technical visual system, real-demo CTA, responsive treatment and automated design assertions.
+- This branch is not accepted or deployed until exact-head CI, merge and production SHA/HTTP smoke all pass.
+
 ## Next roadmap
 
 1. Complete the homepage first-screen refresh and make all evidence counts test-backed.

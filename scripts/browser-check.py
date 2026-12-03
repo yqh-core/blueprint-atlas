@@ -163,7 +163,7 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 12
 
             page.locator('[data-tag="Lead generation"]').click()
-            assert page.locator(".blueprint-card").count() == 5
+            assert page.locator(".blueprint-card").count() == 6
             assert "Stillpoint Studio Appointment Booking" in page.locator(".card-content h3").all_inner_texts()
             page.locator('[data-tag="Book appointments"]').click()
             assert page.locator(".blueprint-card").count() == 1

@@ -58,7 +58,8 @@ try {
     ['/blueprints/operations-dashboard/', 'text/html'],
     ['/blueprints/operations-dashboard/manifest.json', 'application/json'],
     ['/blueprints/appointment-booking/', 'text/html'],
-    ['/blueprints/appointment-booking/manifest.json', 'application/json'],\n    ['/blueprints/creative-portfolio/', 'text/html'],\n    ['/blueprints/creative-portfolio/manifest.json', 'application/json']
+    ['/blueprints/appointment-booking/manifest.json', 'application/json'],
+    ['/blueprints/creative-portfolio/', 'text/html'],\n    ['/blueprints/creative-portfolio/manifest.json', 'application/json']
   ];
   for (const [route, expected] of routes) {
     const response = await fetch(base + route);
@@ -108,7 +109,10 @@ try {
   const bookingHome = await (await fetch(base + '/blueprints/appointment-booking/')).text(); assert.match(bookingHome, /Stillpoint/);
   const bookingManifest = await (await fetch(base + '/blueprints/appointment-booking/manifest.json')).json(); assert.equal(bookingManifest.id, 'appointment-booking'); assert.equal(bookingManifest.evidence.level, 'automated-verified');
   const bookingDetail = await (await fetch(base + '/blueprint/local-booking/')).text(); assert.match(bookingDetail, /What is—and is not—included/); assert.match(bookingDetail, /Choose a date from tomorrow onward/);
-  const portfolioHome = await (await fetch(base + '/blueprints/creative-portfolio/')).text(); assert.match(portfolioHome, /Aster Studio/);\n  const portfolioManifest = await (await fetch(base + '/blueprints/creative-portfolio/manifest.json')).json(); assert.equal(portfolioManifest.id, 'creative-portfolio'); assert.equal(portfolioManifest.evidence.level, 'automated-verified');\n  const portfolioDetail = await (await fetch(base + '/blueprint/creator-portfolio/')).text(); assert.match(portfolioDetail, /What is—and is not—included/); assert.match(portfolioDetail, /Filter the six fictional case studies/);\n  const registry = await (await fetch(base + '/registry.json')).json();
+  const portfolioHome = await (await fetch(base + '/blueprints/creative-portfolio/')).text(); assert.match(portfolioHome, /Aster Studio/);
+  const portfolioManifest = await (await fetch(base + '/blueprints/creative-portfolio/manifest.json')).json(); assert.equal(portfolioManifest.id, 'creative-portfolio'); assert.equal(portfolioManifest.evidence.level, 'automated-verified');
+  const portfolioDetail = await (await fetch(base + '/blueprint/creator-portfolio/')).text(); assert.match(portfolioDetail, /What is—and is not—included/); assert.match(portfolioDetail, /Filter the six fictional case studies/);
+  const registry = await (await fetch(base + '/registry.json')).json();
   assert.equal(registry.name, 'blueprint-atlas');
   assert.equal(registry.items.length, 8)
   const internalDoc = await fetch(base + '/docs/CONTINUITY.md');

@@ -94,6 +94,16 @@ try {
     assert.match(page, /application\/ld\+json/);
     assert.match(page, /implementation-prompt/);
     assert.match(page, /data-copy-link/);
+    if (item.demoWalkthrough) {
+      assert.match(page, /id="demo-walkthrough"/, `${item.id} should include a product-specific demo walkthrough`);
+      assert.match(page, /id="technical-boundaries"/, `${item.id} should disclose technical boundaries`);
+      assert.match(page, /id="quick-start"/);
+      assert.match(page, /id="questions"/);
+      assert.ok(page.includes(item.demoWalkthrough[0]), `${item.id} should render its first demo instruction`);
+      assert.ok(page.includes(item.technicalBoundaries[0]), `${item.id} should render its first technical boundary`);
+      assert.ok(page.includes(item.troubleshooting[0]), `${item.id} should render its first troubleshooting answer`);
+      assert.ok(page.includes(item.quickStartSteps[0]), `${item.id} should render its product-specific quick start`);
+    }
     const robots = item.evidenceLevel === "automated-verified" ? "index,follow" : "noindex,follow";
     assert.ok(page.includes(`content="${robots}"`), `${item.id} should use ${robots}`);
   }

@@ -52,9 +52,17 @@ function renderPage(item) {
   const docsHtml = item.packageFiles && item.sourceUrl
     ? packageLinks
     : '<p class="detail-muted">This concept is a planning brief, not a completed source package.</p>';
-  const quickStart = runnable
-    ? '<ol><li>Open the live demo and test the primary workflow.</li><li>Read the package README and DESIGN.md before adapting it.</li><li>Replace the documented variables with your real brand and product data.</li><li>Run the package checks and review every integration boundary.</li></ol>'
-    : '<ol><li>Use the brief to confirm the audience, goal and conversion path.</li><li>Generate an implementation prompt and review the assumptions.</li><li>Build an original implementation; this concept is not a downloadable product.</li><li>Verify the result on desktop and mobile before release.</li></ol>';
+  const quickStartSteps = item.quickStartSteps || (runnable
+    ? ["Open the live demo and test the primary workflow.", "Read the package README and DESIGN.md before adapting it.", "Replace the documented variables with your real brand and product data.", "Run the package checks and review every integration boundary."]
+    : ["Use the brief to confirm the audience, goal and conversion path.", "Generate an implementation prompt and review the assumptions.", "Build an original implementation; this concept is not a downloadable product.", "Verify the result on desktop and mobile before release."]);
+  const quickStart = `<ol>${quickStartSteps.map(step => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`;
+  const walkthroughHtml = item.demoWalkthrough
+    ? `<section class="detail-section" id="demo-walkthrough"><div class="detail-section-heading"><span>04 / TRY THE WORKFLOW</span><h2>Walk through the demo</h2></div><ol class="detail-page-map">${item.demoWalkthrough.map((step, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><strong>${escapeHtml(step)}</strong></li>`).join("")}</ol></section>`
+    : "";
+  const boundariesHtml = item.technicalBoundaries
+    ? `<section class="detail-section" id="technical-boundaries"><div class="detail-section-heading"><span>05 / TECHNICAL BOUNDARIES</span><h2>What is—and is not—included</h2></div><ul class="detail-feature-list">${list(item.technicalBoundaries)}</ul></section>`
+    : "";
+  const troubleshootingHtml = (item.troubleshooting || []).map((entry, index) => `<details><summary>${escapeHtml(["Why is this happening?", "What should I check next?", "What is required before production?"][index] || "Troubleshooting note")}</summary><p>${escapeHtml(entry)}</p></details>`).join("");
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -102,6 +110,8 @@ function renderPage(item) {
         <section class="detail-section" id="brief"><div class="detail-section-heading"><span>01 / THE BRIEF</span><h2>What this blueprint is designed to do</h2></div><p>${escapeHtml(item.description)}</p><div class="detail-callout"><span>CONVERSION PATH</span><p>${escapeHtml(item.conversionPath)}</p></div></section>
         <section class="detail-section" id="capabilities"><div class="detail-section-heading"><span>02 / CAPABILITIES</span><h2>What the experience includes</h2></div><ul class="detail-feature-list">${list(item.features)}</ul></section>
         <section class="detail-section" id="structure"><div class="detail-section-heading"><span>03 / STRUCTURE</span><h2>Page and workflow map</h2></div><ol class="detail-page-map">${(item.sections || []).map((section, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><strong>${escapeHtml(section)}</strong></li>`).join("")}</ol></section>
+        ${walkthroughHtml}
+        ${boundariesHtml}
         <section class="detail-section" id="implementation"><div class="detail-section-heading"><span>04 / IMPLEMENTATION</span><h2>Build requirements</h2></div><div class="detail-requirements"><div><span>Suggested stack</span><p>${escapeHtml(item.stack)}</p></div><div><span>Runtime</span><p>${escapeHtml(item.runtime || "Select a maintainable runtime based on the project requirements.")}</p></div><div><span>Visual direction</span><p>${escapeHtml(item.visual)}</p></div></div></section>
         <section class="detail-section" id="quick-start"><div class="detail-section-heading"><span>05 / GET STARTED</span><h2>How to use this blueprint</h2></div>${quickStart}</section>
         <section class="detail-section" id="build-prompt"><div class="detail-section-heading"><span>06 / BUILD PROMPT</span><h2>A structured starting brief</h2></div><p>The prompt below describes the intended outcome, design direction, required capabilities and release checks. Adapt the variables to your own product before implementation.</p><details class="detail-prompt"><summary>View full implementation prompt <span>＋</span></summary><pre id="implementation-prompt">${escapeHtml(prompt)}</pre><button class="detail-button detail-button-secondary" type="button" data-copy-prompt>Copy full prompt <span>⧉</span></button></details></section>
@@ -111,7 +121,7 @@ function renderPage(item) {
         <nav class="detail-toc" aria-label="On this page">
           <span class="detail-side-kicker">ON THIS PAGE</span>
           <div class="detail-toc-links">
-            <a href="#brief">Overview</a><a href="#capabilities">Capabilities</a><a href="#structure">Page map</a><a href="#implementation">Build requirements</a><a href="#quick-start">Quick start</a><a href="#build-prompt">Build prompt</a><a href="#package-contents">Package contents</a><a href="#questions">Questions</a>
+            <a href="#brief">Overview</a><a href="#capabilities">Capabilities</a><a href="#structure">Page map</a><a href="#demo-walkthrough">Demo walkthrough</a><a href="#technical-boundaries">Technical boundaries</a><a href="#implementation">Build requirements</a><a href="#quick-start">Quick start</a><a href="#build-prompt">Build prompt</a><a href="#package-contents">Package contents</a><a href="#questions">Questions</a>
           </div>
         </nav>
         <section class="detail-side-card"><span class="detail-side-kicker">QUALITY EVIDENCE</span><h2>${escapeHtml(status)}</h2><p>${escapeHtml(item.evidenceNote || "This entry is a concept specification. No completed build, automated verification or real-user outcome is claimed.")}</p><p class="detail-rights-note">Automated checks do not establish human design review, production deployment or market demand.</p></section>
@@ -126,6 +136,7 @@ function renderPage(item) {
       <details><summary>Does automated verification mean real users have tested it?</summary><p>No. Automated browser checks establish only the tested behaviours and environments. They do not prove human review, production operation or real-world adoption.</p></details>
       <details><summary>Can I copy this source into a commercial or client project?</summary><p>${escapeHtml(rights)} The current repository licence governs unless a separate written licence explicitly grants the required rights.</p></details>
       <details><summary>How do I adapt the blueprint?</summary><p>Start with the build prompt, replace the project-specific variables, confirm the runtime and integrations, then run the documented acceptance checks. Do not invent customer proof, backend behaviour or production integrations.</p></details>
+      ${troubleshootingHtml}
     </section>
     ${relatedHtml}
   </main>

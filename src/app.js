@@ -253,9 +253,15 @@ dialog.addEventListener("click", event => {
 });
 
 let currentBuildPack = null;
-let activeArtifactKey = "brief";
+let activeArtifactKey = null;
+
+function syncActiveArtifact() {
+  if (!currentBuildPack || !activeArtifactKey) return;
+  currentBuildPack[activeArtifactKey].content = document.querySelector("#generated-prompt").value;
+}
 
 function renderBuildArtifact(key) {
+  syncActiveArtifact();
   const artifact = currentBuildPack?.[key];
   if (!artifact) return;
   activeArtifactKey = key;
@@ -270,6 +276,7 @@ function renderBuildArtifact(key) {
 
 function serializeBuildPack() {
   if (!currentBuildPack) return "";
+  syncActiveArtifact();
   return Object.values(currentBuildPack).map(artifact => artifact.content).join("\n\n---\n\n");
 }
 
@@ -292,7 +299,7 @@ document.querySelector("#artifact-tabs").addEventListener("click", event => {
 });
 document.querySelector("#copy-generated").addEventListener("click", () => {
   const artifact = currentBuildPack?.[activeArtifactKey];
-  if (artifact) copyText(artifact.content);
+  if (artifact) copyText(document.querySelector("#generated-prompt").value);
 });
 document.querySelector("#copy-all-generated").addEventListener("click", () => copyText(serializeBuildPack()));
 document.querySelector("#agents [data-copy-command]").addEventListener("click", () => copyText("npx skills add https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas"));

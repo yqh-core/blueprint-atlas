@@ -297,3 +297,10 @@ Actions history shows full CI around 60–90 seconds. Rapid pushes created repea
 - Added dependency-free Playwright semantic smoke assertions for visible controls, links, form labels, image alt attributes, named navigation landmarks, one main landmark and one visible H1.
 - Run against homepage, open detail dialog, runnable detail page, concept detail page and methodology page.
 - This is a regression guard, not a WCAG conformance claim. Manual keyboard/screen-reader review and contrast testing remain separate.
+
+
+## 2026-12-03 — Agent distribution and accessibility baseline merged
+
+- PR #19: generated text-first agent interface, exact head CI Run #146 passed; merged to main.
+- PR #20: dependency-free semantic accessibility smoke across homepage, dialog, runnable/concept detail and methodology, exact head CI Run #147 passed; merged to main.
+- This completes the current engineering scope for the Agent Skill/text discovery and semantic regression foundation. It does not constitute full WCAG 2.2 AA conformance or human accessibility review.

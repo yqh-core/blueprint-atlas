@@ -63,3 +63,11 @@ Branch: `feat/agent-readable-catalogue` (PR pending).
 - Existing full-site Playwright suite gains a dependency-free semantic smoke check for accessible names, labels, alt text, named navigation, main landmark and H1 count across homepage, dialog, runnable detail, concept detail and methodology.
 - The check explicitly does not claim WCAG conformance or replace manual keyboard, screen-reader and contrast review.
 - PR #19 was merged as `3e60bf810f8c7100617bfd785761ef8da9dc4e36`; exact head `cf4386bd0e048bd8c41d09c230a43e022b1a863d` passed full CI Run #146.
+
+
+## Latest merged baseline — 2026-12-03
+
+- Main includes PR #19 merge `3e60bf810f8c7100617bfd785761ef8da9dc4e36`; exact PR head `cf4386bd0e048bd8c41d09c230a43e022b1a863d` passed CI Run #146 (`47022207845`).
+- Main includes PR #20 merge `c39b7813c3452c195a5f31f12257003edd969b73`; exact PR head `e7dc15097f226e1d71da105ebc189de019d1e5d0` passed CI Run #147 (`47022558746`).
+- Machine-readable catalogue endpoints are live in the build output; semantic accessibility smoke is part of the existing full-site Chromium acceptance.
+- No production deployment, external-use licence, paid demand or revenue is claimed. P4 rights, P5 Cloudflare Pages and P6 buyer validation remain gated by external actions/evidence.

@@ -101,3 +101,11 @@ The main-push CI remains a safety net. Consider replacing the duplicate full pos
 - Cache `~/.cache/pip` and the pinned Playwright Chromium directory. Install the Python package from cached wheels; download Chromium only on a cache miss. Continue executing all package and full-site browser suites on every PR.
 - The exact PR head must pass all checks before squash merge. When the squash merge preserves the tested tree, append `[skip ci]` to the merge commit to avoid repeating the same full suite on main. Keep the main-push trigger for direct pushes because branch protection could not be independently verified.
 - The biggest historic waste was multiple remote pushes for partial work and duplicate post-merge runs, not runner queue congestion. One complete vertical slice per push is the default.
+
+
+## Batches 2026-12-03 — PR #19 and PR #20
+
+- PR #19 exact head passed Run #146; machine-readable catalogue merged with `[skip ci]` squash commit to avoid duplicate main validation.
+- PR #20 exact head passed Run #147; semantic accessibility smoke merged with `[skip ci]` squash commit.
+- Both batches retained the single verify job and all existing package/browser checks. The only failed attempt in PR #19 was a mock deployment fixture missing the newly added text routes; the fixture was corrected in one follow-up commit before the successful exact-head run.
+- No workflow polling loop or manual dispatch was used; only one exact-head result was inspected for each final candidate.

@@ -402,4 +402,11 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 
 - Added semantic accessibility smoke assertions to the existing full-site Chromium acceptance suite; no extra workflow, job or third-party package.
 - Covered homepage, open blueprint dialog, runnable detail, concept detail and methodology: accessible names, labelled controls, image alt attributes, navigation labels, main landmark and visible H1 count.
-- Exact test result will be recorded after the PR head completes CI. This does not replace manual keyboard/screen-reader or WCAG contrast review.
+- PR #20 merged as `c39b7813c3452c195a5f31f12257003edd969b73`; exact head `e7dc15097f226e1d71da105ebc189de019d1e5d0` passed full CI Run #147. This does not replace manual keyboard/screen-reader or WCAG contrast review.
+
+
+## 2026-12-03 — Agent-readable and accessibility batches merged
+
+- PR #19 merged as `3e60bf810f8c7100617bfd785761ef8da9dc4e36`; exact head passed full CI Run #146 (`47022207845`). Machine-readable catalogue: `/llms.txt`, `/llms-full.txt` and 12 per-blueprint Markdown endpoints.
+- PR #20 merged as `c39b7813c3452c195a5f31f12257003edd969b73`; exact head passed full CI Run #147 (`47022558746`). Semantic accessibility smoke is now part of the existing full-site Chromium suite.
+- Both PRs used the existing single CI job; squash merge commits used `[skip ci]` to avoid repeating already-passed full validation on identical trees.

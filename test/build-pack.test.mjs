@@ -38,7 +38,7 @@ test("sitemap follows the selected website type", () => {
 
 test("design direction produces concrete visual-system guidance", () => {
   const design = buildProjectArtifacts(baseInput).design.content;
-  assert.match(design, /deep navy/);
+  assert.match(design, /Deep navy/);
   assert.match(design, /monospace/);
   assert.match(design, /reduced-motion/);
 });

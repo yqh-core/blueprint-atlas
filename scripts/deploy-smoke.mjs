@@ -19,7 +19,8 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
 const routes = [
   {path:"/",contentType:"text/html",validate:body=>body.includes("<title>Blueprint Atlas")},
   {path:"/methodology.html",contentType:"text/html",validate:body=>body.includes("Build methodology")},
-  {path:"/compare/",contentType:"text/html",validate:body=>body.includes("BUYER DECISION WORKSPACE")&&body.includes("Side-by-side comparison")},
+  {path:"/compare/",contentType:"text/html",validate:body=>body.includes("BUYER DECISION WORKSPACE")&&body.includes("Side-by-side comparison")&&body.includes("/compare/comparison.js")},
+  {path:"/compare/comparison.js",contentType:"text/javascript",validate:body=>body.includes("comparisonReady")&&body.includes("addEventListener")},
   ...packages.flatMap(item=>[
     {path:`/blueprints/${item.id}/`,contentType:"text/html",validate:body=>body.includes(`<title>${item.demoTitle}`)},
     {path:`/blueprints/${item.id}/manifest.json`,contentType:"application/json",validate:body=>{const m=JSON.parse(body);return m.id===item.id&&m.evidence?.level==="automated-verified";}},

@@ -98,6 +98,8 @@ jobs:
         run: python /tmp/blueprint-atlas-packages/extracted/operations-dashboard/browser-check.py --output /tmp/operations-dashboard-evidence
       - name: Verify Appointment Booking in Chromium
         run: python /tmp/blueprint-atlas-packages/extracted/appointment-booking/browser-check.py --output /tmp/appointment-booking-evidence
+      - name: Verify Creative Portfolio in Chromium
+        run: python /tmp/blueprint-atlas-packages/extracted/creative-portfolio/browser-check.py --output /tmp/creative-portfolio-evidence
       - name: Verify Blueprint Atlas site in Chromium
         run: python scripts/browser-check.py --output /tmp/blueprint-atlas-browser-evidence
       - name: Upload desktop and mobile browser evidence
@@ -114,6 +116,7 @@ jobs:
             /tmp/commerce-storefront-evidence/*.png
             /tmp/operations-dashboard-evidence/*.png
             /tmp/appointment-booking-evidence/*.png
+            /tmp/creative-portfolio-evidence/*.png
             /tmp/blueprint-atlas-packages/*.zip
             /tmp/blueprint-atlas-packages/*.sha256
           if-no-files-found: warn

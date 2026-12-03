@@ -413,3 +413,34 @@ A dashboard is an operator tool, not a hero page with KPI-shaped decoration. A c
 Adopted patterns: make service duration and fee explicit before date selection; show only selectable slots; make the time zone visible; keep a concise session summary; make the confirmation state unambiguous. Production correctness must additionally address UTC storage, IANA time zones, daylight-saving changes, server-side availability revalidation, atomic slot holds, concurrent booking conflicts, reminders, cancellation and rescheduling.
 
 This starter intentionally stops at a local request preview. It does not mimic Cal.com's brand, assets or source code. The reference informs product architecture and interaction expectations only.
+
+
+## 2026-12-03 — Appointment Booking production verification
+
+- PR #25 merged as `e521493d711c031bd92e803a4ae9cc854526ac65`.
+- Exact PR head `99f8e6b30e2d8902ac62ab667083d074e4e3a768` passed CI Run #189.
+- Main CI Run #190 and online deployment acceptance Run #10 passed against the merge SHA.
+- Seventh runnable package is live at `/blueprints/appointment-booking/`; catalogue detail ID `local-booking`.
+- The demo ends at a local request preview. No calendar, email, payment or persistent booking is connected.
+
+
+## 2026-12-03 — Creative Portfolio vertical slice in progress
+
+- Promoted `creator-portfolio` into the eighth runnable package, Aster Studio Creative Portfolio.
+- Includes six structured fictional case studies, Digital/Identity/Editorial filters, keyboard-operable detail drawer, services, about, theme toggle, mobile nav and validated local enquiry preview.
+- Fictional projects are explicitly labelled concept work. No client logos, testimonials, awards, revenue or performance results are fabricated.
+- Dedicated Playwright Chromium acceptance is integrated into the existing single CI job. Exact-head CI and production deployment acceptance are pending.
+- After this slice, all four requested P3 product types will have runnable packages. Next priority is the Atlas platform's own visual-system upgrade, followed by read-only MCP/CLI design and the licensing gate.
+
+
+## 2026-12-03 — Portfolio design and accessibility references
+
+- Astro Portfolio theme: https://astro.build/themes/details/portfolio/
+- SWP Freelancer Portfolio (multi-page case studies, services, journal and contact): https://astro.build/themes/details/swp-freelancer-portfolio/
+- Accessible Astro Starter: https://astro.build/themes/details/accessible-astro-starter/
+- Nebullii modern portfolio template: https://github.com/nebullii/Portfolio
+- Vaibosnikov accessibility-first portfolio: https://github.com/Vaibosnikov/Portfolio
+
+Adopted patterns: a strong first-screen point of view, filterable work grid, structured case studies, services/process, a concise profile, contact CTA, reduced-motion support, semantic landmarks and automated keyboard checks. The sample project data is explicitly fictional; only verified client work and outcomes may be published in a real portfolio.
+
+Do not copy reference code, brand identity, imagery or protected layouts. Use the references for information architecture, content hierarchy and accessibility practices.

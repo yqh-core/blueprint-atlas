@@ -475,3 +475,21 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - The local confirmation explicitly does not create a real appointment, send an email, check a calendar or process payment.
 - Dedicated Playwright Chromium acceptance is integrated into the existing single CI job. Exact-head CI and production deployment acceptance are pending.
 - Next P3 product: Portfolio. The Atlas shell's own technical visual identity remains a separate design-system batch.
+
+
+## 2026-12-03 — Appointment Booking production verification
+
+- PR #25 merged as `e521493d711c031bd92e803a4ae9cc854526ac65`.
+- Exact PR head `99f8e6b30e2d8902ac62ab667083d074e4e3a768` passed CI Run #189.
+- Main CI Run #190 and online deployment acceptance Run #10 passed against the merge SHA.
+- Seventh runnable package is live at `/blueprints/appointment-booking/`; catalogue detail ID `local-booking`.
+- The demo ends at a local request preview. No calendar, email, payment or persistent booking is connected.
+
+
+## 2026-12-03 — Creative Portfolio vertical slice in progress
+
+- Promoted `creator-portfolio` into the eighth runnable package, Aster Studio Creative Portfolio.
+- Includes six structured fictional case studies, Digital/Identity/Editorial filters, keyboard-operable detail drawer, services, about, theme toggle, mobile nav and validated local enquiry preview.
+- Fictional projects are explicitly labelled concept work. No client logos, testimonials, awards, revenue or performance results are fabricated.
+- Dedicated Playwright Chromium acceptance is integrated into the existing single CI job. Exact-head CI and production deployment acceptance are pending.
+- After this slice, all four requested P3 product types will have runnable packages. Next priority is the Atlas platform's own visual-system upgrade, followed by read-only MCP/CLI design and the licensing gate.

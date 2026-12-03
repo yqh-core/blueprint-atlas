@@ -10,7 +10,8 @@ const packages = [
   {id:"service-agency-leadgen-kit",title:"Service & Agency Lead Generation Kit",demoTitle:"Northline Studio"},
   {id:"commerce-storefront",detailId:"commerce-store",title:"FORMA Objects Commerce Storefront",demoTitle:"FORMA"},
   {id:"operations-dashboard",detailId:"analytics-dashboard",title:"Northstar Operations Dashboard",demoTitle:"Northstar Ops"},
-  {id:"appointment-booking",detailId:"local-booking",title:"Stillpoint Studio Appointment Booking",demoTitle:"Stillpoint Studio"}
+  {id:"appointment-booking",detailId:"local-booking",title:"Stillpoint Studio Appointment Booking",demoTitle:"Stillpoint Studio"},
+  {id:"creative-portfolio",detailId:"creator-portfolio",title:"Aster Studio Creative Portfolio",demoTitle:"Aster Studio"}
 ];
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"

@@ -137,3 +137,8 @@ This slice follows the one-vertical-batch rule: package UI, copy, metadata, cata
 ## Scheduling acceptance — 2026-12-03
 
 Booking flows need distinct test boundaries: service selection, date-window rules, disabled slots, timezone disclosure, required guest fields, consent, local/remote confirmation semantics, reset and mobile layout. Do not call a local confirmation a booking. In production, simulate concurrent requests and verify server-side conflict responses; a browser-only suite cannot prove atomic booking correctness.
+
+
+## Portfolio acceptance — 2026-12-03
+
+Test case-study filtering, keyboard activation, dialog semantics, focus return, content sections, contact validation, local-vs-remote submission boundary, theme preference, mobile navigation, reduced motion and unexpected network requests. Content quality checks must flag fictional claims and require evidence/permission before public client work is published.

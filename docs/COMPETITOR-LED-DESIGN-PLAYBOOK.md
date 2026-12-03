@@ -145,3 +145,38 @@ Blueprint Atlas's differentiation remains evidence transparency and maintainable
 - SaaSFrame's distinction between marketing pages, product screens, patterns and flows is useful for Atlas taxonomy and detail-page information architecture.
 - VibeFather's documented QA method adds prompt-to-demo reproducibility, asset/font/dependency licence inventory, external-request checks and human visual review to automated desktop/mobile checks.
 - Current source links are recorded in docs/COMPETITOR-BENCHMARK-2026-12-03.md.
+
+
+## Live benchmark refresh — 2026-12-03
+
+Reviewed the live public homepages, not only earlier notes:
+
+- **VibeFather** leads with a direct promise ("Copy the prompt. Get the website."), a large searchable catalogue, visible Popular/Latest choices, familiar site-type categories, visual cards, short outcome descriptions, style tags and a visible free/pro distinction. Its page currently states 751 live websites; Atlas must not imitate that scale claim or imply a comparable catalogue. The useful lesson is that a visitor can understand the job and start browsing immediately.
+- **Framer Marketplace** groups templates by buyer-recognisable industries and jobs, then exposes Trending/Best/Recent, price, creator and preview information. Its visual catalogue makes comparison feel familiar. Atlas should keep evidence level and package completeness more prominent than popularity or creator claims it cannot substantiate.
+- **Relume** starts with an old site, document or notes, shows an example, and explains connected publish/export paths. The useful lesson is a concrete input → structured output → next-step story, rather than a list of abstract capabilities.
+
+Official references:
+- https://vibefather.ai/
+- https://www.framer.com/marketplace/templates/
+- https://www.relume.ai/
+
+## Homepage first-screen decision
+
+The homepage is the product's primary acquisition surface. The first screen must answer, in order: what Atlas is, who it helps, what can be inspected now, and what to click next.
+
+The first-screen refresh adopts:
+1. A dark technical navy canvas with restrained blue/cyan light, high-contrast typography and a matching navigation/proof strip. The catalogue and reading surfaces remain light for scanning and long-form comprehension.
+2. An outcome-led headline: **Build a better website. Start with a real blueprint.**
+3. A concise value statement: inspect original patterns and working demos, review source, then hand an actionable brief and release checks to a coding agent.
+4. Two explicit actions: browse the catalogue or open a live demo immediately.
+5. Four real Chromium-rendered package previews remain linked to their matching runnable detail pages. The sprite is a transport asset containing captures, not decorative placeholder art; provenance is documented in assets/previews/README.md.
+6. Counts and evidence labels remain truthful: 12 catalogue entries, 8 runnable packages, 4 concepts. Automated Chromium checks are not human review, market proof or production readiness.
+
+Acceptance for this slice:
+- Desktop and mobile first-screen hierarchy is readable without horizontal overflow.
+- Hero heading, navigation, CTA and proof strip retain accessible contrast and semantic names.
+- The primary action opens the catalogue; the secondary action opens a real runnable demo.
+- Existing search, filters, catalogue cards, detail routes, brief builder and all package acceptance suites remain unchanged.
+- CI validates the exact proposed source before merge; production is only marked updated after its deployed SHA and smoke checks match.
+
+Do not copy competitor code, protected copy, imagery, prompts or exact compositions. Keep each blueprint's individual art direction; use shared tokens only where they improve navigation, readability and interaction consistency.

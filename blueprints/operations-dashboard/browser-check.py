@@ -18,6 +18,7 @@ with sync_playwright() as playwright:
             if not request.url.startswith(("file://", "data:")) else None)
 
     page.goto((root / "index.html").as_uri(), wait_until="domcontentloaded")
+    page.screenshot(path=str(args.output / "operations-dashboard-preview-desktop.png"), full_page=False)
     assert page.locator("#metrics .metric-card").count() == 4, "overview should show four KPI cards"
     assert page.locator("#incident-rows tr").count() == 6, "overview should show six sample incidents"
     assert page.locator("#service-list .health-pill.degraded").inner_text() == "Degraded", "degraded service must not be styled as operational"
@@ -57,6 +58,7 @@ with sync_playwright() as playwright:
 
     mobile = browser.new_page(viewport={"width": 390, "height": 844})
     mobile.goto((root / "index.html").as_uri(), wait_until="domcontentloaded")
+    mobile.screenshot(path=str(args.output / "operations-dashboard-preview-mobile.png"), full_page=False)
     mobile.locator("#mobile-menu").click()
     assert "open" in mobile.locator("#sidebar").get_attribute("class"), "mobile menu should open the sidebar"
     mobile.locator("#mobile-scrim").click()

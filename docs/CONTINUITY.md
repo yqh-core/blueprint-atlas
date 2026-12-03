@@ -354,3 +354,14 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - Competitor benchmark: VibeFather's differentiating chain is multi-facet discovery → real live demo → exact prompt + DESIGN.md → source package → rights → Skill/MCP/CLI. Atlas should keep its own warm editorial identity and improve product usefulness rather than copy competitor assets or layouts.
 - Next product slice after PR #17 merges: deepen the four runnable package detail pages with product-specific demo walkthroughs, prerequisites, expected output, exact setup/run commands, technical boundaries, troubleshooting and FAQs; improve related-kit discovery. Keep concept pages clearly non-runnable and noindex.
 - Rights/release/deployment remain separate gates: root licence is All Rights Reserved; proposed tiers are not grants; no public paid download, checkout or verified Cloudflare production deployment is claimed.
+
+## 2026-12-03 — PR #17 latest CI diagnosis and four-product guidance
+
+- Sole active PR: #17, branch `feat/blueprint-atlas-final`. Always read the current PR head from GitHub; older SHA notes are historical only.
+- Run #123 on `35c4a6217e562e3cf0b8f1380a37c42c7570d386` failed at full-site browser acceptance. Exact cause: Python Playwright `Page.wait_for_function() takes 2 positional arguments but 3 were given`; its second parameter must be supplied as `arg=...`.
+- Fixed `scripts/browser-check.py` to pass the clipboard write count as keyword-only `arg`. All earlier Run #123 stages passed: clean Agent Skill install, Node/syntax/tests/build/HTTP smoke, ZIP/SHA checks, shadcn clean-project registry install, internal-doc exclusion and all four package Chromium suites.
+- Four runnable catalogue entries now own product-specific `quickStartSteps`, `demoWalkthrough`, `technicalBoundaries` and `troubleshooting`. The static detail generator renders these fields. HTTP smoke asserts each page includes its own first instruction, boundary and troubleshooting answer.
+- Detail-page section labels were clarified to avoid duplicate numbering after insertion of the new sections. The roadmap and detail-page system doc record this product contract.
+- PR #17 still requires one complete green CI run on the final exact head before merge. Do not dispatch manually if automatic PR synchronization already created the run.
+- Keep CI as one `verify` job. The measured duration is short; the failure was test API misuse, not queueing, runner saturation or matrix capacity. Batch remaining changes and do not add a retry or extra job to hide deterministic failures.
+- P2 content is included in this consolidated PR. After merge, continue P3 discovery/conversion, P4 approved licence/provenance and immutable release, P5 Cloudflare Pages production verification, then P6 one-off purchase validation. No external-use licence or production deployment is currently claimed.

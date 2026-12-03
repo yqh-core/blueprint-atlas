@@ -17,7 +17,6 @@
   },
   "runtime": "Static HTML, CSS and browser JavaScript",
   "dependencies": [],
-  "dependencies": [],
   "dataHandling": "All parsing and formatting happens locally in the browser. No network requests are made by the kit.",
   "license": "See LICENSE.md",
   "commercial": {

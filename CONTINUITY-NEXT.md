@@ -5,8 +5,8 @@ Scope: Blueprint Atlas only. Read [docs/CONTINUITY-NEXT.md](docs/CONTINUITY-NEXT
 
 ## Current baseline — 2026-12-03
 
-- Main HEAD: `e5caa31324569c858235794c9d9ce6e524dd596d` (commercial release readiness and continuity reconciliation).
-- Latest main CI: Run #216, ID `47068343047`, passed on this exact HEAD.
+- PR #31 merged at `6a644a1775a9d60e39d761d1f95a2205322152a5`; its exact-head CI Run #217 passed on `86c110437a0dfc81cc92f15418b3eebdae0c284f`. Subsequent handoff-only commits do not change deployed product code.
+- Latest main CI before PR #31: Run #216, ID `47068343047`, passed on `e5caa313`. PR #31 exact-head CI: Run #217, ID `47080565368`, passed before merge.
 - Latest deployed product code: `92d00968ebc090939938361170a8d58b15bcfcef`; the later `e5caa313` change is documentation-only.
 - Production: https://blueprint-atlas.yqhgry.workers.dev. Latest recorded online acceptance for deployed code: Run `47067085470`, 43 routes plus canonical, sitemap, robots and frame-policy checks.
 - Catalogue: 12 entries — 8 runnable packages and 4 concept briefs. Agent Skill is shipped. MCP and standalone CLI are not.

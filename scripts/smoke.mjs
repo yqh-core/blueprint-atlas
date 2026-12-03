@@ -56,7 +56,8 @@ try {
     ['/blueprints/commerce-storefront/', 'text/html'],
     ['/blueprints/commerce-storefront/manifest.json', 'application/json'],
     ['/blueprints/operations-dashboard/', 'text/html'],
-    ['/blueprints/operations-dashboard/manifest.json', 'application/json'],\n    ['/blueprints/appointment-booking/', 'text/html'],\n    ['/blueprints/appointment-booking/manifest.json', 'application/json']
+    ['/blueprints/operations-dashboard/manifest.json', 'application/json'],
+    ['/blueprints/appointment-booking/', 'text/html'],\n    ['/blueprints/appointment-booking/manifest.json', 'application/json']
   ];
   for (const [route, expected] of routes) {
     const response = await fetch(base + route);
@@ -103,7 +104,10 @@ try {
   const operationsHome = await (await fetch(base + '/blueprints/operations-dashboard/')).text(); assert.match(operationsHome, /Northstar Ops/);
   const operationsManifest = await (await fetch(base + '/blueprints/operations-dashboard/manifest.json')).json(); assert.equal(operationsManifest.id, 'operations-dashboard'); assert.equal(operationsManifest.evidence.level, 'automated-verified');
   const operationsDetail = await (await fetch(base + '/blueprint/analytics-dashboard/')).text(); assert.match(operationsDetail, /What is—and is not—included/); assert.match(operationsDetail, /Review the KPI cards/);
-  const bookingHome = await (await fetch(base + '/blueprints/appointment-booking/')).text(); assert.match(bookingHome, /Stillpoint/);\n  const bookingManifest = await (await fetch(base + '/blueprints/appointment-booking/manifest.json')).json(); assert.equal(bookingManifest.id, 'appointment-booking'); assert.equal(bookingManifest.evidence.level, 'automated-verified');\n  const bookingDetail = await (await fetch(base + '/blueprint/local-booking/')).text(); assert.match(bookingDetail, /What is—and is not—included/); assert.match(bookingDetail, /Choose a date from tomorrow onward/);\n  const registry = await (await fetch(base + '/registry.json')).json();
+  const bookingHome = await (await fetch(base + '/blueprints/appointment-booking/')).text(); assert.match(bookingHome, /Stillpoint/);
+  const bookingManifest = await (await fetch(base + '/blueprints/appointment-booking/manifest.json')).json(); assert.equal(bookingManifest.id, 'appointment-booking'); assert.equal(bookingManifest.evidence.level, 'automated-verified');
+  const bookingDetail = await (await fetch(base + '/blueprint/local-booking/')).text(); assert.match(bookingDetail, /What is—and is not—included/); assert.match(bookingDetail, /Choose a date from tomorrow onward/);
+  const registry = await (await fetch(base + '/registry.json')).json();
   assert.equal(registry.name, 'blueprint-atlas');
   assert.equal(registry.items.length, 7)
   const internalDoc = await fetch(base + '/docs/CONTINUITY.md');

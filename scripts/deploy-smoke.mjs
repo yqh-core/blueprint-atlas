@@ -8,7 +8,7 @@ const packages = [
   {id:"devtool-launch-kit",title:"Developer Tool Launch Kit",demoTitle:"Hookscope"},
   {id:"micro-saas-marketing-kit",title:"Micro-SaaS Marketing Kit",demoTitle:"SignalDesk"},
   {id:"service-agency-leadgen-kit",title:"Service & Agency Lead Generation Kit",demoTitle:"Northline Studio"},
-  {id:"commerce-storefront",title:"FORMA Objects Commerce Storefront",demoTitle:"FORMA"}
+  {id:"commerce-storefront",detailId:"commerce-store",title:"FORMA Objects Commerce Storefront",demoTitle:"FORMA"}
 ];
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -19,7 +19,7 @@ const routes = [
   ...packages.flatMap(item=>[
     {path:`/blueprints/${item.id}/`,contentType:"text/html",validate:body=>body.includes(`<title>${item.demoTitle}`)},
     {path:`/blueprints/${item.id}/manifest.json`,contentType:"application/json",validate:body=>{const m=JSON.parse(body);return m.id===item.id&&m.evidence?.level==="automated-verified";}},
-    {path:`/blueprint/${item.id}/`,contentType:"text/html",validate:body=>body.includes(`<title>${escapeHtml(item.title)} — Blueprint Atlas`)}
+    {path:`/blueprint/${item.detailId||item.id}/`,contentType:"text/html",validate:body=>body.includes(`<title>${escapeHtml(item.title)} — Blueprint Atlas`)}
   ]),
   {path:"/llms.txt",contentType:"text/plain",validate:body=>body.includes("Runnable packages — automated-verified")&&body.includes("Concept briefs — not runnable")},
   {path:"/llms-full.txt",contentType:"text/plain",validate:body=>body.includes("Full machine-readable catalogue")&&body.includes("## Rights")},
@@ -75,7 +75,7 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch){
    checked.push(route.path);
   }catch(error){failures.push(`${route.path}: ${error.message}`);}
  }
- const canonicalPaths=["/","/methodology.html",...packages.map(item=>`/blueprint/${item.id}/`)];
+ const canonicalPaths=["/","/methodology.html",...packages.map(item=>`/blueprint/${item.detailId||item.id}/`)];
  for(const route of canonicalPaths){
   try{
    const response=await fetchImpl(new URL(route,base),{signal:AbortSignal.timeout(10000)});

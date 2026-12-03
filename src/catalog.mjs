@@ -401,23 +401,57 @@ export const blueprints = [
     notFor: "Teams expecting a CMS, portfolio asset-management system, CRM, calendar, automated lead routing, live quote engine or working payment flow.",
     prerequisites: ["A modern browser and Python 3 (or another static HTTP server) to serve the package folder.","Prepare an approved niche, ideal-customer profile, real service deliverables, verified case studies, exclusions and engagement terms."],
     productionHandoff: ["Replace fictional studio identity, concept projects, biographies, service geography and sample package prices with authorised facts.","For each case study, confirm client permission, your role, challenge, approach, deliverables and measurable results before publication.","Define scope, exclusions, revision policy, acceptance criteria, change control, timeline assumptions and payment terms in a statement of work.","Connect a server-side enquiry endpoint with validation, spam protection, consent, privacy notice, retention policy and tested delivery/CRM workflow."],
+  },
+
+  {
+    id:"forma-modular-desk-configurator",title:"FORMA Modular Desk Configurator",category:"Commerce",
+    description:"A rule-driven modular desk builder with live SVG preview, compatibility feedback, itemised pricing, local variant comparison and versioned export.",
+    audience:"DTC furniture brands, ecommerce product teams and agencies building configurable-product storefronts",
+    goal:"Help buyers choose a valid desk configuration, understand the indicative price and hand off an unambiguous specification",
+    revenue:"Configurable product sales; all demo prices are illustrative and no checkout is included",
+    complexity:"Medium",
+    stack:"Semantic HTML, CSS, SVG and browser-native JavaScript modules; no external runtime dependencies",
+    visual:"Premium industrial editorial with warm stone, graphite, oak and walnut finishes, restrained copper accents and technical labels",
+    tags:["Product configurator","Product customization","E-commerce","Selling online","DTC brands","Furniture","Industrial","Interactive","Live preview","Compatibility rules","Price calculation","Local comparison"],
+    features:["Typed product options for tabletop, dimensions, frame and accessories","Deterministic compatibility rules with disabled choices and explanatory reasons","Live SVG product preview reflecting material, frame, dimensions and accessories","Itemised price calculation using integer minor currency units","Versioned JSON configuration export and human-readable specification download","Two-slot local configuration save and side-by-side comparison","Keyboard-operable controls, visible focus, status announcements and responsive layout"],
+    sections:["Configure product options","Compatibility rules","Live product preview","Itemised price summary","Saved configurations","Comparison and export","Production integration boundary"],
+    conversionPath:"Product discovery → configure options → resolve compatibility → inspect preview and indicative price → save and compare → export a specification for sales or implementation",
+    risks:["Product catalogue, materials, dimensions and prices are illustrative sample data, not a supplier quote.","No stock, inventory, manufacturing, BOM, tax, shipping, order, account or payment integration.","Local saved variants use browser storage only and do not sync.","Compatibility and price rules run in the browser for demonstration; production systems must validate them server-side.","No human visual review or real buyer validation is claimed."],
+    variables:["Actual SKU and product option catalogue with stable identifiers","Supplier material availability, dimensions, weight and compatibility constraints","Server-authoritative price rules, currency, tax and shipping","Manufacturing/BOM, inventory and fulfilment integrations","Hosted checkout, order creation, signed payment webhooks and refunds","Approved privacy, retention, analytics and customer support policies"],
+    preview:"configurator",accent:"copper",added:17,featured:1,evidenceLevel:"automated-verified",evidenceLabel:"CI verified",
+    evidenceNote:"Node unit tests cover deterministic compatibility rules, integer-minor-unit pricing and snapshots. Chromium acceptance covers option selection, validation, live preview, local save/compare, exports, accessibility semantics and mobile overflow. Human review and real-user evidence remain separate.",
+    packageFiles:["README.md","PROMPT.md","DESIGN.md","manifest.json","LICENSE.md","TESTING.md","CHANGELOG.md","browser-check.py","index.html","styles.css","core.js","app.js"],
+    runtime:"Static HTML, CSS, inline SVG and browser-native JavaScript modules. No package installation or build step; serve the folder with a local HTTP server.",
+    demoUrl:"/blueprints/forma-modular-desk-configurator/",sourceUrl:"https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/forma-modular-desk-configurator",
+    licenseNote:"The repository is All Rights Reserved. No external copy, modification, client-delivery, redistribution or commercial rights are granted. Prices, product options and compatibility rules are illustrative.",
+    licenseStatus:"All rights reserved — no external-use licence",
+    licenseUrl:"https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE",
+    quickStartSteps:["Serve this package directory with python -m http.server 8080 and open http://127.0.0.1:8080.","Choose a tabletop, width, depth, frame and accessories. Unavailable combinations show a reason; no selection is silently changed.","Resolve any compatibility warning, then review the live SVG preview and itemised indicative price.","Save up to two variants on this device, compare them, and export a versioned JSON configuration or text specification."],
+    demoWalkthrough:["Start with the default 120 cm oak desk and inspect the material and dimension choices.","Choose a 160 cm top while the standard frame is selected; review the compatibility warning and select a reinforced or height-adjustable frame.","Try the monitor arm and drawer accessories to see width/depth constraints and live price changes.","Save two valid configurations, compare the differences, then export JSON and the human-readable specification."],
+    technicalBoundaries:["All catalogue entries, materials, dimensions, compatibility rules and prices are deterministic demo fixtures; no supplier or inventory system is connected.","Price calculations use integer minor units in the browser. A production system must repeat validation and pricing on a trusted server.","Local comparison snapshots remain in browser localStorage; there is no account, cloud save, collaboration or server persistence.","Exported configurations describe selected options only; they do not create orders, reserve stock or trigger manufacturing."],
+    troubleshooting:["If a dimension or accessory is disabled, read the adjacent rule explanation and choose a compatible frame or size before continuing.","If the total is unavailable, resolve every compatibility warning; invalid configurations are intentionally not priced.","If saved variants disappear, check that browser local storage is enabled and has not been cleared; snapshots do not sync across devices.","If an export is blocked, allow downloads for the local demo or use the copy action in a secure browser context."],
+    buyerFit:"DTC furniture brands, ecommerce teams and agencies that need a working reference for configurable products, dependent options, compatibility rules, price breakdowns and specification handoff.",
+    notFor:"Merchants expecting live inventory, supplier pricing, tax/shipping quotes, manufacturing/BOM, customer accounts, checkout, order creation or production-grade server-side validation.",
+    prerequisites:["A modern browser with JavaScript enabled and a local static HTTP server such as python -m http.server 8080; no package installation or API key is required.","Before adapting the demo, prepare real product SKUs, option identifiers, supplier constraints, pricing rules and approved product imagery/copy."],
+    productionHandoff:["Connect a server-authoritative product catalogue, SKU/variant mapping, supplier availability and versioned compatibility rules.","Recalculate prices and validate all option combinations on the server; never trust browser totals or client-side validation for an order.","Integrate inventory, PIM/BOM, tax, shipping, customer identity and order APIs with explicit failure and idempotency handling.","Add hosted checkout and verify signed payment webhooks only after pricing, cancellation, refund and fulfilment policies are approved.","Define persistence, privacy, retention, audit logging, analytics consent and support workflows before collecting customer configurations."]
   }
+
 ];
 
 export const categories = ["All", ...new Set(blueprints.map(item => item.category))];
 
 export const quickTags = [
   "Lead capture", "Product tour", "Commerce", "Developer tool",
-  "Portfolio", "Booking", "Dashboard", "Waitlist",
+  "Portfolio", "Booking", "Dashboard", "Waitlist", "Product configurator", "Product customization",
   "Knowledge base", "JSON", "Privacy", "Local processing"
 ];
 
 export const taxonomyGroups = [
- {id:"type",label:"Type",hint:"What are you building?",tags:["Landing page","Online store","Dashboard","Developer utility","Developer tool site","Documentation hub","SaaS product site","Agency site","Interactive product"]},
- {id:"use-case",label:"Use case",hint:"What should it help people do?",tags:["Lead generation","Sell online","Book appointments","Showcase work","Monitor operations","Product launch","Explain a workflow","Publish documentation","Join a waitlist","Inspect JSON","Test webhooks","Improve onboarding"]},
- {id:"audience",label:"Audience",hint:"Who is it for?",tags:["Startup founders","Developers","Small businesses","Creators","Operations teams","Product marketers","Freelancers"]},
- {id:"style",label:"Style",hint:"What should it feel like?",tags:["Editorial","Minimal","Technical","Warm","Expressive","Product-led"]},
- {id:"interaction",label:"Interaction",hint:"What does the experience include?",tags:["Product tour","Interactive demo","Filterable content","Data visualization","Local processing","Case-study filtering","Responsive editor","Live event simulation","Pricing toggle"]}
+ {id:"type",label:"Type",hint:"What are you building?",tags:["Landing page","Online store","Dashboard","Developer utility","Developer tool site","Documentation hub","SaaS product site","Agency site","Interactive product","Product configurator"]},
+ {id:"use-case",label:"Use case",hint:"What should it help people do?",tags:["Lead generation","Sell online","Book appointments","Showcase work","Monitor operations","Product launch","Explain a workflow","Publish documentation","Join a waitlist","Inspect JSON","Test webhooks","Improve onboarding","Product customization"]},
+ {id:"audience",label:"Audience",hint:"Who is it for?",tags:["Startup founders","Developers","Small businesses","Creators","Operations teams","Product marketers","Freelancers","DTC brands"]},
+ {id:"style",label:"Style",hint:"What should it feel like?",tags:["Editorial","Minimal","Technical","Warm","Expressive","Product-led","Industrial"]},
+ {id:"interaction",label:"Interaction",hint:"What does the experience include?",tags:["Product tour","Interactive demo","Filterable content","Data visualization","Local processing","Case-study filtering","Responsive editor","Live event simulation","Pricing toggle","Compatibility rules"]}
 ];
 
 

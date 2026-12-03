@@ -5,7 +5,7 @@ import { blueprints, categories, quickTags, taxonomyGroups, filterBlueprints, bu
 test("catalog has unique, complete blueprint records", () => {
   const ids = blueprints.map(item => item.id);
   assert.equal(new Set(ids).size, ids.length, "blueprint ids must be unique");
-  assert.ok(blueprints.length >= 12, "catalog should contain five concept records and seven runnable packages");
+  assert.ok(blueprints.length >= 12, "catalog should contain four concept briefs and nine runnable packages");
   for (const item of blueprints) {
     for (const field of ["title", "category", "description", "audience", "goal", "revenue", "stack", "visual", "preview"]) {
       assert.ok(typeof item[field] === "string" && item[field].trim(), `${item.id} is missing ${field}`);
@@ -61,7 +61,7 @@ test("quick tags are grounded in package metadata and combine with AND semantics
 });
 
 test("evidence filter separates concept specifications from verified packages", () => {
-  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 8);
+  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 9);
   assert.equal(filterBlueprints(blueprints, { evidence: "concept" }).length, 4);
   assert.equal(filterBlueprints(blueprints, { evidence: "built" }).length, 0);
   assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).some(item => item.id === "devtool-launch-kit"), true);
@@ -71,7 +71,7 @@ test("evidence filter separates concept specifications from verified packages", 
 test("sort modes are deterministic", () => {
   assert.equal(filterBlueprints(blueprints, { sort: "featured" })[0].id, "json-workbench");
   assert.equal(filterBlueprints(blueprints, { sort: "alpha" })[0].title, "AI product launch page");
-  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "creator-portfolio");
+  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "forma-modular-desk-configurator");
   assert.equal(filterBlueprints(blueprints, { query: "JSON", sort: "relevance" })[0].id, "json-workbench");
   assert.equal(filterBlueprints(blueprints, { query: "developer tool", sort: "relevance" })[0].id, "devtool-launch-kit");
 });
@@ -109,5 +109,7 @@ test("Commerce Storefront is a complete runnable ecommerce package",()=>{const i
 test("Operations Dashboard is a runnable admin console, not a marketing page",()=>{const item=blueprints.find(x=>x.id==="analytics-dashboard");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/operations-dashboard/");assert.ok(item.features.some(x=>x.toLowerCase().includes("incident")));assert.ok(item.features.some(x=>x.toLowerCase().includes("csv")));assert.match(item.licenseNote,/no external/i);});
 
 test("Appointment Booking is a complete runnable service-booking flow",()=>{const item=blueprints.find(x=>x.id==="local-booking");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/appointment-booking/");assert.ok(item.features.some(x=>x.toLowerCase().includes("time-slot")));assert.ok(item.technicalBoundaries.some(x=>x.includes("calendar")));assert.match(item.licenseNote,/no external/i);});
+
+test("FORMA configurator is a runnable product customisation experience",()=>{const item=blueprints.find(x=>x.id==="forma-modular-desk-configurator");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/forma-modular-desk-configurator/");assert.ok(item.features.some(x=>x.toLowerCase().includes("compatibility")));assert.ok(item.features.some(x=>x.toLowerCase().includes("price")));assert.match(item.licenseNote,/no external/i);});
 
 test("Creative Portfolio is a runnable case-study and enquiry experience",()=>{const item=blueprints.find(x=>x.id==="creator-portfolio");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/creative-portfolio/");assert.ok(item.features.some(x=>x.toLowerCase().includes("case stud")));assert.ok(item.features.some(x=>x.toLowerCase().includes("enquiry")));assert.match(item.licenseNote,/no external/i);});

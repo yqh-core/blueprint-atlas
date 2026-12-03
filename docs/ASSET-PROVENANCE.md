@@ -2,13 +2,13 @@
 
 **Review date:** 2026-12-04  
 **Repository:** https://github.com/yqh-core/blueprint-atlas  
-**Scope:** eight runnable packages, shared site assets, package/runtime dependencies, CI-only tools and rights notices.
+**Scope:** nine runnable packages, shared site assets, package/runtime dependencies, CI-only tools and rights notices.
 
 ## Executive result
 
 The repeatable inventory found:
 
-- **8 runnable packages; 0 declared runtime dependencies** in package manifests.
+- **9 runnable packages; 0 declared runtime dependencies** in package manifests.
 - Root package.json has no dependencies or devDependencies; package-lock.json contains only the root project record.
 - No bundled font files or remote web-font service references.
 - No third-party icon package; interfaces use inline SVG, CSS shapes and Unicode glyphs.
@@ -32,6 +32,7 @@ The machine-readable inventory is assets/provenance.json. CI enforces package ma
 | Northstar Operations Dashboard | In-repository HTML/CSS/JS | 0 | System stack | Unicode/inline SVG | None |
 | Stillpoint Studio Appointment Booking | In-repository HTML/CSS/JS | 0 | System stack | Unicode/CSS | None |
 | Aster Studio Creative Portfolio | In-repository HTML/CSS/JS | 0 | System/Georgia | Unicode/CSS | None |
+| FORMA Modular Desk Configurator | In-repository HTML/CSS/JS modules | 0 | System/Inter fallback | Inline SVG/CSS | None |
 
 "Inter" is a preferred local font-family name, not a downloaded asset. If it is unavailable on a device, the declared system fallback is used. No @font-face, Google Fonts import, remote font preconnect or font binary is shipped.
 

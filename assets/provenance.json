@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "reviewedAt": "2026-12-04",
-  "reviewScope": "Static inventory of all eight runnable package folders, root runtime HTML/CSS/JS, SVG and image assets, package manifests, root npm lockfile, and GitHub Actions/CI-only tools.",
+  "reviewScope": "Static inventory of all nine runnable package folders, root runtime HTML/CSS/JS, SVG and image assets, package manifests, root npm lockfile, and GitHub Actions/CI-only tools.",
   "reviewMethod": "Repository tree and source inspection plus a repeatable CI audit for local asset references, remote asset/network calls, bundled fonts, runtime dependencies, manifest rights and asset provenance.",
   "publisherAttestation": "pending",
   "captureEvidence": {
@@ -208,6 +208,15 @@
     },
     {
       "id": "creative-portfolio",
+      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "publisherAttestation": "pending",
+      "thirdPartyAssets": [],
+      "runtimeDependencies": [],
+      "fonts": [],
+      "icons": []
+    },
+    {
+      "id": "forma-modular-desk-configurator",
       "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
       "publisherAttestation": "pending",
       "thirdPartyAssets": [],

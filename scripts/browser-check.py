@@ -128,11 +128,11 @@ def main() -> None:
             assert page.get_by_role("link", name=re.compile("Open a live demo")).get_attribute("href") == "/blueprints/json-workbench/"
             assert_accessible_semantics(page, "homepage")
             assert not page_errors, f"Homepage JavaScript errors: {page_errors}"
-            assert page.locator(".blueprint-card").count() == 12
-            assert "8 runnable kits" in page.locator(".hero-proofline").inner_text().lower()
+            assert page.locator(".blueprint-card").count() == 13
+            assert "9 runnable kits" in page.locator(".hero-proofline").inner_text().lower()
             assert "4 concept briefs" in page.locator(".hero-proofline").inner_text().lower()
-            assert page.locator(".signal-inner > div").nth(1).locator("strong").inner_text() == "08"
-            assert "8 automated-verified packages" in page.locator(".quality-status").inner_text().lower()
+            assert page.locator(".signal-inner > div").nth(1).locator("strong").inner_text() == "09"
+            assert "9 automated-verified packages" in page.locator(".quality-status").inner_text().lower()
             hero_tiles = page.locator(".hero-preview-tile")
             assert hero_tiles.count() == 4
             assert [hero_tiles.nth(index).get_attribute("href") for index in range(4)] == [
@@ -193,14 +193,14 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator("#clear-search").is_visible()
             page.locator("#clear-search").click()
-            assert page.locator(".blueprint-card").count() == 12
+            assert page.locator(".blueprint-card").count() == 13
             page.locator("#search-input").fill("JSON")
             page.locator("#sort-select").select_option("relevance")
             assert page.locator(".card-content h3").first.inner_text() == "JSON Workbench"
             page.locator("#search-input").fill("no-such-blueprint")
             assert page.locator("#empty-state").is_visible()
             page.locator("#clear-filters").click()
-            assert page.locator(".blueprint-card").count() == 12
+            assert page.locator(".blueprint-card").count() == 13
 
             page.locator('[data-tag="Lead generation"]').click()
             assert page.locator(".blueprint-card").count() == 4
@@ -209,7 +209,7 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator(".card-content h3").first.inner_text() == "Stillpoint Studio Appointment Booking"
             page.locator("[data-clear-tags]").click()
-            assert page.locator(".blueprint-card").count() == 12
+            assert page.locator(".blueprint-card").count() == 13
             page.locator("#tag-filter-row [data-tag='Landing page']").click()
             assert page.locator("#tag-filter-row [data-tag='Landing page']").get_attribute("aria-pressed") == "true"
             page.locator("#tag-filter-row [data-clear-tags]").click()
@@ -218,19 +218,19 @@ def main() -> None:
             page.locator('[data-category="SaaS"]').click()
             assert page.locator("#clear-filters-inline").is_visible()
             page.locator("#clear-filters-inline").click()
-            assert page.locator(".blueprint-card").count() == 12
+            assert page.locator(".blueprint-card").count() == 13
 
             page.locator("#evidence-select").select_option("automated-verified")
-            assert page.locator(".blueprint-card").count() == 8
+            assert page.locator(".blueprint-card").count() == 9
             verified_titles = page.locator(".card-content h3").all_inner_texts()
-            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles and "Service & Agency Lead Generation Kit" in verified_titles and "FORMA Objects Commerce Storefront" in verified_titles and "Northstar Operations Dashboard" in verified_titles and "Stillpoint Studio Appointment Booking" in verified_titles and "Aster Studio Creative Portfolio" in verified_titles
+            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles and "Service & Agency Lead Generation Kit" in verified_titles and "FORMA Objects Commerce Storefront" in verified_titles and "Northstar Operations Dashboard" in verified_titles and "Stillpoint Studio Appointment Booking" in verified_titles and "Aster Studio Creative Portfolio" in verified_titles and "FORMA Modular Desk Configurator" in verified_titles
             page.locator("#evidence-select").select_option("built")
             assert page.locator(".blueprint-card").count() == 0
             page.locator("#evidence-select").select_option("All")
-            assert page.locator(".blueprint-card").count() == 12
+            assert page.locator(".blueprint-card").count() == 13
 
             page.locator("#sort-select").select_option("newest")
-            assert page.locator(".card-content h3").first.inner_text() == "Aster Studio Creative Portfolio"
+            assert page.locator(".card-content h3").first.inner_text() == "FORMA Modular Desk Configurator"
             page.locator("#sort-select").select_option("featured")
             evidence_summary = page.locator("#results-status").inner_text().strip()
             assert "concepts" in evidence_summary.lower() and "ci-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"
@@ -481,7 +481,7 @@ def main() -> None:
 
             for blueprint_id in [
                 "json-workbench", "devtool-launch-kit", "micro-saas-marketing-kit", "service-agency-leadgen-kit",
-                "commerce-store", "analytics-dashboard", "local-booking", "creator-portfolio",
+                "commerce-store", "analytics-dashboard", "local-booking", "creator-portfolio", "forma-modular-desk-configurator",
             ]:
                 buyer_page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
                 buyer_html = (ROOT / "dist" / "blueprint" / blueprint_id / "index.html").read_text(encoding="utf-8")
@@ -502,6 +502,115 @@ def main() -> None:
                 assert buyer_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"{blueprint_id} buyer detail overflows on mobile"
                 buyer_page.close()
 
+
+            # Full configurator journey: real module files are served through an intercepted same-origin route.
+            configurator_slug = "forma-modular-desk-configurator"
+            configurator_root = ROOT / "blueprints" / configurator_slug
+            configurator_html = (configurator_root / "index.html").read_text(encoding="utf-8")
+            configurator_css = (configurator_root / "styles.css").read_text(encoding="utf-8")
+            configurator_core = (configurator_root / "core.js").read_text(encoding="utf-8")
+            configurator_app = (configurator_root / "app.js").read_text(encoding="utf-8")
+            config_page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+            config_page.add_init_script("""
+                (() => {
+                    const values = new Map();
+                    const localStore = {
+                        getItem: key => values.has(key) ? values.get(key) : null,
+                        setItem: (key, value) => values.set(key, String(value)),
+                        removeItem: key => values.delete(key),
+                        clear: () => values.clear(),
+                        key: index => Array.from(values.keys())[index] ?? null,
+                        get length() { return values.size; }
+                    };
+                    Object.defineProperty(window, "localStorage", { configurable: true, value: localStore });
+                    Object.defineProperty(navigator, "clipboard", {
+                        configurable: true,
+                        value: { writeText: async text => { window.__copiedText = text; } }
+                    });
+                })();
+            """)
+            config_page.on("pageerror", lambda error: page_errors.append(str(error)))
+            config_requests = []
+            config_page.on("request", lambda request: config_requests.append(request.url))
+            def serve_configurator(route):
+                request_url = route.request.url
+                if request_url.endswith("/" + configurator_slug + "/"):
+                    route.fulfill(status=200, content_type="text/html; charset=utf-8", body=configurator_html)
+                elif request_url.endswith("/styles.css"):
+                    route.fulfill(status=200, content_type="text/css; charset=utf-8", body=configurator_css)
+                elif request_url.endswith("/core.js"):
+                    route.fulfill(status=200, content_type="application/javascript; charset=utf-8", body=configurator_core)
+                elif request_url.endswith("/app.js"):
+                    route.fulfill(status=200, content_type="application/javascript; charset=utf-8", body=configurator_app)
+                else:
+                    route.fulfill(status=404, content_type="text/plain", body="not found")
+            config_page.route("https://atlas-configurator.example/**", serve_configurator)
+            config_page.goto("https://atlas-configurator.example/blueprints/" + configurator_slug + "/", wait_until="domcontentloaded", timeout=10000)
+            assert_accessible_semantics(config_page, "FORMA configurator")
+            assert config_page.locator("#price-total").inner_text().strip() == "$450.00"
+            assert config_page.locator("#accessory-monitor-arm").is_disabled()
+            assert config_page.locator("#accessory-drawer").is_disabled()
+            if not args.no_screenshots:
+                config_page.screenshot(path=args.output / "forma-configurator-desktop-1440w.jpg", type="jpeg", quality=82, full_page=True)
+
+            initial_surface_path = config_page.locator("#tabletop-surface").get_attribute("d")
+            config_page.locator("#width").select_option("160")
+            assert config_page.locator("#validation").get_attribute("data-state") == "invalid"
+            assert "requires a reinforced" in config_page.locator("#validation").inner_text()
+            assert config_page.locator("#price-total").inner_text() == "Resolve choices"
+            assert config_page.locator("#frame-type").locator('option[value="standard"]').is_disabled()
+            config_page.locator("#frame-type").select_option("reinforced")
+            config_page.locator("#depth").select_option("70")
+            config_page.locator("#material").select_option("walnut")
+            config_page.locator("#frame-finish").select_option("graphite")
+            config_page.locator("#accessory-cable-tray").check()
+            config_page.locator("#accessory-monitor-arm").check()
+            config_page.locator("#accessory-drawer").check()
+            assert config_page.locator("#validation").get_attribute("data-state") == "valid"
+            assert config_page.locator("#price-total").inner_text() == "$1,065.00"
+            assert config_page.locator("#tabletop-surface").get_attribute("fill") == "#6b4939"
+            assert config_page.locator("#tabletop-surface").get_attribute("d") != initial_surface_path
+            assert config_page.locator("#monitor-arm-visual").evaluate("element => getComputedStyle(element).display") == "block"
+            assert "FORMA-160-70-WAL-RF-GR-CTMADR" in config_page.locator("#configuration-reference").inner_text()
+            config_page.locator("#save-config").click()
+            assert config_page.locator(".saved-card").count() == 1
+
+            config_page.locator("#width").select_option("140")
+            config_page.locator("#depth").select_option("60")
+            config_page.locator("#material").select_option("oak")
+            config_page.locator("#frame-type").select_option("standard")
+            config_page.locator("#frame-finish").select_option("matte-black")
+            config_page.locator("#accessory-cable-tray").uncheck()
+            config_page.locator("#accessory-monitor-arm").uncheck()
+            config_page.locator("#accessory-drawer").uncheck()
+            assert config_page.locator("#validation").get_attribute("data-state") == "valid"
+            config_page.locator("#save-config").click()
+            assert config_page.locator(".saved-card").count() == 2
+            assert not config_page.locator("#comparison-table").is_hidden()
+            assert config_page.locator("#comparison-table tbody tr[data-different='true']").count() >= 1
+            assert config_page.locator("#save-config").is_disabled()
+
+            config_page.locator("#copy-json").click()
+            config_page.wait_for_function("window.__copiedText !== undefined")
+            assert "forma-modular-desk-configurator" in config_page.evaluate("window.__copiedText")
+            with config_page.expect_download(timeout=10000) as json_download_info:
+                config_page.locator("#export-json").click()
+            assert json_download_info.value.suggested_filename.endswith(".json")
+            with config_page.expect_download(timeout=10000) as summary_download_info:
+                config_page.locator("#export-summary").click()
+            assert summary_download_info.value.suggested_filename.endswith(".txt")
+
+            config_page.locator("#reset-config").click()
+            assert config_page.locator("#width").input_value() == "120"
+            assert config_page.locator(".saved-card").count() == 2
+            config_page.set_viewport_size({"width": 390, "height": 844})
+            assert config_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "FORMA configurator overflows on mobile"
+            assert_accessible_semantics(config_page, "FORMA configurator mobile")
+            if not args.no_screenshots:
+                config_page.screenshot(path=args.output / "forma-configurator-mobile-390w.jpg", type="jpeg", quality=82, full_page=True)
+            assert not [url for url in config_requests if not url.startswith("https://atlas-configurator.example/") and not url.startswith("blob:")], "Configurator must not request remote runtime assets or APIs"
+            config_page.close()
+
             method_page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
             method_page.set_content(methodology, wait_until="domcontentloaded", timeout=10000)
             method_page.add_style_tag(content=css)
@@ -517,7 +626,7 @@ def main() -> None:
                 method_page.screenshot(path=args.output / "methodology-mobile-390w.png", full_page=True)
 
             assert not page_errors, f"Unexpected JavaScript errors: {page_errors}"
-            print("Browser checks passed: 12-card render, relevance search, dynamic facet counts, clear filters, detail dialog, shareable deep links, Agent Skill copy, embedded runnable demos, crawlable detail pages, buyer-fit and production-handoff guidance on all eight runnable detail pages, responsive detail pages, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
+            print("Browser checks passed: 13-card render, relevance search, dynamic facet counts, clear filters, detail dialog, shareable deep links, Agent Skill copy, embedded runnable demos, crawlable detail pages, buyer-fit and production-handoff guidance on all nine runnable detail pages, responsive detail pages, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
             print(f"Downloaded brief: {download.suggested_filename}")
             if not args.no_screenshots:
                 print(f"Screenshots and sample output: {args.output}")

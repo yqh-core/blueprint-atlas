@@ -1,3 +1,6 @@
+
+> **Current branch handoff — 2026-12-04:** Main production baseline is 12 catalogue entries (8 runnable kits, 4 concept briefs). PR #53 asset/source audit is merged and production-verified: merge SHA 1dda0efd231b19e891f7e2a6f0915d3bd3c69825, exact-head CI Run 47152440336, online acceptance Run 47152991404 (54 routes). Current development branch feat/forma-modular-desk-configurator contains the ninth runnable package candidate, FORMA Modular Desk Configurator, and its catalogue, test, deployment-smoke and provenance integration. Candidate catalogue is 13 entries (9 runnable, 4 concepts). This branch is not yet merged or deployed; full CI, actual browser-capture previews and post-merge online smoke remain release gates. Rights remain All Rights Reserved; no external-use or commercial rights are granted.
+
 # Blueprint Atlas — authoritative continuity handoff
 
 Updated: 2026-12-04  
@@ -170,11 +173,12 @@ Finish and merge the buyer-first eight-detail-page batch only after exact-head f
 - Catalogue remains 12 entries: eight runnable packages and four concept briefs. Comparison workspace is live and CSP-safe. All eight runnable detail pages now have product-specific buyer fit/non-fit, demo walkthrough, prerequisites, technical boundaries, and production integration handoff guidance.
 - The existing third-party asset audit currently enforces zero undeclared runtime dependencies, no remote runtime asset/API calls and explicit All Rights Reserved notices. It is not yet a complete per-file authorship, font, icon, image, dependency licence and provenance ledger; that is the next work batch.
 - Root and package rights remain All Rights Reserved. No external-use, commercial, client-delivery, redistribution or resale permission is granted. No sales, revenue or user adoption claims are made.
-- Next: complete the full source and third-party asset provenance audit, then implement the FORMA Product Configurator as the ninth runnable package. Do not start Interactive Explainer until the Configurator passes its full release gate.
+- Source and third-party asset provenance audit completed in PR #53; exact-head CI Run 47152440336 passed and production online acceptance Run 47152991404 passed for merge SHA 1dda0efd231b19e891f7e2a6f0915d3bd3c69825.
+- FORMA Modular Desk Configurator is now under implementation on feat/forma-modular-desk-configurator as the ninth runnable package candidate. It is not yet merged or deployed. Interactive Explainer remains sequenced after the Configurator passes its full release gate.
 
 
 ## 2026-12-04 — Source and asset provenance audit
-- Completed a repository-wide technical inventory for all eight runnable packages, shared SVG/WebP media, fonts, icons, runtime dependencies, root npm lockfile and CI-only tools.
+- Completed a repository-wide technical inventory for all nine runnable packages, shared SVG/WebP media, fonts, icons, runtime dependencies, root npm lockfile and CI-only tools.
 - Added docs/ASSET-PROVENANCE.md and machine-readable assets/provenance.json; package manifests and shared schema now carry provenance declarations.
 - Expanded npm run audit:assets to inspect all package HTML/CSS/JS, local asset references, remote runtime requests, bundled fonts, dependencies, licence notices, shared media files and browser-capture byte sizes.
 - Screenshot provenance corrected: eight committed WebP previews came from CI Run #233, source commit c304140ab1a561f7788d865a68cc2604959fe582, artifact 15722985302. Older README wording incorrectly said they were not committed.
@@ -184,3 +188,11 @@ Finish and merge the buyer-first eight-detail-page batch only after exact-head f
 
 ## Immediate next step
 Complete exact-head CI for the provenance audit. If green, merge and independently verify the deployed Worker. Then begin Product Configurator implementation from docs/PRODUCT-CONFIGURATOR-BRIEF.md; Interactive Explainer remains sequenced after it.
+
+
+## 2026-12-04 — Product Configurator implementation started
+- Added the FORMA package candidate with a pure rule/price core, typed option catalogue, explicit compatibility feedback, integer-minor-unit pricing, versioned configuration snapshots, live SVG preview, local two-variant comparison and JSON/text export.
+- Added seven Node unit tests for defaults, frame/width constraints, accessory dependencies, price arithmetic, deterministic snapshots, comparison and invalid options.
+- Added product-specific README, PROMPT, DESIGN, TESTING, CHANGELOG, browser-check instructions and package manifest with provenance and All Rights Reserved rights boundary.
+- Integrated the ninth package into the canonical catalogue and began updating browser acceptance, package ZIP/Registry checks, deployment smoke, homepage counts and continuity documents.
+- The product batch is still in progress. Exact-head CI, real browser screenshots, ZIP/Registry verification and post-merge online smoke remain release gates. No claim of production deployment or commercial-use rights is made.

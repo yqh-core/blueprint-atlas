@@ -585,3 +585,11 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Root and package licences remain All Rights Reserved; commercial/client-delivery/redistribution rights remain not granted. Publisher authorship attestation remains pending.
 - CI-only tools and their declared licences are inventoried; transitive npx dependency locking and full-SHA pinning of GitHub Actions remain explicit future supply-chain hardening tasks.
 - PR branch is pending full CI; no merge or production deployment is claimed.
+
+
+## 2026-12-04 — FORMA Modular Desk Configurator (ninth package candidate)
+- Added a browser-only configurator package with no external runtime dependencies or third-party assets.
+- Pure core module provides typed options, compatibility validation, integer-minor-unit itemised pricing, deterministic versioned snapshots and field-level comparison.
+- UI provides live SVG material/dimension/frame/accessory updates, disabled options with reasons, invalid-state price suppression, local-only two-variant save/compare, JSON/text download and clipboard feedback.
+- Added seven Node unit tests and package documentation; integrated the new package into the canonical catalogue.
+- In progress: full-site count/route updates, Chromium end-to-end acceptance, ZIP/Registry packaging, screenshot evidence and production smoke. The branch is not yet merged or deployed.

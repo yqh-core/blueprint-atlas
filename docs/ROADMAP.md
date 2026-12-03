@@ -1,4 +1,5 @@
-> **Current-state override (2026-12-04):** PR #52 merged as ecba9d3c0dfc403c9577586c6c1325aa2d281eb5; exact-head CI Run 47150327668 and production online acceptance Run 47150770441 passed. The eight buyer-first detail pages and CSP-safe comparison workspace are live. The full source/asset provenance audit is now in progress on chore/complete-asset-provenance-audit; it is not yet merged.  PR #52 merged as `ecba9d3c0dfc403c9577586c6c1325aa2d281eb5`; exact-head CI Run `47150327668` passed and production online acceptance Run `47150770441` verified the exact deployed SHA across 54 routes, canonical URLs, sitemap, robots, same-origin demo framing and all eight buyer-first detail pages. Catalogue remains 12 entries (8 runnable, 4 concepts). Root rights remain All Rights Reserved. Next batch: full per-file source and third-party asset provenance audit, then Product Configurator.
+> **Current-state override (2026-12-04):** PR #53 merged as 1dda0efd231b19e891f7e2a6f0915d3bd3c69825. Exact-head CI Run 47152440336 passed; production online acceptance Run 47152991404 verified the deployed merge SHA across 54 routes. The source and third-party asset provenance audit is complete. Main production baseline remains 12 catalogue entries (8 runnable kits, 4 concept briefs). FORMA Modular Desk Configurator is the ninth-package release candidate on feat/forma-modular-desk-configurator; implementation, full CI, screenshot evidence and post-merge online smoke are pending.
+
 
 
 # Roadmap — Blueprint Atlas
@@ -13,9 +14,9 @@ Blueprint Atlas is a build-to-ship system: original blueprint discovery, live de
 - Public repository: yqh-core/blueprint-atlas.
 - Current main and verified deployed product source: `4479699b63dc812c311dbe08add862adbc531009` (PR #35 merge). Main CI Run `47101362567` and production online acceptance Run `47101362525` passed.
 - Production: https://blueprint-atlas.yqhgry.workers.dev; latest main CI Run `47101362567` and online acceptance Run `47101362525` passed on `4479699`.
-- Catalogue: 12 entries — 8 runnable packages and 4 concept briefs.
-- All 8 runnable packages have dedicated Chromium acceptance suites and generated detail/demo/source/manifest routes.
-- Homepage: technical navy/cyan hero with four real browser-captured previews plus four outcome-led direct-entry cards for the other runnable kits; all eight runnable kits are discoverable from the homepage. PR #36 now produces clean initial-state screenshots for the four newer kits; public preview-asset integration is the next visual task. Search, sorting, grouped filters, evidence cues, five-artifact local Build Pack Builder and Agent Skill onboarding remain.
+- Main production baseline: 12 entries (8 runnable packages, 4 concept briefs). Current development branch candidate: 13 entries (9 runnable packages, 4 concept briefs) after adding FORMA Modular Desk Configurator.
+- All 9 candidate runnable packages have dedicated Chromium acceptance suites and generated detail/demo/source/manifest routes.
+- Homepage: technical navy/cyan hero with four real browser-captured previews plus four outcome-led direct-entry cards for the other runnable kits; all nine candidate runnable kits are discoverable from the homepage. PR #36 now produces clean initial-state screenshots for the four newer kits; public preview-asset integration is the next visual task. Search, sorting, grouped filters, evidence cues, five-artifact local Build Pack Builder and Agent Skill onboarding remain.
 - Detail pages: crawlable product pages with live demos, source, prompt, quick start, evidence, limitations and rights; runnable pages now keep Open demo and Quick start available in a mobile bottom action bar.
 - Agent Skill is shipped and validated from the exact checkout in a clean consumer project. MCP and standalone CLI are not shipped.
 - Versioned ZIP, SHA-256 verification and Registry install are CI-validated prototypes. No public GitHub Release asset or production download CTA is live.
@@ -552,3 +553,8 @@ For every runnable package, the detail route must answer five buyer questions wi
 ## Source and third-party asset provenance
 
 The next quality gate inventories code origin, fonts, icon systems, images, runtime dependencies, shared browser-capture evidence and licences. The central ledger is assets/provenance.json; the human-readable record is docs/ASSET-PROVENANCE.md. A green audit means the repository inventory and declared policy agree; it is not legal advice, an authorship certificate or a commercial-use grant. Publisher attestation remains pending and All Rights Reserved remains active.
+
+
+## 2026-12-04 — Product Configurator implementation
+
+The source/asset provenance audit is complete and production-verified on the PR #53 merge SHA. The FORMA Modular Desk Configurator is now the active ninth-package implementation. The acceptance baseline remains docs/PRODUCT-CONFIGURATOR-BRIEF.md. Implementation must deliver real option dependencies, deterministic compatibility rules, integer-minor-unit price calculation, a live SVG product preview, local two-variant comparison and versioned exports. Interactive Explainer must not start until this package passes the full release gate.

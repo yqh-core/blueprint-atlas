@@ -1,7 +1,7 @@
 # Product Brief — Interactive Product Configurator
 
 Updated: 2026-12-04  
-Status: research and acceptance baseline; implementation not yet started  
+Status: implementation in progress; acceptance baseline remains authoritative  
 Product family: Commerce / Product Configurator  
 Proposed package: **FORMA Modular Desk Configurator**  
 Scope: Blueprint Atlas only
@@ -139,3 +139,25 @@ The runnable package must include:
 A buyer can configure a valid desk, see why invalid combinations are unavailable, understand the exact demo price calculation, inspect the live visual result, save/compare two local configurations and export a versioned summary. A developer can run the package from its README, understand every dependency and integration boundary, and reproduce the automated tests.
 
 A beautiful product image with non-functional controls does not meet this brief.
+
+
+## Implementation progress — 2026-12-04
+
+The ninth package is being implemented as a browser-only FORMA Modular Desk Configurator. The first engineering slice uses a pure rule/price core, explicit incompatibility feedback, integer-cent arithmetic, a live SVG preview, local-only two-variant comparison and versioned JSON/text export. No external source code or runtime dependencies are being introduced. The package will not be marked released until the complete Node, Chromium, packaging, Registry and online deployment gates pass.
+
+
+## Current implementation status — 2026-12-04
+
+Implemented in the development branch:
+- pure JavaScript core for option definitions, compatibility rules, integer-minor-unit pricing, deterministic versioned snapshots and comparison;
+- browser interface with live SVG material/dimension/frame/accessory updates, invalid-state handling, itemised price, local two-variant save/compare and JSON/text export;
+- package README, build prompt, design specification, testing notes, changelog, manifest and rights notice;
+- seven deterministic Node unit tests.
+
+Still required before release:
+- complete the Chromium journey and responsive/accessibility acceptance;
+- generate and commit actual browser-captured desktop/mobile previews;
+- pass package ZIP, SHA-256, Registry clean-consumer install, full-site browser and deployment smoke;
+- verify the exact deployed merge SHA and all new public routes.
+
+No stock, supplier quote, order, payment, manufacturing or commercial-use claim is made.

@@ -98,6 +98,8 @@ jobs:
         run: python /tmp/blueprint-atlas-packages/extracted/appointment-booking/browser-check.py --output /tmp/appointment-booking-evidence
       - name: Verify Creative Portfolio in Chromium
         run: python /tmp/blueprint-atlas-packages/extracted/creative-portfolio/browser-check.py --output /tmp/creative-portfolio-evidence
+      - name: Verify FORMA Modular Desk Configurator in Chromium
+        run: python /tmp/blueprint-atlas-packages/extracted/forma-modular-desk-configurator/browser-check.py --output /tmp/forma-configurator-evidence
       - name: Verify Blueprint Atlas site in Chromium
         run: python scripts/browser-check.py --output /tmp/blueprint-atlas-browser-evidence
       - name: Verify buyer comparison interactions in Chromium
@@ -109,6 +111,8 @@ jobs:
           name: blueprint-atlas-browser-evidence
           path: |
             /tmp/blueprint-atlas-browser-evidence/*.png
+            /tmp/blueprint-atlas-browser-evidence/*.jpg
+            /tmp/forma-configurator-evidence/*.png
             /tmp/json-workbench-evidence/*.png
             /tmp/micro-saas-marketing-kit-evidence/*.png
             /tmp/devtool-launch-kit-evidence/*.png

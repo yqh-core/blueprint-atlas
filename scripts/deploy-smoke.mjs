@@ -41,6 +41,7 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch){
    }
    assert.ok(contentType.includes(route.contentType),`${route.path} should return ${route.contentType} (received ${contentType||"missing"})`);
    const body=await response.text();
+   if(route.path==="/BUILD-INFO.txt")console.log(`Deployed build metadata:\n${body.trim()}`);
    assert.ok(route.validate(body),`${route.path} failed its content/evidence assertion`);
    if(route.path.startsWith("/blueprints/")&&route.path.endsWith("/")){
     assert.equal((response.headers.get("x-frame-options")||"").toLowerCase(),"sameorigin","same-origin demo iframe must be allowed");
@@ -77,7 +78,7 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch){
    if(robots.includes("Disallow: /"))failures.push("production robots.txt blocks the site");
   }
  }catch(error){failures.push(`/robots.txt: ${error.message}`);}
- if(failures.length)throw new Error(`Deployed smoke failed: ${checked.length}/${routes.length} routes passed.\\n${failures.map(item=>"- "+item).join("\\n")}`);
+ if(failures.length)throw new Error(`Deployed smoke failed: ${checked.length}/${routes.length} routes passed.\n${failures.map(item=>"- "+item).join("\n")}`);
  return checked;
 }
 const invokedPath=process.argv[1]?pathToFileURL(resolve(process.argv[1])).href:"";

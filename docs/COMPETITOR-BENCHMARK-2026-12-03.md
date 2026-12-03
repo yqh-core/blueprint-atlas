@@ -92,10 +92,10 @@ Observed patterns:
 ## 4. Current Blueprint Atlas position
 
 As of the current repository baseline:
-- 12 catalogue entries: 8 concept specifications and 4 runnable kits.
-- Four runnable kits have automated Chromium acceptance coverage and browser evidence.
-- Homepage and generated detail pages now use a stronger technical navy / blue / cyan design direction.
-- Search and faceted discovery exist; the catalogue distinguishes concepts from runnable, automated-verified kits.
+- 12 catalogue entries: 8 runnable packages and 4 concept briefs.
+- All 8 runnable packages have dedicated Chromium acceptance suites; 4 featured packages have real browser-capture previews on the homepage.
+- The initial homepage refresh is on main at 8c8b3f0; the stronger first-screen v2 (outcome-led headline, dark technical header/hero and direct live-demo action) is pending PR #28 CI and deployment acceptance.
+- Search, grouped facets, evidence filters, detail routes, live demos and the local brief builder exist; concepts remain visibly distinct from runnable packages.
 - One Agent Skill is available. MCP and CLI workflows are not yet shipped.
 - Commercial rights are not granted; the repository's current licence is All Rights Reserved. No paid download or commercial-use promise should be activated before provenance and rights review.
 - Human design review, real-user validation, buyer intent and revenue are not established by automated tests.
@@ -105,9 +105,9 @@ As of the current repository baseline:
 | Capability | VibeFather | Framer / Relume reference | Blueprint Atlas now | Priority |
 |---|---|---|---|---|
 | Task-led search and filters | Deep taxonomy | Category / price / style | Search and facets | Improve taxonomy and mobile filter UX |
-| Visual catalogue | Large live-demo library | Strong visual previews | 12 entries, 4 real runnable previews | Improve preview coverage |
+| Visual catalogue | Large live-demo library | Strong visual previews | 12 entries, 8 runnable packages, 4 featured real previews | Improve preview coverage and compare metadata |
 | Detail handoff | Demo + exact prompt + DESIGN.md + source | Template detail / structured brief | Prompt, stack, page map, rights and evidence | Improve clarity and click-through |
-| Runnable evidence | Live examples and build review | Published template examples | 4 Chromium-verified kits | Expand only with complete evidence |
+| Runnable evidence | Live examples and build review | Published template examples | 8 Chromium-verified packages | Keep evidence tied to exact package revision |
 | Model/tool provenance | Visible model/tool labels | Creator attribution | Not consistently captured | Add only when verifiable |
 | Agent integration | Skill + MCP + CLI | Relume/Figma/Webflow workflow | Agent Skill | MCP, then CLI, after use cases |
 | Commercial rights | Free non-commercial / paid commercial | Marketplace price/creator terms | All Rights Reserved; no grant | Legal/provenance gate first |
@@ -205,3 +205,15 @@ Additional sources:
 - https://www.saasframe.io/docs/getting-started
 - https://cruip.com/docs/
 - https://cruip.com/faq/
+
+
+## 6. Baseline correction — 2026-12-03
+
+The historical snapshot above has been reconciled with the current main branch after PR #26 and the initial homepage refresh:
+- Catalogue: 12 records = 8 runnable packages + 4 concept briefs (not 8 concepts + 4 runnable kits).
+- All 8 runnable packages have dedicated Chromium acceptance; only 4 featured packages are represented in the homepage's current real browser-capture preview board.
+- The initial homepage refresh is merged at main SHA 8c8b3f0. PR #28 is the follow-up first-screen refinement and is not accepted until exact-head CI, merge and production online acceptance pass.
+- The latest official VibeFather homepage observation on 2026-12-03 states 740 live websites and shows a searchable catalogue, Featured/Popular/Latest, task categories, and an Agent Templates entry. Treat counts as dated competitor observations, never as Atlas targets.
+- Framer Marketplace currently exposes buyer-recognisable industry categories, Agent Templates, Trending/Best/Recent, price and creator attribution. Relume's current brief workflow accepts existing websites, documents or notes and generates a brief, sitemap, wireframes and style guide before publish/export. See the official links in the competitor-led design playbook.
+
+The evidence boundary is unchanged: automated Chromium checks do not establish human review, real-world adoption, demand, conversion or revenue. Public repository visibility does not grant commercial redistribution rights.

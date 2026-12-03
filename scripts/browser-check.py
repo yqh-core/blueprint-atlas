@@ -107,6 +107,18 @@ def main() -> None:
             page.add_script_tag(content=script)
 
             assert page.title() == "Blueprint Atlas — Build from a better starting point"
+            assert re.sub(r"\s+", " ", page.locator("h1").inner_text()).strip() == "Build a better website. Start with a real blueprint."
+            assert page.locator("body").get_attribute("class") == "home-page"
+            hero_theme = page.locator(".hero").evaluate("""element => ({
+                backdrop: getComputedStyle(element, "::before").backgroundImage,
+                heading: getComputedStyle(element.querySelector("h1")).color
+            })""")
+            assert "linear-gradient" in hero_theme["backdrop"], f"Homepage hero must use the technical gradient system: {hero_theme}"
+            assert hero_theme["heading"] == "rgb(247, 251, 255)", f"Homepage hero heading contrast changed: {hero_theme}"
+            toggle_color = page.locator(".mobile-nav-toggle span").first.evaluate("element => getComputedStyle(element).backgroundColor")
+            assert toggle_color == "rgb(229, 239, 250)", f"Mobile menu toggle must remain visible on the dark header: {toggle_color}"
+            assert page.locator(".hero-actions").get_by_role("link", name=re.compile("Browse blueprints")).is_visible()
+            assert page.get_by_role("link", name=re.compile("Open a live demo")).get_attribute("href") == "/blueprints/json-workbench/"
             assert_accessible_semantics(page, "homepage")
             assert not page_errors, f"Homepage JavaScript errors: {page_errors}"
             assert page.locator(".blueprint-card").count() == 12

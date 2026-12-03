@@ -5,12 +5,16 @@ The authoritative project state, exact GitHub SHAs, CI evidence, deployment boun
 ## Current baseline (2026-12-03)
 
 - Repository: https://github.com/yqh-core/blueprint-atlas
-- Main branch HEAD before the homepage refresh batch: `217cb7492168521aab39625f5ff42555540747d4`
+- Current main HEAD: `8c8b3f067702f4a1833805f592c44e54126bc5d7` (initial homepage refresh).
 - Catalogue: 12 entries — 8 runnable packages and 4 concept briefs.
 - Latest completed vertical slice: PR #26, Aster Studio Creative Portfolio.
-- Latest main CI: Run #202 passed on exact HEAD.
-- Production: https://blueprint-atlas.yqhgry.workers.dev — verify exact `BUILD-INFO.txt` SHA and production smoke before claiming latest main is deployed.
+- Main CI Run `47062494943` passed; production online acceptance Run `47062495116` passed on this revision.
+- Production: https://blueprint-atlas.yqhgry.workers.dev — active PR #28 is not deployed until merge and its post-merge acceptance passes.
 - Scope: Blueprint Atlas only.
+
+## Active batch
+
+Homepage first-screen v2 is being implemented on feat/homepage-first-screen-v2 from main SHA 8c8b3f0. It must pass exact-head CI and production SHA/HTTP smoke before it is considered complete.
 
 ## Next action
 

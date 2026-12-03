@@ -504,3 +504,23 @@ Do not copy reference code, brand identity, imagery or protected layouts. Use th
 - PR #45 integrated real desktop/mobile browser captures into homepage task cards and generated detail pages; PR #46 added explicit binary asset route checks.
 - PR CI, main CI and production online smoke are green. Final online smoke verified 51 routes, including all eight WebP assets (HTTP 200, `image/webp`, non-empty bytes) against deployed build source `a32d35e`.
 - Issue #37 closed. Next: buyer-oriented detail-page onboarding, then package provenance and rights audit.
+
+
+## 2026-12-03 late-session reprioritisation
+
+### Completed and no longer on the active list
+- Eight optimized, versioned WebP captures are integrated across homepage discovery, catalogue/dialog previews and the four newer runnable detail pages; mobile crops are selected responsively.
+- Production smoke verifies all eight preview asset URLs by status, MIME type and non-empty response. Issue #37 is closed.
+
+### Next execution sequence
+1. **Eight-kit buyer-language pass:** review every runnable product's title, summary, buyer, outcome, CTA, walkthrough, quick start, prerequisites, technical boundaries, troubleshooting and FAQ. Use precise terms; distinguish browser-local simulation from backend/API integration and production capability.
+2. **Decision-quality comparison:** make stack, runtime, integration effort, included files, verification level and rights comparable across runnable kits. Avoid unsupported ratings or popularity signals.
+3. **Provenance and rights audit:** inventory authored source, dependencies, fonts, icons, images, sample data and copied snippets. Record source/licence evidence and unresolved items. Keep All Rights Reserved until explicit owner approval and qualified legal review.
+4. **Next product selection:** choose one buyer-task gap (interactive explainer/product configurator remains a candidate) using demand evidence, implementation cost, differentiation and repeatable browser acceptance.
+5. **Distribution and commercial validation:** retain the shared package schema and Skill; defer public downloads, MCP/CLI expansion and payments until rights and real usage justify them.
+
+### Acceptance standard for the copy/onboarding batch
+- Every runnable detail page answers: who it is for; what task it completes; what can be tried now; what files are included; exact prerequisites; first successful action; what is simulated; what requires external services; how to troubleshoot; what evidence exists; and what rights are granted (currently none).
+- User-facing copy is concise and specific. Use established technical vocabulary consistently; do not inflate claims with vague adjectives.
+- Add/update automated assertions for all eight routes and representative desktop/mobile browser journeys in the existing single CI job.
+- One coherent branch/PR batch; no per-product workflow triggers.

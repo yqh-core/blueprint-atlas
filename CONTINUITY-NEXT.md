@@ -3,18 +3,18 @@
 Authoritative repository: https://github.com/yqh-core/blueprint-atlas  
 Scope: Blueprint Atlas only. Read [docs/CONTINUITY-NEXT.md](docs/CONTINUITY-NEXT.md) before making changes.
 
-## Current baseline — 2026-12-03
+## Current baseline — 2026-12-03 (verified after PR #35)
 
-- PR #31 merged at `6a644a1775a9d60e39d761d1f95a2205322152a5` (CI Run #217: `47080565368`). PR #32 merged at `00ad221ddfeade2809a8bd25431c64fc303018d5` (CI Run #219: `47081092500`). PR #33 merged at `7ef4a32b1fe94c88eead5f1857e327875d5c7c2d` (CI Run #224: `47082829333`, exact tested head `4015b6c`).
-- Main CI Run #216 (`47068343047`) passed on `e5caa313`; PR #31 exact-head CI Run #217 (`47080565368`) and PR #32 exact-head CI Run #219 (`47081092500`) both passed before merge.
-- Latest previously verified deployed product code: `92d00968ebc090939938361170a8d58b15bcfcef`. PR #33 changes the homepage build-pack experience and must be confirmed on the Cloudflare Worker before claiming the feature is live.
-- Production: https://blueprint-atlas.yqhgry.workers.dev. Latest recorded online acceptance for deployed code: Run `47067085470`, 43 routes plus canonical, sitemap, robots and frame-policy checks.
-- Catalogue: 12 entries — 8 runnable packages and 4 concept briefs. Agent Skill is shipped. MCP and standalone CLI are not.
-- Homepage first-screen v2 and mobile detail-page actions were previously deployed. PR #33 adds the five-artifact build-pack builder to the homepage; deployment/online acceptance for this new commit is still unverified.
+- Latest main commit: `4479699b63dc812c311dbe08add862adbc531009` (PR #35, workflow-first homepage discovery).
+- PR #35 exact-head CI Run `47089095418` passed; post-merge main CI Run `47101362567` passed; production online acceptance Run `47101362525` passed against the same merge SHA.
+- Production: https://blueprint-atlas.yqhgry.workers.dev. The deployed source revision is `4479699`; homepage routes, canonical URLs, sitemap, robots and same-origin demo framing passed online smoke.
+- Catalogue: 12 entries — 8 runnable packages and 4 concept briefs. Agent Skill is shipped; MCP and standalone CLI are not.
+- Homepage: four real browser-captured hero previews plus four task-oriented direct-entry cards. All eight runnable kits are now discoverable without relying on the full filter interface.
+
 
 ## Current product and commercial boundaries
 
-- Discovery: relevance search, sorting, Type / Use case / Audience / Style / Interaction facets, evidence filters and local brief builder.
+- Discovery: relevance search, sorting, Type / Use case / Audience / Style / Interaction facets, evidence filters, four outcome-led direct-entry cards and the five-artifact local Build Pack Builder.
 - Product detail: live demo, audience/outcome, stack/runtime, package contents, prompt, quick start, automated evidence, limitations and rights.
 - Source ZIP, SHA-256 and Registry install are CI-validated prototypes; no public Release asset or download CTA is live.
 - Root LICENSE remains All Rights Reserved. No external-use, commercial, client-delivery, redistribution or resale rights are granted.
@@ -29,9 +29,9 @@ Atlas should compete on usable, tested and inspectable packages—not inflated c
 ## Next development sequence
 
 1. Audit authorship and provenance for all eight runnable packages: original code, fonts, icons, images, libraries, licences, notices and source attribution.
-2. Improve the four newest package detail journeys and ensure all eight pages answer the same buyer questions with concise, technically precise instructions.
-3. Expand homepage proof coverage so the full eight-kit portfolio is discoverable without weakening the first-screen hierarchy or using synthetic screenshots.
-4. Evaluate the next genuinely useful runnable package from a buyer-task gap (not another thin concept). Prefer a distinctive interactive/visual experience only when the complete demo, source, docs and tests can ship together.
+2. Capture clean initial-state desktop/mobile screenshots for all eight runnable packages. Capture before browser tests mutate state; do not use test-residue screenshots as merchandising assets.
+3. Improve all eight detail journeys with concise buyer-outcome copy, prerequisites, guided first run, exact technical boundaries, troubleshooting and rights.
+4. Evaluate the next genuinely useful runnable package from a buyer-task gap. Interactive explainer / product configurator is a candidate; ship only with original art direction, meaningful interaction, complete source, docs and tests.
 5. Obtain explicit owner decisions and qualified legal review before changing rights, publishing Release assets or enabling downloads.
 6. Consider read-only MCP only after the versioned package API and rights model are stable. Defer CLI/source-writing, accounts, subscriptions and checkout until actual usage or paid-pilot evidence supports them.
 
@@ -40,11 +40,11 @@ Atlas should compete on usable, tested and inspectable packages—not inflated c
 - One complete vertical slice per branch/PR: research, UI, copy, responsive states, automated tests, evidence and docs.
 - Freeze the branch before opening the PR; push the finished batch once.
 - Let PR synchronization start CI. Do not manually dispatch a duplicate run.
-- Keep one verify job while full CI remains around 60–90 seconds. Do not add a matrix just to appear parallel; measure wall time and runner minutes first.
+- Keep one verify job. PR #35 exact-head CI took 117 seconds; post-merge main CI took about 75 seconds. Recent repeated partial pushes caused avoidable failed/cancelled runs; do not add a matrix without measured bottleneck evidence.
 - Check one exact-head run after its expected duration; inspect logs only for failed steps.
 - Merge only after exact-head green CI. For product changes, verify deployed SHA and online smoke before claiming production release.
 - Update this file, docs continuity, roadmap, progress and decision records in the same coherent batch. Preserve exact SHAs and run IDs.
 
 ## Immediate entry point
 
-Start with the competitive gap plan and the eight-package provenance audit. Do not restart homepage redesign or repeat completed mobile-action work. Do not broaden scope beyond Blueprint Atlas.
+Start with clean initial-state screenshot capture for the four newer kits, then detail-page onboarding/copy. The homepage now exposes all eight runnable kits. Do not restart homepage redesign or repeat completed mobile-action work. Do not broaden scope beyond Blueprint Atlas.

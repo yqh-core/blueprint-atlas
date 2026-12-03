@@ -1,4 +1,4 @@
-import { blueprints, categories, taxonomyGroups, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";
+import { blueprints, categories, taxonomyGroups, filterBlueprints, buildBlueprintPrompt, buildCustomBrief, buildProjectArtifacts } from "./catalog.mjs";
 
 const grid = document.querySelector("#blueprint-grid");
 const filterRow = document.querySelector("#filter-row");
@@ -252,33 +252,63 @@ dialog.addEventListener("click", event => {
   }
 });
 
+let currentBuildPack = null;
+let activeArtifactKey = "brief";
+
+function renderBuildArtifact(key) {
+  const artifact = currentBuildPack?.[key];
+  if (!artifact) return;
+  activeArtifactKey = key;
+  document.querySelector("#artifact-title").textContent = artifact.title;
+  document.querySelector("#artifact-summary").textContent = artifact.summary;
+  document.querySelector("#generated-prompt").value = artifact.content;
+  document.querySelector("#generated-prompt").setAttribute("aria-label", `Generated ${artifact.title}`);
+  document.querySelectorAll("[data-artifact-tab]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.artifactTab === key));
+  });
+}
+
+function serializeBuildPack() {
+  if (!currentBuildPack) return "";
+  return Object.values(currentBuildPack).map(artifact => artifact.content).join("\n\n---\n\n");
+}
+
 document.querySelector("#brief-form").addEventListener("submit", event => {
   event.preventDefault();
   const form = event.currentTarget;
   const data = Object.fromEntries(new FormData(form).entries());
-  const prompt = buildCustomBrief(data);
-  document.querySelector("#generated-prompt").value = prompt;
+  currentBuildPack = buildProjectArtifacts(data);
+  renderBuildArtifact("brief");
   document.querySelector("#prompt-output").hidden = false;
-  document.querySelector("#output-status").textContent = "Review your assumptions and acceptance criteria before building. No external AI request was made.";
+  document.querySelector("#output-status").textContent = "Five artifacts generated locally. Review assumptions; no AI service or external API was called.";
   document.querySelector("#prompt-output").scrollIntoView({
     behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     block: "start"
   });
 });
-document.querySelector("#copy-generated").addEventListener("click", () => copyText(document.querySelector("#generated-prompt").value));
+document.querySelector("#artifact-tabs").addEventListener("click", event => {
+  const button = event.target.closest("[data-artifact-tab]");
+  if (button) renderBuildArtifact(button.dataset.artifactTab);
+});
+document.querySelector("#copy-generated").addEventListener("click", () => {
+  const artifact = currentBuildPack?.[activeArtifactKey];
+  if (artifact) copyText(artifact.content);
+});
+document.querySelector("#copy-all-generated").addEventListener("click", () => copyText(serializeBuildPack()));
 document.querySelector("#agents [data-copy-command]").addEventListener("click", () => copyText("npx skills add https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas"));
 document.querySelector("#close-output").addEventListener("click", () => { document.querySelector("#prompt-output").hidden = true; });
 document.querySelector("#prompt-output").addEventListener("click", event => {
-  if (event.target.closest("#download-generated")) downloadBrief();
+  if (event.target.closest("#download-generated")) downloadBuildPack();
 });
 
-function downloadBrief() {
-  const content = document.querySelector("#generated-prompt").value;
+function downloadBuildPack() {
+  const content = serializeBuildPack();
+  if (!content) return;
   const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "blueprint-atlas-build-brief.md";
+  link.download = "blueprint-atlas-build-pack.md";
   document.body.append(link);
   link.click();
   link.remove();

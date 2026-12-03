@@ -1,73 +1,71 @@
-# Continuity handoff — 2026-12-03 (authoritative)
+# Blueprint Atlas — authoritative continuity handoff
 
-## Repository and merged baseline
+Updated: 2026-12-03
 
+## Repository and scope
+
+- Scope: Blueprint Atlas only.
 - Repository: https://github.com/yqh-core/blueprint-atlas
-- Main branch includes PR #17 merge `991d44cb16066ad10108065efab89c3e2ddf3685` and PR #18 merge `7bb2f1924b23def809affc722b066f9b65923342`.
-- PR #18: https://github.com/yqh-core/blueprint-atlas/pull/18
-- Exact PR #18 head: `bf14d2c688144a3601f8345d0d2adccf44d352a0`; full CI Run #144 (`47012287215`) passed.
-- Portfolio: eight concept specifications and four runnable packages — JSON Workbench, Developer Tool Launch Kit, Micro-SaaS Marketing Kit, Service & Agency Lead Generation Kit.
-- P2/P3 shipped: task-specific detail guidance, real demo routes, relevance search, five grouped taxonomy facets, contextual counts, AND matching, clear filters and related recommendations.
-- PR #18 also fixes same-origin iframe security headers and implements canonical/sitemap/robots generation plus production smoke.
-- Root LICENSE remains All Rights Reserved; no external commercial/client-delivery or source redistribution rights are granted.
-- Cloudflare Pages Git Integration and production URL are not connected/verified. No paid checkout, purchase intent or revenue is claimed.
+- Main branch: main
+- Main baseline: 6c3847a37f4281f41ed4515dc04ebb3ec8ff9e0f
+- Production Worker: https://blueprint-atlas.yqhgry.workers.dev
+- Hosting: Cloudflare Worker serving generated dist assets through a root Worker entrypoint and ASSETS binding. Do not describe the current deployment as an unconnected Pages project.
 
-## Latest implementation
+## Product state
 
-- Discovery groups: Type, Use case, Audience, Visual/interaction labels as defined in the canonical catalogue.
-- Homepage and methodology receive canonical links when `SITE_URL` is configured.
-- Sitemap contains homepage, methodology and four automated-verified detail pages; concept briefs remain noindex and excluded.
-- Cloudflare preview builds use `CF_PAGES_BRANCH` to add noindex and disallow crawling while retaining production canonical URLs.
-- Same-origin runnable demos use `X-Frame-Options: SAMEORIGIN` and CSP `frame-ancestors 'self'`.
-- Deployment smoke checks 30 routes, including all four demos/manifests/detail pages, `/llms.txt`, `/llms-full.txt`, all 12 per-blueprint Markdown endpoints, canonical URLs, six sitemap entries, robots and frame policy.
-- Four package manifests preserve exact package verification evidence from Run #135; full site/portfolio acceptance is additionally verified by Run #144.
+- 12 catalogue entries: 8 concept briefs and 4 runnable packages.
+- Runnable packages: JSON Workbench, Developer Tool Launch Kit (Hookscope), Micro-SaaS Marketing Kit (SignalDesk), Service & Agency Lead Generation Kit (Northline Studio).
+- Search, relevance sorting, Type / Use case / Audience / Style / Interaction facets, contextual counts, AND tag matching, evidence filtering, clear-all and related recommendations exist.
+- Four runnable packages have dedicated Chromium acceptance. Full-site acceptance covers homepage, search/filters, detail dialog, share links, brief generation, embedded demos, generated SEO detail pages, mobile navigation and semantic accessibility checks.
+- Machine-readable routes: /llms.txt, /llms-full.txt and /blueprint/<id>.md.
+- Detail pages distinguish concepts from runnable packages and disclose runtime, quick start, limitations, evidence and rights.
+- Root licence remains All Rights Reserved. No external commercial/client-delivery, redistribution or resale rights are granted.
 
-## CI operating discipline
+## Deployment evidence
 
-- One Ubuntu 24.04 verify job; no matrix/sharding. Concurrency cancellation keeps only the newest PR head.
-- CI caches npm, pip wheels and pinned Playwright Chromium. Chromium download runs only on cache miss; browser tests still run on every PR.
-- Recent full runs typically took ~60–90 seconds, with the first Playwright cache warm-up longer. The historical bottleneck was frequent pushes and duplicate post-merge runs, not demonstrated queue saturation.
-- Finish a complete vertical slice (UI, copy, responsive behavior, tests, manifests, docs) before one push. Do not manually dispatch a duplicate run.
-- Merge only the exact PR head after full green CI. For a squash merge that preserves the tested tree, use `[skip ci]` on the merge commit to avoid a duplicate full main-push run; retain the main-push workflow for direct-push safety.
-- Run #144 is the authoritative final validation for PR #18.
+- PR #21 merged.
+- Production source: 2f7a29aa1661dc7a17b50553d186a010b8361f4b; BUILD-INFO.txt confirmed that deployed revision on main.
+- Production smoke Run #6: https://github.com/yqh-core/blueprint-atlas/actions/runs/47039441078 — success, 31/31 routes plus canonical, sitemap, robots and same-origin iframe checks.
+- Full CI Run #163: https://github.com/yqh-core/blueprint-atlas/actions/runs/47039441126 — success on tested source 58fb59dc37b73f8090af249c05c88df4f7caf06c. Includes syntax/tests/build, Wrangler dry-run, package archives/checksums/extraction, clean Registry installation, four package Chromium suites and full-site Chromium suite.
+- Later commits after deployed source adjusted acceptance workflow/docs, not website assets.
 
-## P4–P6 remaining gates
+## Active work — PR #22
 
-1. **P4 licence/release:** ZIP/SHA and extracted-source checks exist. Release workflow blocks while package `commercialLicense` is `not granted`. Owner-approved rights and provenance/legal review are required before commercial download/release assets.
-2. **P5 Pages:** connect Git Integration; production branch `main`; build `npm run build` → `dist`; Node 22; set stable `SITE_URL` in Production and Preview after the Pages origin exists; enable PR previews. Record production URL, then run `npm run smoke:deployed -- https://...`. Verify canonical, robots and sitemap.
-3. **P6 demand:** after rights and deployment, validate one concrete one-off offer or paid pilot. No fake checkout, subscriptions or revenue claims.
+- URL: https://github.com/yqh-core/blueprint-atlas/pull/22
+- Branch: feat/discovery-card-shortcuts
+- Head: 0b092643475748f1a68dba2c4cc561dacc10f2ba
+- Changes: clicking a non-control card surface opens its detail dialog; Ctrl+K / Cmd+K focus and select search; / remains supported.
+- Existing full-site Playwright suite now checks card-surface activation and keyboard search.
+- No new workflow/job/dependency/matrix. Exact-head CI is pending; merge only after it passes.
 
-## Working discipline
+## Roadmap
 
-- Blueprint Atlas only.
-- Competitor research: VibeFather, SaaSFrame, Framer Marketplace and Cruip; translate observed buyer benefits into original design decisions, never copy protected assets/branding.
-- Maintain ROADMAP, PROGRESS, CONTINUITY-NEXT, DELIVERY-EFFICIENCY and VISUAL-BENCHMARK after meaningful batches.
-- Automated tests are the code release gate; production deployment, legal rights and real-user evidence remain distinct.
+- P1: foundational homepage/discovery shipped; PR #22 adds card and shortcut affordances. Continue mobile filter ergonomics only where browser evidence shows friction.
+- P2: four runnable detail pages already have demos, quick starts, walkthroughs, technical boundaries and troubleshooting. Refine first-screen hierarchy and precise task-oriented instructions across all entries.
+- P3: next add one complete runnable kit for a distinct buyer task. Candidates already in catalogue: commerce-store or analytics-dashboard. Select one vertical slice; include original design, demo, README, PROMPT, DESIGN, manifest, rights note, Chromium acceptance and source evidence.
+- P4: one Agent Skill and generated text-first catalogue exist. MCP/CLI are not shipped. Define read-only MCP search/detail tools first. Source installation must enforce version, provenance and licence gates.
+- P5: commercial source use, client delivery, redistribution and paid downloads remain blocked by All Rights Reserved and incomplete provenance/legal approval. Do not enable them before written rights approval.
 
+## Competitor method
 
-## 2026-12-03 — Agent-readable catalogue implementation
+- VibeFather: task-led facets; live demos; exact prompt + DESIGN.md; Agent Skill, remote MCP and CLI; search_templates/get_template/get_prompt/get_design_md/list_tags/get_source; build_website/apply_design.
+- Framer Marketplace: strong visual previews, familiar categories, sort and price clarity.
+- Relume: connected Brief → Sitemap → Wireframe → Design → Publish.
+- SaaSFrame: distinguish marketing pages from product screens and reusable interaction patterns.
+- Cruip: stack variants and design/source handoff.
+- Sources and analysis: docs/COMPETITOR-BENCHMARK-2026-12-03.md and docs/COMPETITOR-LED-DESIGN-PLAYBOOK.md.
 
-Branch: `feat/agent-readable-catalogue` (PR pending).
+## CI and delivery discipline
 
-- Generated `/llms.txt`, `/llms-full.txt` and `/blueprint/<id>.md` from the canonical catalogue and prompt builder.
-- Machine-readable catalogue separates automated-verified packages and concept briefs; rights and evidence disclaimers are present on every record.
-- Build, local smoke and deployed smoke coverage expanded to include these endpoints.
-- Research basis: VibeFather exposes plain-text AI/crawler endpoints alongside Skill/MCP/CLI; Atlas adopts the text interoperability layer without copying their implementation.
-- Existing CI already installs the Atlas Skill into a clean Claude Code consumer project using pinned `skills@1.10.0`; do not duplicate this test or add a new workflow.
-- Next: validate the exact PR head once, merge only if fully green, then continue with quality pipeline improvements that do not require owner/legal/Cloudflare approvals. P4 licence, P5 Cloudflare and P6 demand remain external gates.
+- One Ubuntu 24.04 full verification job; no matrix/sharding. Warm full CI typically takes about 60–90 seconds.
+- Cache npm, pinned npx tools, pip wheels and pinned Playwright Chromium. Run browser suites every PR; download Chromium only on cache miss.
+- Concurrency cancellation replaces superseded heads. Recent waste came from repeated partial pushes/cancelled runs, not demonstrated runner queue saturation.
+- Finish one complete vertical slice (UI, copy, responsive states, tests, evidence, docs) before one push. PR synchronization triggers CI. No manual duplicate dispatch.
+- Inspect one exact-head result after expected duration; inspect failure logs only when needed. No polling loop.
+- Merge only exact green head. Use [skip ci] on a squash merge only when the exact tree already passed full CI; retain main-push safety for direct pushes.
+- Keep production smoke separate and path-aware; do not wait for a new deployment for docs/test-only changes.
+- Green automation does not prove human design review, WCAG conformance, real-user adoption, legal rights or revenue.
 
+## Immediate next action
 
-## 2026-12-03 — Accessibility semantic smoke
-
-- Branch: `feat/accessibility-semantic-smoke` (PR pending).
-- Existing full-site Playwright suite gains a dependency-free semantic smoke check for accessible names, labels, alt text, named navigation, main landmark and H1 count across homepage, dialog, runnable detail, concept detail and methodology.
-- The check explicitly does not claim WCAG conformance or replace manual keyboard, screen-reader and contrast review.
-- PR #19 was merged as `3e60bf810f8c7100617bfd785761ef8da9dc4e36`; exact head `cf4386bd0e048bd8c41d09c230a43e022b1a863d` passed full CI Run #146.
-
-
-## Latest merged baseline — 2026-12-03
-
-- Main includes PR #19 merge `3e60bf810f8c7100617bfd785761ef8da9dc4e36`; exact PR head `cf4386bd0e048bd8c41d09c230a43e022b1a863d` passed CI Run #146 (`47022207845`).
-- Main includes PR #20 merge `c39b7813c3452c195a5f31f12257003edd969b73`; exact PR head `e7dc15097f226e1d71da105ebc189de019d1e5d0` passed CI Run #147 (`47022558746`).
-- Machine-readable catalogue endpoints are live in the build output; semantic accessibility smoke is part of the existing full-site Chromium acceptance.
-- No production deployment, external-use licence, paid demand or revenue is claimed. P4 rights, P5 Cloudflare Pages and P6 buyer validation remain gated by external actions/evidence.
+Complete PR #22's exact-head CI. Then implement P2 detail-page refinement and one P3 runnable product vertical slice. Update this handoff, ROADMAP, PROGRESS and DELIVERY-EFFICIENCY after each substantial batch.

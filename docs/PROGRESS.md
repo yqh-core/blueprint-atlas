@@ -410,3 +410,20 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - PR #19 merged as `3e60bf810f8c7100617bfd785761ef8da9dc4e36`; exact head passed full CI Run #146 (`47022207845`). Machine-readable catalogue: `/llms.txt`, `/llms-full.txt` and 12 per-blueprint Markdown endpoints.
 - PR #20 merged as `c39b7813c3452c195a5f31f12257003edd969b73`; exact head passed full CI Run #147 (`47022558746`). Semantic accessibility smoke is now part of the existing full-site Chromium suite.
 - Both PRs used the existing single CI job; squash merge commits used `[skip ci]` to avoid repeating already-passed full validation on identical trees.
+
+
+## 2026-12-03 — Production release acceptance closed
+
+- PR #21 merged with explicit Cloudflare Worker static-asset configuration.
+- Production URL: https://blueprint-atlas.yqhgry.workers.dev.
+- Online deployment acceptance Run #6 (47039441078) passed 31/31 routes, canonical URLs, sitemap, robots and same-origin iframe policy.
+- Full CI Run #163 (47039441126) passed syntax, unit/build/smoke, Wrangler dry-run, package ZIP/SHA/extraction, Registry clean-project install, four package browser suites and full-site browser suite.
+- The deployed artifact reports source commit 2f7a29aa1661dc7a17b50553d186a010b8361f4b. Later main commits through 58fb59d changed test/workflow wiring only.
+
+## 2026-12-03 — P1 discovery refinement started
+
+- PR #22: https://github.com/yqh-core/blueprint-atlas/pull/22
+- Whole-card activation opens the detail dialog without stealing clicks from nested controls.
+- Added Ctrl+K / Cmd+K search focus and text selection; retained / shortcut.
+- Extended the existing Playwright site suite for card-surface and keyboard behavior.
+- No new Actions workflow, job, dependency or matrix. Exact-head CI pending; do not mark merged or deployed until checks pass.

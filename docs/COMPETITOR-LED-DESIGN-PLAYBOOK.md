@@ -135,3 +135,13 @@ Visual principles:
 The dated, source-linked comparison is maintained in `docs/COMPETITOR-BENCHMARK-2026-12-03.md`. It records VibeFather's task-led taxonomy, exact prompt + live demo + DESIGN.md handoff, Skill/MCP/CLI distribution and rights-based Free/Pro/Lifetime model; Framer's visual marketplace navigation; and Relume's brief → sitemap → wireframe → design workflow. It also records observed counter/pricing discrepancies so public marketing snapshots are not treated as audited facts.
 
 Blueprint Atlas's differentiation remains evidence transparency and maintainable implementation handoff. The current 12-entry catalogue and four automated-verified kits must not be compared to a much larger competitor library as if they were equivalent units.
+
+
+## 2026-12-03 — Additional benchmark findings
+
+- VibeFather's public integration repository exposes a concrete tool contract (search, detail, prompt, design-system, tags and gated source retrieval) and separate Skill/MCP/CLI workflows. Atlas should implement a narrow, read-only MCP catalogue surface before any package installer.
+- A CLI installer must verify package ID, semantic version, source provenance and an explicit rights grant before writing source into a user's project.
+- E-commerce storefront and e-commerce admin are separate jobs; do not combine them into one generic "commerce" kit.
+- SaaSFrame's distinction between marketing pages, product screens, patterns and flows is useful for Atlas taxonomy and detail-page information architecture.
+- VibeFather's documented QA method adds prompt-to-demo reproducibility, asset/font/dependency licence inventory, external-request checks and human visual review to automated desktop/mobile checks.
+- Current source links are recorded in docs/COMPETITOR-BENCHMARK-2026-12-03.md.

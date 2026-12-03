@@ -304,3 +304,30 @@ Actions history shows full CI around 60–90 seconds. Rapid pushes created repea
 - PR #19: generated text-first agent interface, exact head CI Run #146 passed; merged to main.
 - PR #20: dependency-free semantic accessibility smoke across homepage, dialog, runnable/concept detail and methodology, exact head CI Run #147 passed; merged to main.
 - This completes the current engineering scope for the Agent Skill/text discovery and semantic regression foundation. It does not constitute full WCAG 2.2 AA conformance or human accessibility review.
+
+
+## Verified production baseline and next slice — 2026-12-03
+
+- PR #21 merged. Cloudflare Worker static assets are served from generated dist through the explicit root Worker entrypoint and ASSETS binding.
+- Production URL: https://blueprint-atlas.yqhgry.workers.dev
+- Production smoke Run #6 (47039441078) passed 31/31 routes plus canonical, sitemap, robots and same-origin iframe checks.
+- Full CI Run #163 (47039441126) passed syntax, unit tests, build, Wrangler dry-run, package ZIP/SHA/extraction, clean Registry install, all four package Chromium suites and full-site Chromium acceptance.
+- Tested source revision: 58fb59dc37b73f8090af249c05c88df4f7caf06c. Deployed website assets remain from 2f7a29aa1661dc7a17b50553d186a010b8361f4b; later commits adjusted acceptance tooling/docs only.
+- Main documentation head before the current P1 batch: 6c3847a37f4281f41ed4515dc04ebb3ec8ff9e0f.
+
+### P1 refinement — in PR #22
+
+- Whole-card click opens the blueprint detail dialog when the target is not a nested control.
+- Ctrl+K / Cmd+K focus and select search; / remains supported.
+- Existing full-site Playwright acceptance verifies card activation and keyboard search.
+- No new workflow, job, dependency or matrix.
+
+### Next product sequence
+
+1. Finish PR #22 after exact-head full CI passes.
+2. P2: refine first-viewport scanability and task-oriented setup guidance on every blueprint detail.
+3. P3: build one new runnable vertical slice. Start with the existing commerce-store concept or operations analytics dashboard concept; do not build both in parallel.
+4. P4: define read-only MCP tools over the canonical catalogue; only add CLI install after version, provenance and licence enforcement is testable.
+5. P5: keep commercial source delivery and client-use rights disabled until written rights and provenance review is complete.
+
+Successful automation and production smoke do not establish human design review, real-user adoption, buyer demand or revenue.

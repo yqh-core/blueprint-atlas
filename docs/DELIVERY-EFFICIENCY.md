@@ -174,3 +174,12 @@ PR #28 was opened before the entire batch was frozen. Subsequent documentation a
 ## Mobile detail-page slice — 2026-12-03
 
 The detail-page mobile action bar was implemented on a frozen feature branch before opening PR #29. One exact-head CI run passed, followed by one main-branch CI run and one production online acceptance run. This is the preferred operating pattern. The 76-second CI baseline remains sufficient; no matrix or parallel runner split is justified.
+
+
+## Catalogue quality gate — PR #32
+
+- Added `scripts/validate-catalog-quality.mjs` to the existing `npm run check` chain and syntax validation.
+- The gate checks all eight runnable catalogue entries and the four concept-only entries. It enforces product context, demo/source routes, package inventory, task guidance, implementation boundaries, troubleshooting, evidence and rights disclosures.
+- No new workflow, job, matrix, runner, browser install or external dependency was introduced. The gate reuses the current Node process and checkout.
+- PR #32 exact-head CI Run #219 (`47081092500`) passed, including the catalogue check, all eight package Chromium suites and full-site browser acceptance.
+- Keep the current single-job topology. Optimise by removing repeated pushes and stale runs; do not trade away complete acceptance.

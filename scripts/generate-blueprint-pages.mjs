@@ -45,10 +45,11 @@ function renderPage(item) {
     : "";
   const related = blueprints.filter(other => other.id !== item.id).map(other => {
     const sharedTags = item.tags.filter(tag => other.tags.includes(tag));
-    const score = sharedTags.length * 4 + (item.category === other.category ? 2 : 0)
-      + (item.evidenceLevel === other.evidenceLevel ? 1 : 0);
-    return { item: other, sharedTags, score };
-  }).filter(entry => entry.score > 0)
+    const sameCategory = item.category === other.category;
+    const score = sharedTags.length * 4 + (sameCategory ? 2 : 0)
+      + (item.evidenceLevel && item.evidenceLevel === other.evidenceLevel ? 1 : 0);
+    return { item: other, sharedTags, score, sameCategory };
+  }).filter(entry => entry.sharedTags.length > 0 || entry.sameCategory)
     .sort((a, b) => b.score - a.score || a.item.featured - b.item.featured)
     .slice(0, 3);
   const relatedHtml = related.length

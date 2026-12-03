@@ -378,3 +378,13 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - No CI pass is claimed for Run #131. Do not merge until a complete green run exists for the exact final PR head.
 - The current workflow remains one Ubuntu 24.04 verify job with cached tools/browser and concurrency cancellation; no matrix or extra workflow is justified.
 - P4 remains gated by an owner-approved licence and provenance review; P5 remains gated by a connected Cloudflare Pages Git integration and verified live smoke test; P6 remains a real one-off purchase-intent validation, not checkout engineering.
+
+
+## P3 implementation state — 2026-12-03
+
+- Current P3 implementation is committed on the branch after the prior baseline `f5629603e2638c086a038c13f01a8aa4df1ed4bc`; the implementation commit is `1105ca6ee32b0322a1516ea581ca4fce43883203`.
+- Catalogue: relevance-ranked search, live category/tag counts, AND semantics, zero-result facet disabling, explicit clear-search/clear-all controls.
+- Detail pages: live runnable demo iframe with new-tab fallback, canonical catalogue tags and related recommendations based on shared tags/category.
+- Agent Skill copy listener is attached directly to the explicit button. The latest CI run #133 passed all package-level checks and failed only because the browser test compared case-sensitive title case against CSS-transformed uppercase `CI VERIFIED`; the assertion has been made case-insensitive.
+- Tag counts now retain the active category context. Related recommendations no longer treat a shared undefined evidence field as a reason to recommend unrelated concept entries.
+- Do not merge until the next full CI run is green for the exact head.

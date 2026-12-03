@@ -86,6 +86,7 @@ function renderCardPreview(item) {
 function renderFilters() {
   const baseFilters = {
     query: searchInput.value,
+    category: activeCategory,
     sort: sortSelect.value,
     evidence: evidenceSelect.value,
     tags: [...activeTags]

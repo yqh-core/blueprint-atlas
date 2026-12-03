@@ -109,6 +109,7 @@ def main() -> None:
             assert page.locator(".card-content h3").first.inner_text() == "Local service booking site"
             page.locator("[data-clear-tags]").click()
             assert page.locator(".blueprint-card").count() == 12
+            assert "03" in page.locator('[data-category="SaaS"]').inner_text()
             page.locator('[data-category="SaaS"]').click()
             assert page.locator("#clear-filters-inline").is_visible()
             page.locator("#clear-filters-inline").click()
@@ -214,8 +215,10 @@ def main() -> None:
             assert detail_page.title() == "JSON Workbench — Blueprint Atlas"
             assert detail_page.get_by_role("heading", name="JSON Workbench", level=1).count() == 1
             assert detail_page.locator('meta[name="robots"]').get_attribute("content") == "index,follow"
-            assert "CI verified" in detail_page.locator(".detail-status").inner_text()
-            assert "Automated verified" not in detail_page.locator(".detail-status").inner_text()
+            status_label = detail_page.locator(".detail-status")
+            assert status_label.is_visible()
+            assert "ci verified" in status_label.inner_text().lower()
+            assert "automated verified" not in status_label.inner_text().lower()
             assert detail_page.locator(".detail-preview").count() == 1
             assert detail_page.locator("#live-demo iframe").get_attribute("src") == "/blueprints/json-workbench/"
             assert detail_page.locator(".detail-taxonomy span").count() >= 2

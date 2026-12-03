@@ -296,6 +296,14 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 ## 2026-12-03 — P3 catalogue and demo-conversion batch (active PR #17)
 
 - Fixed four missing commas in the four runnable catalogue records; syntax, unit tests, build, HTTP smoke, ZIP/SHA, Registry installation and all four package Chromium suites passed in Actions Run #131.
-- Run #131 then exposed a full-site browser failure: the Agent Skill install-command copy action did not trigger the clipboard write expected by the browser test. The event binding is being moved to the explicit `[data-copy-command]` button.
+- Run #131 exposed a full-site browser failure in the Agent Skill copy action; the handler is now bound directly to the explicit `[data-copy-command]` button. Run #133 verified that fix and all package suites, then exposed a case-sensitive test assertion: the visible status label is intentionally uppercased by CSS, so the browser check now normalizes the rendered text before comparing it.
 - P3 implementation: relevance-ranked search, live category/tag facet counts, disabled zero-result options, clear-search/clear-all controls, live demo iframe on runnable detail pages, taxonomy chips and related products ranked by shared needs.
 - Run #131 is not a green release gate because the final full-site browser acceptance failed. The next coherent head must pass the complete exact-head workflow.
+
+
+## P3 exact-head follow-up — 2026-12-03
+
+- Run #133 passed syntax, unit tests, build/HTTP smoke, package archives, clean Registry install, public-page boundary checks and all four package Chromium suites.
+- The remaining full-site failure was only the test comparing title-case `CI verified` against the browser-rendered uppercase `CI VERIFIED`; the assertion now checks the visible label case-insensitively.
+- Contextual tag counts now respect the active category. Related recommendations require a shared need tag or the same category; shared evidence level alone is not treated as relevance.
+- Awaiting one final full CI result on the corrected exact PR head.

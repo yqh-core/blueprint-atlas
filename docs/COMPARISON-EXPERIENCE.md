@@ -13,7 +13,7 @@ The comparison route (/compare/) helps a buyer choose between runnable packages 
 3. **Runtime and setup:** actual local prerequisites and run instructions.
 4. **Included deliverables:** the package documentation files and manifest.
 5. **Working capabilities:** behaviours implemented in the runnable demo.
-6. **Production integration work:** systems and variables that must be connected or replaced.
+6. **Customisation and integration scope:** systems and variables that must be connected or replaced.
 7. **Current functional boundaries:** simulations, missing backends and non-production behaviours.
 8. **Verification evidence:** exact scope of automated checks and remaining evidence gaps.
 9. **Usage rights:** current licence boundary, not an inferred permission.

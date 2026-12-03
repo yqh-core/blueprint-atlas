@@ -509,7 +509,7 @@ Do not copy reference code, brand identity, imagery or protected layouts. Use th
 ## 2026-12-03 — Buyer comparison experience (active PR)
 
 - Added a generated /compare/ workspace for the eight runnable kits; package facts are read from the canonical catalogue through a shared comparison matrix.
-- Buyers can compare two or three packages across audience/outcome, technology stack, runtime, delivered files, implemented capabilities, production integration work, functional boundaries, automated evidence and rights.
+- Buyers can compare two or three packages across audience/outcome, technology stack, runtime, delivered files, implemented capabilities, customisation and integration scope, functional boundaries, automated evidence and rights.
 - No fabricated scores, popularity, integration-hour estimates or prices are introduced. The page explicitly explains that integration cost depends on the buyer's existing environment and scope.
 - Concepts are excluded from runnable comparison. All Rights Reserved remains visible in every package comparison.
 - Release gates: Node tests for matrix completeness and selection limits; HTTP route/content checks; Chromium selection, table and responsive acceptance; sitemap and production route verification.

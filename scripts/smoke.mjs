@@ -76,7 +76,7 @@ try {
   }
   const comparisonPage = await (await fetch(base + '/compare/')).text();
   assert.match(comparisonPage, /BUYER DECISION WORKSPACE/);
-  assert.match(comparisonPage, /Production integration work/);
+  assert.match(comparisonPage, /Customisation and integration scope/);
   assert.match(comparisonPage, /Usage rights/);
   assert.equal((comparisonPage.match(/data-kit=/g) || []).length, 8, 'comparison must expose all eight runnable packages');
 

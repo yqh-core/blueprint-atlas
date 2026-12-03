@@ -234,3 +234,166 @@ Complete the Skill/schema CI batch, merge if green, then resolve the actual righ
 4. Validate a one-off paid pilot before implementing accounts, hosted checkout, webhook entitlements or download controls.
 
 Do not describe the draft licence as permission, the CI artifact as a permanent release, or a green CI run as a production deployment.
+
+
+## 2026-12-02 — Commercial experience and Agent onboarding batch
+
+- Latest main before this batch: `36a2990bd8469c3f5cb9d676a3829681a16acd80`.
+- Active PR branch: `feat/agent-onboarding-shareable-blueprints`.
+- Competitive research refreshed against the live VibeFather site, its `/ai` integration guide and public integration repository; compared with SaaSFrame, Framer Marketplace, Cruip and the open-source Vercel Skills CLI.
+- Added `docs/COMMERCIAL-SITE-BENCHMARK.md` with the competitor journey, Atlas gap analysis, staged product backlog and reusable design/delivery rules.
+- Homepage now includes an Agent Skill onboarding section with the tested Skills CLI command and a copy action; main and mobile navigation plus footer link to it.
+- Blueprint detail dialogs now have a share action that copies a stable `?blueprint=<id>` URL; loading the URL opens the matching detail dialog.
+- Browser acceptance suite extended for share-link copy, direct deep-link loading and Agent Skill onboarding.
+- CI remains one verify job, Ubuntu 24.04, Node 22 project runtime, Node 24-compatible Actions, 15-minute timeout, PR concurrency cancellation and cached Playwright Chromium. No extra matrix or workflow was added.
+- Public Release and all external-use rights remain blocked. Licence tier proposal is not operative; owner approval and qualified legal/provenance review are required.
+
+### Next
+1. Finish exact-head automated CI for this coherent PR and merge only if all checks pass.
+2. Next product slice: generate dedicated crawlable detail pages with unique title/description/canonical metadata and preserve the modal as a fast in-page preview.
+3. Verify the Agent Skill installer from a clean consumer project; document supported agent setup and version pinning.
+4. Resolve owner licence decisions, then publish versioned ZIP/SHA-256 Release assets.
+5. Validate one-off purchase demand before building checkout, accounts or entitlements.
+
+
+## 2026-12-02 — Dedicated crawlable blueprint pages (active branch)
+
+- Branch: `feat/crawlable-blueprint-detail-pages`, based on PR #14's Agent onboarding/share-link changes.
+- Added generator `scripts/generate-blueprint-pages.mjs`; build creates `/blueprint/<id>/` static routes from `src/catalog.mjs` and the canonical prompt builder.
+- All 12 entries receive detailed pages. Four runnable packages are indexable; eight concept briefs are `noindex,follow` and visibly marked as not runnable.
+- Pages contain unique metadata, Open Graph fields, JSON-LD CreativeWork, outcome, audience, conversion path, features, page map, stack/runtime, quick-start steps, full prompt, package file links, evidence, rights, risks, variables, FAQ and related blueprints.
+- Homepage detail modal links to the full static page; prompt and share actions work without requiring a server API.
+- Build emits canonical URLs, sitemap.xml and a sitemap line in robots.txt only when `SITE_URL` is supplied. Production URL is not yet verified; do not invent one.
+- Smoke tests cover all 12 routes, unique titles, metadata, JSON-LD, prompt/share elements and index/noindex status. Playwright covers runnable and concept page behaviour, prompt/share copy, desktop/mobile overflow and screenshots.
+- Added reusable standard `docs/DETAIL-PAGE-SYSTEM.md` and refreshed the VibeFather benchmark, including a live detail-page and pricing review.
+
+### Next
+1. Finish this branch's exact-head CI; merge only if all package, site, SEO route and browser tests pass.
+2. Run the Skills CLI installer in a clean temporary consumer project and verify the Skill is discovered and installed.
+3. Connect Cloudflare Pages Git integration, then set `SITE_URL` to the verified production origin and validate sitemap/canonical URLs.
+4. Resolve owner licence decisions and provenance review; only then publish immutable ZIP/SHA-256 Release assets and paid offer.
+
+
+### PR #15 validation note — 2026-12-02
+
+- PR #14 closed as superseded; PR #15 consolidates Agent onboarding, share links and generated detail pages in one PR against main.
+- The initial full-site browser failure was a strict locator ambiguity (`.agent-copy` matched both a container and its button); fixed by selecting `[data-copy-command]`.
+- Intermediate workflow YAML was malformed during an automated edit; it has been reconstructed from the known-good main workflow, with the clean-project Skills CLI install and test-only `SITE_URL` steps restored.
+- Do not merge until PR #15's latest exact-head CI has one complete green verify job, including clean Skill installation, generated sitemap/canonical checks and desktop/mobile detail-page browser tests.
+
+
+### PR #16 final trigger note
+
+- PR #16 is the sole active release candidate. PR #14 and #15 are closed as superseded.
+- Final head includes the corrected clean-consumer Skill install step and valid single-job workflow reconstructed from main.
+- Exact-head Actions check must pass before merge; if GitHub does not create a PR run, use a new synchronized head commit rather than repeatedly polling old/cancelled runs.
+
+
+### PR #17 handoff — authoritative active candidate
+
+- Active PR: https://github.com/yqh-core/blueprint-atlas/pull/17
+- Active branch: `feat/blueprint-atlas-final`; PR #14, #15 and #16 are closed as superseded.
+- This branch is a one-commit consolidation based directly on main, containing the complete Agent onboarding, share links, 12 static detail routes, sitemap/canonical generation and reusable documentation.
+- CI workflow was reconstructed from known-good main and is syntactically complete. It contains `workflow_dispatch`, the pinned clean-project Skills CLI install, test-only `SITE_URL`, all package tests, HTTP smoke and Chromium desktop/mobile regression.
+- No Actions run/check is visible for the current PR #17 head yet. Merge is blocked until exact-head CI is green. If PR automation does not trigger, run it manually: repository → Actions → CI → Run workflow → branch `feat/blueprint-atlas-final` → Run workflow.
+- Once green, merge PR #17; then connect Cloudflare Pages and set the verified production `SITE_URL` before treating sitemap/canonical URLs as production-ready.
+
+
+### Latest CI finding
+
+- The generator created all 12 routes; unit tests, structure, syntax and build passed. The smoke test stopped only because the Service & Agency title is HTML-escaped (`&amp;`) while the assertion expected a raw ampersand. The assertion is corrected to compare escaped output. Re-run the full exact-head CI; no merge until all stages are green.
+
+
+## 2026-12-03 — Current handoff and operating correction
+
+- Repository scope: Blueprint Atlas only.
+- Active PR: #17, feat/blueprint-atlas-final, base main; PR is open and unmerged.
+- Latest known head at start of this batch: cc185dd761b7c935fdb1cb5b55331b7980439649. It fixes the site browser test to track new clipboard writes rather than a stale clipboard value.
+- Manual run #122 was on the previous branch head and failed at the Agent Skill copy assertion. A successful #121 was on main and is irrelevant to PR #17. No post-fix green result has been established.
+- CI improvements in this batch: unify concurrency between PR and manual dispatch by head branch/ref; cancel obsolete head runs; cache pinned npx CLI packages; install Skill from the checked-out workspace (the exact PR code), not remote main.
+- Keep one verify job: current runtime is roughly 1–2 minutes and does not justify matrix/sharding overhead. Preserve package, Registry, Skill, HTTP and Chromium checks.
+- New operating standard: docs/DELIVERY-EFFICIENCY.md. Build one coherent product slice and push it in one batch; PR synchronize normally triggers CI; manual dispatch only when the exact-head PR run is absent. Do not poll intermediate heads or run main as a proxy for a PR.
+- Competitive direction remains: VibeFather-grade detail pages and agent distribution, while retaining Atlas's own warm editorial visual identity. Improve product discovery, demos, source clarity, professional copy and user task guidance before adding speculative backend/payment complexity.
+- Rights boundary unchanged: root licence is All Rights Reserved; proposed licence tiers are not grants. No public paid download or production deployment is claimed.
+
+### Next execution block
+1. Complete this CI/work-method commit as one atomic update.
+2. Allow one automatic PR synchronize CI for the resulting exact head; inspect once after completion.
+3. If green, merge PR #17. If red, fix the underlying failing test/product defect in one batch and rerun once.
+4. Next product batch: audit all 12 detail pages against VibeFather's real detail-page journey and improve the four runnable kit pages first—demo prominence, outcome-first copy, deliverable preview, exact quick-start, troubleshooting and related-product discovery. Keep concept pages clearly noindex and non-runnable.
+5. Continue with licence/release gate and verified Pages deployment only after their prerequisites are resolved.
+
+
+## 2026-12-03 — Detail-page navigation and agent action batch
+- Implemented a responsive in-page contents index for long detail pages, with stable anchors for every major buyer question and section.
+- Desktop index remains visible while scrolling; smaller layouts use a compact grid.
+- Agent Skill detail card now copies the install command in one click and reports the result.
+- Browser suite covers all eight navigation links, a real anchor jump, and the copied command.
+- Next: finish the broader product/detail batch before one exact-head full CI. Do not manually dispatch while PR synchronize CI exists.
+
+
+## 2026-12-03 — Homepage hero evidence update
+- Homepage hero now shows four actual browser-captured product previews instead of the abstract CSS mockup.
+- Each tile deep-links to its own crawlable detail page; the 2×2 board adapts to mobile and retains Atlas's warm editorial identity.
+- Chromium acceptance checks all four preview destinations and tile count. The evidence caption claims only runnable kits and browser checks.
+
+
+## 2026-12-03 — Terminology and benchmark refresh
+- Detail badge now says "CI verified", not "Automated verified". This is the precise evidence label; it does not imply human review, production deployment or real-user validation.
+- Agent panel uses "Blueprint Atlas Agent Skill" instead of "open Agent Skill" to avoid confusion with the repository's All Rights Reserved licence.
+- Competitive benchmark refreshed from current VibeFather homepage, real template detail page and pricing page; exact dated findings and implications are in docs/COMMERCIAL-SITE-BENCHMARK.md.
+
+## 2026-12-03 — Authoritative handoff after PR #17 product-detail batch
+
+- Repository: `yqh-core/blueprint-atlas`; active PR: [#17](https://github.com/yqh-core/blueprint-atlas/pull/17); branch: `feat/blueprint-atlas-final`; base: `main`.
+- Previously inspected PR head: `e6a4b6037420907700338823d0ca5c2f0944592f` (8 commits; open, mergeable, not merged). This supersedes older head references such as `cc185dd` in earlier handoff entries.
+- The PR includes homepage Agent Skill onboarding, shareable blueprint routes, 12 generated detail pages, per-page SEO/JSON-LD, responsive page navigation, a one-click Skill install command, and browser coverage. Four runnable packages are surfaced separately from eight concept briefs.
+- Latest exact-head Actions lookup returned no workflow runs for either `pull_request` or `push`; combined commit status returned no checks. This is **missing verification evidence**, not a pass or a confirmed test failure. Do not merge until the exact current PR head has one complete green `verify` job. Do not use an older main/PR run as a substitute.
+- CI architecture is already a single Ubuntu 24.04 `verify` job with Node 22, lockfile install, npm/npx/Chromium caches, branch-scoped cancellation, package/Registry/Skill checks, HTTP smoke and Chromium acceptance. Historical measured runtime is about 1–2 minutes; no evidence currently justifies a matrix or sharding. The waste to prevent is duplicate triggering and checking stale heads, not splitting the job.
+- Operating policy: finish a coherent user-facing slice (implementation + copy + responsive states + automated acceptance + docs), commit once, let PR synchronization trigger CI, inspect one exact-head result, fix root causes in one batch, and rerun only for the new head. Manual dispatch is recovery-only when no exact-head run exists; never duplicate a queued/running PR check.
+- Competitor benchmark: VibeFather's differentiating chain is multi-facet discovery → real live demo → exact prompt + DESIGN.md → source package → rights → Skill/MCP/CLI. Atlas should keep its own warm editorial identity and improve product usefulness rather than copy competitor assets or layouts.
+- Next product slice after PR #17 merges: deepen the four runnable package detail pages with product-specific demo walkthroughs, prerequisites, expected output, exact setup/run commands, technical boundaries, troubleshooting and FAQs; improve related-kit discovery. Keep concept pages clearly non-runnable and noindex.
+- Rights/release/deployment remain separate gates: root licence is All Rights Reserved; proposed tiers are not grants; no public paid download, checkout or verified Cloudflare production deployment is claimed.
+
+## 2026-12-03 — PR #17 latest CI diagnosis and four-product guidance
+
+- Sole active PR: #17, branch `feat/blueprint-atlas-final`. Always read the current PR head from GitHub; older SHA notes are historical only.
+- Run #123 on `35c4a6217e562e3cf0b8f1380a37c42c7570d386` failed at full-site browser acceptance. Exact cause: Python Playwright `Page.wait_for_function() takes 2 positional arguments but 3 were given`; its second parameter must be supplied as `arg=...`.
+- Fixed `scripts/browser-check.py` to pass the clipboard write count as keyword-only `arg`. All earlier Run #123 stages passed: clean Agent Skill install, Node/syntax/tests/build/HTTP smoke, ZIP/SHA checks, shadcn clean-project registry install, internal-doc exclusion and all four package Chromium suites.
+- Four runnable catalogue entries now own product-specific `quickStartSteps`, `demoWalkthrough`, `technicalBoundaries` and `troubleshooting`. The static detail generator renders these fields. HTTP smoke asserts each page includes its own first instruction, boundary and troubleshooting answer.
+- Detail-page section labels were clarified to avoid duplicate numbering after insertion of the new sections. The roadmap and detail-page system doc record this product contract.
+- PR #17 still requires one complete green CI run on the final exact head before merge. Do not dispatch manually if automatic PR synchronization already created the run.
+- Keep CI as one `verify` job. The measured duration is short; the failure was test API misuse, not queueing, runner saturation or matrix capacity. Batch remaining changes and do not add a retry or extra job to hide deterministic failures.
+- P2 content is included in this consolidated PR. After merge, continue P3 discovery/conversion, P4 approved licence/provenance and immutable release, P5 Cloudflare Pages production verification, then P6 one-off purchase validation. No external-use licence or production deployment is currently claimed.
+
+
+## 2026-12-03 — P3 discovery, live demos and exact-head CI repair
+
+- Active repository: `yqh-core/blueprint-atlas`; active PR #17; branch `feat/blueprint-atlas-final`.
+- Latest pre-P3 head: `f5629603e2638c086a038c13f01a8aa4df1ed4bc`.
+- Run #131 passed clean Skill install, Node syntax/tests/build/HTTP smoke, all package ZIP/SHA checks, shadcn Registry consumer install, internal-document boundary, and four package Chromium suites.
+- Run #131 failed only at full-site browser acceptance: the Agent Skill copy-command test timed out waiting for a clipboard write after clicking `#agents [data-copy-command]`. The page already has a dedicated button selector; bind the handler directly to that button rather than a duplicated `.agent-copy` class shared by wrapper and button.
+- The next batch adds best-match relevance ranking, live category/tag counts under active filters, disabled zero-result facets, explicit clear-search/clear-all actions, actual runnable demo iframes, taxonomy chips and cross-category related recommendations.
+- Browser and smoke checks are extended for these user journeys. The detail iframe is lazy-loaded and keeps an open-in-new-tab fallback.
+- No CI pass is claimed for Run #131. Do not merge until a complete green run exists for the exact final PR head.
+- The current workflow remains one Ubuntu 24.04 verify job with cached tools/browser and concurrency cancellation; no matrix or extra workflow is justified.
+- P4 remains gated by an owner-approved licence and provenance review; P5 remains gated by a connected Cloudflare Pages Git integration and verified live smoke test; P6 remains a real one-off purchase-intent validation, not checkout engineering.
+
+
+## P3 implementation state — 2026-12-03
+
+- Current P3 implementation is committed on the branch after the prior baseline `f5629603e2638c086a038c13f01a8aa4df1ed4bc`; the implementation commit is `1105ca6ee32b0322a1516ea581ca4fce43883203`.
+- Catalogue: relevance-ranked search, live category/tag counts, AND semantics, zero-result facet disabling, explicit clear-search/clear-all controls.
+- Detail pages: live runnable demo iframe with new-tab fallback, canonical catalogue tags and related recommendations based on shared tags/category.
+- Agent Skill copy listener is attached directly to the explicit button. The latest CI run #133 passed all package-level checks and failed only because the browser test compared case-sensitive title case against CSS-transformed uppercase `CI VERIFIED`; the assertion has been made case-insensitive.
+- Tag counts now retain the active category context. Related recommendations no longer treat a shared undefined evidence field as a reason to recommend unrelated concept entries.
+- Do not merge until the next full CI run is green for the exact head.
+
+
+## Latest CI and deployment-build refinement — 2026-12-03
+
+- PR head before this follow-up: `db239059fd290c7a600de47e0aa95a6a4cdd2797`; Run #134 passed all checks through four standalone package Chromium suites.
+- Run #134 failed in the full-site browser harness at the detail-page copy-prompt assertion. The test used `page.add_init_script` before `page.set_content`; the clipboard mock was not installed into that set-content document. Install the stub with `page.evaluate` immediately after `set_content`, as the homepage test already does. Product copy code was not the failure.
+- Cloudflare Pages build settings are now specified as `npm run build` → `dist`. GitHub Actions owns the full test suite; Pages should only build and publish. This avoids duplicating all tests for each Git-integration preview.
+- Official Cloudflare build configuration: https://developers.cloudflare.com/pages/configuration/build-configuration/ (Vite: `npm run build`, output `dist`).
+- Next: exact-head CI must pass, then merge PR #17. P4 remains owner/licence-review gated; P5 still requires the one-time Pages Git integration and a real deployment URL; P6 requires actual purchase-intent evidence.

@@ -168,3 +168,70 @@ Earlier ideas (about US$9/month individual and US$24/month studio) remain intern
 - The licence tier proposal is documented but not operative. Release workflow now blocks until external-use rights are actually granted.
 
 **Next:** resolve owner licence decisions and legal/provenance review; then create and verify immutable Release assets. MCP/CLI follow only if real use demonstrates a need. One-off purchase validation precedes payment/account engineering.
+
+
+## 2026-12-02 — Commercial experience batch in progress
+
+The earlier phase notes above are historical. Current authoritative state:
+- P2 catalogue/homepage visual work is complete; current work is conversion and agent onboarding, not another visual redesign.
+- P3 detail foundation is complete; the modal now gains shareable deep links through `?blueprint=<id>` and a copy-link action.
+- First Agent Skill and Package Schema v1.0.0 are merged. The homepage now explains installation and the end-to-end agent workflow.
+- PR in progress: `feat/agent-onboarding-shareable-blueprints`; it adds homepage Skill onboarding, shareable blueprint URLs and browser regression coverage.
+- P1 source packaging is technically verified, but public Release assets remain gated by actual external-use rights and release-write capability.
+- P5 pricing/payment remain validation-first; no checkout or account system should be built before a one-off paid pilot.
+
+Next product slices: (1) merge this agent/share-link batch; (2) generate dedicated crawlable blueprint detail routes with unique metadata and canonical URLs; (3) validate Skill install from a clean project; (4) resolve owner-approved licence and provenance; (5) publish immutable release assets; (6) test one-off purchase demand.
+
+
+## 2026-12-02 — Dedicated product detail pages
+
+- Implemented static route generation at `/blueprint/<id>/` from the canonical catalogue; each page includes unique metadata, JSON-LD, outcome, audience, conversion path, capabilities, page map, runtime, prompt, source docs, evidence, rights, limitations, FAQ and related blueprints.
+- Runnable kits are `index,follow`; eight concept briefs are `noindex,follow` until they become real products.
+- Homepage detail dialogs link to the full page; modal remains a quick preview.
+- Build supports optional `SITE_URL` to emit canonical URLs, sitemap.xml and a sitemap reference in robots.txt. The real production origin must be set after Cloudflare Pages is connected.
+- Added HTTP smoke coverage for every generated detail route and Playwright desktop/mobile checks for prompt/share interactions and indexability.
+
+**Next:** exact-head CI, merge the page batch, verify Agent Skill install in a clean project, then configure Cloudflare Pages and `SITE_URL`. Formal release and commerce remain gated by owner-approved licence and provenance.
+
+
+## 2026-12-03 — Delivery efficiency and next product slice
+
+- Adopt docs/DELIVERY-EFFICIENCY.md as the project-wide batch-first operating standard.
+- PR #17 remains open pending one exact-head green CI. Its latest previously confirmed head is cc185dd761b7c935fdb1cb5b55331b7980439649; the clipboard test fix is committed but not yet validated by a newer full run.
+- CI remains a single verify job; the observed run duration (~1m24s) does not justify matrix/sharding. Improve actual waste via coherent commits, one automatic PR run per completed batch, branch-shared concurrency cancellation, pinned npx caching and testing the Skill from the checked-out PR source.
+- After PR #17 merges, next product slice is a VibeFather-informed detail-page conversion pass for the four runnable kits: above-the-fold live demo, outcome and buyer, visible deliverables, precise stack/runtime, concise quick start, known limitations, proof and contextual next action. Keep concepts honestly labelled and noindex.
+
+
+## Detail-page UX refinement — 2026-12-03
+- Improve long-page scanability with responsive in-page navigation and stable section anchors.
+- Make agent onboarding actionable at the point of product evaluation with a one-click copy command.
+- Keep this as part of the standard detail-page contract and Chromium acceptance suite.
+
+
+## Homepage proof and discovery refinement — 2026-12-03
+- The first viewport now surfaces four real runnable-kit captures, each linked to its detail route, rather than a decorative pseudo-product mockup.
+- Keep first-screen proof grounded in shipped artifacts and automated evidence; do not use unverified traffic, revenue or user counts.
+
+
+## Evidence and competitive-copy refinement — 2026-12-03
+- Use "CI verified" for automated browser/build evidence; reserve "human reviewed", "production deployed" and "real-user validated" for their own evidence.
+- Agent distribution copy must name the Blueprint Atlas Agent Skill and never imply open-source rights from public availability.
+- VibeFather counts and prices are recorded only as dated competitor observations; do not copy its price or catalogue scale as Atlas targets.
+
+## 2026-12-03 — PR #17 validation and four-product guidance batch
+
+- PR #17 remains the active release candidate; exact latest validation must be checked against the current head SHA.
+- Run #123 failed only in the full-site Playwright suite because the Python Playwright `page.wait_for_function` second argument was passed positionally. The Agent Skill install, syntax/tests/build/HTTP smoke, archive checks, registry clean-project install, internal-doc boundary, and all four individual product Chromium suites passed.
+- Fixed the Playwright call to pass `arg=` by keyword. Added task-specific demo walkthroughs, quick-start steps, technical boundaries and troubleshooting guidance to the four runnable product records; detail pages render them from the canonical catalogue.
+- Expanded HTTP smoke assertions to ensure each runnable detail route contains its own product-specific guidance. No new workflow or matrix is introduced.
+- Next: one exact-head CI run; merge PR #17 only after it is fully green. Then continue directory discovery, rights/release gate, Cloudflare Pages and one-off purchase validation in that order.
+
+
+## 2026-12-03 — P3 discovery and detail conversion implementation
+
+- Best-match search now scores title, category, tags, audience, goal, description and features; Featured/Name/Recently added remain available.
+- Category and need-tag counts are live against the current query, evidence selection and other facets. Impossible filters are disabled; active filters can be cleared without first reaching an empty state.
+- Runnable detail pages now include an embedded live demo, open-in-new-tab fallback, grounded taxonomy chips and cross-category related recommendations based on shared tags.
+- Agent Skill copy now binds directly to the actual copy button rather than relying on a parent element with a duplicate class name.
+- Added unit, HTTP smoke and Chromium assertions for these journeys.
+- CI topology remains one job; no workflow expansion or matrix was introduced.

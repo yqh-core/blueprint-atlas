@@ -1,0 +1,94 @@
+# Blueprint Atlas — Dedicated Detail Page System
+
+Updated: 2026-12-02
+
+## Purpose
+
+Every blueprint needs a stable, crawlable page that explains the buyer outcome and implementation requirements without relying on a client-side modal. The homepage modal remains a fast preview; the dedicated route is the canonical product-information surface.
+
+## Route and source of truth
+
+- Route: `/blueprint/<id>/`.
+- Source: `src/catalog.mjs`; do not hand-maintain duplicate product descriptions in HTML.
+- Generator: `scripts/generate-blueprint-pages.mjs`, invoked by `scripts/build.mjs`.
+- Prompt: generated from the same `buildBlueprintPrompt(item)` function used by the homepage.
+- Package links: generated from the manifest-backed catalogue record and package file list.
+- Runnable package pages: `index,follow`.
+- Concept-only pages: `noindex,follow` until a real runnable implementation and evidence exist.
+
+## Required page sections
+
+1. Breadcrumb and product identity.
+2. Outcome-led title and concise description.
+3. Real browser-captured preview for runnable packages; explicit concept treatment otherwise.
+4. Primary outcome, audience, revenue model, stack and evidence status.
+5. Conversion path and intended user journey.
+6. Core capabilities and page/workflow map.
+7. Runtime and technical requirements.
+8. Task-oriented getting-started instructions.
+9. Full implementation prompt with copy action.
+10. Source package file list and direct documentation links where available.
+11. Automated evidence, limitations, provenance and licence boundary.
+12. Customisation variables, FAQs and related blueprints.
+13. Agent Skill installation guidance and shareable page URL.
+
+## SEO and publishing rules
+
+- Every page has a unique title, meta description and Open Graph title/description.
+- JSON-LD uses `CreativeWork`; it must not claim a product is published/verified when its evidence level does not support that status.
+- Concepts remain noindex until they are actual products; do not use the sitemap to promote concept-only briefs.
+- Canonical URLs and `sitemap.xml` require a real absolute `SITE_URL`. The build emits neither if the variable is absent; never invent a production domain.
+- After Cloudflare Pages is connected, set `SITE_URL` to the verified production origin, rebuild and verify the canonical tags, sitemap and robots.txt.
+- Internal documentation, source control notes and handoff files must not be published.
+
+## Interaction and accessibility rules
+
+- The full prompt is readable without JavaScript; copy actions provide success/failure feedback.
+- Share action copies the current canonical page URL.
+- Live demo, source and documentation links have descriptive names and open safely.
+- Keyboard focus, semantic headings, readable line length, mobile stacking and no horizontal overflow are acceptance requirements.
+- A concept page must never show a working demo or source-download CTA.
+
+## Acceptance tests
+
+- Build generates one detail route per catalogue entry.
+- All routes return HTTP 200 with unique title, description and JSON-LD.
+- Runnable packages are indexable; concepts are noindex.
+- Every page includes prompt content, rights disclosure and evidence status.
+- Runnable pages link to their real demo and source; concept pages state that no runnable package exists.
+- Browser tests verify desktop/mobile layout, prompt copy, share copy, no console/page errors and responsive overflow.
+- Sitemap generation is verified when `SITE_URL` is set; no sitemap is emitted when the production origin is unknown.
+
+## Release boundary
+
+A crawlable page is not a licence grant. Public source visibility, prompt copy, Skill installation and package metadata do not permit external source reuse, commercial deployment, client delivery, redistribution or resale. The current All Rights Reserved terms remain in force until a separate written licence is approved and included in the package release.
+
+
+## Long-page navigation and agent action (2026-12-03)
+
+- Use stable section IDs for the brief, capabilities, structure, implementation, quick start, prompt, package contents and FAQ.
+- Provide a labelled "On this page" navigation in the detail sidebar. Keep it sticky on desktop and convert it to a compact responsive grid on tablet/mobile.
+- Every navigation link must target a real section and preserve visible keyboard focus.
+- The Agent Skill card must offer a one-click copy action for the exact install command and provide visible success/failure feedback.
+- Browser acceptance verifies anchor targets, responsive overflow and the copied command payload.
+
+## Product-specific guidance contract — 2026-12-03
+
+Each runnable product record in `src/catalog.mjs` owns its task-specific `quickStartSteps`, `demoWalkthrough`, `technicalBoundaries` and `troubleshooting` content. The static generator renders these into the crawlable product detail page; do not duplicate product-specific instructions in hand-maintained HTML.
+
+- Demo walkthroughs describe the exact visible interactions a visitor can try, in the order they should try them.
+- Quick-start steps state the actual local run command and the minimum path to exercise the product.
+- Technical boundaries distinguish browser-local simulation from backend services, syntax checks from schema validation, and sample content from live commercial offers.
+- Troubleshooting answers address likely failure modes and the next diagnostic action.
+- Every generated section must have a stable anchor, useful heading and readable mobile layout.
+- HTTP smoke checks assert that each runnable page renders its own first walkthrough, quick-start, boundary and troubleshooting content. Existing Chromium checks continue to cover site-level responsive interactions.
+
+
+## 2026-12-03 — runnable demo and discovery contract
+
+- Every runnable detail page embeds its own real static demo route in a lazy-loaded iframe, with a visible open-in-new-tab fallback. Do not embed a concept brief or a decorative preview in this slot.
+- Display taxonomy tags from the canonical catalogue so users can understand the use-case vocabulary and follow related needs.
+- Related blueprints are ranked by shared tags, category and evidence type; show the grounded shared tags as the reason. Do not recommend solely by arbitrary array order.
+- The catalogue search supports best-match ranking. Category and tag counts are recalculated against the other active filters; zero-match options are disabled unless already selected.
+- Provide explicit clear-search and clear-all controls, including when results are present. Empty states are not the only place where a user can recover from an over-filtered view.
+- Browser acceptance must cover search relevance, facet counts, clear controls, the actual iframe route, responsive overflow and the Agent Skill copy button.

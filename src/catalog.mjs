@@ -207,7 +207,11 @@ export const blueprints = [
     sourceUrl: "https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/json-workbench",
     licenseNote: "The repository is All Rights Reserved. This package grants no external right to copy, modify, deploy, redistribute or use commercially. No third-party assets are bundled.",
     licenseStatus: "All rights reserved — no external-use licence",
-    licenseUrl: "https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE"
+    licenseUrl: "https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE",
+    quickStartSteps: ["Open the demo and paste a representative JSON document into the input pane, or load the sample payload.","Choose Format to pretty-print, Minify to compact, or Validate to check JSON syntax; read the inline error location if parsing fails.","Copy the output and use it in your editor, API client or configuration workflow.","For schema-level checks, validate separately with the JSON Schema and validator version required by your application."],
+    demoWalkthrough: ["Load the sample to see a nested object with arrays and scalar values.","Run Format and inspect indentation and preserved data structure.","Run Minify to remove insignificant whitespace without changing JSON values.","Paste malformed JSON and use parser feedback to locate a syntax error, then copy a valid result."],
+    technicalBoundaries: ["Validation uses JSON.parse: it checks JSON grammar, not JSON Schema constraints, business rules or API contract compatibility.","Input is processed in the current browser page; there is no upload endpoint, server-side storage or saved history.","Very large documents are limited by browser memory and device performance; no streaming parser or worker-based processing is included."],
+    troubleshooting: ["A trailing comma, single-quoted string or comment is not valid JSON; use double quotes and remove comments/trailing commas.","If a payload is too large or the tab becomes unresponsive, reduce the document or use a local editor with streaming support.","A syntactically valid document can still fail an API contract; run the target JSON Schema or API validation separately."],
   },
   {
     id: "devtool-launch-kit",
@@ -241,7 +245,11 @@ export const blueprints = [
     sourceUrl: "https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/devtool-launch-kit",
     licenseNote: "The repository is All Rights Reserved. No external copy, modification, client-delivery, redistribution or commercial rights are granted. Hookscope branding, domains and sample claims are fictional.",
     licenseStatus: "All rights reserved — no external-use licence",
-    licenseUrl: "https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE"
+    licenseUrl: "https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE",
+    quickStartSteps: ["Serve the package directory with `python -m http.server 8080` and open `http://127.0.0.1:8080`.","Select a sample event and inspect its headers and JSON payload in the local event console.","Use the replay control to observe the simulated attempt state; switch Node, Python and cURL tabs and copy the example snippets.","Replace the fictional product, event schema and sample plans. Connect a real receiver, signature verification, durable event store and retry queue before describing it as a webhook service."],
+    demoWalkthrough: ["Choose a sample event type in the event inspector; the payload panel updates to the selected fixture.","Inspect the event body and metadata, then use replay to see a browser-local status/attempt transition.","Switch between Node.js, Python and cURL examples and copy the language-specific request snippet.","Open Quickstart, Pricing and Changelog to review the intended product education and conversion path."],
+    technicalBoundaries: ["The event inspector and replay are client-side simulations; no webhook is received, transmitted, persisted, signed or retried.","Code snippets are illustrative integration examples, not a shipped SDK or tested production API; replace endpoint, authentication and payload contracts.","Pricing, changelog and product claims are sample content. No accounts, billing, event retention, alerting or security controls are included."],
+    troubleshooting: ["If the sample event does not change, reload the page and confirm JavaScript is enabled; the demo has no server state to recover.","A copied cURL example is a template: replace the example URL, headers and payload with the real receiver contract.","Do not expose signing secrets in browser code. Verify webhook signatures and enforce replay protection on a trusted server."],
   },
   {
     id:"micro-saas-marketing-kit",title:"Micro-SaaS Marketing Kit",category:"SaaS",
@@ -266,7 +274,11 @@ export const blueprints = [
     demoUrl:"/blueprints/micro-saas-marketing-kit/",sourceUrl:"https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/micro-saas-marketing-kit",
     licenseNote:"The repository is All Rights Reserved. No external copy, modification, client-delivery, redistribution or commercial rights are granted. SignalDesk is a fictional product.",
     licenseStatus:"All rights reserved — no external-use licence",
-    licenseUrl:"https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE"
+    licenseUrl:"https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE",
+    quickStartSteps: ["Serve the package directory with `python -m http.server 8080` and open `http://127.0.0.1:8080`.","Review the landing-page workflow demo and change the sample theme/priority controls to understand how the product story is presented.","Edit the three pricing tiers, quickstart and changelog to match a real value metric, plan limits and supported workflow.","Replace the privacy scaffold with a reviewed data-flow notice and connect signup, billing and feedback services only after their behaviour and retention policies are defined."],
+    demoWalkthrough: ["Explore the dashboard preview and select a feedback theme to update the contextual sample state.","Change the priority control to see how the local workflow communicates triage decisions.","Open Pricing and switch the billing interval; treat displayed amounts and plan limits as placeholders.","Read Quickstart, Changelog and Privacy to identify the content a real SaaS launch must substantiate."],
+    technicalBoundaries: ["The dashboard and feedback workflow use illustrative browser-side data; they do not collect, store or route customer feedback.","Pricing is sample content and does not create a subscription, checkout session, entitlement or invoice.","The privacy page is an information-architecture scaffold, not a legal notice or evidence of deployed privacy controls."],
+    troubleshooting: ["If workflow state resets after refresh, that is expected: the demo does not persist data or use an account.","If prices change when switching billing interval, remember they are illustrative only and must be replaced with approved commercial terms.","Before collecting feedback, document data categories, lawful basis, processors, retention, deletion, access controls and the actual submission endpoint."],
   },
   {
     id:"service-agency-leadgen-kit",title:"Service & Agency Lead Generation Kit",category:"Services",
@@ -292,7 +304,11 @@ export const blueprints = [
     demoUrl:"/blueprints/service-agency-leadgen-kit/",sourceUrl:"https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/service-agency-leadgen-kit",
     licenseNote:"The repository is All Rights Reserved. No external copy, modification, client-delivery, redistribution or commercial rights are granted. Northline Studio and its concept projects are fictional.",
     licenseStatus:"All rights reserved — no external-use licence",
-    licenseUrl:"https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE"
+    licenseUrl:"https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE",
+    quickStartSteps: ["Serve the package directory with `python -m http.server 8080` and open `http://127.0.0.1:8080`.","Browse Services, Work and Process to understand how deliverables, case-study evidence and engagement stages support buyer qualification.","Use the package selector and enquiry form to test client-side interactions and validation feedback.","Replace fictional projects, credentials, fees and service geography with authorised facts; connect a secure server-side form endpoint and spam controls before collecting enquiries."],
+    demoWalkthrough: ["Filter the concept-work grid by discipline to see how a portfolio helps buyers find relevant examples.","Choose a sample service package and inspect how scope and price context support qualification.","Review the five-stage process and each stage output before adapting the delivery model.","Submit the enquiry form with missing and complete fields to see local validation; no message is sent."],
+    technicalBoundaries: ["Portfolio projects, testimonials, credentials, studio identity and package fees are fictional examples, not client evidence or offers.","The enquiry form performs browser-side validation only; it does not transmit, store or email submissions.","No CRM, scheduling, payment, analytics, spam protection or server-side validation is included."],
+    troubleshooting: ["If an enquiry appears accepted in the browser, it is only local feedback; verify a real endpoint and delivery confirmation before promising contact.","If case-study filters show no results, clear the selected filter and confirm work items have matching category metadata.","Before launch, define service scope, exclusions, acceptance criteria, revision limits, change control, timeline assumptions and payment terms."],
   }
 ];
 
@@ -310,15 +326,34 @@ export function filterBlueprints(items, { query = "", category = "All", sort = "
     const categoryMatch = category === "All" || item.category === category;
     const tagsMatch = tags.every(tag => item.tags.includes(tag));
     const evidenceMatch = evidence === "All" || (item.evidenceLevel || "concept") === evidence;
-    const haystack = [item.title, item.description, item.audience, item.goal, item.revenue, item.category, item.stack, item.visual, item.complexity, ...item.tags, ...item.features].join(" ").toLowerCase();
+    const haystack = [item.title, item.description, item.audience, item.goal, item.revenue, item.category, item.stack, item.visual, ...item.tags, ...item.features].join(" ").toLowerCase();
     return categoryMatch && tagsMatch && evidenceMatch && (!normalizedQuery || haystack.includes(normalizedQuery));
   });
-  if (sort === "alpha") result.sort((a, b) => a.title.localeCompare(b.title));
+  if (sort === "relevance" && normalizedQuery) {
+    const score = item => {
+      const title = item.title.toLowerCase();
+      const categoryText = item.category.toLowerCase();
+      const tagsText = item.tags.join(" ").toLowerCase();
+      const audience = item.audience.toLowerCase();
+      const goal = item.goal.toLowerCase();
+      const description = item.description.toLowerCase();
+      const features = item.features.join(" ").toLowerCase();
+      return (title === normalizedQuery ? 1000 : 0)
+        + (title.startsWith(normalizedQuery) ? 600 : 0)
+        + (title.includes(normalizedQuery) ? 400 : 0)
+        + (categoryText.includes(normalizedQuery) ? 260 : 0)
+        + (tagsText.includes(normalizedQuery) ? 220 : 0)
+        + (audience.includes(normalizedQuery) ? 180 : 0)
+        + (goal.includes(normalizedQuery) ? 160 : 0)
+        + (description.includes(normalizedQuery) ? 120 : 0)
+        + (features.includes(normalizedQuery) ? 90 : 0);
+    };
+    result.sort((a, b) => score(b) - score(a) || a.featured - b.featured || a.title.localeCompare(b.title));
+  } else if (sort === "alpha") result.sort((a, b) => a.title.localeCompare(b.title));
   else if (sort === "newest") result.sort((a, b) => b.added - a.added || a.title.localeCompare(b.title));
   else result.sort((a, b) => a.featured - b.featured);
   return result;
 }
-
 export function buildBlueprintPrompt(item) {
   return `# ${item.title}\n\nBuild an original, responsive website based on this product blueprint. Treat this document as the implementation brief, not as permission to copy another website, brand, screenshot or proprietary design.\n\n## Product outcome\n- Audience: ${item.audience}.\n- Primary goal: ${item.goal}.\n- Revenue model: ${item.revenue}.\n- Conversion path: ${item.conversionPath}.\n\n## Visual direction\n${item.visual}. Create a coherent design system with named color tokens, type scale, spacing, component states and motion rules. Use original copy and assets. Avoid generic gradients and decorative interactions that do not support the task.\n\n## Required sections\n${item.sections.map((section, index) => `${index + 1}. ${section}`).join("\n")}\n\n## Required capabilities\n${item.features.map(feature => `- ${feature}`).join("\n")}\n\n## Suggested technical foundation\n${item.stack}. Keep data separate from presentation, components small, and integrations behind explicit adapters. Prefer a small dependency set and document every external service.\n\n## Release requirements\n- Build from a clean install and provide exact setup/build commands.\n- Implement real states for every control: loading, success, empty, invalid and error where relevant.\n- Verify keyboard use, visible focus, labels, contrast and reduced motion.\n- Test representative desktop and mobile viewports.\n- Add page metadata, crawlable content, a sitemap strategy and performance checks.\n- Record dependency licences, asset provenance and any external requests.\n- Do not invent customers, metrics, testimonials, availability or product capabilities.\n\n## Product-specific risks to resolve\n${item.risks.map(risk => `- ${risk}`).join("\n")}\n\n## Customisation variables\n${item.variables.map(variable => `- ${variable}`).join("\n")}\n\n## Definition of done\nA clean build passes; the main user journey works on desktop and mobile; no visible control is inert; empty/error states are useful; and limitations, data flows and licences are documented. Report what was tested and what remains unverified.`;
 }

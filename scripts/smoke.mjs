@@ -1,3 +1,4 @@
+import { blueprints } from "../src/catalog.mjs";
 import { strict as assert } from 'node:assert';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -27,6 +28,7 @@ try {
     ['/robots.txt', 'text/plain'],
     ['/registry.json', 'application/json'],
     ['/methodology.html', 'text/html'],
+    ...blueprints.map(item => [`/blueprint/${item.id}/`, 'text/html']),
     ['/blueprints/json-workbench/', 'text/html'],
     ['/blueprints/json-workbench/manifest.json', 'application/json'],
     ['/blueprints/devtool-launch-kit/', 'text/html'],
@@ -83,12 +85,51 @@ try {
 
   const html = await (await fetch(base)).text();
   assert.match(html, /id="blueprint-grid"/);
+  assert.match(html, /id="clear-search"/);
+  assert.match(html, /id="clear-filters-inline"/);
+  assert.match(html, /Best match/);
   assert.match(html, /id="brief-form"/);
   assert.match(html, /quality-section/);
+  for (const item of blueprints) {
+    const page = await (await fetch(base + `/blueprint/${item.id}/`)).text();
+    assert.ok(page.includes(`<title>${item.title.replaceAll("&", "&amp;")} — Blueprint Atlas</title>`), `${item.id} title should be unique`);
+    assert.match(page, /name="description"/);
+    assert.match(page, /application\/ld\+json/);
+    assert.match(page, /implementation-prompt/);
+    assert.match(page, /data-copy-link/);
+    if (item.demoUrl) {
+      assert.match(page, /id="live-demo"/, `${item.id} should embed its runnable demo`);
+      assert.ok(page.includes(`src="${item.demoUrl}"`), `${item.id} iframe should point to its real demo route`);
+      assert.match(page, /detail-taxonomy/);
+    }
+    if (item.demoWalkthrough) {
+      assert.match(page, /id="demo-walkthrough"/, `${item.id} should include a product-specific demo walkthrough`);
+      assert.match(page, /id="technical-boundaries"/, `${item.id} should disclose technical boundaries`);
+      assert.match(page, /id="quick-start"/);
+      assert.match(page, /id="questions"/);
+      assert.ok(page.includes(item.demoWalkthrough[0]), `${item.id} should render its first demo instruction`);
+      assert.ok(page.includes(item.technicalBoundaries[0]), `${item.id} should render its first technical boundary`);
+      assert.ok(page.includes(item.troubleshooting[0]), `${item.id} should render its first troubleshooting answer`);
+      assert.ok(page.includes(item.quickStartSteps[0]), `${item.id} should render its product-specific quick start`);
+    }
+    const robots = item.evidenceLevel === "automated-verified" ? "index,follow" : "noindex,follow";
+    assert.ok(page.includes(`content="${robots}"`), `${item.id} should use ${robots}`);
+  }
+
+  if (process.env.SITE_URL) {
+    const sitemap = await (await fetch(base + '/sitemap.xml')).text();
+    assert.equal((sitemap.match(/<url>/g) || []).length, 4, 'sitemap should contain only four runnable packages');
+    assert.ok(sitemap.includes(process.env.SITE_URL), 'sitemap should use the configured site origin');
+    const robots = await (await fetch(base + '/robots.txt')).text();
+    assert.ok(robots.includes(`Sitemap: ${process.env.SITE_URL}/sitemap.xml`));
+    const detail = await (await fetch(base + '/blueprint/json-workbench/')).text();
+    assert.ok(detail.includes(`rel="canonical" href="${process.env.SITE_URL}/blueprint/json-workbench/"`));
+  }
+
   const methodology = await (await fetch(base + '/methodology.html')).text();
   assert.match(methodology, /EVIDENCE LEVELS/i);
   assert.match(methodology, /Rights and provenance/);
-  console.log(`Smoke OK: ${routes.length} routes and core page landmarks`);
+  console.log(`Smoke OK: ${routes.length} routes, ${blueprints.length} SEO detail pages and core page landmarks`);
 } finally {
   server.kill('SIGTERM');
 }

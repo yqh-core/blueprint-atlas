@@ -72,6 +72,8 @@ test("sort modes are deterministic", () => {
   assert.equal(filterBlueprints(blueprints, { sort: "featured" })[0].id, "json-workbench");
   assert.equal(filterBlueprints(blueprints, { sort: "alpha" })[0].title, "AI product launch page");
   assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "service-agency-leadgen-kit");
+  assert.equal(filterBlueprints(blueprints, { query: "JSON", sort: "relevance" })[0].id, "json-workbench");
+  assert.equal(filterBlueprints(blueprints, { query: "developer tool", sort: "relevance" })[0].id, "devtool-launch-kit");
 });
 
 test("blueprint prompt contains business, implementation and acceptance criteria", () => {

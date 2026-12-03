@@ -8,6 +8,8 @@ const sortSelect = document.querySelector("#sort-select");
 const evidenceSelect = document.querySelector("#evidence-select");
 const resultsCount = document.querySelector("#results-count");
 const resultsStatus = document.querySelector("#results-status");
+const clearSearchButton = document.querySelector("#clear-search");
+const clearFiltersInline = document.querySelector("#clear-filters-inline");
 const emptyState = document.querySelector("#empty-state");
 const dialog = document.querySelector("#blueprint-dialog");
 const dialogContent = document.querySelector("#dialog-content");
@@ -82,16 +84,32 @@ function renderCardPreview(item) {
 }
 
 function renderFilters() {
+  const baseFilters = {
+    query: searchInput.value,
+    category: activeCategory,
+    sort: sortSelect.value,
+    evidence: evidenceSelect.value,
+    tags: [...activeTags]
+  };
   filterRow.innerHTML = categories.map(category => {
-    const count = category === "All" ? blueprints.length : blueprints.filter(item => item.category === category).length;
+    const matches = filterBlueprints(blueprints, { ...baseFilters, category: "All" });
+    const count = category === "All" ? matches.length : matches.filter(item => item.category === category).length;
     const active = activeCategory === category;
-    return `<button class="filter-chip${active ? " active" : ""}" type="button" data-category="${escapeHTML(category)}" aria-pressed="${active}">${category === "All" ? "All patterns" : escapeHTML(category)} <span>${String(count).padStart(2, "0")}</span></button>`;
+    return `<button class="filter-chip${active ? " active" : ""}" type="button" data-category="${escapeHTML(category)}" aria-pressed="${active}" ${count === 0 && !active ? "disabled" : ""}>${category === "All" ? "All patterns" : escapeHTML(category)} <span>${String(count).padStart(2, "0")}</span></button>`;
   }).join("");
 
-  tagFilterRow.innerHTML = `<span class="tag-filter-label">Refine by tag</span>${quickTags.map(tag => {
+  tagFilterRow.innerHTML = `<span class="tag-filter-label">Refine by need</span>${quickTags.map(tag => {
     const active = activeTags.has(tag);
-    return `<button class="tag-filter${active ? " active" : ""}" type="button" data-tag="${escapeHTML(tag)}" aria-pressed="${active}">${escapeHTML(tag)}</button>`;
+    const tagsWithoutCurrent = [...activeTags].filter(value => value !== tag);
+    const matches = filterBlueprints(blueprints, { ...baseFilters, tags: tagsWithoutCurrent });
+    const count = matches.filter(item => item.tags.includes(tag)).length;
+    return `<button class="tag-filter${active ? " active" : ""}" type="button" data-tag="${escapeHTML(tag)}" aria-pressed="${active}" ${count === 0 && !active ? "disabled" : ""}>${escapeHTML(tag)} <small>${count}</small></button>`;
   }).join("")}${activeTags.size ? '<button class="tag-filter-clear" type="button" data-clear-tags>Clear tags</button>' : ""}`;
+
+  const activeFilterCount = Number(activeCategory !== "All") + activeTags.size + Number(evidenceSelect.value !== "All") + Number(Boolean(searchInput.value.trim()));
+  clearFiltersInline.hidden = activeFilterCount === 0;
+  clearFiltersInline.textContent = activeFilterCount ? `Clear all (${activeFilterCount})` : "Clear all";
+  clearSearchButton.hidden = !searchInput.value.trim();
 }
 
 function renderCards() {
@@ -103,10 +121,9 @@ function renderCards() {
     evidence: evidenceSelect.value
   });
   resultsCount.textContent = `Showing ${items.length} of ${blueprints.length} blueprints`;
-  const conceptCount = blueprints.filter(item => !item.evidenceLevel || item.evidenceLevel === "concept").length;
-  const builtCount = blueprints.filter(item => item.evidenceLevel === "built").length;
-  const verifiedCount = blueprints.filter(item => item.evidenceLevel === "automated-verified").length;
-  resultsStatus.textContent = `${conceptCount} concepts · ${builtCount ? `${builtCount} built · ` : ""}${verifiedCount} CI-verified kits`;
+  const conceptCount = items.filter(item => !item.evidenceLevel || item.evidenceLevel === "concept").length;
+  const verifiedCount = items.filter(item => item.evidenceLevel === "automated-verified").length;
+  resultsStatus.textContent = `${conceptCount} concepts · ${verifiedCount} CI-verified`;
   grid.innerHTML = items.map(item => `
     <article class="blueprint-card">
       ${renderCardPreview(item)}
@@ -165,7 +182,7 @@ function openBlueprint(id) {
           <section class="dialog-block"><h3>Customisation variables</h3>${list(item.variables)}</section>
         </div>
       </div>
-      <div class="dialog-actions"><span>${escapeHTML(item.evidenceLabel || "Concept")} · ${escapeHTML(item.licenseStatus || "Review rights before use.")}</span><div class="dialog-action-buttons">${item.demoUrl ? `<a class="button button-primary" href="${escapeHTML(item.demoUrl)}" target="_blank" rel="noopener">Open live demo <span>↗</span></a>` : ""}${item.sourceUrl ? `<a class="button button-quiet" href="${escapeHTML(item.sourceUrl)}" target="_blank" rel="noopener">Source package <span>↗</span></a>` : ""}<button class="button button-quiet" type="button" data-copy-blueprint="${escapeHTML(item.id)}">Copy implementation prompt <span>⧉</span></button></div></div>
+      <div class="dialog-actions"><span>${escapeHTML(item.evidenceLabel || "Concept")} · ${escapeHTML(item.licenseStatus || "Review rights before use.")}</span><div class="dialog-action-buttons">${item.demoUrl ? `<a class="button button-primary" href="${escapeHTML(item.demoUrl)}" target="_blank" rel="noopener">Open live demo <span>↗</span></a>` : ""}${item.sourceUrl ? `<a class="button button-quiet" href="${escapeHTML(item.sourceUrl)}" target="_blank" rel="noopener">Source package <span>↗</span></a>` : ""}<button class="button button-quiet" type="button" data-copy-blueprint="${escapeHTML(item.id)}">Copy implementation prompt <span>⧉</span></button><button class="button button-quiet" type="button" data-share-blueprint="${escapeHTML(item.id)}">Share blueprint <span>↗</span></button><a class="button button-quiet" href="/blueprint/${escapeHTML(item.id)}/">Full blueprint page <span>↗</span></a></div></div>
     </div>`;
   dialog.showModal();
 }
@@ -188,16 +205,23 @@ tagFilterRow.addEventListener("click", event => {
   }
   renderLibrary();
 });
-searchInput.addEventListener("input", renderCards);
+searchInput.addEventListener("input", renderLibrary);
 sortSelect.addEventListener("change", renderCards);
-evidenceSelect.addEventListener("change", renderCards);
-document.querySelector("#clear-filters").addEventListener("click", () => {
+evidenceSelect.addEventListener("change", renderLibrary);
+function clearFilters() {
   activeCategory = "All";
   activeTags.clear();
   searchInput.value = "";
-  sortSelect.value = "featured";
+  sortSelect.value = "relevance";
   evidenceSelect.value = "All";
   renderLibrary();
+}
+document.querySelector("#clear-filters").addEventListener("click", clearFilters);
+clearFiltersInline.addEventListener("click", clearFilters);
+clearSearchButton.addEventListener("click", () => {
+  searchInput.value = "";
+  renderLibrary();
+  searchInput.focus();
 });
 grid.addEventListener("click", event => {
   const button = event.target.closest("[data-open-blueprint]");
@@ -209,6 +233,12 @@ dialog.addEventListener("click", event => {
   if (copyButton) {
     const item = blueprints.find(blueprint => blueprint.id === copyButton.dataset.copyBlueprint);
     if (item) copyText(buildBlueprintPrompt(item));
+  }
+  const shareButton = event.target.closest("[data-share-blueprint]");
+  if (shareButton) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("blueprint", shareButton.dataset.shareBlueprint);
+    copyText(url.toString());
   }
 });
 
@@ -226,6 +256,7 @@ document.querySelector("#brief-form").addEventListener("submit", event => {
   });
 });
 document.querySelector("#copy-generated").addEventListener("click", () => copyText(document.querySelector("#generated-prompt").value));
+document.querySelector("#agents [data-copy-command]").addEventListener("click", () => copyText("npx skills add https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas"));
 document.querySelector("#close-output").addEventListener("click", () => { document.querySelector("#prompt-output").hidden = true; });
 document.querySelector("#prompt-output").addEventListener("click", event => {
   if (event.target.closest("#download-generated")) downloadBrief();
@@ -268,3 +299,5 @@ document.addEventListener("keydown", event => {
 });
 
 renderLibrary();
+const sharedBlueprint = new URLSearchParams(window.location.search).get("blueprint");
+if (sharedBlueprint && blueprints.some(item => item.id === sharedBlueprint)) openBlueprint(sharedBlueprint);

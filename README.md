@@ -8,8 +8,8 @@ Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-ass
 
 ## Current product
 
-- Search, category filters, 12 quick tags with AND semantics, evidence-level filtering, sorting and detail views across eight concept specifications plus four runnable kits.
-- Copyable implementation prompts and a local Markdown brief composer.
+- Search with best-match ranking, live category/tag facet counts, AND-combined need filters, evidence-level filtering, sorting and clear-all controls across eight concept specifications plus four runnable kits.
+- Crawlable product detail pages with embedded runnable demos, package/evidence/rights disclosure, related-kit discovery, copyable implementation prompts and a local Markdown brief composer.
 - JSON Workbench is published at the static route /blueprints/json-workbench/ with source, manifest, documentation and browser acceptance test.
 - Research, commercial strategy, quality gates and long-term operating method stored in this repository.
 - No account system, database, AI inference, payment checkout, paid download entitlement, CLI, MCP or verified production deployment yet.
@@ -59,6 +59,8 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [Licensing and rights matrix](docs/LICENSING-MATRIX.md)
 - [Proposed licence tiers](docs/LICENCE-TIERS-PROPOSAL.md)
 - [Agent Skill and shared package contract](docs/AGENT-SKILL.md)
+- [Commercial site benchmark and product gap plan](docs/COMMERCIAL-SITE-BENCHMARK.md)
+- [Dedicated detail page system](docs/DETAIL-PAGE-SYSTEM.md)
 - [Versioned package manifest schema](schemas/package-manifest.schema.v1.json)
 - [Agent Skill source](skills/blueprint-atlas/SKILL.md)
 - [Design system](docs/DESIGN-SYSTEM.md)

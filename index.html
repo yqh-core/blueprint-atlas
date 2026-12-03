@@ -26,13 +26,14 @@
         <a href="#library">Blueprints</a>
         <a href="#composer">Build a brief</a>
         <a href="#quality">Quality standard</a>
+        <a href="#agents">For agents</a>
         <a href="#business">Business model</a>
       </nav>
       <a class="header-cta" href="#library">Explore the library <span aria-hidden="true">↗</span></a>
       <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     </div>
     <div class="mobile-nav shell" hidden>
-      <a href="#library">Blueprints</a><a href="#composer">Build a brief</a><a href="#quality">Quality standard</a><a href="#business">Business model</a>
+      <a href="#library">Blueprints</a><a href="#composer">Build a brief</a><a href="#quality">Quality standard</a><a href="#agents">For agents</a><a href="#business">Business model</a>
     </div>
   </header>
 
@@ -48,28 +49,27 @@
         </div>
         <div class="hero-proofline"><span class="proof-mark">✳</span><span>Four runnable kits. Browser-checked workflows. No invented traction.</span></div>
       </div>
-      <div class="hero-art" aria-label="Illustration of a website blueprint, build specification and quality checklist">
-        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-        <div class="art-stamp">PACKAGE<br>SET<br><b>04 / 04</b></div>
-        <div class="art-main-card">
-          <div class="art-window-bar"><span></span><span></span><span></span><small>blueprint / 001</small></div>
-          <div class="art-window-content">
-            <div class="art-kicker">PRODUCT SYSTEMS · 2026</div>
-            <div class="art-headline">Make the<br><i>next move</i><br>obvious.</div>
-            <div class="art-subline"></div><div class="art-subline short"></div>
-            <div class="art-cta-row"><b>Explore the product</b><span>→</span></div>
-            <div class="art-metric"><strong>01</strong><span>Clear path<br>to conversion</span></div>
-          </div>
+      <div class="hero-art hero-preview-art" aria-label="Real browser previews of four runnable Blueprint Atlas kits">
+        <div class="hero-preview-board">
+          <a class="hero-preview-tile" href="/blueprint/json-workbench/">
+            <div class="hero-preview-image hero-shot-json" role="img" aria-label="JSON Workbench browser preview"></div>
+            <div class="hero-preview-caption"><strong>JSON Workbench</strong><span>Developer utility</span></div>
+          </a>
+          <a class="hero-preview-tile" href="/blueprint/devtool-launch-kit/">
+            <div class="hero-preview-image hero-shot-devtool" role="img" aria-label="Developer Tool Launch Kit browser preview"></div>
+            <div class="hero-preview-caption"><strong>Developer Launch Kit</strong><span>Product marketing</span></div>
+          </a>
+          <a class="hero-preview-tile" href="/blueprint/micro-saas-marketing-kit/">
+            <div class="hero-preview-image hero-shot-saas" role="img" aria-label="Micro-SaaS Marketing Kit browser preview"></div>
+            <div class="hero-preview-caption"><strong>Micro-SaaS Kit</strong><span>Product-led SaaS</span></div>
+          </a>
+          <a class="hero-preview-tile" href="/blueprint/service-agency-leadgen-kit/">
+            <div class="hero-preview-image hero-shot-agency" role="img" aria-label="Service and Agency Lead Generation Kit browser preview"></div>
+            <div class="hero-preview-caption"><strong>Agency Lead Kit</strong><span>Lead generation</span></div>
+          </a>
         </div>
-        <div class="art-spec-card">
-          <div class="spec-top"><span>BUILD SPEC</span><b>BA–001</b></div>
-          <div class="spec-row"><span>Primary goal</span><strong>Clear source</strong></div>
-          <div class="spec-row"><span>Runtime</span><strong>Static HTML / JS</strong></div>
-          <div class="spec-row"><span>Responsive</span><strong class="spec-pass">● Browser checked</strong></div>
-          <div class="spec-bar"><i></i><i></i><i></i><i></i><i></i></div>
-          <small>SPECIFICATION FIRST</small>
-        </div>
-        <div class="art-note"><span>↗</span> Design intent<br>meets build logic</div>
+        <div class="hero-preview-proof"><span>04 / 04</span><strong>Runnable source kits</strong><small>Real browser captures · Chromium checked</small></div>
+        <div class="hero-preview-note"><span>↗</span> Inspect the actual experience</div>
       </div>
       <div class="hero-bottomline">
         <div class="hero-bottom-label">THE BUILD LOOP</div>
@@ -95,15 +95,15 @@
         <p>Each blueprint starts with a business outcome, not a trendy visual. Browse a pattern, inspect its build brief and adapt the prompt to your product.</p>
       </div>
       <div class="library-toolbar">
-        <label class="search-box"><span class="sr-only">Search blueprints</span><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search by product, audience, feature or tag…" autocomplete="off"><kbd>/</kbd></label>
-        <label class="sort-control"><span>Sort</span><select id="sort-select"><option value="featured">Featured</option><option value="alpha">Name A–Z</option><option value="newest">Recently added</option></select></label>
+        <label class="search-box"><span class="sr-only">Search blueprints</span><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search by product, audience, feature or tag…" autocomplete="off"><button class="search-clear" id="clear-search" type="button" aria-label="Clear search" hidden>×</button><kbd>/</kbd></label>
+        <label class="sort-control"><span>Sort</span><select id="sort-select"><option value="relevance" selected>Best match</option><option value="featured">Featured</option><option value="alpha">Name A–Z</option><option value="newest">Recently added</option></select></label>
         <label class="evidence-control"><span>Evidence</span><select id="evidence-select"><option value="All">All evidence</option><option value="concept">Concept</option><option value="built">Built</option><option value="automated-verified">CI verified</option></select></label>
       </div>
       <div class="filter-row" id="filter-row" aria-label="Filter blueprints by category">
         <button class="filter-chip active" type="button" data-category="All" aria-pressed="true">All patterns <span>12</span></button>
       </div>
       <div class="tag-filter-row" id="tag-filter-row" aria-label="Refine blueprints by tags"><span class="tag-filter-label">Refine by tag</span></div>
-      <div class="results-line"><span id="results-count">Showing 12 blueprints</span><span id="results-status">8 concepts · 0 built · 4 automated-verified kits</span></div>
+      <div class="results-line"><span id="results-count">Showing 12 of 12 blueprints</span><span id="results-status">8 concepts · 4 CI-verified</span><button class="clear-filters-inline" id="clear-filters-inline" type="button" hidden>Clear all</button></div>
       <div class="blueprint-grid" id="blueprint-grid" aria-live="polite"></div>
       <div class="empty-state" id="empty-state" hidden><div class="empty-icon">⌕</div><h3>No blueprint found</h3><p>Try a broader search or clear selected categories, tags and evidence filters.</p><button class="text-button" id="clear-filters" type="button">Clear filters ↗</button></div>
     </section>
@@ -156,6 +156,26 @@
       </div>
     </section>
 
+
+    <section class="agent-section" id="agents">
+      <div class="shell agent-layout">
+        <div class="agent-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> THE AGENT WORKFLOW <span class="eyebrow-index">04 / BUILD WITH AI</span></div>
+          <h2>Bring a better<br><em>starting point to your agent.</em></h2>
+          <p>Install the Blueprint Atlas Skill once. Your compatible coding agent can then inspect the catalogue, compare a blueprint's build brief and design system, check its evidence and rights, and prepare a traceable implementation plan.</p>
+          <div class="agent-points"><div><b>01</b><span>Choose a blueprint by outcome, not just appearance.</span></div><div><b>02</b><span>Review the runtime, package manifest and licence boundary.</span></div><div><b>03</b><span>Build, run the documented checks and report limitations.</span></div></div>
+        </div>
+        <div class="agent-install-card">
+          <div class="agent-card-head"><span>AGENT SKILL / INSTALL</span><span class="agent-live-dot">OPEN STANDARD</span></div>
+          <h3>One install. A repeatable workflow.</h3>
+          <p>Run this in your project terminal. The installer will add the Skill to compatible coding agents it detects or that you select.</p>
+          <div class="agent-command"><code>npx skills add https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas</code><button type="button" class="agent-copy" data-copy-command aria-label="Copy Agent Skill install command">Copy</button></div>
+          <ol><li>Install <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> if it is not already available.</li><li>Run the command from your project directory and choose your coding agent.</li><li>Ask the agent to find a suitable Blueprint Atlas kit and prepare an implementation brief.</li></ol>
+          <div class="agent-foot"><span>Compatible agents depend on the Skills installer and its supported-agent list.</span><a href="https://github.com/yqh-core/blueprint-atlas/blob/main/skills/blueprint-atlas/SKILL.md" target="_blank" rel="noopener">Read the Skill ↗</a></div>
+        </div>
+      </div>
+    </section>
+
     <section class="business-section" id="business">
       <div class="shell business-layout">
         <div class="business-copy"><div class="eyebrow">THE BUSINESS MODEL <span class="eyebrow-index">04 / SUSTAIN</span></div><h2>Useful for builders.<br><em>Viable as a business.</em></h2><p>We will earn by reducing real build effort — not by hiding basic information or selling unverified claims. Monetization expands only as the library and proof system mature.</p><a class="button button-light" href="#roadmap">See the growth path <span>↗</span></a></div>
@@ -191,7 +211,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="shell footer-main"><div><a class="brand brand-footer" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>blueprint<span class="brand-light">atlas</span></span></a><p>A more dependable starting point for the next thing you build.</p></div><div class="footer-links"><div><b>EXPLORE</b><a href="#library">Blueprint library</a><a href="#composer">Brief builder</a><a href="#quality">Quality standard</a></div><div><b>PROJECT</b><a href="#business">Business model</a><a href="#roadmap">Roadmap</a><a href="./methodology.html">Build methodology</a></div></div></div>
+    <div class="shell footer-main"><div><a class="brand brand-footer" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>blueprint<span class="brand-light">atlas</span></span></a><p>A more dependable starting point for the next thing you build.</p></div><div class="footer-links"><div><b>EXPLORE</b><a href="#library">Blueprint library</a><a href="#composer">Brief builder</a><a href="#quality">Quality standard</a><a href="#agents">Agent workflow</a></div><div><b>PROJECT</b><a href="#business">Business model</a><a href="#roadmap">Roadmap</a><a href="./methodology.html">Build methodology</a></div></div></div>
     <div class="shell footer-bottom"><span>© 2026 Blueprint Atlas · Independent project</span><span>Original concepts · Evidence before claims</span></div>
   </footer>
 

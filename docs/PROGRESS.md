@@ -206,3 +206,112 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - The package contract validator is included in the existing `npm run check`; no additional workflow, matrix or parallel job was introduced.
 - Release workflow now blocks while external-use licence is not granted. Draft tier proposal covers Personal, Commercial Single-Project, Client Delivery, Agency and Extended/OEM; it is not an operative licence.
 - Next gate is owner approval and legal/provenance review. Release assets, download CTA, MCP/CLI and payment remain gated by the decisions recorded in `docs/CONTINUITY.md`.
+
+
+## 2026-12-02 — Commercial product experience: Agent onboarding and shareable blueprints
+
+- Refreshed live competitor research: VibeFather homepage and /ai integration journey, public integration repository, SaaSFrame, Framer Marketplace, Cruip and Vercel Skills CLI.
+- Added `docs/COMMERCIAL-SITE-BENCHMARK.md`, documenting competitor strengths, product gaps, staged priorities and reusable design/delivery rules.
+- Added homepage Agent Skill onboarding with exact `npx skills add` command, install steps, Skill source link and copy-command interaction. Linked from desktop/mobile navigation and footer.
+- Added shareable detail links: each blueprint dialog can copy a URL with `?blueprint=<id>`; loading that URL opens the corresponding blueprint detail.
+- Extended full-site Playwright regression for Agent Skill onboarding, install command copy, share-link copy and direct deep-link loading.
+- CI topology unchanged: one verify job; no new matrix or redundant workflow. Exact-head PR validation pending.
+- Rights and release remain explicit blockers: root All Rights Reserved, no external-use licence grant and no immutable public Release assets.
+
+
+## 2026-12-02 — Dedicated crawlable blueprint detail pages
+
+- Added a static generator for `/blueprint/<id>/` pages using the canonical catalogue and prompt builder.
+- Generated detail pages include unique title/description/Open Graph metadata, JSON-LD CreativeWork, outcome, audience, conversion path, feature list, page map, runtime, quick start, full prompt, source docs, evidence, rights, risks, variables, FAQ and related blueprints.
+- Four automated-verified runnable packages are indexable. Eight concept briefs are noindex until built; they are explicitly labelled as non-runnable.
+- Added full-page links to the homepage detail dialog.
+- Added HTTP smoke coverage for all 12 detail routes and browser coverage for desktop/mobile rendering, prompt copy, share copy, evidence/indexability and no overflow.
+- Optional `SITE_URL` controls canonical tags and sitemap/robots output. No canonical domain is invented while production hosting remains unverified.
+- Added reusable `docs/DETAIL-PAGE-SYSTEM.md`; expanded competitor research with VibeFather detail-page and pricing observations.
+
+
+## 2026-12-02 — Consolidated PR #15 validation setup
+
+- PR #14 was superseded and closed; its complete Agent Skill onboarding and shareable-link changes are retained in PR #15.
+- The first browser run exposed a strict Playwright locator collision because both the Agent section wrapper and its copy button shared the `agent-copy` class. The test now targets the actual `data-copy-command` button.
+- A workflow file edit briefly produced malformed YAML in an intermediate branch head; the CI workflow was rebuilt from the known-good main version and the clean-consumer Skill install plus test-only `SITE_URL` checks were re-added.
+- Current PR #15 exact-head CI is pending after the workflow correction. No merge until the complete single-job verification passes.
+
+
+## 2026-12-02 — PR #16 consolidated release candidate
+
+- PR #16 is the active candidate against main; PR #14 and PR #15 are closed as superseded, with their implementation retained.
+- The final workflow definition was reconstructed from the known-good main workflow and includes the pinned Skills CLI clean-install check plus a test-only `SITE_URL` for sitemap/canonical validation.
+- Waiting for an exact-head PR check on commit after the final workflow correction; do not merge without a complete green verify job.
+
+
+## 2026-12-02 — PR #17 active release candidate
+
+- PR #17 is the sole active candidate against main; PR #14, #15 and #16 are closed as superseded. The consolidated implementation is retained in PR #17.
+- Current branch: `feat/blueprint-atlas-final`.
+- The workflow is valid and includes `workflow_dispatch`, clean Skills CLI installation, test-only `SITE_URL`, generated sitemap/canonical validation, all 12 detail-route smoke checks and full-site Playwright coverage.
+- No Actions run/check has yet been observed for PR #17's current head. Do not merge until the exact head has a complete green verify job. If automatic PR triggering remains unavailable, use Actions → CI → Run workflow on this branch.
+
+
+## 2026-12-02 — SEO smoke assertion correction
+
+- The generated 12-page build and all 15 existing unit tests passed in the first consolidated CI attempt.
+- HTTP smoke caught one escaping mismatch: the Service & Agency title is correctly HTML-escaped as `&amp;`, while the test compared raw ampersand text. The assertion now compares the escaped HTML title. This is a test expectation correction; no product metadata is being weakened.
+- Re-run the exact current PR #17 head and require the full site browser suite and clean Skill installer to pass before merge.
+
+
+## 2026-12-03 — CI efficiency and exact-head correctness batch
+
+- Active PR remains #17, branch feat/blueprint-atlas-final; latest known head before this batch: cc185dd761b7c935fdb1cb5b55331b7980439649.
+- The prior manual run #122 tested the earlier head and failed in the site Chromium test at the Agent Skill copy assertion. The test was updated to observe fresh clipboard writes; no post-fix CI result has yet been confirmed.
+- Root cause of wasted Actions usage was partly operating cadence: commits/manual runs were triggered too often, including one accidental main run. The measured CI duration was about 1m24s, so there is no evidence that queueing or a long single job is the primary bottleneck.
+- Workflow improvements in this batch: PR and manual dispatch share a branch-keyed concurrency group; newer heads cancel obsolete runs; pinned npx tools receive a version-keyed cache; Skill installation uses the checked-out PR workspace rather than main, ensuring the actual proposed Skill is tested.
+- Kept the single Ubuntu 24.04 verify job, pinned Node/Action versions, Chromium cache and main safety trigger. No matrix, sharding or broad path filters were added.
+- Added docs/DELIVERY-EFFICIENCY.md as the reusable batch-first delivery and CI policy.
+- Validation still required: one full exact-head PR CI after this consolidated commit. Do not manually dispatch if GitHub already created the PR synchronize run.
+
+
+## 2026-12-03 — Detail-page usability batch (in progress)
+- Added stable anchor targets and an "On this page" index across the long-form blueprint detail route.
+- Desktop navigation is sticky; tablet/mobile navigation becomes a compact responsive grid.
+- Added a one-click copy action for the Agent Skill install command on each detail page, with the existing accessible feedback status.
+- Extended Chromium acceptance to check anchor navigation and the exact copied install-command prefix.
+- This batch improves scanability and task completion without changing the warm editorial design language or overstating concept evidence.
+
+
+## 2026-12-03 — Homepage first-screen proof batch
+- Replaced the decorative hero mockup with a responsive collage of four real browser-captured kit previews.
+- Each preview links to its dedicated detail route and includes a concise product/category label.
+- Proof overlay is limited to supported facts: four runnable source kits and Chromium-checked browser captures.
+- Added desktop/tablet/mobile styling and browser assertions for all four destination links and preview tiles.
+- Design principle: show genuine product output above the fold, not a fake screenshot or unsupported traction metric.
+
+
+## 2026-12-03 — Product terminology and competitor research refinement
+- Detail-page evidence badge wording corrected from "Automated verified" to "CI verified", matching the actual automated evidence level.
+- Agent onboarding copy now names the "Blueprint Atlas Agent Skill" without implying an open-source licence grant.
+- Refreshed the VibeFather benchmark against its current homepage, representative template detail page and pricing page; recorded dated counts, tier inclusions, alternate-build/variable pattern, prompt/DESIGN exposure and FAQ coverage.
+
+
+## 2026-12-03 — P3 catalogue and demo-conversion batch (active PR #17)
+
+- Fixed four missing commas in the four runnable catalogue records; syntax, unit tests, build, HTTP smoke, ZIP/SHA, Registry installation and all four package Chromium suites passed in Actions Run #131.
+- Run #131 exposed a full-site browser failure in the Agent Skill copy action; the handler is now bound directly to the explicit `[data-copy-command]` button. Run #133 verified that fix and all package suites, then exposed a case-sensitive test assertion: the visible status label is intentionally uppercased by CSS, so the browser check now normalizes the rendered text before comparing it.
+- P3 implementation: relevance-ranked search, live category/tag facet counts, disabled zero-result options, clear-search/clear-all controls, live demo iframe on runnable detail pages, taxonomy chips and related products ranked by shared needs.
+- Run #131 is not a green release gate because the final full-site browser acceptance failed. The next coherent head must pass the complete exact-head workflow.
+
+
+## P3 exact-head follow-up — 2026-12-03
+
+- Run #133 passed syntax, unit tests, build/HTTP smoke, package archives, clean Registry install, public-page boundary checks and all four package Chromium suites.
+- The remaining full-site failure was only the test comparing title-case `CI verified` against the browser-rendered uppercase `CI VERIFIED`; the assertion now checks the visible label case-insensitively.
+- Contextual tag counts now respect the active category. Related recommendations require a shared need tag or the same category; shared evidence level alone is not treated as relevance.
+- Awaiting one final full CI result on the corrected exact PR head.
+
+
+## CI harness follow-up — Run #134
+
+- Run #134 passed all checks through the four standalone package Chromium suites.
+- Full-site browser acceptance reached the crawlable detail-page checks and failed because the clipboard mock was registered with `add_init_script` before `set_content`; that setup path did not reliably install the stub for the injected document.
+- The browser test now installs the secure-context and clipboard stub directly after `set_content`, matching the already-passing homepage test pattern. This is a test-harness correction, not a product clipboard defect.
+- Cloudflare Pages build configuration was also made leaner: Pages runs `npm run build` to produce `dist`; GitHub Actions remains responsible for the full verification suite.

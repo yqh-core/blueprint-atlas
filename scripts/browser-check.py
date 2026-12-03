@@ -66,6 +66,15 @@ def main() -> None:
 
             assert page.title() == "Blueprint Atlas — Build from a better starting point"
             assert page.locator(".blueprint-card").count() == 12
+            hero_tiles = page.locator(".hero-preview-tile")
+            assert hero_tiles.count() == 4
+            assert [hero_tiles.nth(index).get_attribute("href") for index in range(4)] == [
+                "/blueprint/json-workbench/",
+                "/blueprint/devtool-launch-kit/",
+                "/blueprint/micro-saas-marketing-kit/",
+                "/blueprint/service-agency-leadgen-kit/",
+            ]
+            assert page.locator(".hero-preview-image").count() == 4
             for position in ["json-workbench", "devtool-launch-kit", "micro-saas-marketing-kit", "service-agency-leadgen-kit"]:
                 preview = page.locator(f".preview-sprite.sprite-{position}")
                 assert preview.count() == 1
@@ -82,6 +91,12 @@ def main() -> None:
 
             page.locator("#search-input").fill("calendar")
             assert page.locator(".blueprint-card").count() == 1
+            assert page.locator("#clear-search").is_visible()
+            page.locator("#clear-search").click()
+            assert page.locator(".blueprint-card").count() == 12
+            page.locator("#search-input").fill("JSON")
+            page.locator("#sort-select").select_option("relevance")
+            assert page.locator(".card-content h3").first.inner_text() == "JSON Workbench"
             page.locator("#search-input").fill("no-such-blueprint")
             assert page.locator("#empty-state").is_visible()
             page.locator("#clear-filters").click()
@@ -93,6 +108,11 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator(".card-content h3").first.inner_text() == "Local service booking site"
             page.locator("[data-clear-tags]").click()
+            assert page.locator(".blueprint-card").count() == 12
+            assert "03" in page.locator('[data-category="SaaS"]').inner_text()
+            page.locator('[data-category="SaaS"]').click()
+            assert page.locator("#clear-filters-inline").is_visible()
+            page.locator("#clear-filters-inline").click()
             assert page.locator(".blueprint-card").count() == 12
 
             page.locator("#evidence-select").select_option("automated-verified")
@@ -120,12 +140,31 @@ def main() -> None:
             rights_text = page.locator("#dialog-content .dialog-rights").inner_text()
             assert "all rights reserved" in rights_text.lower(), f"Unexpected rights disclosure: {rights_text!r}"
             assert page.locator("#dialog-content .dialog-rights a[href$='/LICENSE']").count() == 1
+            page.evaluate("""() => {
+                window.__clipboardWrites = [];
+                Object.defineProperty(window, "isSecureContext", { configurable: true, value: true });
+                Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+                    writeText: async text => { window.__clipboardWrites.push(text); window.__copiedText = text; }
+                } });
+            }""")
+            page.locator('[data-share-blueprint="json-workbench"]').click()
+            page.wait_for_function("window.__clipboardWrites.length >= 1")
+            assert page.evaluate("window.__clipboardWrites.at(-1)").endswith("?blueprint=json-workbench"), page.evaluate("window.__clipboardWrites")
+            assert "Copied" in page.locator("#toast").inner_text()
             page.locator("[data-close-dialog]").click()
 
             page.locator('[data-open-blueprint="saas-conversion"]').click()
             assert page.locator("#blueprint-dialog").evaluate("element => element.open")
             assert "Subscription" in page.locator("#dialog-content").inner_text()
             page.locator("[data-close-dialog]").click()
+
+            assert page.locator("#agents").is_visible()
+            assert "npx skills add" in page.locator("#agents .agent-command").inner_text()
+            writes_before_agent_copy = page.evaluate("window.__clipboardWrites.length")
+            page.locator("#agents [data-copy-command]").click()
+            page.wait_for_function("(count) => window.__clipboardWrites.length > count", arg=writes_before_agent_copy)
+            copied_agent_command = page.evaluate("window.__clipboardWrites.at(-1)")
+            assert copied_agent_command.startswith("npx skills add "), f"Unexpected Agent Skill copy payload: {copied_agent_command!r}"
 
             page.locator("#brief-brand").fill("Browser Check Project")
             page.locator("#brief-form button[type=submit]").click()
@@ -153,6 +192,75 @@ def main() -> None:
                 page.evaluate("window.scrollTo(0, 0)")
                 page.screenshot(path=args.output / "mobile-fullpage-390w.png", full_page=True)
 
+
+            deep_link_page = browser.new_page(viewport={"width": 1280, "height": 900})
+            deep_link_page.route("https://atlas-test.example/**", lambda route: route.fulfill(status=200, content_type="text/html", body=html))
+            deep_link_page.goto("https://atlas-test.example/?blueprint=json-workbench", wait_until="domcontentloaded")
+            deep_link_page.add_style_tag(content=css)
+            deep_link_page.add_script_tag(content=script)
+            assert deep_link_page.locator("#blueprint-dialog").evaluate("element => element.open")
+            assert "JSON Workbench" in deep_link_page.locator("#dialog-content").inner_text()
+            assert deep_link_page.locator("[data-share-blueprint='json-workbench']").count() == 1
+            deep_link_page.close()
+
+
+            detail_page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+            detail_page.add_init_script("""Object.defineProperty(window, "isSecureContext", { configurable: true, value: true }); Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__copied = text; } } });""")
+            detail_html = (ROOT / "dist" / "blueprint" / "json-workbench" / "index.html").read_text(encoding="utf-8")
+            detail_html = detail_html.replace('<link rel="stylesheet" href="/styles.css">', "")
+            detail_errors: list[str] = []
+            detail_page.on("pageerror", lambda error: detail_errors.append(str(error)))
+            detail_page.set_content(detail_html, wait_until="domcontentloaded", timeout=10000)
+            detail_page.evaluate("""() => {
+                Object.defineProperty(window, "isSecureContext", { configurable: true, value: true });
+                Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+                    writeText: async text => { window.__copied = text; }
+                } });
+            }""")
+            detail_page.add_style_tag(content=css)
+            assert detail_page.title() == "JSON Workbench — Blueprint Atlas"
+            assert detail_page.get_by_role("heading", name="JSON Workbench", level=1).count() == 1
+            assert detail_page.locator('meta[name="robots"]').get_attribute("content") == "index,follow"
+            status_label = detail_page.locator(".detail-status")
+            assert status_label.is_visible()
+            assert "ci verified" in status_label.inner_text().lower()
+            assert "automated verified" not in status_label.inner_text().lower()
+            assert detail_page.locator(".detail-preview").count() == 1
+            assert detail_page.locator("#live-demo iframe").get_attribute("src") == "/blueprints/json-workbench/"
+            assert detail_page.locator(".detail-taxonomy span").count() >= 2
+            assert detail_page.locator(".detail-prompt summary").count() == 1
+            toc_links = detail_page.locator(".detail-toc a")
+            assert toc_links.count() == 11
+            assert toc_links.filter(has_text="Live demo").get_attribute("href") == "#live-demo"
+            assert toc_links.filter(has_text="Quick start").get_attribute("href") == "#quick-start"
+            toc_links.filter(has_text="Package contents").click()
+            assert detail_page.evaluate("window.location.hash") == "#package-contents"
+            detail_page.locator("[data-copy-prompt]").first.click()
+            assert "Build an original" in detail_page.evaluate("window.__copied")
+            assert "Copied" in detail_page.locator(".detail-feedback").inner_text()
+            detail_page.locator("[data-copy-link]").click()
+            assert "about:blank" in detail_page.evaluate("window.__copied")
+            detail_page.locator("[data-copy-skill-command]").click()
+            assert detail_page.evaluate("window.__copied").startswith("npx skills add ")
+            assert "Copied" in detail_page.locator(".detail-feedback").inner_text()
+            assert not detail_errors, f"Detail page JavaScript errors: {detail_errors}"
+            if not args.no_screenshots:
+                detail_page.screenshot(path=args.output / "json-workbench-detail-desktop.png", full_page=True)
+            detail_page.set_viewport_size({"width": 390, "height": 844})
+            assert detail_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            if not args.no_screenshots:
+                detail_page.screenshot(path=args.output / "json-workbench-detail-mobile.png", full_page=True)
+            concept_page = browser.new_page(viewport={"width": 390, "height": 844})
+            concept_html = (ROOT / "dist" / "blueprint" / "saas-conversion" / "index.html").read_text(encoding="utf-8")
+            concept_html = concept_html.replace('<link rel="stylesheet" href="/styles.css">', "")
+            concept_page.set_content(concept_html, wait_until="domcontentloaded", timeout=10000)
+            concept_page.add_style_tag(content=css)
+            assert concept_page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow"
+            assert "not a runnable demo" in concept_page.locator(".detail-concept-art").inner_text().lower()
+            assert concept_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            concept_page.close()
+            detail_page.close()
+
             method_page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
             method_page.set_content(methodology, wait_until="domcontentloaded", timeout=10000)
             method_page.add_style_tag(content=css)
@@ -167,7 +275,7 @@ def main() -> None:
                 method_page.screenshot(path=args.output / "methodology-mobile-390w.png", full_page=True)
 
             assert not page_errors, f"Unexpected JavaScript errors: {page_errors}"
-            print("Browser checks passed: 11-card render, search, empty state, clear, sort, detail dialog, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
+            print("Browser checks passed: 12-card render, relevance search, dynamic facet counts, clear filters, detail dialog, shareable deep links, Agent Skill copy, embedded runnable demos, crawlable detail pages, responsive detail pages, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
             print(f"Downloaded brief: {download.suggested_filename}")
             if not args.no_screenshots:
                 print(f"Screenshots and sample output: {args.output}")

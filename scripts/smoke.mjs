@@ -25,6 +25,10 @@ try {
     ['/src/catalog.mjs', 'javascript'],
     ['/assets/favicon.svg', 'image/svg+xml'],
     ['/assets/og-blueprint-atlas.svg', 'image/svg+xml'],
+    ...["commerce-storefront", "operations-dashboard", "appointment-booking", "creative-portfolio"].flatMap(slug => [
+      [`/assets/previews/${slug}-desktop.webp`, 'image/webp'],
+      [`/assets/previews/${slug}-mobile.webp`, 'image/webp']
+    ]),
     ['/robots.txt', 'text/plain'],
     ['/llms.txt', 'text/plain'],
     ['/llms-full.txt', 'text/plain'],
@@ -66,6 +70,7 @@ try {
     const response = await fetch(base + route);
     assert.equal(response.status, 200, `${route} should return 200`);
     assert.ok((response.headers.get('content-type') || '').includes(expected), `${route} should have ${expected} content type`);
+    if (expected === 'image/webp') assert.ok((await response.arrayBuffer()).byteLength > 1024, `${route} should serve non-empty optimized WebP bytes`);
   }
   const llmsIndex = await (await fetch(base + '/llms.txt')).text();
   const llmsFull = await (await fetch(base + '/llms-full.txt')).text();

@@ -10,6 +10,12 @@ const ids=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","ser
 const detailIds=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-store","analytics-dashboard","local-booking","creator-portfolio"];
 const titles=["JSON Workbench","Developer Tool Launch Kit","Micro-SaaS Marketing Kit","Service & Agency Lead Generation Kit","FORMA Objects Commerce Storefront","Northstar Operations Dashboard","Stillpoint Studio Appointment Booking","Aster Studio Creative Portfolio"];
 const demoTitles=["JSON Workbench","Hookscope","SignalDesk","Northline Studio","FORMA","Northstar Ops","Stillpoint Studio","Aster Studio"];
+const previewAssetRoutes = Object.fromEntries(
+  ["commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio"].flatMap(slug => ["desktop", "mobile"].map(size => [
+    `/assets/previews/${slug}-${size}.webp`,
+    ["image/webp; charset=binary", Buffer.alloc(2048, 1)]
+  ]))
+);
 
 async function withServer(handler,callback){
  const server=createServer(handler);await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
@@ -28,7 +34,8 @@ test("deployment smoke verifies all eight kits, canonical URLs, sitemap and fram
    "/BUILD-INFO.txt":["text/plain; charset=utf-8","Blueprint Atlas static build\nSource commit: test-commit\nBuild branch: main"],
    "/robots.txt":["text/plain; charset=utf-8",`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`],
    "/llms.txt":["text/plain; charset=utf-8","Runnable packages — automated-verified\nConcept briefs — not runnable"],
-   "/llms-full.txt":["text/plain; charset=utf-8","Full machine-readable catalogue\n## Rights"]
+   "/llms-full.txt":["text/plain; charset=utf-8","Full machine-readable catalogue\n## Rights"],
+   ...previewAssetRoutes
   };
   blueprints.forEach(item=>{routes[`/blueprint/${item.id}.md`]=["text/markdown; charset=utf-8",`# ${item.title}\n\n## Evidence\n\n## Rights`];});
   ids.forEach((id,i)=>{
@@ -38,12 +45,13 @@ test("deployment smoke verifies all eight kits, canonical URLs, sitemap and fram
   });
   const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
   response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);
- },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,43);});
+ },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,51);});
 });
 
 test("deployment smoke rejects an unverified package manifest",async()=>{
  await withServer((request,response)=>{
   const routes={
+   ...previewAssetRoutes,
    "/":["text/html; charset=utf-8",html("Blueprint Atlas")],
    "/methodology.html":["text/html; charset=utf-8",html("Build methodology")],
    "/blueprints/json-workbench/":["text/html; charset=utf-8",html("JSON Workbench"),{"x-frame-options":"SAMEORIGIN","content-security-policy":"frame-ancestors 'self'"}],

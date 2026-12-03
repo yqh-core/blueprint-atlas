@@ -33,10 +33,7 @@ def source_bundle() -> tuple[str, str, str, str]:
     html = html.replace('<link rel="stylesheet" href="/styles.css">', "")
     html = html.replace('  <script type="module" src="/src/app.js"></script>', "")
     catalog = catalog.replace("export const ", "const ").replace("export function ", "function ")
-    app = app.replace(
-        'import { blueprints, categories, taxonomyGroups, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";',
-        "",
-    )
+    app = re.sub(r'^import\s+\{[^}]+\}\s+from\s+"\./catalog\.mjs";\s*', "", app, count=1, flags=re.MULTILINE)
     return html, methodology, css, catalog + "\n" + app
 
 
@@ -251,14 +248,63 @@ def main() -> None:
             page.locator("#brief-brand").fill("Browser Check Project")
             page.locator("#brief-form button[type=submit]").click()
             assert not page.locator("#prompt-output").evaluate("element => element.hidden")
+            assert page.locator("[data-artifact-tab]").count() == 5
             generated = page.locator("#generated-prompt").input_value()
             assert "Browser Check Project" in generated
-            assert "Acceptance criteria" in generated
+            assert "Project context" in generated
+            assert page.locator("#artifact-title").inner_text() == "Project brief"
+            page.locator("#generated-prompt").fill(generated + "\n\n## User edit\nKeep this note in the exported pack.")
+
+            page.locator("[data-artifact-tab='sitemap']").click()
+            sitemap = page.locator("#generated-prompt").input_value()
+            assert "Sitemap and page plan" in sitemap
+            assert "Pricing" in sitemap
+            assert page.locator("[data-artifact-tab='sitemap']").get_attribute("aria-pressed") == "true"
+
+            page.locator("[data-artifact-tab='design']").click()
+            design_system = page.locator("#generated-prompt").input_value()
+            assert "Design system direction" in design_system
+            assert "Palette:" in design_system
+
+            page.locator("[data-artifact-tab='prompt']").click()
+            agent_prompt = page.locator("#generated-prompt").input_value()
+            assert "Acceptance criteria" in agent_prompt
+            assert "Browser Check Project" in agent_prompt
+
+            page.locator("[data-artifact-tab='qa']").click()
+            qa_checklist = page.locator("#generated-prompt").input_value()
+            assert "QA and release checklist" in qa_checklist
+            assert "[ ]" in qa_checklist
+
+            page.locator("[data-artifact-tab='brief']").click()
+            edited_brief = page.locator("#generated-prompt").input_value()
+            assert "Keep this note in the exported pack." in edited_brief
+            writes_before_section_copy = page.evaluate("window.__clipboardWrites.length")
+            page.locator("#copy-generated").click()
+            page.wait_for_function("(count) => window.__clipboardWrites.length > count", arg=writes_before_section_copy)
+            assert "Project brief" in page.evaluate("window.__clipboardWrites.at(-1)")
+
+            writes_before_pack_copy = page.evaluate("window.__clipboardWrites.length")
+            page.locator("#copy-all-generated").click()
+            page.wait_for_function("(count) => window.__clipboardWrites.length > count", arg=writes_before_pack_copy)
+            copied_pack = page.evaluate("window.__clipboardWrites.at(-1)")
+            for expected_heading in ["# Project brief", "# Sitemap and page plan", "# Design system direction", "# Website build brief", "# QA and release checklist"]:
+                assert expected_heading in copied_pack, f"Build pack missing {expected_heading}"
 
             with page.expect_download() as download_info:
                 page.locator("#download-generated").click()
             download = download_info.value
-            download.save_as(args.output / "sample-generated-brief.md")
+            assert download.suggested_filename == "blueprint-atlas-build-pack.md"
+            download_path = args.output / "sample-generated-build-pack.md"
+            download.save_as(download_path)
+            downloaded_pack = download_path.read_text(encoding="utf-8")
+            assert "# QA and release checklist" in downloaded_pack
+            assert "Keep this note in the exported pack." in downloaded_pack
+            page.set_viewport_size({"width": 390, "height": 844})
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            page.locator("[data-artifact-tab='design']").click()
+            assert page.locator("#artifact-title").inner_text() == "Design system direction"
+            page.set_viewport_size({"width": 1440, "height": 900})
             page.locator("#close-output").click()
 
             if not args.no_screenshots:

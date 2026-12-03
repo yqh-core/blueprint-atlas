@@ -150,3 +150,12 @@ Automated tests do not replace human visual judgment or real-user evidence. A gr
 - [Competitor licensing and monetization benchmark](COMPETITOR-LICENSING-AND-MONETIZATION-2026-12-03.md)
 - [Licensing matrix](LICENSING-MATRIX.md)
 - [Package manifest schema](../schemas/package-manifest.schema.v1.json)
+
+
+## 7. Atlas structured build-pack workflow
+
+The browser-local brief builder is being extended into five linked artifacts: project brief, sitemap/page plan, design-system direction, agent implementation prompt and QA/release checklist. This adopts the useful sequence visible in Relume—clarify the brief, structure the site, define the visual system, then hand off implementation—without claiming to reproduce Relume's AI generation or hosted publishing.
+
+The Atlas distinction is deterministic and inspectable: the user can review every output, edit the source text, copy one artifact or export the entire pack as Markdown. No account, AI call, network request or backend is required. The page map is a starting template, not an assertion that every project needs the same pages.
+
+Acceptance is tied to real behaviour: browser tests switch all five artifacts, verify their contents, exercise copy-one/copy-all and inspect the downloaded Markdown file. Keep this workflow honest and local-first until actual demand justifies a hosted collaborative or AI-assisted workflow.

@@ -427,6 +427,155 @@ export function buildBlueprintPrompt(item) {
 export function buildCustomBrief(input) {
   const clean = value => String(value ?? "").trim();
   const brand = clean(input.brand) || "[Brand name]";
+  const type = clean(input.type) || "website";
+  const audience = clean(input.audience) || "[Primary audience]";
+  const goal = clean(input.goal) || "[Primary conversion goal]";
+  const revenue = clean(input.revenue) || "[Revenue model]";
+  const style = clean(input.style) || "Editorial and restrained";
+  const stack = clean(input.stack) || "Recommend the simplest maintainable option";
   const features = clean(input.features) || "Recommend the smallest useful feature set for the primary goal; do not add decorative features without a user need.";
-  return `# Website build brief: ${brand}\n\nCreate an original, commercially thoughtful ${clean(input.type)} for ${clean(input.audience)}.\n\n## Business outcome\n- Primary conversion: ${clean(input.goal)}.\n- Revenue model: ${clean(input.revenue)}.\n- Brand: ${brand}.\n\n## Design direction\n${clean(input.style)}. Build a consistent design system with reusable color, typography, spacing, border, component and motion tokens. Do not imitate an existing brand or copy a reference site's assets.\n\n## Technical direction\nPreferred stack: ${clean(input.stack)}. Choose the simplest maintainable architecture that satisfies the brief. Separate content and configuration from UI, isolate external APIs behind adapters, and document setup and deployment.\n\n## Required features and constraints\n${features}\n\n## Conversion and trust\nMap the visitor journey from entry to the primary action. Make pricing, limits, privacy, policies and important product constraints explicit. Do not invent testimonials, clients, usage numbers or proof.\n\n## Acceptance criteria\n1. Clean install and repeatable production build.\n2. Responsive layouts at desktop, tablet and phone widths.\n3. Every visible control works and has keyboard-accessible states.\n4. Helpful loading, empty, validation and error states.\n5. Semantic HTML, labels, focus, sufficient contrast and reduced-motion support.\n6. Search metadata, crawlable copy, sitemap and performance checks.\n7. Dependency and asset licence inventory; document external data flows.\n8. Report automated results separately from manual review and real-user evidence.\n\nDeliver: a concise architecture note, a page/section map, a reusable design system, implementation code, automated tests and a release checklist. State any assumptions before implementing.`;
+  return `# Website build brief: ${brand}\n\nThis prompt is assembled locally from your selected options; no external AI request was made.\n\nCreate an original, commercially thoughtful ${type} for ${audience}.\n\n## Business outcome\n- Primary conversion: ${goal}.\n- Revenue model: ${revenue}.\n- Brand: ${brand}.\n\n## Design direction\n${style}. Build a consistent design system with reusable color, typography, spacing, border, component and motion tokens. Do not imitate an existing brand or copy a reference site's assets.\n\n## Technical direction\nPreferred stack: ${stack}. Choose the simplest maintainable architecture that satisfies the brief. Separate content and configuration from UI, isolate external APIs behind adapters, and document setup and deployment.\n\n## Required features and constraints\n${features}\n\n## Conversion and trust\nMap the visitor journey from entry to the primary action. Make pricing, limits, privacy, policies and important product constraints explicit. Do not invent testimonials, clients, usage numbers or proof.\n\n## Acceptance criteria\n1. Clean install and repeatable production build.\n2. Responsive layouts at desktop, tablet and phone widths.\n3. Every visible control works and has keyboard-accessible states.\n4. Helpful loading, empty, validation and error states.\n5. Semantic HTML, labels, focus, sufficient contrast and reduced-motion support.\n6. Search metadata, crawlable copy, sitemap and performance checks.\n7. Dependency and asset licence inventory; document external data flows.\n8. Report automated results separately from manual review and real-user evidence.\n\nDeliver: a concise architecture note, a page/section map, a reusable design system, implementation code, automated tests and a release checklist. State any assumptions before implementing.`;
+}
+
+
+const briefSitemaps = {
+  "SaaS product site": [
+    ["Home", "State the customer problem, product promise and primary trial or demo action."],
+    ["Product", "Explain the core workflow with real interface evidence."],
+    ["Use cases", "Map capabilities to the jobs different buyers need done."],
+    ["Pricing", "Compare plans, limits, billing terms and upgrade triggers."],
+    ["Resources", "Answer setup questions and support evaluation."],
+    ["Contact", "Provide a clear route for sales, support or a product demo."]
+  ],
+  "Developer tool": [
+    ["Overview", "Explain the developer problem, supported environments and core value."],
+    ["Live demo", "Let visitors test the actual tool with safe sample input."],
+    ["Quick start", "Show prerequisites, installation and the first successful command."],
+    ["Documentation", "Describe API behaviour, configuration, errors and examples."],
+    ["Plans and limits", "Explain usage limits, support and commercial terms if applicable."],
+    ["Troubleshooting", "Map common errors to practical diagnostic steps."]
+  ],
+  "Online store": [
+    ["Storefront", "Present the catalogue, value proposition and primary collection."],
+    ["Collection", "Support filtering, sorting and clear product comparison."],
+    ["Product detail", "Explain variants, price, availability and product policies."],
+    ["Cart", "Review line items, quantities and an indicative order summary."],
+    ["Delivery and returns", "Set expectations with approved fulfilment and returns policies."],
+    ["Checkout", "Hand off to a server-validated hosted payment flow."]
+  ],
+  "Creator portfolio": [
+    ["Home", "Introduce the creator, discipline and strongest proof of work."],
+    ["Selected work", "Make relevant projects easy to scan and filter."],
+    ["Case study", "Explain the brief, role, process, decisions and outcome."],
+    ["Services", "Describe engagement scope and the right project fit."],
+    ["About", "Build trust through a concise background and working approach."],
+    ["Contact", "Make the next enquiry step clear and accessible."]
+  ],
+  "Local service business": [
+    ["Home", "Clarify service area, customer need and primary booking action."],
+    ["Services", "Explain service scope, inclusions and eligibility."],
+    ["Booking", "Collect the minimum details needed to request an appointment."],
+    ["About", "Introduce the team, credentials and service approach."],
+    ["FAQs", "Answer practical questions about timing, price and preparation."],
+    ["Contact", "Show verified contact channels and location information."]
+  ],
+  "Dashboard / web app": [
+    ["Overview", "Summarise current status and the most important next action."],
+    ["Workspace", "Organise the primary user tasks and working data."],
+    ["Detail view", "Expose the context, history and actions for one record."],
+    ["Reports", "Present trends with clear units, filters and date ranges."],
+    ["Settings", "Manage preferences, roles and integrations."],
+    ["Help", "Explain workflows, permissions and recovery steps."]
+  ],
+  "Education / explainer": [
+    ["Overview", "Set the learning goal and explain who the material serves."],
+    ["Learning path", "Break the subject into a clear sequence of concepts."],
+    ["Interactive lesson", "Let learners practise one concept with guided feedback."],
+    ["Examples", "Connect abstract ideas to concrete worked examples."],
+    ["Resources", "Provide references, downloads and further reading."],
+    ["Progress", "Help learners understand what they have completed and what is next."]
+  ]
+};
+
+const visualSystems = {
+  "Editorial and restrained": {
+    palette: "Warm paper, deep ink, muted stone and one restrained accent",
+    typography: "Expressive display serif paired with a highly legible sans-serif for body copy",
+    layout: "Generous whitespace, clear editorial columns and a deliberate reading rhythm",
+    motion: "Quiet transitions that reinforce hierarchy; avoid decorative movement"
+  },
+  "Warm and approachable": {
+    palette: "Soft warm neutrals, natural mid-tones and a friendly accent with accessible contrast",
+    typography: "Humanist sans-serif with a confident, readable heading scale",
+    layout: "Open cards, welcoming imagery and clear grouping of related tasks",
+    motion: "Subtle feedback on controls and gentle state changes"
+  },
+  "Precise and technical": {
+    palette: "Deep navy, cool slate, crisp light surfaces and a focused cyan or blue accent",
+    typography: "Clean sans-serif; reserve monospace for code, values and technical metadata",
+    layout: "Strong grid, compact data labels, aligned controls and visible information hierarchy",
+    motion: "Fast, purposeful feedback; never animate data in a way that obscures meaning"
+  },
+  "Bold and expressive": {
+    palette: "High-contrast base with a small, intentional set of saturated accents",
+    typography: "Large display type balanced by calm body copy and short line lengths",
+    layout: "Distinctive composition with a strong focal point and controlled asymmetry",
+    motion: "Use motion to direct attention to the primary action, not as background decoration"
+  },
+  "Quiet luxury": {
+    palette: "Muted stone, warm white, charcoal and a restrained material-inspired accent",
+    typography: "Refined display typography paired with understated, highly readable body text",
+    layout: "Spacious composition, careful alignment and minimal but useful interface chrome",
+    motion: "Measured transitions with no unnecessary parallax or looping effects"
+  },
+  "Playful and illustrative": {
+    palette: "A coherent bright palette grounded by neutral surfaces and accessible text contrast",
+    typography: "Friendly rounded or geometric headings with a neutral body typeface",
+    layout: "Expressive illustration balanced by predictable navigation and clear content groups",
+    motion: "Small moments of feedback that remain optional and respect reduced-motion settings"
+  }
+};
+
+export function buildProjectArtifacts(input) {
+  const clean = value => String(value ?? "").trim();
+  const brand = clean(input.brand) || "[Brand name]";
+  const type = clean(input.type) || "SaaS product site";
+  const audience = clean(input.audience) || "[Primary audience]";
+  const goal = clean(input.goal) || "[Primary conversion goal]";
+  const revenue = clean(input.revenue) || "[Revenue model]";
+  const style = clean(input.style) || "Editorial and restrained";
+  const stack = clean(input.stack) || "Recommend the simplest maintainable option";
+  const features = clean(input.features) || "Recommend the smallest useful feature set for the primary goal.";
+  const pages = briefSitemaps[type] || briefSitemaps["SaaS product site"];
+  const visual = visualSystems[style] || visualSystems["Editorial and restrained"];
+  const pageList = pages.map(([name, purpose], index) => `${index + 1}. **${name}**\n   - Purpose: ${purpose}`).join("\n");
+  const timestampNote = "Generated locally from the options you selected. Review assumptions and replace sample content before implementation; no AI service was called.";
+
+  return {
+    brief: {
+      title: "Project brief",
+      summary: "The buyer, problem, outcome and constraints.",
+      content: `# Project brief — ${brand}\n\n${timestampNote}\n\n## Project context\n- Project: ${brand}\n- Website type: ${type}\n- Primary audience: ${audience}\n- Primary conversion: ${goal}\n- Revenue model: ${revenue}\n- Preferred stack: ${stack}\n\n## User problem and outcome\nDescribe the specific problem this audience needs solved. Make the primary outcome visible in the first screen and carry the same promise through the main conversion path.\n\n## Required features and constraints\n${features}\n\n## Trust and commercial assumptions\n- State pricing, limits, privacy, support and policy details accurately.\n- Use only approved customer evidence, testimonials and performance claims.\n- Identify any backend, payment, booking, email or data integration that is not included in a browser-only prototype.\n\n## Open decisions\n- Confirm the real offer, content, data sources and owner of each integration.\n- Define one measurable success signal; do not invent a target or claim results before measurement.\n- Confirm asset provenance, dependency licences and deployment requirements.`
+    },
+    sitemap: {
+      title: "Sitemap and page plan",
+      summary: "A practical page sequence with a purpose for every route.",
+      content: `# Sitemap and page plan — ${brand}\n\nWebsite type: ${type}\nPrimary audience: ${audience}\nPrimary conversion: ${goal}\n\n${pageList}\n\n## Navigation rules\n- Keep the primary action visible without competing with secondary links.\n- Use descriptive page names that match the visitor's task.\n- Avoid creating a page unless it answers a distinct user question.\n- Add legal, privacy, accessibility or support pages when the product or jurisdiction requires them.\n\n## Conversion path\nEntry page → relevant proof or explanation → decision-support content → ${goal}.\n\nReview this structure against the real content and service boundaries before building.`
+    },
+    design: {
+      title: "Design system direction",
+      summary: "A visual foundation that fits the selected audience and product.",
+      content: `# Design system direction — ${brand}\n\n${timestampNote}\n\nArt direction: ${style}\n\n## Visual foundations\n- Palette: ${visual.palette}.\n- Typography: ${visual.typography}.\n- Layout: ${visual.layout}.\n- Motion: ${visual.motion}.\n\n## Tokens to define\n- Color: page, surface, elevated surface, primary text, secondary text, border, primary action, focus and semantic states.\n- Type: display, heading, body, label, caption and code scales with explicit line heights.\n- Space: a consistent spacing scale and container widths.\n- Shape: control heights, card radii, border widths and elevation levels.\n- Components: buttons, fields, navigation, cards, alerts, empty states and dialogs.\n\n## Responsive behaviour\nDefine content-driven breakpoints. Preserve reading order, touch targets, visible focus and useful spacing on narrow screens. Avoid simply shrinking desktop layouts. Respect the prefers-reduced-motion setting; never make motion the only way to understand a state.\n\n## Asset direction\nUse original or properly licensed images, icons and fonts. Record provenance. Do not copy competitor assets or exact compositions.`
+    },
+    prompt: {
+      title: "Agent build prompt",
+      summary: "A handoff-ready implementation brief for a coding agent.",
+      content: buildCustomBrief(input)
+    },
+    qa: {
+      title: "QA and release checklist",
+      summary: "The checks required before calling the build complete.",
+      content: `# QA and release checklist — ${brand}\n\n## Product and content\n- [ ] The intended audience and primary user problem are explicit.\n- [ ] The page map supports the primary conversion path.\n- [ ] All copy, prices, policies and proof points are accurate.\n- [ ] Sample content and simulated behaviour are clearly labelled.\n\n## Functionality\n- [ ] Every visible control performs its stated action.\n- [ ] Loading, empty, success, invalid and error states are useful.\n- [ ] Forms validate input and explain what happens after submission.\n- [ ] Backend, payment, booking and notification boundaries are explicit.\n\n## Design and accessibility\n- [ ] Desktop, tablet and phone layouts preserve hierarchy and reading order.\n- [ ] Keyboard navigation and visible focus work throughout.\n- [ ] Labels, headings, contrast and reduced-motion behaviour are checked.\n- [ ] No unintended horizontal overflow or clipped controls.\n\n## Engineering and release\n- [ ] Clean install and production build pass.\n- [ ] Automated unit, HTTP and browser checks pass on the exact commit.\n- [ ] Dependency and asset licences/provenance are recorded.\n- [ ] Secrets and personal data are not exposed in client-side code.\n- [ ] Deployment SHA and production smoke checks match before release.\n- [ ] Automated evidence, human review and real-user evidence are reported separately.\n\n## Release decision\nRecord the tested commit, environment, known limitations, evidence links and rollback path. Do not claim production readiness or user adoption from a successful build alone.`
+    }
+  };
 }

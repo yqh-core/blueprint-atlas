@@ -111,13 +111,13 @@
     <section class="composer-section" id="composer">
       <div class="shell composer-layout">
         <div class="composer-intro">
-          <div class="eyebrow">THE BRIEF BUILDER <span class="eyebrow-index">02 / ADAPT</span></div>
-          <h2>Turn an idea into<br><em>a useful build brief.</em></h2>
-          <p>Set the goal, audience and stack. Get a structured brief you can review, edit and paste into your coding agent. It runs in your browser; no account or AI call needed.</p>
-          <div class="composer-points"><div><b>01</b><span>Start with the user outcome.</span></div><div><b>02</b><span>Choose a maintainable stack.</span></div><div><b>03</b><span>Add conversion and release criteria.</span></div></div>
+          <div class="eyebrow">THE BUILD PACK BUILDER <span class="eyebrow-index">02 / ADAPT</span></div>
+          <h2>Turn an idea into<br><em>a build-ready system.</em></h2>
+          <p>Define the project once. Generate a project brief, sitemap, design direction, agent prompt and QA checklist. Review each artifact, then download one Markdown build pack. It runs locally; no account or AI call needed.</p>
+          <div class="composer-points"><div><b>01</b><span>Define the buyer and outcome.</span></div><div><b>02</b><span>Map pages and visual direction.</span></div><div><b>03</b><span>Hand off a tested build plan.</span></div></div>
         </div>
         <form class="brief-form" id="brief-form">
-          <div class="form-head"><div><span class="form-kicker">NEW PROJECT / QUICK BRIEF</span><h3>Your next build</h3></div><span class="form-count">01—06</span></div>
+          <div class="form-head"><div><span class="form-kicker">PROJECT INPUT / BUILD PACK</span><h3>Your next build</h3></div><span class="form-count">01—06</span></div>
           <div class="form-grid">
             <label class="field field-wide"><span>Project or brand name</span><input name="brand" id="brief-brand" type="text" placeholder="e.g. Northstar Analytics" maxlength="80"></label>
             <label class="field"><span>Website type</span><select name="type" id="brief-type"><option>SaaS product site</option><option>Developer tool</option><option>Online store</option><option>Creator portfolio</option><option>Local service business</option><option>Dashboard / web app</option><option>Education / explainer</option></select></label>
@@ -128,13 +128,25 @@
             <label class="field"><span>Preferred stack</span><select name="stack" id="brief-stack"><option>Vite + TypeScript</option><option>React + TypeScript</option><option>Next.js</option><option>Vanilla HTML / CSS / JS</option><option>Recommend the simplest maintainable option</option></select></label>
             <label class="field field-wide"><span>Important features or constraints <small>Optional</small></span><textarea name="features" id="brief-features" rows="3" placeholder="e.g. comparison table, pricing calculator, email capture, accessible mobile navigation"></textarea></label>
           </div>
-          <div class="form-footer"><span><i></i> Runs locally in your browser · no AI calls</span><button class="button button-dark" type="submit">Generate my build brief <span>↗</span></button></div>
+          <div class="form-footer"><span><i></i> Runs locally in your browser · no AI calls</span><button class="button button-dark" type="submit">Generate my build pack <span>↗</span></button></div>
         </form>
       </div>
       <div class="shell prompt-output" id="prompt-output" hidden>
-        <div class="output-heading"><div><span class="form-kicker">YOUR GENERATED STARTING POINT</span><h3>Build brief ready to use</h3></div><button class="close-output" id="close-output" type="button" aria-label="Close generated brief">×</button></div>
-        <textarea id="generated-prompt" rows="14" readonly aria-label="Generated build prompt"></textarea>
-        <div class="output-actions"><span id="output-status" aria-live="polite">Review the brief, then copy it into your preferred coding agent.</span><div class="output-button-row"><button class="button button-quiet" id="download-generated" type="button">Download .md <span>↓</span></button><button class="button button-primary" id="copy-generated" type="button">Copy build brief <span>⧉</span></button></div></div>
+        <div class="output-heading"><div><span class="form-kicker">YOUR GENERATED BUILD PACK</span><h3>Five artifacts, ready to refine</h3><p id="artifact-summary">Review each output before you hand it to a coding agent.</p></div><button class="close-output" id="close-output" type="button" aria-label="Close generated build pack">×</button></div>
+        <div class="artifact-workspace">
+          <nav class="artifact-tabs" id="artifact-tabs" aria-label="Build pack sections">
+            <button class="artifact-tab" type="button" data-artifact-tab="brief" aria-pressed="true"><span>01</span> Project brief</button>
+            <button class="artifact-tab" type="button" data-artifact-tab="sitemap" aria-pressed="false"><span>02</span> Sitemap</button>
+            <button class="artifact-tab" type="button" data-artifact-tab="design" aria-pressed="false"><span>03</span> Design system</button>
+            <button class="artifact-tab" type="button" data-artifact-tab="prompt" aria-pressed="false"><span>04</span> Agent prompt</button>
+            <button class="artifact-tab" type="button" data-artifact-tab="qa" aria-pressed="false"><span>05</span> QA checklist</button>
+          </nav>
+          <div class="artifact-preview">
+            <div class="artifact-preview-heading"><strong id="artifact-title">Project brief</strong><span>LOCAL OUTPUT / MARKDOWN</span></div>
+            <textarea id="generated-prompt" rows="16" aria-label="Generated project brief"></textarea>
+          </div>
+        </div>
+        <div class="output-actions"><span id="output-status" aria-live="polite">Generated locally. Review assumptions; no AI service was called.</span><div class="output-button-row"><button class="button button-quiet" id="copy-generated" type="button">Copy section <span>⧉</span></button><button class="button button-quiet" id="copy-all-generated" type="button">Copy all <span>⧉</span></button><button class="button button-quiet" id="download-generated" type="button">Download build pack .md <span>↓</span></button></div></div>
       </div>
     </section>
 

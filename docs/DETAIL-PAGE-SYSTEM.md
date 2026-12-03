@@ -109,3 +109,14 @@ Acceptance requirements:
 ## Automated catalogue completeness gate — 2026-12-03
 
 `scripts/validate-catalog-quality.mjs` validates the canonical catalogue before the site build is accepted. It requires each runnable product to have buyer context, outcome, live-demo/source routes, complete package docs, quick start, walkthrough, implementation boundaries, troubleshooting, evidence and rights disclosure. Concept records are prevented from advertising runnable demos or source packages. Keep this gate aligned with any deliberate catalogue count or evidence-model change.
+
+
+## Buyer comparison route — 2026-12-03
+
+The generated /compare/ route is the decision layer between catalogue discovery and individual product detail pages. It compares only runnable packages with both a real demo route and a source reference.
+
+The matrix is generated from src/catalog.mjs through src/comparison.mjs; do not maintain a second copy of package facts. It compares buyer fit, stack, runtime, deliverables, working capabilities, production integration work, functional boundaries, verification evidence and rights. Users may select two or three kits.
+
+Do not invent implementation hours, prices, ratings or winners. Show the integration work documented by each package and explain why cost is context-dependent. Concepts remain excluded until they have a runnable package, demo and source.
+
+Acceptance covers the route, all eight runnable choices, matrix dimensions, two/three-selection limits, rights disclosure, keyboard operation and mobile overflow.

@@ -102,3 +102,14 @@ Update root `CONTINUITY-NEXT.md`, this file, `docs/ROADMAP.md`, `docs/PROGRESS.m
 - Issue #37 is closed. Eight optimized WebP assets and their provenance manifest remain versioned in `assets/previews/` (244,738 bytes total).
 - Preview promotion workflow is manual-only; do not run it for routine code changes.
 - Next planned slice: improve buyer-oriented information architecture and onboarding across the eight runnable detail pages, then audit package/source/font/icon/image/dependency provenance and rights. Keep All Rights Reserved until licensing rights are approved; no commercial-use promise, payment UI, account system or agent source-writing distribution before that gate.
+
+
+## 2026-12-03 — Buyer comparison workspace in progress
+
+- Current main before this batch: 7ea56f5e75ee6f18e65c2e421fe2f88e10fdbcc8; latest verified product deployment remains the a32d35e release with the eight preview assets.
+- Feature branch: feat/buyer-comparison-experience.
+- This batch adds a generated /compare/ route backed by the canonical catalogue. It compares only the eight runnable, source-linked, automated-verified kits; concepts cannot appear as runnable choices.
+- Comparison dimensions: buyer fit, stack, runtime, deliverables, implemented capabilities, production integration work, functional boundaries, evidence and rights. Two or three packages may be selected.
+- No unsupported integration-hour estimates, dollar costs, rankings, ratings or demand claims. Rights stay All Rights Reserved.
+- One PR CI run should cover unit, build, HTTP and Chromium acceptance. After merge, verify deployed SHA, /compare/ and sitemap independently before calling it production-ready.
+- Next sequence: eight-kit buyer-copy pass; package/source/font/icon/image/dependency provenance audit; then research and build one genuinely interactive high-value product (Interactive Explainer or Product Configurator). Do not add a static showcase page and call it a product.

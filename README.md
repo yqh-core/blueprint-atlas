@@ -4,12 +4,13 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> **Current release:** 12 catalogue entries (8 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. Main is deployed at `4479699b63dc812c311dbe08add862adbc531009` (PR #35, workflow-first homepage discovery). Exact-head PR CI Run `47089095418`, post-merge main CI Run `47101362567` and production online acceptance Run `47101362525` all passed. The homepage now exposes all eight runnable kits through four real browser-captured hero previews plus four task-oriented direct-entry cards. The five-artifact local Build Pack Builder and catalogue content contract remain active. See [continuity](docs/CONTINUITY-NEXT.md).
+> **Current release:** 12 catalogue entries (8 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. The deployed product source is `a32d35e0c90cb94347e7ee7f560f48f31641d489` (PR #45); production online smoke Run `47115561431` verified 51 routes, including all eight desktop/mobile WebP previews. Main documentation baseline is `7ea56f5e75ee6f18e65c2e421fe2f88e10fdbcc8`. The buyer comparison workspace is being developed on `feat/buyer-comparison-experience` and is not yet part of production. See [continuity](docs/CONTINUITY-NEXT.md).
 
 ## Current product
 
 - Search with best-match ranking, live category counts, grouped Type / Use case / Audience / Style / Interaction facets, contextual counts, AND-combined filters, evidence-level filtering, sorting and clear-all controls.
 - Crawlable product detail pages with embedded runnable demos, package/evidence/rights disclosure, related-kit discovery, copyable implementation prompts and a local Markdown brief composer.
+- A buyer comparison workspace is in development to compare runnable kits by audience, stack, runtime, deliverables, working capabilities, integration scope, evidence and rights.
 - JSON Workbench is published at the static route /blueprints/json-workbench/ with source, manifest, documentation and browser acceptance test.
 - Research, commercial strategy, quality gates and long-term operating method stored in this repository.
 - No account system, database, AI inference, payment checkout or paid download entitlement. One Agent Skill and generated text-first catalogue endpoints are available; MCP and CLI are not yet shipped.
@@ -69,6 +70,7 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [Agent Skill and shared package contract](docs/AGENT-SKILL.md)
 - [Commercial site benchmark and product gap plan](docs/COMMERCIAL-SITE-BENCHMARK.md)
 - [Dedicated detail page system](docs/DETAIL-PAGE-SYSTEM.md)
+- [Buyer comparison experience](docs/COMPARISON-EXPERIENCE.md)
 - [Versioned package manifest schema](schemas/package-manifest.schema.v1.json)
 - [Agent Skill source](skills/blueprint-atlas/SKILL.md)
 - [Design system](docs/DESIGN-SYSTEM.md)

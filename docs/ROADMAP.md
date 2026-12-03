@@ -504,3 +504,13 @@ Do not copy reference code, brand identity, imagery or protected layouts. Use th
 - PR #45 integrated real desktop/mobile browser captures into homepage task cards and generated detail pages; PR #46 added explicit binary asset route checks.
 - PR CI, main CI and production online smoke are green. Final online smoke verified 51 routes, including all eight WebP assets (HTTP 200, `image/webp`, non-empty bytes) against deployed build source `a32d35e`.
 - Issue #37 closed. Next: buyer-oriented detail-page onboarding, then package provenance and rights audit.
+
+
+## 2026-12-03 — Buyer comparison experience (active PR)
+
+- Added a generated /compare/ workspace for the eight runnable kits; package facts are read from the canonical catalogue through a shared comparison matrix.
+- Buyers can compare two or three packages across audience/outcome, technology stack, runtime, delivered files, implemented capabilities, production integration work, functional boundaries, automated evidence and rights.
+- No fabricated scores, popularity, integration-hour estimates or prices are introduced. The page explicitly explains that integration cost depends on the buyer's existing environment and scope.
+- Concepts are excluded from runnable comparison. All Rights Reserved remains visible in every package comparison.
+- Release gates: Node tests for matrix completeness and selection limits; HTTP route/content checks; Chromium selection, table and responsive acceptance; sitemap and production route verification.
+- Next after this slice: complete buyer-oriented copy/onboarding across all eight individual detail pages, then finish source/font/icon/image/dependency provenance audit. Only after that choose and build the next high-value interactive product.

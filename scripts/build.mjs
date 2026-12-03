@@ -21,6 +21,7 @@ await cp(packageSource, packageTarget, { recursive: true });
 
 // Generate crawlable detail routes from the canonical package catalogue.
 await import("./generate-blueprint-pages.mjs");
+await import("./generate-comparison-page.mjs");
 
 const html = await readFile(path.join(out, "index.html"), "utf8");
 for (const required of ["/styles.css", "/src/app.js", "/assets/favicon.svg", "<title>", "name=\"description\""]) {

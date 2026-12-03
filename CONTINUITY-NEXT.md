@@ -90,3 +90,12 @@ Start by integrating the four clean initial-state screenshot artifacts into home
 - Issue #37 is closed. Eight optimized WebP assets and their provenance manifest remain versioned in `assets/previews/` (244,738 bytes total).
 - Preview promotion workflow is manual-only; do not run it for routine code changes.
 - Next planned slice: improve buyer-oriented information architecture and onboarding across the eight runnable detail pages, then audit package/source/font/icon/image/dependency provenance and rights. Keep All Rights Reserved until licensing rights are approved; no commercial-use promise, payment UI, account system or agent source-writing distribution before that gate.
+
+
+## Current work override — 2026-12-03
+
+Main baseline before the current feature branch: 7ea56f5e75ee6f18e65c2e421fe2f88e10fdbcc8. Real desktop/mobile previews for the four newer runnable packages are integrated; PR #46 production smoke verified all eight WebP assets. The deployed product source is a32d35e0c90cb94347e7ee7f560f48f31641d489.
+
+Current branch feat/buyer-comparison-experience adds a canonical-data-backed /compare/ experience for the eight runnable packages. It compares buyer fit, stack, runtime, package contents, working capabilities, integration scope, boundaries, evidence and rights. The comparison is limited to two or three items and must not invent cost estimates or rankings.
+
+After the comparison slice passes exact-head CI and is merged, continue with the eight detail-page buyer copy/onboarding pass, then provenance and third-party licence audit, then one differentiated Interactive Explainer or Product Configurator with real interaction and complete engineering delivery. Keep All Rights Reserved until explicit rights approval and qualified legal review.

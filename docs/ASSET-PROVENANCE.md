@@ -55,7 +55,7 @@ The four PNGs under evidence/mvp-preview/ are historical, non-runtime MVP captur
 
 ### Product/runtime dependencies
 
-- Each of the eight package manifests declares dependencies: [].
+- Each of the nine package manifests declares dependencies: [].
 - No package folder contains a package manager manifest or vendored runtime library.
 - The root package.json declares no runtime or development dependencies.
 - The root lockfile contains only the root project entry.

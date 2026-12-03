@@ -128,3 +128,10 @@ Visual principles:
 - Expand runnable kits only when they add a distinct user job.
 - Add agent integrations only with working end-to-end examples.
 - Validate commercial licensing, packaging and buyer demand before activating paid distribution.
+
+
+## Detailed competitor benchmark
+
+The dated, source-linked comparison is maintained in `docs/COMPETITOR-BENCHMARK-2026-12-03.md`. It records VibeFather's task-led taxonomy, exact prompt + live demo + DESIGN.md handoff, Skill/MCP/CLI distribution and rights-based Free/Pro/Lifetime model; Framer's visual marketplace navigation; and Relume's brief → sitemap → wireframe → design workflow. It also records observed counter/pricing discrepancies so public marketing snapshots are not treated as audited facts.
+
+Blueprint Atlas's differentiation remains evidence transparency and maintainable implementation handoff. The current 12-entry catalogue and four automated-verified kits must not be compared to a much larger competitor library as if they were equivalent units.

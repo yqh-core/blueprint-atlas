@@ -103,7 +103,6 @@ try {
   const operationsHome = await (await fetch(base + '/blueprints/operations-dashboard/')).text(); assert.match(operationsHome, /Northstar Ops/);
   const operationsManifest = await (await fetch(base + '/blueprints/operations-dashboard/manifest.json')).json(); assert.equal(operationsManifest.id, 'operations-dashboard'); assert.equal(operationsManifest.evidence.level, 'automated-verified');
   const operationsDetail = await (await fetch(base + '/blueprint/analytics-dashboard/')).text(); assert.match(operationsDetail, /What is—and is not—included/); assert.match(operationsDetail, /Review the KPI cards/);
-  const operationsDetail = await (await fetch(base + '/blueprint/analytics-dashboard/')).text(); assert.match(operationsDetail, /What is—and is not—included/); assert.match(operationsDetail, /Review the KPI cards/);
   const registry = await (await fetch(base + '/registry.json')).json();
   assert.equal(registry.name, 'blueprint-atlas');
   assert.equal(registry.items.length, 6)

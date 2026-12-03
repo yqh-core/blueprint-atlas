@@ -170,7 +170,8 @@ Finish and merge the buyer-first eight-detail-page batch only after exact-head f
 - Catalogue remains 12 entries: eight runnable packages and four concept briefs. Comparison workspace is live and CSP-safe. All eight runnable detail pages now have product-specific buyer fit/non-fit, demo walkthrough, prerequisites, technical boundaries, and production integration handoff guidance.
 - The existing third-party asset audit currently enforces zero undeclared runtime dependencies, no remote runtime asset/API calls and explicit All Rights Reserved notices. It is not yet a complete per-file authorship, font, icon, image, dependency licence and provenance ledger; that is the next work batch.
 - Root and package rights remain All Rights Reserved. No external-use, commercial, client-delivery, redistribution or resale permission is granted. No sales, revenue or user adoption claims are made.
-- Next: complete the full source and third-party asset provenance audit, then implement the FORMA Product Configurator as the ninth runnable package. Do not start Interactive Explainer until the Configurator passes its full release gate.
+- Source and third-party asset provenance audit completed in PR #53; exact-head CI Run 47152440336 passed and production online acceptance Run 47152991404 passed for merge SHA 1dda0efd231b19e891f7e2a6f0915d3bd3c69825.
+- FORMA Modular Desk Configurator is now under implementation on feat/forma-modular-desk-configurator as the ninth runnable package candidate. It is not yet merged or deployed. Interactive Explainer remains sequenced after the Configurator passes its full release gate.
 
 
 ## 2026-12-04 — Source and asset provenance audit
@@ -184,3 +185,11 @@ Finish and merge the buyer-first eight-detail-page batch only after exact-head f
 
 ## Immediate next step
 Complete exact-head CI for the provenance audit. If green, merge and independently verify the deployed Worker. Then begin Product Configurator implementation from docs/PRODUCT-CONFIGURATOR-BRIEF.md; Interactive Explainer remains sequenced after it.
+
+
+## 2026-12-04 — Product Configurator implementation started
+- Added the FORMA package candidate with a pure rule/price core, typed option catalogue, explicit compatibility feedback, integer-minor-unit pricing, versioned configuration snapshots, live SVG preview, local two-variant comparison and JSON/text export.
+- Added seven Node unit tests for defaults, frame/width constraints, accessory dependencies, price arithmetic, deterministic snapshots, comparison and invalid options.
+- Added product-specific README, PROMPT, DESIGN, TESTING, CHANGELOG, browser-check instructions and package manifest with provenance and All Rights Reserved rights boundary.
+- Integrated the ninth package into the canonical catalogue and began updating browser acceptance, package ZIP/Registry checks, deployment smoke, homepage counts and continuity documents.
+- The product batch is still in progress. Exact-head CI, real browser screenshots, ZIP/Registry verification and post-merge online smoke remain release gates. No claim of production deployment or commercial-use rights is made.

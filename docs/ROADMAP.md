@@ -552,3 +552,8 @@ For every runnable package, the detail route must answer five buyer questions wi
 ## Source and third-party asset provenance
 
 The next quality gate inventories code origin, fonts, icon systems, images, runtime dependencies, shared browser-capture evidence and licences. The central ledger is assets/provenance.json; the human-readable record is docs/ASSET-PROVENANCE.md. A green audit means the repository inventory and declared policy agree; it is not legal advice, an authorship certificate or a commercial-use grant. Publisher attestation remains pending and All Rights Reserved remains active.
+
+
+## 2026-12-04 — Product Configurator implementation
+
+The source/asset provenance audit is complete and production-verified on the PR #53 merge SHA. The next vertical slice is the FORMA Modular Desk Configurator as the ninth runnable package. The acceptance baseline remains docs/PRODUCT-CONFIGURATOR-BRIEF.md. Implementation must deliver real option dependencies, deterministic compatibility rules, integer-minor-unit price calculation, a live SVG product preview, local two-variant comparison and versioned exports. Interactive Explainer must not start until this package passes the full release gate.

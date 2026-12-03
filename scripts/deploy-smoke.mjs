@@ -11,7 +11,8 @@ const packages = [
   {id:"commerce-storefront",detailId:"commerce-store",title:"FORMA Objects Commerce Storefront",demoTitle:"FORMA"},
   {id:"operations-dashboard",detailId:"analytics-dashboard",title:"Northstar Operations Dashboard",demoTitle:"Northstar Ops"},
   {id:"appointment-booking",detailId:"local-booking",title:"Stillpoint Studio Appointment Booking",demoTitle:"Stillpoint Studio"},
-  {id:"creative-portfolio",detailId:"creator-portfolio",title:"Aster Studio Creative Portfolio",demoTitle:"Aster Studio"}
+  {id:"creative-portfolio",detailId:"creator-portfolio",title:"Aster Studio Creative Portfolio",demoTitle:"Aster Studio"},
+  {id:"forma-modular-desk-configurator",detailId:"forma-modular-desk-configurator",title:"FORMA Modular Desk Configurator",demoTitle:"FORMA / ONE"}
 ];
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -21,7 +22,7 @@ const routes = [
   {path:"/methodology.html",contentType:"text/html",validate:body=>body.includes("Build methodology")},
   {path:"/compare/",contentType:"text/html",validate:body=>body.includes("BUYER DECISION WORKSPACE")&&body.includes("Side-by-side comparison")&&body.includes("/compare/comparison.js")},
   {path:"/compare/comparison.js",contentType:"text/javascript",validate:body=>body.includes("comparisonDataPath")&&body.includes("addEventListener")},
-  {path:"/compare/comparison.json",contentType:"application/json",validate:body=>{const data=JSON.parse(body);return data.packages.length===8&&data.matrix.length===9;}},
+  {path:"/compare/comparison.json",contentType:"application/json",validate:body=>{const data=JSON.parse(body);return data.packages.length===9&&data.matrix.length===9;}},
   ...packages.flatMap(item=>[
     {path:`/blueprints/${item.id}/`,contentType:"text/html",validate:body=>body.includes(`<title>${item.demoTitle}`)},
     {path:`/blueprints/${item.id}/manifest.json`,contentType:"application/json",validate:body=>{const m=JSON.parse(body);return m.id===item.id&&m.evidence?.level==="automated-verified";}},

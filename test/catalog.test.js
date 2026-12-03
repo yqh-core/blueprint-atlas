@@ -61,7 +61,7 @@ test("quick tags are grounded in package metadata and combine with AND semantics
 });
 
 test("evidence filter separates concept specifications from verified packages", () => {
-  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 8);
+  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 9);
   assert.equal(filterBlueprints(blueprints, { evidence: "concept" }).length, 4);
   assert.equal(filterBlueprints(blueprints, { evidence: "built" }).length, 0);
   assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).some(item => item.id === "devtool-launch-kit"), true);
@@ -109,5 +109,7 @@ test("Commerce Storefront is a complete runnable ecommerce package",()=>{const i
 test("Operations Dashboard is a runnable admin console, not a marketing page",()=>{const item=blueprints.find(x=>x.id==="analytics-dashboard");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/operations-dashboard/");assert.ok(item.features.some(x=>x.toLowerCase().includes("incident")));assert.ok(item.features.some(x=>x.toLowerCase().includes("csv")));assert.match(item.licenseNote,/no external/i);});
 
 test("Appointment Booking is a complete runnable service-booking flow",()=>{const item=blueprints.find(x=>x.id==="local-booking");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/appointment-booking/");assert.ok(item.features.some(x=>x.toLowerCase().includes("time-slot")));assert.ok(item.technicalBoundaries.some(x=>x.includes("calendar")));assert.match(item.licenseNote,/no external/i);});
+
+test("FORMA configurator is a runnable product customisation experience",()=>{const item=blueprints.find(x=>x.id==="forma-modular-desk-configurator");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/forma-modular-desk-configurator/");assert.ok(item.features.some(x=>x.toLowerCase().includes("compatibility")));assert.ok(item.features.some(x=>x.toLowerCase().includes("price")));assert.match(item.licenseNote,/no external/i);});
 
 test("Creative Portfolio is a runnable case-study and enquiry experience",()=>{const item=blueprints.find(x=>x.id==="creator-portfolio");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/creative-portfolio/");assert.ok(item.features.some(x=>x.toLowerCase().includes("case stud")));assert.ok(item.features.some(x=>x.toLowerCase().includes("enquiry")));assert.match(item.licenseNote,/no external/i);});

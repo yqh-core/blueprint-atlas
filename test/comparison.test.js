@@ -5,7 +5,7 @@ import { comparablePackages, buildComparisonMatrix, MAX_COMPARISON_ITEMS } from 
 
 test("comparison includes only runnable packages with a demo and source", () => {
   const packages = comparablePackages(blueprints);
-  assert.equal(packages.length, 8);
+  assert.equal(packages.length, 9);
   assert.ok(packages.every(item => item.demoUrl && item.sourceUrl && item.evidenceLevel === "automated-verified"));
 });
 
@@ -17,7 +17,7 @@ test("comparison matrix covers buyer, engineering, integration, evidence and rig
   assert.ok(matrix.find(row => row.id === "rights").values.every(cell => /All rights reserved/i.test(cell.value)));
 });
 
-test("comparison matrix can represent all eight packages while the UI caps selection at three", () => {
+test("comparison matrix can represent all nine packages while the UI caps selection at three", () => {
   const packages = comparablePackages(blueprints);
   const matrix = buildComparisonMatrix(packages, packages.map(item => item.id));
   assert.ok(matrix.every(row => row.values.length === 8));

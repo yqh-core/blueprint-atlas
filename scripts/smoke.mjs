@@ -67,7 +67,13 @@ try {
     ['/blueprints/appointment-booking/', 'text/html'],
     ['/blueprints/appointment-booking/manifest.json', 'application/json'],
     ['/blueprints/creative-portfolio/', 'text/html'],
-    ['/blueprints/creative-portfolio/manifest.json', 'application/json']
+    ['/blueprints/creative-portfolio/manifest.json', 'application/json'],
+    ['/blueprints/forma-modular-desk-configurator/', 'text/html'],
+    ['/blueprints/forma-modular-desk-configurator/manifest.json', 'application/json'],
+    ['/blueprints/forma-modular-desk-configurator/core.js', 'javascript'],
+    ['/blueprints/forma-modular-desk-configurator/app.js', 'javascript'],
+    ['/blueprints/forma-modular-desk-configurator/styles.css', 'text/css'],
+    ['/assets/provenance.json', 'application/json']
   ];
   for (const [route, expected] of routes) {
     const response = await fetch(base + route);
@@ -78,7 +84,7 @@ try {
   const comparisonPage = await (await fetch(base + '/compare/')).text();
   assert.match(comparisonPage, /BUYER DECISION WORKSPACE/);
   assert.match(comparisonPage, /About integration effort/);
-  assert.equal((comparisonPage.match(/data-kit=/g) || []).length, 8, 'comparison must expose all eight runnable packages');
+  assert.equal((comparisonPage.match(/data-kit=/g) || []).length, 9, 'comparison must expose all nine runnable packages');
   const comparisonData = await (await fetch(base + '/compare/comparison.json')).json();
   const comparisonLabels = comparisonData.matrix.map(row => row.label);
   assert.ok(comparisonLabels.includes('Customisation and integration scope'));
@@ -130,9 +136,15 @@ try {
   const portfolioHome = await (await fetch(base + '/blueprints/creative-portfolio/')).text(); assert.match(portfolioHome, /Aster Studio/);
   const portfolioManifest = await (await fetch(base + '/blueprints/creative-portfolio/manifest.json')).json(); assert.equal(portfolioManifest.id, 'creative-portfolio'); assert.equal(portfolioManifest.evidence.level, 'automated-verified');
   const portfolioDetail = await (await fetch(base + '/blueprint/creator-portfolio/')).text(); assert.match(portfolioDetail, /What is—and is not—included/); assert.match(portfolioDetail, /Filter the six fictional case studies/);
+  const configuratorHome = await (await fetch(base + '/blueprints/forma-modular-desk-configurator/')).text(); assert.match(configuratorHome, /Make room for/);
+  const configuratorManifest = await (await fetch(base + '/blueprints/forma-modular-desk-configurator/manifest.json')).json();
+  assert.equal(configuratorManifest.id, 'forma-modular-desk-configurator'); assert.equal(configuratorManifest.evidence.level, 'automated-verified');
+  assert.equal(configuratorManifest.provenance.rights.externalUse, 'not granted');
+  const configuratorCore = await (await fetch(base + '/blueprints/forma-modular-desk-configurator/core.js')).text(); assert.match(configuratorCore, /calculatePrice/); assert.match(configuratorCore, /validateConfiguration/);
+  const configuratorDetail = await (await fetch(base + '/blueprint/forma-modular-desk-configurator/')).text(); assert.match(configuratorDetail, /Production handoff/);
   const registry = await (await fetch(base + '/registry.json')).json();
   assert.equal(registry.name, 'blueprint-atlas');
-  assert.equal(registry.items.length, 8)
+  assert.equal(registry.items.length, 9)
   const internalDoc = await fetch(base + '/docs/CONTINUITY.md');
   assert.equal(internalDoc.status, 404, 'internal project continuity docs must not be published');
 
@@ -174,7 +186,7 @@ try {
 
   if (process.env.SITE_URL) {
     const sitemap = await (await fetch(base + '/sitemap.xml')).text();
-    assert.equal((sitemap.match(/<url>/g) || []).length, 11, 'sitemap should contain the homepage, methodology, comparison workspace and eight verified detail pages');
+    assert.equal((sitemap.match(/<url>/g) || []).length, 12, 'sitemap should contain the homepage, methodology, comparison workspace and nine verified detail pages');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/`), 'sitemap should include the homepage');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/methodology.html`), 'sitemap should include the public methodology page');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/compare/`), 'sitemap should include the public buyer comparison page');

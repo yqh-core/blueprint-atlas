@@ -545,3 +545,13 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - New evidence artifact `15716516484` contains clean Commerce, Operations, Booking and Portfolio desktop/mobile previews. Review confirmed the desktop captures show first-use product states, not open carts, settings routes, confirmation dialogs or export toasts.
 - No new dependency, job, matrix or public website asset was added. PR #36 merged with `[skip ci]` after exact-head CI because it changed only browser acceptance capture code.
 - Next implementation slice: integrate optimized screenshots into the four homepage task cards and add Chromium image-load assertions.
+
+
+## 2026-12-04 — Buyer comparison, source audit and CSP-safe release gate
+- PR #49 merged the buyer comparison workspace for all eight runnable kits, generated from the canonical catalogue, plus the repeatable third-party asset audit.
+- PR #50 merged as `a6ac96f97c0e564db8ffd3e508ae71e23e9437fb`; exact-head CI Run `47145212075` (Run #265) passed with CSP-enforced Chromium acceptance, same-origin comparison JS/JSON assets and selection/accessibility/responsive checks.
+- CI efficiency: removed the duplicate full verification run on main push; required PR verification and deliberate manual dispatch remain. No matrix expansion or weakened tests.
+- Production deployment of `a6ac96f` has not yet been independently confirmed. Do not mark the comparison route production-accepted until the online smoke verifies deployed source SHA, `/compare/`, its JS/JSON assets, canonical URL and sitemap.
+- Catalogue remains 12 entries (8 runnable kits, 4 concept briefs). All eight detail pages still need a consolidated buyer-copy/onboarding pass; route existence is not equivalent to completed onboarding quality.
+- Added `docs/PRODUCT-CONFIGURATOR-BRIEF.md` as the acceptance baseline for the ninth runnable package: a real rule-driven modular desk configurator with live SVG preview, integer-cent price calculation, compatibility validation, local variant comparison and versioned export.
+- All package rights remain All Rights Reserved; no external-use, commercial/client-delivery, redistribution or resale permission is granted.

@@ -14,6 +14,10 @@ Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-ass
 - Research, commercial strategy, quality gates and long-term operating method stored in this repository.
 - No account system, database, AI inference, payment checkout, paid download entitlement, CLI, MCP or verified production deployment yet.
 
+## Machine-readable catalogue
+
+The static build generates `/llms.txt`, `/llms-full.txt` and `/blueprint/<id>.md` endpoints from the canonical catalogue for AI agents and text-first tools. Each entry distinguishes runnable, automated-verified packages from concept briefs and repeats the current rights boundary.
+
 ## Run locally
 
 Requires Node.js 22 or later.

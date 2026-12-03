@@ -1,3 +1,4 @@
+import { blueprints } from "../src/catalog.mjs";
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -16,6 +17,9 @@ const routes = [
     {path:`/blueprints/${item.id}/manifest.json`,contentType:"application/json",validate:body=>{const m=JSON.parse(body);return m.id===item.id&&m.evidence?.level==="automated-verified";}},
     {path:`/blueprint/${item.id}/`,contentType:"text/html",validate:body=>body.includes(`<title>${item.title} — Blueprint Atlas`)}
   ]),
+  {path:"/llms.txt",contentType:"text/plain",validate:body=>body.includes("Runnable packages — automated-verified")&&body.includes("Concept briefs — not runnable")},
+  {path:"/llms-full.txt",contentType:"text/plain",validate:body=>body.includes("Full machine-readable catalogue")&&body.includes("## Rights")},
+  ...blueprints.map(item=>({path:`/blueprint/${item.id}.md`,contentType:"text/markdown",validate:body=>body.startsWith(`# ${item.title}`)&&body.includes("## Evidence")&&body.includes("## Rights")})),
   {path:"/sitemap.xml",contentType:"application/xml",validate:body=>body.includes("<urlset")},
   {path:"/robots.txt",contentType:"text/plain",validate:body=>body.includes("Sitemap:")}
 ];

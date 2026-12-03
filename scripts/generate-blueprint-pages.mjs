@@ -180,12 +180,67 @@ function renderPage(item) {
 </html>`;
 }
 
+
+const siteLink = route => siteUrl ? siteUrl + route : route;
+const markdownList = (heading, items = []) => items.length
+  ? "## " + heading + "\n\n" + items.map(item => "- " + item).join("\n") + "\n\n"
+  : "";
+function renderMarkdown(item) {
+  const runnable = item.evidenceLevel === "automated-verified";
+  const status = runnable ? "Automated-verified runnable package" : "Concept brief — not a runnable package";
+  const prompt = buildBlueprintPrompt(item);
+  let markdown = "# " + item.title + "\n\n> " + status + ". Blueprint Atlas distinguishes automated checks from human review, production deployment and real-user evidence.\n\n";
+  markdown += item.description + "\n\n";
+  markdown += "## Buyer and outcome\n\n- **Audience:** " + item.audience + "\n- **Primary outcome:** " + item.goal + "\n- **Revenue model:** " + item.revenue + "\n- **Category:** " + item.category + "\n- **Complexity:** " + item.complexity + "\n\n";
+  markdown += "## Implementation profile\n\n- **Suggested stack:** " + item.stack + "\n- **Runtime:** " + (item.runtime || "Confirm the runtime during implementation.") + "\n- **Visual direction:** " + item.visual + "\n\n";
+  markdown += "## Conversion path\n\n" + item.conversionPath + "\n\n";
+  markdown += markdownList("Capabilities", item.features);
+  markdown += markdownList("Page and workflow map", item.sections);
+  markdown += markdownList("Quick start", item.quickStartSteps || (runnable ? ["Open the live demo and test the primary workflow.", "Read the package README and DESIGN.md.", "Replace documented variables with real project data.", "Run package checks and review integration boundaries."] : ["Confirm the audience, outcome and conversion path.", "Adapt the brief and implementation prompt.", "Build an original implementation; no runnable package is included.", "Verify desktop, mobile and integration boundaries."]));
+  markdown += "## Build prompt\n\nAdapt the following prompt to the project. It is a starting specification, not proof of a completed implementation.\n\n" + prompt.trim().split("\n").map(line => "    " + line).join("\n") + "\n\n";
+  markdown += markdownList("Risks and limitations", (item.risks || []).concat(item.technicalBoundaries || []));
+  markdown += markdownList("Customisation variables", item.variables);
+  markdown += "## Evidence\n\n- **Status:** " + (item.evidenceLabel || "Concept specification") + "\n- **Evidence note:** " + (item.evidenceNote || "Concept specification only; no completed build or real-user outcome is claimed.") + "\n- **Human review:** Not established by automated checks.\n- **Real-user validation:** Not established.\n- **Production deployment:** Not established by this repository record.\n\n";
+  markdown += "## Rights\n\n- **Current status:** " + (item.licenseStatus || "Rights not specified") + "\n- " + (item.licenseNote || "Public access does not grant copying, modification, deployment, client-delivery or resale rights.") + "\n- The repository root licence remains All Rights Reserved. Do not reuse source unless a separate written licence explicitly grants the required rights.\n\n";
+  markdown += "## Links\n\n- [Blueprint detail page](" + (siteUrl ? siteUrl : "") + "/blueprint/" + item.id + "/)\n";
+  if (item.demoUrl) markdown += "- [Runnable demo](" + (siteUrl ? siteUrl : "") + item.demoUrl + ")\n";
+  if (item.sourceUrl) markdown += "- [Source repository](" + item.sourceUrl + ")\n";
+  if (runnable && item.packageFiles && item.packageFiles.length) {
+    const packageRoot = item.sourceUrl.replace("/tree/main/", "/blob/main/");
+    markdown += "- [Package manifest](" + packageRoot + "/manifest.json)\n- [Package README](" + packageRoot + "/README.md)\n";
+  } else markdown += "- No runnable demo or source package is published for this concept.\n";
+  return markdown;
+}
+const markdownPages = blueprints.map(item => ({ item, content: renderMarkdown(item) }));
+const verifiedMarkdown = markdownPages.filter(entry => entry.item.evidenceLevel === "automated-verified");
+const conceptMarkdown = markdownPages.filter(entry => entry.item.evidenceLevel !== "automated-verified");
+const llmsIndex = [
+  "# Blueprint Atlas", "",
+  "> Evidence-led website blueprints for AI coding agents. Each entry separates buyer intent, build instructions, evidence and rights.", "",
+  "Use these files as the machine-readable entry point. Concept briefs are not runnable products; automated verification is not human review, production deployment or real-user validation.", "",
+  "## Start here", "",
+  "- [Homepage](" + (siteUrl || "") + "/)",
+  "- [Build methodology](" + (siteUrl || "") + "/methodology.html)",
+  "- [Full catalogue context](" + (siteUrl || "") + "/llms-full.txt)",
+  "- [Agent Skill source](https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas/SKILL.md)",
+  "- [Package manifest schema](https://github.com/yqh-core/blueprint-atlas/blob/main/schemas/package-manifest.schema.v1.json)", "",
+  "## Runnable packages — automated-verified", "",
+  verifiedMarkdown.map(entry => "- [" + entry.item.title + "](" + (siteUrl || "") + "/blueprint/" + entry.item.id + ".md) — " + entry.item.description + " [Detail](" + (siteUrl || "") + "/blueprint/" + entry.item.id + "/)").join("\n"), "",
+  "## Concept briefs — not runnable", "",
+  conceptMarkdown.map(entry => "- [" + entry.item.title + "](" + (siteUrl || "") + "/blueprint/" + entry.item.id + ".md) — " + entry.item.description + " (concept only; no source/demo)").join("\n"), "",
+  "## Rights", "",
+  "The repository currently retains All Rights Reserved. Public demos, prompts, Markdown exports, registry installation and Agent Skill access do not grant source reuse, commercial deployment, client delivery, redistribution or resale rights. Obtain a separate written licence before reusing package source.", ""
+].join("\n");
+const llmsFull = "# Blueprint Atlas — Full machine-readable catalogue\n\nGenerated from the canonical catalogue during every build. Use each standalone Markdown endpoint for one entry. Evidence and rights are explicit; never infer that a concept is a runnable kit.\n\n" + markdownPages.map(entry => entry.content).join("\n---\n\n");
 await mkdir(output, { recursive: true });
 for (const item of blueprints) {
   const directory = path.join(output, item.id);
   await mkdir(directory, { recursive: true });
   await writeFile(path.join(directory, "index.html"), renderPage(item), "utf8");
 }
+for (const entry of markdownPages) await writeFile(path.join(root, "dist", "blueprint", entry.item.id + ".md"), entry.content, "utf8");
+await writeFile(path.join(root, "dist", "llms.txt"), llmsIndex, "utf8");
+await writeFile(path.join(root, "dist", "llms-full.txt"), llmsFull, "utf8");
 
 if (siteUrl) {
   const canonicalPages = [

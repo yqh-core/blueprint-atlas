@@ -1,3 +1,4 @@
+import { blueprints } from "../src/catalog.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -22,8 +23,11 @@ test("deployment smoke verifies all four kits, canonical URLs, sitemap and frame
    "/":["text/html; charset=utf-8",html("Blueprint Atlas",canonical("/"))],
    "/methodology.html":["text/html; charset=utf-8",html("Build methodology",canonical("/methodology.html"))],
    "/sitemap.xml":["application/xml; charset=utf-8",sitemap],
-   "/robots.txt":["text/plain; charset=utf-8",`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`]
+   "/robots.txt":["text/plain; charset=utf-8",`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`],
+   "/llms.txt":["text/plain; charset=utf-8","Runnable packages — automated-verified\nConcept briefs — not runnable"],
+   "/llms-full.txt":["text/plain; charset=utf-8","Full machine-readable catalogue\n## Rights"]
   };
+  blueprints.forEach(item=>{routes[`/blueprint/${item.id}.md`]=["text/markdown; charset=utf-8",`# ${item.title}\n\n## Evidence\n\n## Rights`];});
   ids.forEach((id,i)=>{
    routes[`/blueprints/${id}/`]=["text/html; charset=utf-8",html(demoTitles[i]),{"x-frame-options":"SAMEORIGIN","content-security-policy":"frame-ancestors 'self'"}];
    routes[`/blueprints/${id}/manifest.json`]=["application/json; charset=utf-8",JSON.stringify({id,evidence:{level:"automated-verified"}})];
@@ -31,7 +35,7 @@ test("deployment smoke verifies all four kits, canonical URLs, sitemap and frame
   });
   const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
   response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);
- },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,16);});
+ },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,30);});
 });
 
 test("deployment smoke rejects an unverified package manifest",async()=>{

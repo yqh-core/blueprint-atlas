@@ -151,7 +151,7 @@ def main() -> None:
             assert "npx skills add" in page.locator("#agents .agent-command").inner_text()
             writes_before_agent_copy = page.evaluate("window.__clipboardWrites.length")
             page.locator("#agents [data-copy-command]").click()
-            page.wait_for_function("(count) => window.__clipboardWrites.length > count", writes_before_agent_copy)
+            page.wait_for_function("(count) => window.__clipboardWrites.length > count", arg=writes_before_agent_copy)
             copied_agent_command = page.evaluate("window.__clipboardWrites.at(-1)")
             assert copied_agent_command.startswith("npx skills add "), f"Unexpected Agent Skill copy payload: {copied_agent_command!r}"
 

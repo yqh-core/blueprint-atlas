@@ -87,3 +87,9 @@ Update root `CONTINUITY-NEXT.md`, this file, `docs/ROADMAP.md`, `docs/PROGRESS.m
 - PR #42 passed exact-head CI Run `47112021122` on `250e0cab3634abf61b4dc898ef3f3d1725492576`; a final commit is adding the detail-page image checks and making the promotion utility manual-only, so its exact-head CI must pass again before merge.
 - Asset-only main commit `79da73c` did not pass online deployed-SHA acceptance: the endpoint still reported `BUILD-INFO.txt` source `c304140`. Treat assets as committed but not yet production-verified.
 - Next: merge PR #42 only after exact-head green CI; verify Cloudflare build SHA and all eight public asset URLs; close Issue #37 only after live homepage/detail acceptance. Then perform the buyer-oriented eight-kit detail copy pass and provenance/licence audit. No commercial-use promise or payment UI until rights are approved.
+
+## Live preview asset route verification — 2026-12-03
+
+- PR #45 merged as `a32d35e0c90cb94347e7ee7f560f48f31641d489`; exact-head CI Run `47113659915` passed and deployed online smoke Run `47114062885` confirmed that exact SHA, 43 existing routes and SEO/security policy.
+- Follow-up Issue #37 remains open for one narrow acceptance gap: the current online smoke checked the deployed SHA and page routes but did not yet assert the eight WebP asset URLs themselves. PR #46 adds byte-level checks for desktop/mobile previews in both local HTTP smoke and production online smoke.
+- Close Issue #37 only after PR #46 exact-head CI and deployed smoke verify all eight image routes return HTTP 200, `image/webp` and non-empty bytes.

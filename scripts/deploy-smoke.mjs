@@ -28,6 +28,7 @@ const routes = [
   {path:"/llms-full.txt",contentType:"text/plain",validate:body=>body.includes("Full machine-readable catalogue")&&body.includes("## Rights")},
   ...blueprints.map(item=>({path:`/blueprint/${item.id}.md`,contentType:"text/markdown",validate:body=>body.startsWith(`# ${item.title}`)&&body.includes("## Evidence")&&body.includes("## Rights")})),
   {path:"/sitemap.xml",contentType:"application/xml",validate:body=>body.includes("<urlset")},
+  ...["commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio"].flatMap(slug=>["desktop","mobile"].map(size=>({path:`/assets/previews/${slug}-${size}.webp`,contentType:"image/webp",binary:true,validate:bytes=>bytes.byteLength>1024}))),
   {path:"/robots.txt",contentType:"text/plain",validate:body=>body.includes("Sitemap:")},
   {path:"/BUILD-INFO.txt",contentType:"text/plain",validate:body=>body.includes("Source commit:")&&body.includes("Build branch:")}
 ];
@@ -68,7 +69,7 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch){
     continue;
    }
    assert.ok(contentType.includes(route.contentType),`${route.path} should return ${route.contentType} (received ${contentType||"missing"})`);
-   const body=await response.text();
+   const body=route.binary?await response.arrayBuffer():await response.text();
    if(route.path==="/BUILD-INFO.txt")console.log(`Deployed build metadata:\n${body.trim()}`);
    assert.ok(route.validate(body),`${route.path} failed its content/evidence assertion`);
    if(route.path.startsWith("/blueprints/")&&route.path.endsWith("/")){

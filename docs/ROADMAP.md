@@ -491,3 +491,9 @@ Do not copy reference code, brand identity, imagery or protected layouts. Use th
 - PR #42 integrates the screenshots into the four homepage task cards and generated detail pages. Chromium checks cover actual image loading, alt text, mobile layout and demo destinations.
 - The previous exact-head CI passed before the final detail-page test additions; rerun the single final PR head before merge.
 - Production online verification remains pending because the asset-only deployment smoke observed stale `BUILD-INFO.txt`. The product-code release must confirm the exact deployed SHA and public image routes.
+
+
+## 2026-12-03 — Production preview route verification
+
+- Real desktop/mobile preview assets are integrated and deployed at main SHA `a32d35e0c90cb94347e7ee7f560f48f31641d489`; exact-head CI and online smoke passed.
+- A final acceptance enhancement adds explicit production HTTP/content-type/byte checks for all eight WebP URLs before closing Issue #37.

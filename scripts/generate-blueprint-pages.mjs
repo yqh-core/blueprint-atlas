@@ -44,6 +44,9 @@ function renderPage(item) {
   const sourceAction = item.sourceUrl
     ? `<a class="detail-button detail-button-secondary" href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener">Inspect source <span>↗</span></a>`
     : "";
+  const mobileActions = item.demoUrl
+    ? `<nav class="detail-mobile-actions" aria-label="Quick actions"><a class="detail-button detail-button-primary" href="${escapeHtml(item.demoUrl)}" target="_blank" rel="noopener">Open demo <span>↗</span></a><a class="detail-button detail-button-secondary" href="#quick-start">Quick start <span>↓</span></a></nav>`
+    : "";
   const related = blueprints.filter(other => other.id !== item.id).map(other => {
     const sharedTags = item.tags.filter(tag => other.tags.includes(tag));
     const sameCategory = item.category === other.category;
@@ -94,7 +97,7 @@ function renderPage(item) {
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">${jsonLd}</script>
 </head>
-<body class="detail-page">
+<body class="detail-page ${runnable ? "is-runnable" : "is-concept"}">
   <a class="skip-link" href="#detail-main">Skip to blueprint details</a>
   <header class="site-header detail-site-header"><div class="header-inner shell">
     <a class="brand" href="/" aria-label="Blueprint Atlas home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>blueprint<span class="brand-light">atlas</span></span></a>
@@ -176,6 +179,7 @@ function renderPage(item) {
     document.querySelector("[data-copy-skill-command]").addEventListener("click", () => copyValue(skillCommand));
     document.querySelector("[data-copy-link]").addEventListener("click", () => copyValue(window.location.href));
   </script>
+  ${mobileActions}
 </body>
 </html>`;
 }

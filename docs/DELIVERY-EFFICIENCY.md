@@ -157,3 +157,10 @@ Main history after PR #26 shows four documentation commits landing within second
 - After merge, verify Cloudflare's deployed SHA and run the separate production smoke. Green PR CI is not proof of deployment.
 
 This supersedes older suggestions to split the verify job or introduce broad trigger filters without measurement.
+
+
+## Latest measured run — 2026-12-03 homepage baseline
+
+The successful main-branch CI run 47062494943 completed in 76 seconds (07:59:17–08:00:33 UTC) on SHA 8c8b3f0. The single verify job ran all package, Registry, Wrangler and Chromium gates. Wrangler dry-run took 10 seconds; the eight package Chromium suites totalled 14 seconds; the full Blueprint Atlas site Chromium suite took 23 seconds; the rest of the pipeline completed in the remaining time with caches warm.
+
+Decision: do not split this pipeline into a matrix or add parallel runners. The measured end-to-end time is already about 76 seconds, and no runner queue bottleneck is evidenced. The practical optimisation remains one complete vertical slice per PR push, avoid obsolete-head churn, and inspect one final exact-head run rather than polling. This is a measured choice, not a permanent prohibition: re-evaluate if package/browser coverage or duration grows materially.

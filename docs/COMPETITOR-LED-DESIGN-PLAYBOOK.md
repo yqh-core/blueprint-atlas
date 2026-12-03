@@ -151,7 +151,7 @@ Blueprint Atlas's differentiation remains evidence transparency and maintainable
 
 Reviewed the live public homepages, not only earlier notes:
 
-- **VibeFather** leads with a direct promise ("Copy the prompt. Get the website."), a large searchable catalogue, visible Popular/Latest choices, familiar site-type categories, visual cards, short outcome descriptions, style tags and a visible free/pro distinction. Its page currently states 751 live websites; Atlas must not imitate that scale claim or imply a comparable catalogue. The useful lesson is that a visitor can understand the job and start browsing immediately.
+- **VibeFather** leads with a direct promise ("Copy the prompt. Get the website."), a large searchable catalogue, visible Popular/Latest choices and its new Agent Templates category, familiar site-type categories, visual cards, short outcome descriptions, style tags and a visible free/pro distinction. Its page currently states 740 live websites; Atlas must not imitate that scale claim or imply a comparable catalogue. The useful lesson is that a visitor can understand the job and start browsing immediately.
 - **Framer Marketplace** groups templates by buyer-recognisable industries and jobs, then exposes Trending/Best/Recent, price, creator and preview information. Its visual catalogue makes comparison feel familiar. Atlas should keep evidence level and package completeness more prominent than popularity or creator claims it cannot substantiate.
 - **Relume** starts with an old site, document or notes, shows an example, and explains connected publish/export paths. The useful lesson is a concrete input → structured output → next-step story, rather than a list of abstract capabilities.
 

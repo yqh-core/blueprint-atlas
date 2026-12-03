@@ -47,3 +47,10 @@ Store a versioned licence identifier with each entitlement. Webhooks must be sig
 7. Audit authorship and third-party notices for every package before replacing the current root licence.
 
 Until those decisions and legal review are complete, retain All Rights Reserved and keep all package manifests at `commercialLicense: not granted`.
+
+
+## Competitor evidence and proposal implications — 2026-12-03
+
+See Competitor licensing and monetization benchmark. Current observations support a simple first commercial offer: one package/version, one commercial project, explicit no-redistribution terms. Client delivery should be a separate permission. Agency permissions should wait until seat/project limits are supportable. Do not copy VibeFather's $9/month or $199 lifetime pricing: its offer bundles a much larger source library, ongoing new templates and API/CLI/MCP access. Relume sells recurring AI generation and per-site hosting, a different value unit. Framer demonstrates a one-project commercial licence with explicit exclusions.
+
+This is a recommended structure only. It does not change the current root LICENSE or grant any rights. Keep All Rights Reserved until the owner approves the exact permissions and qualified legal review is complete.

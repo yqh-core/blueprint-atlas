@@ -1,6 +1,6 @@
 # Agent Skill — Blueprint Atlas
 
-Updated: 2026-12-02
+Updated: 2026-12-03
 
 ## First adapter
 
@@ -35,8 +35,10 @@ The Skill is intentionally an instruction adapter, not a second package catalogu
 
 ## Acceptance
 
-- [ ] Agent Skills frontmatter and folder convention are valid.
-- [ ] The Skill references the versioned manifest schema.
-- [ ] The Skill blocks source reuse when external rights are not granted.
-- [ ] It distinguishes automated verification, human review and real-user evidence.
-- [ ] It does not claim MCP, CLI, payment or production deployment.
+- [x] Agent Skills frontmatter and folder convention are valid.
+- [x] The Skill references the versioned manifest schema.
+- [x] The Skill blocks source reuse when external rights are not granted.
+- [x] It distinguishes automated verification, human review and real-user evidence.
+- [x] It does not claim MCP, CLI, payment or production deployment.
+
+Validated in the main CI run 47067084744, which installs the Skill from the exact checked-out workspace into a clean consumer project. The Skill is shipped; MCP and standalone CLI remain deferred.

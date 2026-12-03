@@ -169,3 +169,8 @@ Decision: do not split this pipeline into a matrix or add parallel runners. The 
 ## Process correction from homepage v2
 
 PR #28 was opened before the entire batch was frozen. Subsequent documentation and two browser-discovered corrections caused several obsolete PR synchronize runs to be cancelled. The final exact-head run passed, but this was avoidable churn. For subsequent slices: prepare the feature branch without an open PR; complete code, tests, documentation and static diff review; create one atomic batch commit; only then open the PR and run the full suite once. Fixes found by CI are expected, but do not add unrelated docs commits while a full run is active. Keep cancel-in-progress so obsolete runs do not consume runner time.
+
+
+## Mobile detail-page slice — 2026-12-03
+
+The detail-page mobile action bar was implemented on a frozen feature branch before opening PR #29. One exact-head CI run passed, followed by one main-branch CI run and one production online acceptance run. This is the preferred operating pattern. The 76-second CI baseline remains sufficient; no matrix or parallel runner split is justified.

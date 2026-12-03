@@ -1,4 +1,4 @@
-> **Current-state override (2026-12-03):** Historical phase notes below preserve prior decisions and may contain superseded counts/statuses. The authoritative baseline is 12 catalogue entries: 8 runnable packages and 4 concept briefs. PR #26 (Aster Studio Creative Portfolio) is merged. Main HEAD at this update is `217cb749`; exact-head CI Run #202 passed. Verify the exact production `BUILD-INFO.txt` SHA before claiming the latest catalogue is live. See [CONTINUITY-NEXT.md](CONTINUITY-NEXT.md) for the current roadmap and evidence.
+> **Current-state override (2026-12-03):** Current main is `92d00968ebc090939938361170a8d58b15bcfcef`. PR #28 (homepage first-screen v2) and PR #29 (mobile detail-page actions) are merged. PR #29 exact-head CI Run `47066798527`, main CI Run `47067084744` and production online acceptance Run `47067085470` passed. Production verification covered 43 routes plus canonical, sitemap, robots and frame-policy checks. Catalogue remains 12 entries: 8 runnable packages and 4 concept briefs. Agent Skill is shipped; ZIP and Registry are CI-validated prototypes, but there is no public release asset or download CTA. Root licence remains All Rights Reserved; no external-use rights are granted. The next gate is a provenance/licensing decision, not payment implementation. See [CONTINUITY-NEXT.md](CONTINUITY-NEXT.md).
 
 # Roadmap — Blueprint Atlas
 
@@ -8,13 +8,18 @@ Updated: 2026-12-03. Rolling 12-month horizon; reprioritised by buyer evidence a
 Blueprint Atlas is a build-to-ship system: original blueprint discovery, live demos, complete source kits, agent workflow exports, transparent verification and clear commercial rights. It is not a prompt dump or generic AI website generator.
 
 ## Current baseline
+
 - Public repository: yqh-core/blueprint-atlas.
-- Main source import: 23db3e9acf061e5977a227606f5c8be3fb4db7c2.
-- Operating system and commercial strategy PR #2 merged; main CI passed.
-- JSON Workbench source package PR #1 merged.
-- JSON Workbench Chromium acceptance suite passed in GitHub Actions Run #11 on Ubuntu 24.04.
-- Eight catalogue records remain concept-level specifications; three runnable kits are merged (JSON Workbench, Hookscope and SignalDesk). The Service/Agency kit is the fourth candidate on an active branch.
-- No account, database, AI inference, payment, paid download entitlement, CLI/MCP or verified production deployment exists.
+- Current main: 92d00968ebc090939938361170a8d58b15bcfcef.
+- Production: https://blueprint-atlas.yqhgry.workers.dev; main CI Run 47067084744 and production online acceptance Run 47067085470 passed.
+- Catalogue: 12 entries — 8 runnable packages and 4 concept briefs.
+- All 8 runnable packages have dedicated Chromium acceptance suites and generated detail/demo/source/manifest routes.
+- Homepage: search, sorting, grouped filters, evidence cues, local brief builder and Agent Skill onboarding.
+- Detail pages: crawlable product pages with live demos, source, prompt, quick start, evidence, limitations and rights; runnable pages now keep Open demo and Quick start available in a mobile bottom action bar.
+- Agent Skill is shipped and validated from the exact checkout in a clean consumer project. MCP and standalone CLI are not shipped.
+- Versioned ZIP, SHA-256 verification and Registry install are CI-validated prototypes. No public GitHub Release asset or production download CTA is live.
+- Root LICENSE remains All Rights Reserved. No external reuse or commercial/client-delivery rights are granted.
+- No real-user adoption, conversion or revenue evidence is established.
 
 ## Phase 1 — first runnable package (completed)
 - Created a standalone, dependency-free JSON utility.

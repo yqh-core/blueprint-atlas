@@ -92,3 +92,15 @@ Each runnable product record in `src/catalog.mjs` owns its task-specific `quickS
 - The catalogue search supports best-match ranking. Category and tag counts are recalculated against the other active filters; zero-match options are disabled unless already selected.
 - Provide explicit clear-search and clear-all controls, including when results are present. Empty states are not the only place where a user can recover from an over-filtered view.
 - Browser acceptance must cover search relevance, facet counts, clear controls, the actual iframe route, responsive overflow and the Agent Skill copy button.
+
+
+## Persistent mobile actions — 2026-12-03
+
+Runnable detail pages render a fixed mobile action bar with two task-oriented actions: Open demo and Quick start. It is hidden at desktop widths, respects safe-area insets, remains visible during scroll and adds bottom content clearance so it does not cover the footer. Concept pages must not render this bar or imply a working demo.
+
+Acceptance requirements:
+- Verify the bar is absent/hidden on desktop and visible at mobile widths.
+- Verify Open demo points to the item's actual runnable route and opens safely.
+- Verify Quick start targets the real quick-start section ID.
+- Verify fixed positioning at the viewport bottom, safe-area padding, scroll persistence and no horizontal overflow.
+- Verify concept pages have no runnable action bar.

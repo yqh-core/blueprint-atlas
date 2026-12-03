@@ -180,3 +180,10 @@ Acceptance for this slice:
 - CI validates the exact proposed source before merge; production is only marked updated after its deployed SHA and smoke checks match.
 
 Do not copy competitor code, protected copy, imagery, prompts or exact compositions. Keep each blueprint's individual art direction; use shared tokens only where they improve navigation, readability and interaction consistency.
+
+
+## Commercial detail-page and licensing benchmark — 2026-12-03
+
+A mature product detail page should connect preview → outcome/features → setup → licence → creator/support → related products. The Framer Marketplace example demonstrates this structure and a one-project commercial licence with explicit no-resale/no-redistribution terms. VibeFather demonstrates a free preview layer plus paid source, client-work rights and agent/API access. Relume demonstrates that recurring pricing should map to recurring workflow value (AI generation, collaboration and hosting), not merely a static ZIP.
+
+Atlas already exposes live demos, source, prompts, quick starts, evidence, limitations and rights. The mobile action bar now keeps Open demo and Quick start reachable while scrolling. Do not add a download or payment CTA until the exact rights and package provenance are approved.

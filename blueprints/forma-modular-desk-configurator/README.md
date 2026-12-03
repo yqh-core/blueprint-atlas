@@ -30,7 +30,7 @@ Connect a server-authoritative catalogue and SKU map; validate compatibility and
 
 ## Verification
 
-The package core is covered by Node tests in the repository test suite. The root Chromium browser acceptance verifies the complete configure → validate → price → preview → save/compare → export journey, keyboard semantics and mobile layout. Automated tests are not human visual review or evidence of buyer demand.
+The package core is covered by Node tests in the repository test suite. Run python browser-check.py from this folder to verify the real package in Chromium. The root browser suite also verifies the integrated product detail route and the complete configure → validate → price → preview → save/compare → export journey, keyboard semantics and mobile layout. Automated tests are not human visual review or evidence of buyer demand.
 
 ## Rights
 

@@ -11,7 +11,7 @@ Run from repository root with npm test. Dedicated configurator-core tests cover:
 - unknown option rejection and invalid-price prevention.
 
 ## Chromium browser acceptance
-The root scripts/browser-check.py suite loads this package source in an isolated browser context and checks:
+Run python browser-check.py from this package folder (or use the extracted package step in CI). It starts a local HTTP server and runs the real package files in Chromium. The root scripts/browser-check.py also checks the integrated demo and detail route. Acceptance covers:
 - initial default state and accessible controls;
 - width/frame incompatibility and recovery;
 - dependent accessory availability;

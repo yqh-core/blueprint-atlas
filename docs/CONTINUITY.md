@@ -388,3 +388,12 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - Agent Skill copy listener is attached directly to the explicit button. The latest CI run #133 passed all package-level checks and failed only because the browser test compared case-sensitive title case against CSS-transformed uppercase `CI VERIFIED`; the assertion has been made case-insensitive.
 - Tag counts now retain the active category context. Related recommendations no longer treat a shared undefined evidence field as a reason to recommend unrelated concept entries.
 - Do not merge until the next full CI run is green for the exact head.
+
+
+## Latest CI and deployment-build refinement — 2026-12-03
+
+- PR head before this follow-up: `db239059fd290c7a600de47e0aa95a6a4cdd2797`; Run #134 passed all checks through four standalone package Chromium suites.
+- Run #134 failed in the full-site browser harness at the detail-page copy-prompt assertion. The test used `page.add_init_script` before `page.set_content`; the clipboard mock was not installed into that set-content document. Install the stub with `page.evaluate` immediately after `set_content`, as the homepage test already does. Product copy code was not the failure.
+- Cloudflare Pages build settings are now specified as `npm run build` → `dist`. GitHub Actions owns the full test suite; Pages should only build and publish. This avoids duplicating all tests for each Git-integration preview.
+- Official Cloudflare build configuration: https://developers.cloudflare.com/pages/configuration/build-configuration/ (Vite: `npm run build`, output `dist`).
+- Next: exact-head CI must pass, then merge PR #17. P4 remains owner/licence-review gated; P5 still requires the one-time Pages Git integration and a real deployment URL; P6 requires actual purchase-intent evidence.

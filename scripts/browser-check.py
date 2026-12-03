@@ -211,6 +211,12 @@ def main() -> None:
             detail_errors: list[str] = []
             detail_page.on("pageerror", lambda error: detail_errors.append(str(error)))
             detail_page.set_content(detail_html, wait_until="domcontentloaded", timeout=10000)
+            detail_page.evaluate("""() => {
+                Object.defineProperty(window, "isSecureContext", { configurable: true, value: true });
+                Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+                    writeText: async text => { window.__copied = text; }
+                } });
+            }""")
             detail_page.add_style_tag(content=css)
             assert detail_page.title() == "JSON Workbench — Blueprint Atlas"
             assert detail_page.get_by_role("heading", name="JSON Workbench", level=1).count() == 1

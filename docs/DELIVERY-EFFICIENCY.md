@@ -62,3 +62,11 @@ A commercial-quality slice is not complete when the code compiles. It includes b
 - DORA trunk-based development: https://dora.dev/capabilities/trunk-based-development/
 - DORA working in small batches: https://dora.dev/capabilities/working-in-small-batches/
 - Vercel Skills CLI local source support: https://github.com/vercel-labs/skills/blob/main/docs/commands.md
+
+## Cloudflare Pages build efficiency
+
+- GitHub Actions is the full quality gate: clean installs, unit/syntax checks, build/HTTP smoke, package verification, Registry consumer install and Chromium browser acceptance.
+- Cloudflare Pages Git integration should run only `npm run build` and publish `dist`. Do not duplicate the full `npm run check` suite on every PR preview deployment.
+- Git integration creates preview deployments on branch/PR pushes and automatically deploys the production branch. Batch changes into one coherent push.
+- Keep the chosen Git integration mode; Cloudflare does not allow a Git-integrated Pages project to be converted later to Direct Upload.
+- Verify the first production deployment with `npm run smoke:deployed -- https://YOUR-PAGES-URL`.

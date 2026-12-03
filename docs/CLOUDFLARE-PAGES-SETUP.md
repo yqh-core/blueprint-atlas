@@ -26,7 +26,7 @@ Official references:
 | Framework preset | None |
 | Production branch | main |
 | Root directory | / |
-| Build command | npm run check |
+| Build command | npm run build |
 | Build output directory | dist |
 | Environment variable | NODE_VERSION = 22 |
 
@@ -36,17 +36,16 @@ Official references:
 
 ## Why this build command
 
-npm run check executes:
-- Node syntax checks
-- Node unit tests
-- HTML/selector structure checks
-- Static build into dist
-- HTTP smoke checks for 15 routes, including JSON Workbench and Developer Tool Launch Kit pages and manifests
-- Internal-document publication boundary checks
+Use `npm run build` on Cloudflare Pages. The repository's build script assembles the static site and generated blueprint detail routes into `dist`; this is the only output Pages needs to publish.
 
-GitHub Actions additionally runs the Playwright Chromium package test and full-site browser regression. The merge process requires those checks to pass before code reaches main. Cloudflare Pages then rebuilds the merged main branch.
+GitHub Actions is the quality gate and already runs the complete `npm run check` suite, package ZIP/SHA verification, clean Registry installation and Playwright Chromium acceptance before merge. Running that same full suite again inside every Pages preview deployment would duplicate work without adding a new test environment. Keep the deployment build small and deterministic; use the repository's `npm run smoke:deployed` command after the first production deployment and after meaningful production releases.
 
-The Pages build does not need Python or Playwright; browser tests remain in GitHub Actions to keep the static deployment build lightweight and deterministic.
+Cloudflare's current Pages build documentation lists `npm run build` and `dist` for Vite projects. Git integration also creates preview deployments for pull requests and branch pushes, so continue to send one coherent product batch per push rather than triggering previews for each tiny edit.
+
+Official references:
+- https://developers.cloudflare.com/pages/configuration/build-configuration/
+- https://developers.cloudflare.com/pages/configuration/git-integration/
+- https://developers.cloudflare.com/pages/configuration/preview-deployments/
 
 ## Post-deployment verification
 

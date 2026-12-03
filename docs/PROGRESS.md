@@ -307,3 +307,11 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - The remaining full-site failure was only the test comparing title-case `CI verified` against the browser-rendered uppercase `CI VERIFIED`; the assertion now checks the visible label case-insensitively.
 - Contextual tag counts now respect the active category. Related recommendations require a shared need tag or the same category; shared evidence level alone is not treated as relevance.
 - Awaiting one final full CI result on the corrected exact PR head.
+
+
+## CI harness follow-up — Run #134
+
+- Run #134 passed all checks through the four standalone package Chromium suites.
+- Full-site browser acceptance reached the crawlable detail-page checks and failed because the clipboard mock was registered with `add_init_script` before `set_content`; that setup path did not reliably install the stub for the injected document.
+- The browser test now installs the secure-context and clipboard stub directly after `set_content`, matching the already-passing homepage test pattern. This is a test-harness correction, not a product clipboard defect.
+- Cloudflare Pages build configuration was also made leaner: Pages runs `npm run build` to produce `dist`; GitHub Actions remains responsible for the full verification suite.

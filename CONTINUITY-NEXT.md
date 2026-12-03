@@ -12,6 +12,10 @@ The authoritative project state, exact GitHub SHAs, CI evidence, deployment boun
 - Production: https://blueprint-atlas.yqhgry.workers.dev — verify exact `BUILD-INFO.txt` SHA and production smoke before claiming latest main is deployed.
 - Scope: Blueprint Atlas only.
 
+## Active batch
+
+Homepage first-screen v2 is being implemented on feat/homepage-first-screen-v2 from main SHA 8c8b3f0. It must pass exact-head CI and production SHA/HTTP smoke before it is considered complete.
+
 ## Next action
 
 Continue competitor-led homepage and detail-page improvement. Read [docs/CONTINUITY-NEXT.md](docs/CONTINUITY-NEXT.md), [docs/ROADMAP.md](docs/ROADMAP.md), [docs/COMPETITOR-LED-DESIGN-PLAYBOOK.md](docs/COMPETITOR-LED-DESIGN-PLAYBOOK.md) and [docs/DELIVERY-EFFICIENCY.md](docs/DELIVERY-EFFICIENCY.md) before editing.

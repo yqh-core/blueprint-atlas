@@ -4,14 +4,14 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> **Current release:** 12 catalogue entries (8 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. The deployed product source is `a32d35e0c90cb94347e7ee7f560f48f31641d489` (PR #45); production online smoke Run `47115561431` verified 51 routes, including all eight desktop/mobile WebP previews. Main documentation baseline is `7ea56f5e75ee6f18e65c2e421fe2f88e10fdbcc8`. The buyer comparison workspace is being developed on `feat/buyer-comparison-experience` and is not yet part of production. See [continuity](docs/CONTINUITY-NEXT.md).
+> **Current release:** 12 catalogue entries (8 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. Latest merged source: `a6ac96f97c0e564db8ffd3e508ae71e23e9437fb` (PR #50; exact-head CI Run `47145212075` passed). The buyer comparison workspace and third-party asset audit are merged; the comparison route has CSP-enforced Chromium acceptance. Production deployment of this SHA is not yet confirmed. Root rights remain All Rights Reserved. See [continuity](docs/CONTINUITY-NEXT.md).
 
 ## Current product
 
 - Search with best-match ranking, live category counts, grouped Type / Use case / Audience / Style / Interaction facets, contextual counts, AND-combined filters, evidence-level filtering, sorting and clear-all controls.
 - Crawlable product detail pages with embedded runnable demos, package/evidence/rights disclosure, related-kit discovery, copyable implementation prompts and a local Markdown brief composer.
-- A buyer comparison workspace is in development to compare runnable kits by audience, stack, runtime, deliverables, working capabilities, integration scope, evidence and rights.
-- A repeatable third-party asset audit is part of the verification chain; current runnable packages have no unreviewed runtime dependencies or remote media requests.
+- The buyer comparison workspace at `/compare/` lets buyers compare two or three runnable kits by audience, stack, runtime, deliverables, working capabilities, customisation/integration scope, evidence and rights.
+- A repeatable third-party asset audit is part of the verification chain; it checks declared dependencies, remote runtime assets, fonts, images, scripts, direct network access, rights and evidence declarations.
 - JSON Workbench is published at the static route /blueprints/json-workbench/ with source, manifest, documentation and browser acceptance test.
 - Research, commercial strategy, quality gates and long-term operating method stored in this repository.
 - No account system, database, AI inference, payment checkout or paid download entitlement. One Agent Skill and generated text-first catalogue endpoints are available; MCP and CLI are not yet shipped.

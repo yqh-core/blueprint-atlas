@@ -1,0 +1,129 @@
+# Competitor-led product and design playbook
+
+Updated: 2026-12-03  
+Scope: Blueprint Atlas only. Reusable method for future blueprint-library products.
+
+## Product promise
+
+Blueprint Atlas helps a builder move from a website idea to an implementation-ready starting point: discover a pattern, inspect a real example, adapt a concise brief, then build and verify it. Do not imply a blueprint is production-proven merely because it is visually complete or passes automated checks.
+
+## Benchmark observations
+
+### VibeFather — discovery and proof
+
+Reference: https://vibefather.ai/
+
+Observed product patterns:
+- Search is immediately visible and phrased around the user's task.
+- Browse paths are organized around site type, use case, audience, style and interaction—not only internal product taxonomy.
+- Cards pair a visual preview with a short outcome-oriented description, tool/model context and useful tags.
+- Live examples are inspectable before a user commits to a prompt or download.
+- Agent workflows are explained with a concrete command and an example of what happens next.
+- Pricing and commercial-use boundaries are stated plainly.
+
+Adopt the interaction patterns, not its copy, branding, assets or exact layout. Blueprint Atlas must differentiate through implementation detail, evidence transparency and maintainable handoff.
+
+### Framer Marketplace — visual browsing and commercial clarity
+
+Reference: https://www.framer.com/marketplace/templates/
+
+Observed patterns:
+- Strong visual previews support rapid scanning.
+- High-level categories map to familiar buyer intents (software, agency, commerce, services, publishing, etc.).
+- Trending, recent and price filters make a large catalogue navigable.
+- Price and creator context are visible on the item card.
+
+Blueprint Atlas should gradually add stronger preview assets and useful sorting, but must not display popularity or sales claims without measured data.
+
+### Relume — brief-to-structure workflow
+
+References:
+- https://www.relume.ai/resources/docs/how-to-create-and-edit-wireframes-in-the-relume-site-builder
+- https://www.relume.ai/resources/docs/how-to-style-all-pages-using-the-design-view
+- https://www.relume.ai/resources/publish/docs
+
+Observed patterns:
+- Work begins with a brief that defines overview, goals, audience and requirements.
+- Sitemap, wireframe and design are distinct steps that remain connected.
+- Global sections and style guides preserve consistency without preventing page-level variation.
+- Users can inspect and override decisions before publishing.
+
+Blueprint Atlas should make the chain from business goal → page structure → visual direction → component behavior → acceptance criteria explicit.
+
+## Blueprint Atlas design direction
+
+Audience: AI-assisted builders, indie founders, developers, designers and small agencies.
+
+Visual principles:
+1. Technical confidence without a cold enterprise-dashboard feel.
+2. Strong hierarchy, generous spacing and concise labels.
+3. Deep navy, blue-violet and cyan accents for product/engineering context; use light surfaces for reading and forms.
+4. Real browser captures for runnable kits; clearly label concept artwork.
+5. Cards should explain audience, outcome and evidence before secondary metadata.
+6. Each blueprint can have its own visual language. Shared tokens, spacing, navigation and interaction patterns provide coherence—not identical layouts.
+7. Motion is subtle, purposeful and respects reduced-motion preferences.
+8. Mobile search, filters, preview and primary action remain usable without horizontal scrolling.
+
+## UX writing standard
+
+- Lead with the user's job, not internal product language.
+- Use one idea per sentence and active voice.
+- Prefer specific verbs: browse, inspect, copy, adapt, run, verify.
+- Explain specialist terms when they first matter; do not replace precise terminology with vague marketing language.
+- Distinguish concept, built, automated-verified, human-reviewed and real-user evidence.
+- Never label automated checks as human approval, production readiness or market validation.
+- State limitations beside the feature they constrain.
+- Keep card descriptions short; put detailed implementation steps on the blueprint detail page.
+- Every instruction should tell the reader what to do, what to expect and how to know it worked.
+
+## Reusable discovery-to-release method
+
+1. **Benchmark**: inspect 3–5 commercial products. Record navigation, first-screen hierarchy, discovery model, detail page, demo, onboarding, pricing, trust and mobile behavior.
+2. **User job map**: define audience, trigger, desired outcome, decision criteria, objections and next action.
+3. **Information architecture**: map homepage → discovery → detail → demo/source → onboarding → commercial boundary.
+4. **Visual system**: define type scale, spacing, color roles, surface levels, borders, radii, focus states, motion and responsive rules.
+5. **Prototype the critical path**: implement search, filter, card, detail, demo and primary action before decorative sections.
+6. **Content pass**: write concise labels, outcome-led descriptions, precise technical terms and adjacent limitations.
+7. **Automated acceptance**: syntax, unit tests, generated output, route smoke, accessibility semantics, desktop/mobile browser flows, keyboard/focus and console errors.
+8. **Release**: deploy only after code checks and preview/deployment checks pass; run a single post-deploy HTTP smoke tied to the exact source commit.
+9. **Learn**: record observed friction, failures, actual user evidence and changes. Do not invent demand, engagement or revenue.
+
+## CI efficiency policy
+
+- One coherent feature batch should produce one PR update and one full CI run.
+- Use branch concurrency with cancel-in-progress so superseded commits do not queue full validations.
+- Keep fast deterministic checks in one required CI job; cache npm, Playwright and browser binaries.
+- Run browser suites after build artifacts are generated; avoid rebuilding the same artifacts in separate jobs.
+- Keep production HTTP smoke separate from PR CI because it depends on a deployed artifact.
+- Do not poll workflows repeatedly. Read the completed run once, inspect only failed job logs, fix the root cause, then run the full gate once.
+- Add a workflow only when it verifies a distinct boundary (code, preview deployment, production HTTP); avoid multiple overlapping workflows on every tiny change.
+
+## Current product evidence boundary (2026-12-03)
+
+- 12 catalogue entries: 8 concept specifications and 4 runnable kits.
+- The four runnable kits have automated Chromium acceptance suites.
+- Human review and real-user validation are not yet established by those automated checks.
+- Commercial licensing is not granted; the repository is marked All Rights Reserved. Do not enable commercial downloads or claim commercial-use permission until provenance and rights review is complete.
+- Pricing remains a hypothesis; no payment flow or buyer evidence is established.
+
+## Next roadmap
+
+### P0 — release reliability
+- Resolve the Cloudflare Workers Builds failure.
+- Confirm the Worker serves generated `dist/` output.
+- Pass the 31-route online smoke with exact build SHA.
+
+### P1 — first-screen and discovery quality
+- Finish the technical visual refresh on the homepage and blueprint cards.
+- Improve mobile filter ergonomics and keyboard search.
+- Replace remaining concept placeholders with useful, clearly labeled preview assets.
+
+### P2 — blueprint detail usefulness
+- Make the primary action, preview, intended audience, conversion path and stack immediately scannable.
+- Present setup, implementation sequence, acceptance criteria and known limitations in a consistent structure.
+- Add copy/download affordances only where rights permit.
+
+### P3 — product differentiation
+- Expand runnable kits only when they add a distinct user job.
+- Add agent integrations only with working end-to-end examples.
+- Validate commercial licensing, packaging and buyer demand before activating paid distribution.

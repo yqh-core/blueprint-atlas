@@ -456,3 +456,22 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Includes deterministic sample data, explicit no-auth/no-backend boundaries, local-only actions, dark theme, command palette and responsive off-canvas navigation.
 - Dedicated Playwright Chromium acceptance is integrated into the existing single CI job. Exact-head CI and production deployment acceptance are pending.
 - Next P3 work after this package: booking system, then portfolio. Improve the Atlas shell's own technical visual identity in a separate, measured visual-system batch.
+
+
+## 2026-12-03 — Operations dashboard production verification
+
+- PR #24 merged as `41eb5ec9b9711b826fb884ff6bf3ec754d623585`.
+- Exact PR head `859d4083697610b86eb8b8966dafeb9b766c7b87` passed CI Run #183.
+- Main CI Run #184 and online deployment acceptance Run #9 are the post-merge verification gates.
+- Sixth runnable package: `/blueprints/operations-dashboard/`; catalogue detail ID `analytics-dashboard`.
+- The demo is an operations console with deterministic fictional data; no auth, RBAC, telemetry, alerting, audit backend or persistence is claimed.
+
+
+## 2026-12-03 — Appointment Booking vertical slice in progress
+
+- Promoted `local-booking` into the seventh runnable package, Stillpoint Studio Appointment Booking.
+- Guest flow: service choice → date → sample available time → guest details/consent → local request preview.
+- Added service duration/fee, disabled sample slots, local time-zone label, validation, summary, reset and keyboard-dismissible confirmation dialog.
+- The local confirmation explicitly does not create a real appointment, send an email, check a calendar or process payment.
+- Dedicated Playwright Chromium acceptance is integrated into the existing single CI job. Exact-head CI and production deployment acceptance are pending.
+- Next P3 product: Portfolio. The Atlas shell's own technical visual identity remains a separate design-system batch.

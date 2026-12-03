@@ -54,7 +54,7 @@ try {
     ['/blueprints/service-agency-leadgen-kit/about.html', 'text/html'],
     ['/blueprints/service-agency-leadgen-kit/contact.html', 'text/html'],
     ['/blueprints/commerce-storefront/', 'text/html'],
-    ['/blueprints/commerce-storefront/manifest.json', 'application/json']
+    ['/blueprints/commerce-storefront/manifest.json', 'application/json'],\n    ['/blueprints/operations-dashboard/', 'text/html'],\n    ['/blueprints/operations-dashboard/manifest.json', 'application/json']
   ];
   for (const [route, expected] of routes) {
     const response = await fetch(base + route);
@@ -98,7 +98,7 @@ try {
   const commerceHome = await (await fetch(base + '/blueprints/commerce-storefront/')).text(); assert.match(commerceHome, /FORMA/);
   const commerceManifest = await (await fetch(base + '/blueprints/commerce-storefront/manifest.json')).json(); assert.equal(commerceManifest.id, 'commerce-storefront'); assert.equal(commerceManifest.evidence.level, 'automated-verified');
   const commerceDetail = await (await fetch(base + '/blueprint/commerce-store/')).text(); assert.match(commerceDetail, /What is—and is not—included/); assert.match(commerceDetail, /Choose a product finish/);
-  const registry = await (await fetch(base + '/registry.json')).json();
+  const operationsHome = await (await fetch(base + '/blueprints/operations-dashboard/')).text(); assert.match(operationsHome, /Northstar Ops/);\n  const operationsManifest = await (await fetch(base + '/blueprints/operations-dashboard/manifest.json')).json(); assert.equal(operationsManifest.id, 'operations-dashboard'); assert.equal(operationsManifest.evidence.level, 'automated-verified');\n  const operationsDetail = await (await fetch(base + '/blueprint/analytics-dashboard/')).text(); assert.match(operationsDetail, /What is—and is not—included/); assert.match(operationsDetail, /Review the KPI cards/);\n  const registry = await (await fetch(base + '/registry.json')).json();
   assert.equal(registry.name, 'blueprint-atlas');
   assert.equal(registry.items.length, 5)
   const internalDoc = await fetch(base + '/docs/CONTINUITY.md');
@@ -142,7 +142,7 @@ try {
 
   if (process.env.SITE_URL) {
     const sitemap = await (await fetch(base + '/sitemap.xml')).text();
-    assert.equal((sitemap.match(/<url>/g) || []).length, 7, 'sitemap should contain the homepage, methodology and five verified detail pages');
+    assert.equal((sitemap.match(/<url>/g) || []).length, 8, 'sitemap should contain the homepage, methodology and six verified detail pages');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/`), 'sitemap should include the homepage');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/methodology.html`), 'sitemap should include the public methodology page');
     assert.ok(sitemap.includes(process.env.SITE_URL), 'sitemap should use the configured site origin');

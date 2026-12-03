@@ -1,7 +1,4 @@
-> **Current-state override (2026-12-04):** PR #53 merged as 1dda0efd231b19e891f7e2a6f0915d3bd3c69825. Exact-head CI Run 47152440336 passed; production online acceptance Run 47152991404 verified the deployed merge SHA across 54 routes. The source and third-party asset provenance audit is complete. Main production baseline remains 12 catalogue entries (8 runnable kits, 4 concept briefs). FORMA Modular Desk Configurator is the ninth-package release candidate on feat/forma-modular-desk-configurator; implementation, full CI, screenshot evidence and post-merge online smoke are pending.
-
-
-
+> **Current-state override (2026-12-04):** PR #54 merged as `8c7ad594770b0f304701c275b8d68d4f022b8ce6`. Exact-head full CI Run `47158422903` passed; production online acceptance Run `47226486300` verified the exact deployed Worker SHA across 61 routes, canonical URLs, sitemap, robots and same-origin demo framing. The catalogue now has 13 entries (9 runnable kits, 4 concepts). FORMA Modular Desk Configurator is live. Source/asset provenance audit is complete; rights remain All Rights Reserved. Next product: Tracepath Interactive API Request Lifecycle Explainer, tracked in Issue #55.
 # Roadmap — Blueprint Atlas
 
 Updated: 2026-12-03. Rolling 12-month horizon; reprioritised by buyer evidence and shipped value.
@@ -14,8 +11,8 @@ Blueprint Atlas is a build-to-ship system: original blueprint discovery, live de
 - Public repository: yqh-core/blueprint-atlas.
 - Current main and verified deployed product source: `4479699b63dc812c311dbe08add862adbc531009` (PR #35 merge). Main CI Run `47101362567` and production online acceptance Run `47101362525` passed.
 - Production: https://blueprint-atlas.yqhgry.workers.dev; latest main CI Run `47101362567` and online acceptance Run `47101362525` passed on `4479699`.
-- Main production baseline: 12 entries (8 runnable packages, 4 concept briefs). Current development branch candidate: 13 entries (9 runnable packages, 4 concept briefs) after adding FORMA Modular Desk Configurator.
-- All 9 candidate runnable packages have dedicated Chromium acceptance suites and generated detail/demo/source/manifest routes.
+- Main production baseline: 13 entries (9 runnable packages, 4 concept briefs), including the FORMA Modular Desk Configurator released in PR #54.
+- All 9 runnable packages have dedicated Chromium acceptance suites and generated detail/demo/source/manifest routes.
 - Homepage: technical navy/cyan hero with four real browser-captured previews plus four outcome-led direct-entry cards for the other runnable kits; all nine candidate runnable kits are discoverable from the homepage. PR #36 now produces clean initial-state screenshots for the four newer kits; public preview-asset integration is the next visual task. Search, sorting, grouped filters, evidence cues, five-artifact local Build Pack Builder and Agent Skill onboarding remain.
 - Detail pages: crawlable product pages with live demos, source, prompt, quick start, evidence, limitations and rights; runnable pages now keep Open demo and Quick start available in a mobile bottom action bar.
 - Agent Skill is shipped and validated from the exact checkout in a clean consumer project. MCP and standalone CLI are not shipped.
@@ -558,3 +555,12 @@ The next quality gate inventories code origin, fonts, icon systems, images, runt
 ## 2026-12-04 — Product Configurator implementation
 
 The source/asset provenance audit is complete and production-verified on the PR #53 merge SHA. The FORMA Modular Desk Configurator is now the active ninth-package implementation. The acceptance baseline remains docs/PRODUCT-CONFIGURATOR-BRIEF.md. Implementation must deliver real option dependencies, deterministic compatibility rules, integer-minor-unit price calculation, a live SVG product preview, local two-variant comparison and versioned exports. Interactive Explainer must not start until this package passes the full release gate.
+
+
+## 2026-12-04 — FORMA Modular Desk Configurator released
+
+- PR #54 merged as `8c7ad594770b0f304701c275b8d68d4f022b8ce6`.
+- Exact-head full CI Run `47158422903` passed all nine package browser suites, site Chromium regression, comparison CSP acceptance, Node tests, build/HTTP smoke, package ZIP/SHA-256, Registry clean-consumer install and Worker dry-run.
+- Production online acceptance Run `47226486300` verified the exact deployed source SHA and 61 routes, plus canonical URLs, sitemap, robots and frame policy.
+- Production catalogue: 13 entries — 9 runnable packages and 4 concept briefs. FORMA's live demo and buyer detail page are deployed.
+- Next: Issue #55, Tracepath Interactive API Request Lifecycle Explainer. Implement it as a complete vertical slice with deterministic scenario branches, live SVG route, inspectable trace, illustrative latency waterfall, export, documentation and Chromium acceptance.

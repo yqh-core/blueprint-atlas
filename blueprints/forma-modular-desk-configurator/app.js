@@ -24,7 +24,7 @@ function renderOptionRules() {
   }
   for (const id of ["cableTray", "monitorArm", "drawer"]) {
     const input = $("accessory-" + id.replace(/[A-Z]/g, letter => "-" + letter.toLowerCase()));
-    const rule = availability.accessories[id]; input.disabled = rule.disabled;
+    const rule = availability.accessories[id]; input.disabled = rule.disabled && !input.checked;
     input.closest(".accessory-option").querySelector(".rule-note").textContent = rule.reason;
   }
 }
@@ -98,7 +98,7 @@ function render() {
 function currentSnapshot() { return core.buildConfiguration(selection); }
 function downloadFile(filename, contents, type) {
   const blob = new Blob([contents], { type }); const url = URL.createObjectURL(blob); const anchor = document.createElement("a");
-  anchor.href = url; anchor.download = filename; document.body.append(anchor); anchor.click(); anchor.remove(); URL.revokeObjectURL(url);
+  anchor.href = url; anchor.download = filename; document.body.append(anchor); anchor.click(); anchor.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 for (const id of ["material", "width", "depth", "frame-type", "frame-finish", "accessory-cable-tray", "accessory-monitor-arm", "accessory-drawer"]) {
   $(id).addEventListener("change", () => { readControls(); render(); setNotice("Configuration updated. Review compatibility and price before saving."); });

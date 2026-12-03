@@ -56,7 +56,7 @@ export const blueprints = [
     demoWalkthrough: ["Filter the catalogue by use and compare the six sample products.","Sort by price and inspect product descriptions and finish options.","Choose a finish and add the product to your bag; change its quantity in the cart drawer.","Continue to checkout and read the integration notice: this demo does not create an order or collect payment details."],
     technicalBoundaries: ["Product data and prices are static sample records in app.js; there is no inventory source of truth.","Cart state and subtotal are browser-side only and reset on reload; a production server must recalculate all line items.","The checkout button displays an integration notice only; it does not create an order, calculate tax or accept payment.","Delivery, returns, material and care copy are illustrative and must be replaced with approved business policies."],
     troubleshooting: ["If a product disappears after filtering, choose All pieces and verify its category in the catalogue data.","If the bag resets after reload, that is expected for this in-memory demo; persistent carts require a deliberate account/session and privacy design.","Before accepting orders, connect server-side price and inventory validation, tax/shipping calculation, hosted checkout and signed, idempotent payment webhooks."]
-  }
+  },
   {
     id: "developer-tool",
     title: "Developer tool launchpad",

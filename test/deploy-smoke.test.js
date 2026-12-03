@@ -31,7 +31,7 @@ test("deployment smoke verifies all eight kits, canonical URLs, sitemap and fram
    "/":["text/html; charset=utf-8",html("Blueprint Atlas",canonical("/"))],
    "/methodology.html":["text/html; charset=utf-8",html("Build methodology",canonical("/methodology.html"))],
    "/compare/":["text/html; charset=utf-8",html("Compare kits",canonical("/compare/")+"BUYER DECISION WORKSPACE Side-by-side comparison <script src=\"/compare/comparison.js\"></script>")],
-   "/compare/comparison.js":["text/javascript; charset=utf-8","window.comparisonDataPath="comparison.json";window.addEventListener(String.fromCharCode(108,111,97,100),function(){window.comparisonReady=true;});"],
+   "/compare/comparison.js":["text/javascript; charset=utf-8","window.comparisonDataPath=true;window.addEventListener(String.fromCharCode(108,111,97,100),function(){window.comparisonReady=true;});"],
    "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:8},(_,i)=>({id:String(i)})),matrix:Array.from({length:9},(_,i)=>({id:String(i)}))})],
    "/sitemap.xml":["application/xml; charset=utf-8",sitemap],
    "/BUILD-INFO.txt":["text/plain; charset=utf-8","Blueprint Atlas static build\nSource commit: test-commit\nBuild branch: main"],
@@ -58,7 +58,7 @@ test("deployment smoke rejects an unverified package manifest",async()=>{
    "/":["text/html; charset=utf-8",html("Blueprint Atlas")],
    "/methodology.html":["text/html; charset=utf-8",html("Build methodology")],
    "/compare/":["text/html; charset=utf-8",html("Compare kits",`<link rel="canonical" href="http://127.0.0.1:${request.headers.host}/compare/">BUYER DECISION WORKSPACE Side-by-side comparison <script src="/compare/comparison.js"></script>`)],
-   "/compare/comparison.js":["text/javascript; charset=utf-8","window.comparisonDataPath="comparison.json";window.addEventListener(String.fromCharCode(108,111,97,100),function(){window.comparisonReady=true;});"],
+   "/compare/comparison.js":["text/javascript; charset=utf-8","window.comparisonDataPath=true;window.addEventListener(String.fromCharCode(108,111,97,100),function(){window.comparisonReady=true;});"],
    "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:8},(_,i)=>({id:String(i)})),matrix:Array.from({length:9},(_,i)=>({id:String(i)}))})],
    "/blueprints/json-workbench/":["text/html; charset=utf-8",html("JSON Workbench"),{"x-frame-options":"SAMEORIGIN","content-security-policy":"frame-ancestors 'self'"}],
    "/blueprints/json-workbench/manifest.json":["application/json; charset=utf-8",JSON.stringify({id:"json-workbench",evidence:{level:"built"}})]

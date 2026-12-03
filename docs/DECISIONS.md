@@ -110,3 +110,11 @@ Accepted decisions are recorded here. Revisit only when evidence or constraints 
 - **Decision:** Promote the operations dashboard concept to a functional admin-console demo with KPI trends, service status, incident triage, detail, local acknowledgement, reports and CSV export.
 - **References:** Kiranism's dashboard starter and shadcn admin dashboard patterns for tables, charts, responsive app shells and interaction states.
 - **Boundaries:** The package uses fictional sample data. It does not claim auth, tenant isolation, RBAC, monitoring integrations, alert routing or persistence. Production authorization and mutations must be server-enforced.
+
+
+## D-014 — Booking demo must not imply a confirmed appointment
+
+- **Date:** 2026-12-03
+- **Decision:** The local booking demo ends at a clearly labelled request preview, not a success state claiming that an appointment is booked.
+- **Reason:** Availability is static sample data. Without a server-side calendar check and atomic slot reservation, claiming a confirmed booking could create false expectations and double-booking risk.
+- **Production gate:** IANA time zones, canonical UTC instants, DST handling, live availability, server revalidation, atomic holds, transactional notifications, cancellation/reschedule and payment only if required.

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/online-smoke.yml"
+      - "scripts/deploy-smoke.mjs"
 
 permissions:
   contents: read

@@ -49,7 +49,7 @@ test("configuration snapshot is versioned, deterministic and exportable", () => 
   assert.equal(first.schemaVersion, "1.0.0");
   assert.equal(first.productId, "forma-modular-desk-configurator");
   assert.equal(JSON.parse(JSON.stringify(first)).price.totalMinor, 45000);
-  assert.match(first.reference, /^FORMA-120-60-OAK-ST$/);
+  assert.match(first.reference, /^FORMA-120-60-OAK-ST-MB-BASE$/);
 });
 
 test("configuration comparison identifies meaningful differences", () => {

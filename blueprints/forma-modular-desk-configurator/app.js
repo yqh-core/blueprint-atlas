@@ -31,6 +31,13 @@ function renderOptionRules() {
 function renderPreview() {
   const material = core.OPTIONS.material.find(item => item.id === selection.material), finish = core.OPTIONS.frameFinish.find(item => item.id === selection.frameFinish);
   $("tabletop-surface").setAttribute("fill", material.color); $("tabletop-edge").setAttribute("fill", material.id === "recycled-laminate" ? "#a9a49a" : "#8b674b");
+  const halfWidth = 240 * (selection.width / 140), halfDepth = 92 * (selection.depth / 70);
+  const left = 380 - halfWidth, right = 380 + halfWidth, top = 190 - halfDepth, bottom = 190 + halfDepth;
+  $("tabletop-surface").setAttribute("d", "M" + left + " 190 L380 " + top + " L" + right + " 190 L380 " + bottom + " Z");
+  $("tabletop-edge").setAttribute("d", "M" + left + " 198 L380 " + (top + 9) + " L" + right + " 198 L380 " + (bottom + 9) + " Z");
+  $("frame-left").setAttribute("d", "M" + (380 - halfWidth * .62) + " 242 L" + (380 - halfWidth * .62) + " 390 M" + (380 - halfWidth * .46) + " 255 L" + (380 - halfWidth * .46) + " 390");
+  $("frame-right").setAttribute("d", "M" + (380 + halfWidth * .62) + " 242 L" + (380 + halfWidth * .62) + " 390 M" + (380 + halfWidth * .46) + " 255 L" + (380 + halfWidth * .46) + " 390");
+  $("frame-crossbar").setAttribute("d", "M" + (380 - halfWidth * .54) + " 330 L" + (380 + halfWidth * .54) + " 330");
   for (const id of ["frame-left", "frame-right", "frame-crossbar"]) $(id).setAttribute("stroke", finish.color);
   $("frame-left").setAttribute("stroke-width", selection.frameType === "reinforced" ? "17" : "13");
   $("frame-right").setAttribute("stroke-width", selection.frameType === "reinforced" ? "17" : "13");
@@ -41,7 +48,7 @@ function renderPreview() {
   $("preview-material").textContent = material.label; $("preview-dimensions").textContent = selection.width + " × " + selection.depth + " cm";
   $("preview-frame").textContent = core.OPTIONS.frameType.find(item => item.id === selection.frameType).label;
   $("preview-finish").textContent = finish.label; $("preview-width-label").textContent = selection.width + " cm"; $("preview-depth-label").textContent = selection.depth + " cm";
-  $("configuration-reference").textContent = "FORMA-" + selection.width + "-" + selection.depth + "-" + selection.material.toUpperCase();
+  $("configuration-reference").textContent = core.validateConfiguration(selection).valid ? core.buildConfiguration(selection).reference : "REVIEW REQUIRED";
 }
 function renderValidation(validation) {
   const panel = $("validation"); panel.replaceChildren();

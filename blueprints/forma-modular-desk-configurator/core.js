@@ -64,7 +64,9 @@ export function buildConfiguration(selection) {
   if (!validation.valid) throw new Error(validation.errors.map(error => error.message).join(" "));
   const price = calculatePrice(value), materialCode = value.material === "recycled-laminate" ? "LAM" : value.material === "walnut" ? "WAL" : "OAK";
   const frameCode = value.frameType === "height-adjustable" ? "HA" : value.frameType === "reinforced" ? "RF" : "ST";
-  return { schemaVersion: "1.0.0", catalogRevision: CATALOG_REVISION, productId: PRODUCT_ID, reference: "FORMA-" + value.width + "-" + value.depth + "-" + materialCode + "-" + frameCode, selection: value, price };
+  const finishCode = value.frameFinish === "matte-black" ? "MB" : value.frameFinish === "graphite" ? "GR" : "SW";
+  const accessoryCode = [value.accessories.cableTray ? "CT" : "", value.accessories.monitorArm ? "MA" : "", value.accessories.drawer ? "DR" : ""].filter(Boolean).join("") || "BASE";
+  return { schemaVersion: "1.0.0", catalogRevision: CATALOG_REVISION, productId: PRODUCT_ID, reference: "FORMA-" + value.width + "-" + value.depth + "-" + materialCode + "-" + frameCode + "-" + finishCode + "-" + accessoryCode, selection: value, price };
 }
 export function compareConfigurations(first, second) {
   const fields = [

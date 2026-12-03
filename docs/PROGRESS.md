@@ -387,3 +387,12 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - CI now caches pip wheels and pinned Chromium; Chromium installation is skipped on cache hit. No test suites were removed.
 - Squash merge used `[skip ci]` because the exact PR tree had already passed Run #144; this avoids a redundant full main-push run while preserving the main-push safety workflow for direct pushes.
 - P4 rights, P5 Cloudflare connection/production URL and P6 real buyer evidence remain outstanding.
+
+
+## 2026-12-03 — Agent-readable catalogue distribution
+
+- Added a generated plain-text interface inspired by the public interoperability pattern used by VibeFather: `/llms.txt`, `/llms-full.txt` and `/blueprint/<id>.md` for all 12 catalogue entries.
+- The generator reuses `src/catalog.mjs` and `buildBlueprintPrompt()`; no parallel hand-maintained catalogue was created.
+- Machine-readable output distinguishes four automated-verified runnable packages from eight concept briefs, and includes evidence, technical boundaries, source/demo availability and All Rights Reserved notices.
+- Extended build assertions, local HTTP smoke and deployed smoke to cover the new text endpoints.
+- No MCP, CLI, hosted API, commercial licence or production deployment is implied.

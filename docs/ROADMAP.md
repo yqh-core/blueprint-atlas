@@ -281,3 +281,12 @@ Actions history shows full CI around 60–90 seconds. Rapid pushes created repea
 - **P4:** ZIP/SHA, extracted-source and release-gate automation exist. Public commercial release remains blocked by All Rights Reserved and unapproved external-use rights.
 - **P5:** canonical/sitemap/robots, preview noindex, same-origin iframe policy and 16-route deployed smoke are implemented. Cloudflare Pages Git Integration and production URL remain unverified.
 - **P6:** no genuine paid-intent evidence. Validate a one-off offer only after rights and deployment; no checkout or subscriptions built prematurely.
+
+
+## 2026-12-03 — Agent-readable catalogue
+
+- Agent Skill clean-consumer installation is now part of the single existing CI job.
+- Added generated `/llms.txt`, `/llms-full.txt` and `/blueprint/<id>.md` endpoints for all catalogue records.
+- Every Markdown record is generated from the canonical catalogue and build prompt. Runnable packages and concept briefs are separated; rights/evidence boundaries are explicit.
+- Local and deployed smoke coverage includes the machine-readable endpoints.
+- Next agent distribution decision remains demand-led: do not add MCP or a CLI until repeated user workflows require remote search or local package management.

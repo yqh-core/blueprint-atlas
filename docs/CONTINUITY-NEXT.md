@@ -43,3 +43,15 @@
 - Competitor research: VibeFather, SaaSFrame, Framer Marketplace and Cruip; translate observed buyer benefits into original design decisions, never copy protected assets/branding.
 - Maintain ROADMAP, PROGRESS, CONTINUITY-NEXT, DELIVERY-EFFICIENCY and VISUAL-BENCHMARK after meaningful batches.
 - Automated tests are the code release gate; production deployment, legal rights and real-user evidence remain distinct.
+
+
+## 2026-12-03 — Agent-readable catalogue implementation
+
+Branch: `feat/agent-readable-catalogue` (PR pending).
+
+- Generated `/llms.txt`, `/llms-full.txt` and `/blueprint/<id>.md` from the canonical catalogue and prompt builder.
+- Machine-readable catalogue separates automated-verified packages and concept briefs; rights and evidence disclaimers are present on every record.
+- Build, local smoke and deployed smoke coverage expanded to include these endpoints.
+- Research basis: VibeFather exposes plain-text AI/crawler endpoints alongside Skill/MCP/CLI; Atlas adopts the text interoperability layer without copying their implementation.
+- Existing CI already installs the Atlas Skill into a clean Claude Code consumer project using pinned `skills@1.10.0`; do not duplicate this test or add a new workflow.
+- Next: validate the exact PR head once, merge only if fully green, then continue with quality pipeline improvements that do not require owner/legal/Cloudflare approvals. P4 licence, P5 Cloudflare and P6 demand remain external gates.

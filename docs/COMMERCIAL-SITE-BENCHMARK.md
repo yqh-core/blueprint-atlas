@@ -165,3 +165,21 @@ Atlas now ranks search results by title/category/tag relevance when Best match i
 
 ### Fresh detail-page reference
 A live VibeFather detail page checked on 2026-12-03 (Black Hole Interactive Explainer) demonstrates the value of a working preview, alternate builds from the same prompt with different variables, an explicit list of variables to replace, full prompt, stack, pages, model/tool provenance, use case/role/style/effect taxonomy and FAQ. Atlas should use the same information architecture only where evidence exists: its four kits have a real local demo and source, but no alternate model builds or AI provenance claims. Sources: https://vibefather.ai/templates/black-hole-interactive-explainer and https://vibefather.ai/how-we-make-templates.
+
+
+## 2026-12-03 — Agent-readable distribution gap
+
+A fresh review of VibeFather's public AI workflow confirms that it exposes a Skill, remote MCP, CLI, and plain-text routes including `/skill.md`, `/llms.txt`, `/llms-full.txt` and one Markdown document per template. Its product journey connects preview, prompt, DESIGN.md, source download and licensing. Sources: [VibeFather AI workflow](https://vibefather.ai/ai), [VibeFather repository](https://github.com/liyupi/vibefather), [VibeFather terms](https://vibefather.ai/terms), [Vercel Skills CLI commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
+
+Atlas already has a portable Agent Skill and CI verifies installing it into a clean Claude Code consumer project with the Vercel Skills CLI. The missing layer was a stable, generated plain-text catalogue for agents that browse websites without installing a Skill.
+
+### Implemented in the agent-readable catalogue batch
+
+- `/llms.txt`: concise entry point, split into runnable automated-verified packages and concept-only briefs.
+- `/llms-full.txt`: complete generated catalogue context.
+- `/blueprint/<id>.md`: one Markdown endpoint for each catalogue record, including buyer outcome, stack, conversion path, page map, prompt, evidence, rights and source/demo availability.
+- Markdown is generated from `src/catalog.mjs` and `buildBlueprintPrompt()`; it is not a separately maintained catalogue.
+- Concept endpoints explicitly say no runnable demo/source exists. All endpoints repeat the All Rights Reserved boundary.
+- Local and deployed smoke checks cover the new endpoints. They are not added to the XML sitemap because they are agent-facing representations of existing product records, not additional human landing pages.
+
+This is an original adaptation of the interoperability pattern, not a copy of VibeFather's content or implementation. Atlas still does not expose MCP, a CLI, hosted API, commercial download rights or production deployment.

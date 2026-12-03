@@ -180,16 +180,16 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 12
 
             page.locator("#evidence-select").select_option("automated-verified")
-            assert page.locator(".blueprint-card").count() == 4
+            assert page.locator(".blueprint-card").count() == 5
             verified_titles = page.locator(".card-content h3").all_inner_texts()
-            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles and "Service & Agency Lead Generation Kit" in verified_titles
+            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles and "Service & Agency Lead Generation Kit" in verified_titles and "FORMA Objects Commerce Storefront" in verified_titles
             page.locator("#evidence-select").select_option("built")
             assert page.locator(".blueprint-card").count() == 0
             page.locator("#evidence-select").select_option("All")
             assert page.locator(".blueprint-card").count() == 12
 
             page.locator("#sort-select").select_option("newest")
-            assert page.locator(".card-content h3").first.inner_text() == "Service & Agency Lead Generation Kit"
+            assert page.locator(".card-content h3").first.inner_text() == "FORMA Objects Commerce Storefront"
             page.locator("#sort-select").select_option("featured")
             evidence_summary = page.locator("#results-status").inner_text().strip()
             assert "concepts" in evidence_summary.lower() and "ci-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"

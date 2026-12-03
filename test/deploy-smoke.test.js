@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { verifyDeployment } from "../scripts/deploy-smoke.mjs";
 
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const html=(title,body="")=>`<!doctype html><html><head><title>${title}</title>${body}</head><body></body></html>`;
 const ids=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit"];
 const titles=["JSON Workbench","Developer Tool Launch Kit","Micro-SaaS Marketing Kit","Service & Agency Lead Generation Kit"];
@@ -32,7 +33,7 @@ test("deployment smoke verifies all four kits, canonical URLs, sitemap and frame
   ids.forEach((id,i)=>{
    routes[`/blueprints/${id}/`]=["text/html; charset=utf-8",html(demoTitles[i]),{"x-frame-options":"SAMEORIGIN","content-security-policy":"frame-ancestors 'self'"}];
    routes[`/blueprints/${id}/manifest.json`]=["application/json; charset=utf-8",JSON.stringify({id,evidence:{level:"automated-verified"}})];
-   routes[`/blueprint/${id}/`]=["text/html; charset=utf-8",html(`${titles[i]} — Blueprint Atlas`,canonical(`/blueprint/${id}/`))];
+   routes[`/blueprint/${id}/`]=["text/html; charset=utf-8",html(`${escapeHtml(titles[i])} — Blueprint Atlas`,canonical(`/blueprint/${id}/`))];
   });
   const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
   response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);

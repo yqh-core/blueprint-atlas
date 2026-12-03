@@ -26,7 +26,7 @@ def main() -> None:
             choices.nth(3).check()
             assert page.locator("input[data-kit]:checked").count() == 3
             assert page.locator("#compare-table thead th").count() == 4, "one factor column and three product columns should render"
-            choices.nth(4).check()
+            choices.nth(4).click()
             assert page.locator("input[data-kit]:checked").count() == 3, "selection must be capped at three"
             page.locator("input[data-kit]:checked").nth(0).uncheck()
             page.locator("input[data-kit]:checked").nth(0).uncheck()

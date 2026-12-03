@@ -102,3 +102,16 @@ Suggested per-version package:
 ## Automated semantic accessibility smoke — 2026-12-03
 
 The full-site Playwright acceptance script checks visible buttons and links for accessible names, form controls for associated labels or ARIA names, images for explicit alt attributes, navigation landmarks for names, one main landmark and one visible H1 on the homepage, modal, runnable detail, concept detail and methodology surfaces. This catches common regressions without adding a third-party runtime dependency. It is not a complete WCAG 2.2 AA audit: colour contrast, screen-reader usability, zoom/reflow and manual keyboard review still require dedicated checks.
+
+
+## Catalogue content contract — 2026-12-03
+
+The canonical catalogue is also a quality-controlled content model. The `catalog:check` gate runs before release and requires every runnable entry to provide:
+- A named buyer/audience, outcome, conversion path and technical stack/runtime.
+- A real local demo route and repository source location.
+- Feature and page/workflow maps, plus the complete package file inventory.
+- Task-oriented quick-start steps and a guided demo walkthrough.
+- Explicit technical boundaries and practical troubleshooting.
+- Automated evidence wording and the current rights status.
+
+Concept entries must not expose runnable demo/source/package fields. A catalogue count change must update the homepage count, roadmap and browser assertions in the same delivery batch. This is a static content-integrity check; it does not claim that the prose is persuasive or that a package has been human-reviewed.

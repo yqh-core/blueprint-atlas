@@ -343,3 +343,10 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Corrected the harness to strip the canonical current import and to report page errors before the first render assertion.
 - P5 review found two real release issues: a global `X-Frame-Options: DENY` / `frame-ancestors 'none'` blocked same-origin demo iframes; the sitemap omitted the homepage and methodology page and root pages had no canonical.
 - P5 build now uses stable `SITE_URL` for canonical metadata and sitemap; preview builds are noindex/disallowed via `CF_PAGES_BRANCH`. Production deployed smoke covers 16 routes plus canonical, sitemap, robots and frame policy.
+
+
+## 2026-12-03 — Run #138 test-fixture correction
+
+- The first full deploy-smoke contract test passed, including all four demos/manifests/detail routes, six canonical URLs, sitemap, robots and same-origin frame headers.
+- The negative test intended to prove that an unverified manifest is rejected failed earlier because its fake JSON Workbench demo response omitted the newly required same-origin frame headers. The deployment validator correctly stopped at that earlier security assertion.
+- Updated the negative fixture to include the required frame headers so the test reaches and verifies the intended bad-manifest rejection. No production behavior change.

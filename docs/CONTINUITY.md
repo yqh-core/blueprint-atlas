@@ -427,3 +427,10 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - The same release-hardening batch corrects the global frame policy that blocked embedded same-origin demos and expands canonical/sitemap generation and production smoke.
 - New Cloudflare Pages requirement: set stable `SITE_URL` in both Production and Preview environments. Preview builds keep production canonical links but add noindex and disallow crawling. Production sitemap includes home, methodology and four verified details.
 - P5 remains unverified until Pages Git Integration is connected and the generated production URL passes the expanded 16-route smoke.
+
+
+## 2026-12-03 — Run #138 negative-fixture fix
+
+- PR #18 follow-up head `82cc615ca23242e171d4caf13f962d18997acbc1` passed the positive 16-route deployment smoke test.
+- `npm run check` failed only in the negative unverified-manifest test because its mock demo response omitted the newly required `SAMEORIGIN` and `frame-ancestors 'self'` headers. The validator correctly rejected the mock before reaching the bad manifest.
+- Updated the mock response headers; next exact-head CI will validate the corrected negative test and then run package/full-site Chromium acceptance.

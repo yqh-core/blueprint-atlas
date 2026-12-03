@@ -39,10 +39,10 @@ test("deployment smoke rejects an unverified package manifest",async()=>{
   const routes={
    "/":["text/html; charset=utf-8",html("Blueprint Atlas")],
    "/methodology.html":["text/html; charset=utf-8",html("Build methodology")],
-   "/blueprints/json-workbench/":["text/html; charset=utf-8",html("JSON Workbench")],
+   "/blueprints/json-workbench/":["text/html; charset=utf-8",html("JSON Workbench"),{"x-frame-options":"SAMEORIGIN","content-security-policy":"frame-ancestors 'self'"}],
    "/blueprints/json-workbench/manifest.json":["application/json; charset=utf-8",JSON.stringify({id:"json-workbench",evidence:{level:"built"}})]
   };
-  const route=routes[request.url];response.writeHead(route?200:404,route?{"content-type":route[0]}:{});response.end(route?route[1]:"not found");
+  const route=routes[request.url];response.writeHead(route?200:404,route?{"content-type":route[0],...(route[2]||{})}:{});response.end(route?route[1]:"not found");
  },async siteUrl=>{await assert.rejects(verifyDeployment(siteUrl),/failed its content\/evidence assertion/);});
 });
 

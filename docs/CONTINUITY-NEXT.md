@@ -6,7 +6,7 @@
 - Main baseline: PR #17 merge `991d44cb16066ad10108065efab89c3e2ddf3685`, followed by docs-only handoff commit `7c6092446315fe5d3652241099b7404bc6a6d2a9`.
 - Active PR #18: https://github.com/yqh-core/blueprint-atlas/pull/18
 - Branch: `feat/atlas-taxonomy-efficiency-method`
-- First PR head: `280d92205b2eb36e260b6e7affd9480fa4dfbba5`; Run #137 exposed a browser harness import mismatch. Follow-up hardening is batched on the same PR branch.
+- PR head before the latest test-fixture correction: `82cc615ca23242e171d4caf13f962d18997acbc1`. Run #137 exposed the browser harness import mismatch; Run #138 passed the positive 16-route deploy smoke test and failed only because the negative manifest fixture lacked frame headers. That fixture is corrected in the current follow-up.
 - P1–P3 already merged: four runnable kits, product-specific detail guidance, live demo embeds, relevance search, contextual facets, clear filters and related recommendations.
 - Current portfolio: eight concepts and four automated-verified packages.
 - Root LICENSE remains All Rights Reserved; package commercial licence remains `not granted`.
@@ -43,3 +43,10 @@
 - One coherent product batch per push; no intermediate commits for tiny fixes.
 - Update README, ROADMAP, PROGRESS, CONTINUITY-NEXT, DELIVERY-EFFICIENCY and visual benchmark when the facts change.
 - Automated tests are the release gate; keep human review, production deployment and real-user evidence as distinct labels.
+
+
+## Latest exact-head note
+
+- Run #138: https://github.com/yqh-core/blueprint-atlas/actions/runs/47010924824
+- Failure scope: one test fixture in `test/deploy-smoke.test.js`; product code, positive deployment smoke, taxonomy checks and earlier core checks passed.
+- Next: one complete CI run for the corrected head. Do not manually dispatch or poll; inspect the result once after the expected run time.

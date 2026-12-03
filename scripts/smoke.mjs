@@ -59,7 +59,8 @@ try {
     ['/blueprints/operations-dashboard/manifest.json', 'application/json'],
     ['/blueprints/appointment-booking/', 'text/html'],
     ['/blueprints/appointment-booking/manifest.json', 'application/json'],
-    ['/blueprints/creative-portfolio/', 'text/html'],\n    ['/blueprints/creative-portfolio/manifest.json', 'application/json']
+    ['/blueprints/creative-portfolio/', 'text/html'],
+    ['/blueprints/creative-portfolio/manifest.json', 'application/json']
   ];
   for (const [route, expected] of routes) {
     const response = await fetch(base + route);

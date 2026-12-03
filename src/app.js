@@ -74,6 +74,12 @@ function previewMarkup(type) {
 }
 
 function renderCardPreview(item) {
+  if (item.previewAsset) {
+    return `<div class="preview preview-live">
+      <div class="preview-topline"><span>LIVE DEMO / BROWSER CAPTURE</span><span>↗</span></div>
+      <img class="preview-asset" src="${escapeHTML(item.previewAsset)}" alt="${escapeHTML(item.title)} real browser-captured product preview" width="1440" height="1000" loading="lazy" decoding="async">
+    </div>`;
+  }
   if (item.previewImage) {
     return `<div class="preview preview-live">
       <div class="preview-topline"><span>LIVE DEMO / BROWSER CAPTURE</span><span>↗</span></div>

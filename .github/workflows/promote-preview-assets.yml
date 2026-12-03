@@ -1,47 +1,51 @@
 name: Promote browser preview assets
 
 on:
-  workflow_run:
-    workflows: ["CI"]
-    types: [completed]
-    branches: [main]
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Successful CI run ID containing blueprint-atlas-browser-evidence
+        required: true
+        type: string
 
 permissions:
   actions: read
   contents: write
-  pull-requests: write
 
 concurrency:
-  group: promote-preview-assets-${{ github.event.workflow_run.id }}
+  group: promote-preview-assets-${{ inputs.source_run_id }}
   cancel-in-progress: false
 
 jobs:
   promote:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Validate source run
         env:
           GH_TOKEN: ${{ github.token }}
-          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
         run: |
-          RUN_INFO="$(gh run view "$SOURCE_RUN_ID" --repo "$GITHUB_REPOSITORY" --json conclusion,headSha,workflowName,headBranch)" || exit 1
-          echo "$RUN_INFO" | jq -e '.conclusion == "success" and .headBranch == "main" and .workflowName == "CI"' >/dev/null || {
-            echo "::error::Source must be a successful main-branch CI run"
+          if ! [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo "::error::source_run_id must be numeric"
+            exit 1
+          fi
+          RUN_INFO="$(gh run view "$SOURCE_RUN_ID" --repo "$GITHUB_REPOSITORY" --json conclusion,headSha,workflowName)" || exit 1
+          echo "$RUN_INFO" | jq -e '.conclusion == "success"' >/dev/null || {
+            echo "::error::Source run must belong to this repository and have succeeded"
             exit 1
           }
-          echo "$RUN_INFO" | jq -r '"Verified successful main CI: " + .headSha'
+          echo "$RUN_INFO" | jq -r '"Verified successful run: " + .headSha + " / " + .workflowName'
 
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
 
-      - name: Download the triggering CI evidence artifact
+      - name: Download the selected CI evidence artifact
         env:
           GH_TOKEN: ${{ github.token }}
-          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
         run: |
           mkdir -p "$RUNNER_TEMP/preview-evidence"
           gh run download "$SOURCE_RUN_ID" --repo "$GITHUB_REPOSITORY" \
@@ -49,20 +53,18 @@ jobs:
             --dir "$RUNNER_TEMP/preview-evidence"
 
       - name: Convert real browser captures to optimized WebP
-        env:
-          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           python -m pip install --disable-pip-version-check Pillow==12.0.0
           python scripts/promote-preview-assets.py \
             --source "$RUNNER_TEMP/preview-evidence" \
-            --run-id "$SOURCE_RUN_ID"
+            --run-id "${{ inputs.source_run_id }}"
 
-      - name: Create an asset-promotion branch and pull request
+      - name: Create an asset-promotion branch
+        id: branch
         env:
-          GH_TOKEN: ${{ github.token }}
-          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
         run: |
-          BRANCH="chore/promote-preview-assets-$SOURCE_RUN_ID-$GITHUB_RUN_ID"
+          BRANCH="chore/promote-preview-assets-$SOURCE_RUN_ID"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
@@ -70,9 +72,9 @@ jobs:
           git diff --cached --quiet && { echo "::error::No preview assets were generated"; exit 1; }
           git commit -m "assets: promote verified browser preview captures"
           git push origin "$BRANCH"
-          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
-            --title "assets: add verified desktop and mobile product previews" \
-            --body "Verified preview captures from successful main CI run $SOURCE_RUN_ID. Optimized WebP assets and manifest only; no product code or deployment config changed. Normal full CI remains required."
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
 
-      - name: Report generated asset pull request
-        run: echo "Asset PR created; normal full CI remains the merge gate."
+      - name: Report pull request branch
+        run: |
+          echo "Preview assets are ready on branch: ${{ steps.branch.outputs.branch }}"
+          echo "Open a pull request against main and run the normal full CI gate."

@@ -71,3 +71,14 @@ A crawlable page is not a licence grant. Public source visibility, prompt copy, 
 - Every navigation link must target a real section and preserve visible keyboard focus.
 - The Agent Skill card must offer a one-click copy action for the exact install command and provide visible success/failure feedback.
 - Browser acceptance verifies anchor targets, responsive overflow and the copied command payload.
+
+## Product-specific guidance contract — 2026-12-03
+
+Each runnable product record in `src/catalog.mjs` owns its task-specific `quickStartSteps`, `demoWalkthrough`, `technicalBoundaries` and `troubleshooting` content. The static generator renders these into the crawlable product detail page; do not duplicate product-specific instructions in hand-maintained HTML.
+
+- Demo walkthroughs describe the exact visible interactions a visitor can try, in the order they should try them.
+- Quick-start steps state the actual local run command and the minimum path to exercise the product.
+- Technical boundaries distinguish browser-local simulation from backend services, syntax checks from schema validation, and sample content from live commercial offers.
+- Troubleshooting answers address likely failure modes and the next diagnostic action.
+- Every generated section must have a stable anchor, useful heading and readable mobile layout.
+- HTTP smoke checks assert that each runnable page renders its own first walkthrough, quick-start, boundary and troubleshooting content. Existing Chromium checks continue to cover site-level responsive interactions.

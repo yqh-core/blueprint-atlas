@@ -46,7 +46,7 @@ test("filters combine category and free-text query", () => {
   assert.equal(filterBlueprints(blueprints, { category: "Services" }).length, 1);
   assert.equal(filterBlueprints(blueprints, { category: "Developer Tools" }).length, 2);
   assert.equal(filterBlueprints(blueprints, { query: "calendar" }).length, 1);
-  assert.equal(filterBlueprints(blueprints, { query: "cart", category: "Commerce" })[0].id, "commerce-store");
+  assert.equal(filterBlueprints(blueprints, { query: "cart", category: "Commerce" })[0].id, "operations-dashboard");
   assert.equal(filterBlueprints(blueprints, { query: "not-a-real-query" }).length, 0);
 });
 
@@ -61,8 +61,8 @@ test("quick tags are grounded in package metadata and combine with AND semantics
 });
 
 test("evidence filter separates concept specifications from verified packages", () => {
-  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 5);
-  assert.equal(filterBlueprints(blueprints, { evidence: "concept" }).length, 7);
+  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 6);
+  assert.equal(filterBlueprints(blueprints, { evidence: "concept" }).length, 6);
   assert.equal(filterBlueprints(blueprints, { evidence: "built" }).length, 0);
   assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).some(item => item.id === "devtool-launch-kit"), true);
   assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified", tags: ["JSON"] })[0].id, "json-workbench");
@@ -105,3 +105,5 @@ test("buyer-task taxonomy is grouped, grounded and filterable", () => {
 });
 
 test("Commerce Storefront is a complete runnable ecommerce package",()=>{const item=blueprints.find(x=>x.id==="commerce-store");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/commerce-storefront/");assert.ok(item.features.some(x=>x.toLowerCase().includes("shopping-bag")));assert.ok(item.technicalBoundaries.some(x=>x.includes("inventory")));assert.match(item.licenseNote,/no external/i);});
+
+test("Operations Dashboard is a runnable admin console, not a marketing page",()=>{const item=blueprints.find(x=>x.id==="analytics-dashboard");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/operations-dashboard/");assert.ok(item.features.some(x=>x.toLowerCase().includes("incident")));assert.ok(item.features.some(x=>x.toLowerCase().includes("csv")));assert.match(item.licenseNote,/no external/i);});

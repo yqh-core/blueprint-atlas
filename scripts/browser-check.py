@@ -190,7 +190,7 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 12
 
             page.locator("#sort-select").select_option("newest")
-            assert page.locator(".card-content h3").first.inner_text() == "Stillpoint Studio Appointment Booking"
+            assert page.locator(".card-content h3").first.inner_text() == "Aster Studio Creative Portfolio"
             page.locator("#sort-select").select_option("featured")
             evidence_summary = page.locator("#results-status").inner_text().strip()
             assert "concepts" in evidence_summary.lower() and "ci-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"

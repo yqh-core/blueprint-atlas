@@ -350,3 +350,9 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - The first full deploy-smoke contract test passed, including all four demos/manifests/detail routes, six canonical URLs, sitemap, robots and same-origin frame headers.
 - The negative test intended to prove that an unverified manifest is rejected failed earlier because its fake JSON Workbench demo response omitted the newly required same-origin frame headers. The deployment validator correctly stopped at that earlier security assertion.
 - Updated the negative fixture to include the required frame headers so the test reaches and verifies the intended bad-manifest rejection. No production behavior change.
+
+
+## 2026-12-03 — Browser fixture selector alignment
+
+- While the next exact-head CI was running, source inspection confirmed the JSON Workbench's actual H1 is “Make JSON make sense.” rather than the product name. The iframe acceptance now waits for the real H1 and asserts its task-oriented copy, avoiding a false timeout.
+- This remains a test-only selector correction; the actual iframe URL and package page are still exercised.

@@ -247,7 +247,9 @@ def main() -> None:
             assert "automated verified" not in status_label.inner_text().lower()
             assert detail_page.locator(".detail-preview").count() == 1
             assert detail_page.locator("#live-demo iframe").get_attribute("src") == "/blueprints/json-workbench/"
-            detail_page.frame_locator("#live-demo iframe").get_by_role("heading", name="JSON Workbench").wait_for()
+            demo_frame = detail_page.frame_locator("#live-demo iframe")
+            demo_frame.locator("h1").wait_for()
+            assert "Make JSON" in demo_frame.locator("h1").inner_text()
             assert detail_page.locator(".detail-taxonomy span").count() >= 2
             assert detail_page.locator(".detail-prompt summary").count() == 1
             toc_links = detail_page.locator(".detail-toc a")

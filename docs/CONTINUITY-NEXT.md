@@ -50,3 +50,6 @@
 - Run #138: https://github.com/yqh-core/blueprint-atlas/actions/runs/47010924824
 - Failure scope: one test fixture in `test/deploy-smoke.test.js`; product code, positive deployment smoke, taxonomy checks and earlier core checks passed.
 - Next: one complete CI run for the corrected head. Do not manually dispatch or poll; inspect the result once after the expected run time.
+
+
+- Browser acceptance uses the actual JSON Workbench H1 (“Make JSON make sense.”) inside the iframe; do not assert the product title as the H1. This selector was corrected in the latest follow-up after source inspection.

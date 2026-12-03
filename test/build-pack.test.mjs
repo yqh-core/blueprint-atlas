@@ -48,6 +48,6 @@ test("missing optional input falls back without making external requests", () =>
   assert.match(pack.brief.content, /\[Brand name\]/);
   assert.match(pack.sitemap.content, /SaaS product site/);
   assert.match(pack.design.content, /Generated locally/);
-  assert.match(pack.prompt.content, /No external AI request was made/);
+  assert.match(pack.prompt.content, /no external AI request was made/i);
   assert.match(pack.qa.content, /Automated evidence, human review and real-user evidence/);
 });

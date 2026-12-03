@@ -192,3 +192,20 @@ The detail-page mobile action bar was implemented on a frozen feature branch bef
 - No new workflow, job, matrix, dependency or browser installation. Exact-head CI Run #224 (`47082829333`) passed the full pipeline.
 - The first two exact-head runs exposed a template-literal quoting issue and a case-sensitive assertion; both were fixed before the final green run. The browser harness now strips the catalogue import generically so future named exports do not break the in-memory source bundle.
 - Merge uses `[skip ci]` only after the exact tested tree passed; this avoids a duplicate full run on an unchanged squash-merge tree. Production deployment remains a separate gate.
+
+
+## 2026-12-03 — Latest workflow measurement and batch discipline
+
+- PR #35 exact-head CI Run `47089095418` completed in 117 seconds; post-merge main CI Run `47101362567` completed in approximately 75 seconds; online deployment acceptance Run `47101362525` completed in approximately 66 seconds.
+- The structured Build Pack branch produced three failed/superseded attempts and one cancelled attempt before its final green exact-head run. The cause was repeated partial updates and assertion fixes, not a demonstrated need for more parallel jobs.
+- Keep the single `verify` job and current concurrency cancellation. Do not add matrices, split workflows or manually dispatch duplicates without timing evidence.
+- Batch freeze checklist before the first remote push:
+  1. Freeze the user-facing scope and acceptance criteria.
+  2. Finish UI, responsive states, copy, package metadata, tests and docs together.
+  3. Run syntax/unit/structure/build/HTTP smoke and package checks locally when the runtime is available.
+  4. Inspect all changed files and test selectors once; fix obvious assertion drift before pushing.
+  5. Push one consolidated implementation commit and let the automatic PR run validate that exact head.
+  6. If CI finds a defect, fix the root cause and consolidate demonstrated fixes into one follow-up commit; do not push speculative micro-fixes.
+  7. After merge, verify the main CI and the separate deployed online smoke once; record exact SHA and run IDs.
+- Documentation-only synchronization may use `[skip ci]` only when no build, route, package, manifest, workflow or runtime input changed. Never use it to bypass product acceptance.
+- Continue independent work while a run is active; do not poll cancelled or superseded runs. One result inspection after expected completion is sufficient.

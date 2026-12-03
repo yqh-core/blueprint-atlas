@@ -1,4 +1,4 @@
-> **Current-state override (2026-12-03):** PR #31 merged at `6a644a1` (CI Run `47080565368`); PR #32 merged at `00ad221` (exact-head CI Run `47081092500`); PR #33 merged at `7ef4a32` (exact-head CI Run `47082829333`). PR #32 adds the catalogue content-integrity gate to `npm run check`; PR #33 adds the five-artifact local Build Pack Builder and full browser acceptance without adding a workflow/job/matrix. Last previously verified deployed product code remains `92d00968`; PR #33 still needs Cloudflare deployment and online acceptance; PR #29 production acceptance `47067085470` passed 43 routes plus canonical, sitemap, robots and frame-policy checks. Catalogue remains 12 entries: 8 runnable packages and 4 concept briefs. Agent Skill is shipped; ZIP and Registry are CI-validated prototypes, but there is no public Release asset or download CTA. Root licence remains All Rights Reserved; no external-use rights are granted. Next product slice: expand the local brief builder into a structured build pack (brief, sitemap, design system, agent prompt and QA checklist), while preserving the no-AI-call disclosure. See [CONTINUITY-NEXT.md](CONTINUITY-NEXT.md).
+> **Current-state override (2026-12-03):** Main is `4479699b63dc812c311dbe08add862adbc531009` after PR #35. PR #35 exact-head CI Run `47089095418`, post-merge main CI Run `47101362567` and production online acceptance Run `47101362525` passed. The homepage now exposes all eight runnable kits through four real hero captures and four task-oriented entry cards. Catalogue remains 12 entries: 8 runnable kits and 4 concept briefs. Build Pack Builder, catalogue content contract, ZIP/SHA-256 packaging and Registry consumer install are CI-validated. No public Release assets, download CTA, checkout or external-use licence exist; root licence remains All Rights Reserved. Next: clean initial-state screenshot coverage, then detail-page onboarding/copy, then a differentiated interactive product slice. See [CONTINUITY-NEXT.md](CONTINUITY-NEXT.md).
 
 # Roadmap — Blueprint Atlas
 
@@ -10,11 +10,11 @@ Blueprint Atlas is a build-to-ship system: original blueprint discovery, live de
 ## Current baseline
 
 - Public repository: yqh-core/blueprint-atlas.
-- Current main at the last recorded handoff: `d9cd929a85006103f875aca4166ccd85f4527328` (after PR #33). The latest deployed product source remains `92d00968` until a separate deployment acceptance proves otherwise.
-- Production: https://blueprint-atlas.yqhgry.workers.dev; main CI Run 47067084744 and production online acceptance Run 47067085470 passed.
+- Current main and verified deployed product source: `4479699b63dc812c311dbe08add862adbc531009` (PR #35 merge). Main CI Run `47101362567` and production online acceptance Run `47101362525` passed.
+- Production: https://blueprint-atlas.yqhgry.workers.dev; latest main CI Run `47101362567` and online acceptance Run `47101362525` passed on `4479699`.
 - Catalogue: 12 entries — 8 runnable packages and 4 concept briefs.
 - All 8 runnable packages have dedicated Chromium acceptance suites and generated detail/demo/source/manifest routes.
-- Homepage: technical navy/cyan hero with four real browser-captured previews, search, sorting, grouped filters, evidence cues, five-artifact local Build Pack Builder and Agent Skill onboarding. The next discovery refinement adds direct outcome-led routes to the four newer runnable kits.
+- Homepage: technical navy/cyan hero with four real browser-captured previews plus four outcome-led direct-entry cards for the other runnable kits; all eight runnable kits are discoverable from the homepage. Search, sorting, grouped filters, evidence cues, five-artifact local Build Pack Builder and Agent Skill onboarding remain.
 - Detail pages: crawlable product pages with live demos, source, prompt, quick start, evidence, limitations and rights; runnable pages now keep Open demo and Quick start available in a mobile bottom action bar.
 - Agent Skill is shipped and validated from the exact checkout in a clean consumer project. MCP and standalone CLI are not shipped.
 - Versioned ZIP, SHA-256 verification and Registry install are CI-validated prototypes. No public GitHub Release asset or production download CTA is live.
@@ -464,3 +464,13 @@ Do not copy reference code, brand identity, imagery or protected layouts. Use th
 - P3's four target product types (SaaS Dashboard, Ecommerce Storefront, Booking System and Portfolio) now have runnable demos, package documentation and dedicated Chromium acceptance in the existing CI job.
 - Evidence boundary: these are automated checks of deterministic local/static demos. They do not prove production authentication, real integrations, human usability, customer demand, revenue or third-party redistribution rights.
 - Next: improve Blueprint Atlas' own homepage/catalogue visual system and detail-page conversion experience; then specify read-only MCP/CLI contracts. Licensing/paid distribution remains gated on provenance and rights review.
+
+
+## 2026-12-03 — Workflow-first homepage discovery shipped
+
+- PR #35 merged as `4479699b63dc812c311dbe08add862adbc531009`.
+- Four outcome-led entry cards now expose Commerce Storefront, Operations Dashboard, Appointment Booking and Creative Portfolio directly from the homepage.
+- Each card links to an existing crawlable detail route and describes only implemented demo behaviour; local cart, sample operations data and appointment request preview remain explicit.
+- Exact-head PR CI Run `47089095418`, post-merge main CI Run `47101362567` and production online acceptance Run `47101362525` passed.
+- The homepage now gives all eight runnable kits a discovery path without inflating catalogue counts or claiming popularity.
+- Next: improve clean initial-state screenshot coverage for the four newly surfaced kits, then complete a buyer-oriented detail-page onboarding pass.

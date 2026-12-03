@@ -159,3 +159,12 @@ The browser-local brief builder now produces five linked artifacts: project brie
 The Atlas distinction is deterministic and inspectable: the user can review every output, edit the source text, copy one artifact or export the entire pack as Markdown. No account, AI call, network request or backend is required. The page map is a starting template, not an assertion that every project needs the same pages.
 
 Acceptance is tied to real behaviour: Node tests cover artifact generation and fallbacks; browser tests switch all five artifacts, preserve user edits, verify their contents, exercise copy-one/copy-all and inspect the downloaded Markdown file. PR #33 is merged with full exact-head CI green; production deployment remains separately unverified. Keep this workflow honest and local-first until actual demand justifies a hosted collaborative or AI-assisted workflow.
+
+
+## 2026-12-03 — Homepage discovery execution result
+
+PR #35 is merged at `4479699b63dc812c311dbe08add862adbc531009`. The homepage now pairs four real browser-captured hero previews with four direct, outcome-led routes to Commerce, Operations, Booking and Portfolio. This closes the previous gap where half of the runnable portfolio was discoverable only after navigating the full catalogue controls.
+
+Exact-head PR CI Run `47089095418`, post-merge main CI Run `47101362567` and production online acceptance Run `47101362525` passed. This is engineering and deployment evidence, not popularity or conversion evidence.
+
+Next visual-proof gap: the four newly surfaced kits need clean initial-state screenshots suitable for merchandising. Existing CI screenshots for some packages are captured after test interactions (for example, an open cart, settings route or export toast); do not repurpose those as first-screen product previews. Update capture timing so screenshots are taken before state mutation, then review desktop/mobile crops before publishing them.

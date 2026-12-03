@@ -91,6 +91,15 @@ Blueprint previews may use distinct visual identities. Do not force every packag
 
 Prefer real, current browser captures to CSS-drawn pseudo screenshots. Capture at pinned desktop and mobile viewports using the same browser version as acceptance tests. Record source commit and viewport. Never use a screenshot as proof of functionality; pair it with interaction tests.
 
+## 5A. Real screenshot and visual-proof standard
+
+- Capture a package in its clean initial state before browser tests open drawers, change routes, submit forms, show toasts or mutate local state.
+- Use consistent desktop and mobile viewports; record source commit, route, viewport, browser version and capture date.
+- A homepage preview must show the product's actual first-use experience, not a test residue or a synthetic CSS mock-up.
+- Crop only to improve framing; do not remove material disclaimers or make a partial feature appear production-ready.
+- Keep screenshots as visual evidence, not functionality evidence. Pair them with interaction tests and explicit technical boundaries.
+- If a clean capture is unavailable, use a clearly labelled text-led card rather than a misleading image.
+
 ## 6. Product copy and technical precision
 
 Write for the user's next action. Use short sentences, meaningful headings, active verbs and concrete instructions.

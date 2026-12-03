@@ -524,3 +524,14 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Each card links to its existing crawlable detail route and describes only interactions already present in that package. The booking card explicitly says request preview; the commerce card says local cart flow.
 - Added full-site Chromium assertions for all four routes, labels and link order. Existing responsive overflow and accessibility checks remain the release gates.
 - This batch is pending exact-head CI; do not mark the change shipped or deployed until the PR check and production acceptance are recorded.
+
+
+## 2026-12-03 — Workflow-first homepage discovery shipped
+
+- PR #35, `Improve homepage discovery with workflow-first kit entry points`, merged by squash as `4479699b63dc812c311dbe08add862adbc531009`.
+- The four new task cards surface Commerce (Sell online), Operations (Run operations), Booking (Take bookings) and Portfolio (Show your work) before the full catalogue controls.
+- Each card links to its existing crawlable product detail route. Copy explicitly distinguishes local cart behaviour, sample operations data and appointment request preview from production integrations.
+- Added responsive styling, reduced-motion handling and Chromium assertions for the exact four routes, labels and order.
+- Exact PR-head CI Run `47089095418` passed. Post-merge main CI Run `47101362567` passed all package and site browser checks; production online acceptance Run `47101362525` passed on the same merge SHA.
+- No new dependency, workflow, job, matrix or external request was introduced. The existing single-job CI and separate production smoke remain intact.
+- Current catalogue remains 12 entries: 8 runnable packages and 4 concept briefs. No public download asset, commercial licence, checkout, user adoption or revenue claim is introduced.

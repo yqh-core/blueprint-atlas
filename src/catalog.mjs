@@ -397,6 +397,10 @@ export const blueprints = [
     demoWalkthrough: ["Filter the concept-work grid by discipline to see how a portfolio helps buyers find relevant examples.","Choose a sample service package and inspect how scope and price context support qualification.","Review the five-stage process and each stage output before adapting the delivery model.","Submit the enquiry form with missing and complete fields to see local validation; no message is sent."],
     technicalBoundaries: ["Portfolio projects, testimonials, credentials, studio identity and package fees are fictional examples, not client evidence or offers.","The enquiry form performs browser-side validation only; it does not transmit, store or email submissions.","No CRM, scheduling, payment, analytics, spam protection or server-side validation is included."],
     troubleshooting: ["If an enquiry appears accepted in the browser, it is only local feedback; verify a real endpoint and delivery confirmation before promising contact.","If case-study filters show no results, clear the selected filter and confirm work items have matching category metadata.","Before launch, define service scope, exclusions, acceptance criteria, revision limits, change control, timeline assumptions and payment terms."],
+    buyerFit: "Independent studios, specialist agencies and consultants that need to explain a focused service offer, show relevant work, qualify scope and prepare a useful project enquiry.",
+    notFor: "Teams expecting a CMS, portfolio asset-management system, CRM, calendar, automated lead routing, live quote engine or working payment flow.",
+    prerequisites: ["A modern browser and Python 3 (or another static HTTP server) to serve the package folder.","Prepare an approved niche, ideal-customer profile, real service deliverables, verified case studies, exclusions and engagement terms."],
+    productionHandoff: ["Replace fictional studio identity, concept projects, biographies, service geography and sample package prices with authorised facts.","For each case study, confirm client permission, your role, challenge, approach, deliverables and measurable results before publication.","Define scope, exclusions, revision policy, acceptance criteria, change control, timeline assumptions and payment terms in a statement of work.","Connect a server-side enquiry endpoint with validation, spam protection, consent, privacy notice, retention policy and tested delivery/CRM workflow."],
   }
 ];
 
@@ -535,10 +539,6 @@ const visualSystems = {
     typography: "Expressive display serif paired with a highly legible sans-serif for body copy",
     layout: "Generous whitespace, clear editorial columns and a deliberate reading rhythm",
     motion: "Quiet transitions that reinforce hierarchy; avoid decorative movement"
-    buyerFit: "Independent studios, specialist agencies and consultants that need to explain a focused service offer, show relevant work, qualify scope and prepare a useful project enquiry.",
-    notFor: "Teams expecting a CMS, portfolio asset-management system, CRM, calendar, automated lead routing, live quote engine or working payment flow.",
-    prerequisites: ["A modern browser and Python 3 (or another static HTTP server) to serve the package folder.","Prepare an approved niche, ideal-customer profile, real service deliverables, verified case studies, exclusions and engagement terms."],
-    productionHandoff: ["Replace fictional studio identity, concept projects, biographies, service geography and sample package prices with authorised facts.","For each case study, confirm client permission, your role, challenge, approach, deliverables and measurable results before publication.","Define scope, exclusions, revision policy, acceptance criteria, change control, timeline assumptions and payment terms in a statement of work.","Connect a server-side enquiry endpoint with validation, spam protection, consent, privacy notice, retention policy and tested delivery/CRM workflow."],
   },
   "Warm and approachable": {
     palette: "Soft warm neutrals, natural mid-tones and a friendly accent with accessible contrast",

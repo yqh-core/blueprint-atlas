@@ -16,29 +16,19 @@
       },
       "files": [
         {
-          "path": "blueprints/commerce-storefront/index.html",
-          "type": "registry:file",
-          "target": "blueprints/commerce-storefront/index.html"
-        },
-        {
-          "path": "blueprints/commerce-storefront/styles.css",
-          "type": "registry:file",
-          "target": "blueprints/commerce-storefront/styles.css"
-        },
-        {
           "path": "blueprints/commerce-storefront/app.js",
           "type": "registry:file",
           "target": "blueprints/commerce-storefront/app.js"
         },
         {
-          "path": "blueprints/commerce-storefront/README.md",
+          "path": "blueprints/commerce-storefront/browser-check.py",
           "type": "registry:file",
-          "target": "blueprints/commerce-storefront/README.md"
+          "target": "blueprints/commerce-storefront/browser-check.py"
         },
         {
-          "path": "blueprints/commerce-storefront/PROMPT.md",
+          "path": "blueprints/commerce-storefront/CHANGELOG.md",
           "type": "registry:file",
-          "target": "blueprints/commerce-storefront/PROMPT.md"
+          "target": "blueprints/commerce-storefront/CHANGELOG.md"
         },
         {
           "path": "blueprints/commerce-storefront/DESIGN.md",
@@ -46,14 +36,9 @@
           "target": "blueprints/commerce-storefront/DESIGN.md"
         },
         {
-          "path": "blueprints/commerce-storefront/TESTING.md",
+          "path": "blueprints/commerce-storefront/index.html",
           "type": "registry:file",
-          "target": "blueprints/commerce-storefront/TESTING.md"
-        },
-        {
-          "path": "blueprints/commerce-storefront/CHANGELOG.md",
-          "type": "registry:file",
-          "target": "blueprints/commerce-storefront/CHANGELOG.md"
+          "target": "blueprints/commerce-storefront/index.html"
         },
         {
           "path": "blueprints/commerce-storefront/LICENSE.md",
@@ -66,9 +51,24 @@
           "target": "blueprints/commerce-storefront/manifest.json"
         },
         {
-          "path": "blueprints/commerce-storefront/browser-check.py",
+          "path": "blueprints/commerce-storefront/PROMPT.md",
           "type": "registry:file",
-          "target": "blueprints/commerce-storefront/browser-check.py"
+          "target": "blueprints/commerce-storefront/PROMPT.md"
+        },
+        {
+          "path": "blueprints/commerce-storefront/README.md",
+          "type": "registry:file",
+          "target": "blueprints/commerce-storefront/README.md"
+        },
+        {
+          "path": "blueprints/commerce-storefront/styles.css",
+          "type": "registry:file",
+          "target": "blueprints/commerce-storefront/styles.css"
+        },
+        {
+          "path": "blueprints/commerce-storefront/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/commerce-storefront/TESTING.md"
         }
       ]
     },

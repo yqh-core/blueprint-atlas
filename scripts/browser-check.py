@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import base64
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -33,7 +34,7 @@ def source_bundle() -> tuple[str, str, str, str]:
     html = html.replace('  <script type="module" src="/src/app.js"></script>', "")
     catalog = catalog.replace("export const ", "const ").replace("export function ", "function ")
     app = app.replace(
-        'import { blueprints, categories, quickTags, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";',
+        'import { blueprints, categories, taxonomyGroups, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";',
         "",
     )
     return html, methodology, css, catalog + "\n" + app
@@ -65,6 +66,7 @@ def main() -> None:
             page.add_script_tag(content=script)
 
             assert page.title() == "Blueprint Atlas — Build from a better starting point"
+            assert not page_errors, f"Homepage JavaScript errors: {page_errors}"
             assert page.locator(".blueprint-card").count() == 12
             hero_tiles = page.locator(".hero-preview-tile")
             assert hero_tiles.count() == 4
@@ -215,9 +217,20 @@ def main() -> None:
             detail_page.add_init_script("""Object.defineProperty(window, "isSecureContext", { configurable: true, value: true }); Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__copied = text; } } });""")
             detail_html = (ROOT / "dist" / "blueprint" / "json-workbench" / "index.html").read_text(encoding="utf-8")
             detail_html = detail_html.replace('<link rel="stylesheet" href="/styles.css">', "")
+            demo_html = (ROOT / "blueprints" / "json-workbench" / "index.html").read_text(encoding="utf-8")
+            demo_html = re.sub(r"<link[^>]*stylesheet[^>]*>", "", demo_html)
+            demo_html = re.sub(r"<script[^>]*src=[^>]*></script>", "", demo_html)
+            def serve_detail_route(route):
+                if route.request.url.endswith("/blueprint/json-workbench/"):
+                    route.fulfill(status=200, content_type="text/html", body=detail_html)
+                elif route.request.url.endswith("/blueprints/json-workbench/"):
+                    route.fulfill(status=200, content_type="text/html", body=demo_html)
+                else:
+                    route.fulfill(status=404, body="not found")
+            detail_page.route("https://atlas-test.example/**", serve_detail_route)
             detail_errors: list[str] = []
             detail_page.on("pageerror", lambda error: detail_errors.append(str(error)))
-            detail_page.set_content(detail_html, wait_until="domcontentloaded", timeout=10000)
+            detail_page.goto("https://atlas-test.example/blueprint/json-workbench/", wait_until="domcontentloaded", timeout=10000)
             detail_page.evaluate("""() => {
                 Object.defineProperty(window, "isSecureContext", { configurable: true, value: true });
                 Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
@@ -234,6 +247,7 @@ def main() -> None:
             assert "automated verified" not in status_label.inner_text().lower()
             assert detail_page.locator(".detail-preview").count() == 1
             assert detail_page.locator("#live-demo iframe").get_attribute("src") == "/blueprints/json-workbench/"
+            detail_page.frame_locator("#live-demo iframe").get_by_role("heading", name="JSON Workbench").wait_for()
             assert detail_page.locator(".detail-taxonomy span").count() >= 2
             assert detail_page.locator(".detail-prompt summary").count() == 1
             toc_links = detail_page.locator(".detail-toc a")
@@ -246,7 +260,7 @@ def main() -> None:
             assert "Build an original" in detail_page.evaluate("window.__copied")
             assert "Copied" in detail_page.locator(".detail-feedback").inner_text()
             detail_page.locator("[data-copy-link]").click()
-            assert "about:blank" in detail_page.evaluate("window.__copied")
+            assert detail_page.evaluate("window.__copied").endswith("/blueprint/json-workbench/")
             detail_page.locator("[data-copy-skill-command]").click()
             assert detail_page.evaluate("window.__copied").startswith("npx skills add ")
             assert "Copied" in detail_page.locator(".detail-feedback").inner_text()

@@ -6,6 +6,7 @@ import { blueprints, buildBlueprintPrompt } from "../src/catalog.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist", "blueprint");
 const siteUrl = (process.env.SITE_URL || "").replace(/\/+$/, "");
+const isPreview = Boolean(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== "main");
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
@@ -81,7 +82,7 @@ function renderPage(item) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f2ec">
   <meta name="description" content="${escapeHtml(description)}">
-  <meta name="robots" content="${runnable ? "index,follow" : "noindex,follow"}">
+  <meta name="robots" content="${isPreview ? "noindex,follow" : runnable ? "index,follow" : "noindex,follow"}">
   <meta property="og:type" content="article">
   <meta property="og:title" content="${escapeHtml(item.title)} — Blueprint Atlas">
   <meta property="og:description" content="${escapeHtml(description)}">
@@ -187,11 +188,30 @@ for (const item of blueprints) {
 }
 
 if (siteUrl) {
-  const urls = blueprints.filter(item => item.evidenceLevel === "automated-verified")
-    .map(item => `  <url><loc>${siteUrl}/blueprint/${item.id}/</loc></url>`).join("\n");
+  const canonicalPages = [
+    { file: "index.html", url: `${siteUrl}/` },
+    { file: "methodology.html", url: `${siteUrl}/methodology.html` }
+  ];
+  for (const page of canonicalPages) {
+    const target = path.join(root, "dist", page.file);
+    let html = await readFile(target, "utf8");
+    html = html.replace(/<link rel="canonical"[^>]*>\s*/i, "");
+    if (isPreview) html = html.replace(/<meta name="robots"[^>]*>\s*/i, "");
+    const tags = `<link rel="canonical" href="${escapeHtml(page.url)}">\n${isPreview ? '<meta name="robots" content="noindex,follow">\n' : ""}`;
+    html = html.replace("</head>", `${tags}</head>`);
+    await writeFile(target, html, "utf8");
+  }
+
+  const publicPaths = [
+    "/", "/methodology.html",
+    ...blueprints.filter(item => item.evidenceLevel === "automated-verified").map(item => `/blueprint/${item.id}/`)
+  ];
+  const urls = publicPaths.map(route => `  <url><loc>${siteUrl}${route}</loc></url>`).join("\n");
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
   await writeFile(path.join(root, "dist", "sitemap.xml"), sitemap, "utf8");
-  const robots = `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`;
+  const robots = isPreview
+    ? "User-agent: *\nDisallow: /\n"
+    : `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`;
   await writeFile(path.join(root, "dist", "robots.txt"), robots, "utf8");
 }
 console.log(`Generated ${blueprints.length} crawlable blueprint detail routes (${blueprints.filter(item => item.evidenceLevel === "automated-verified").length} verified, ${blueprints.length - blueprints.filter(item => item.evidenceLevel === "automated-verified").length} concept/noindex).`);

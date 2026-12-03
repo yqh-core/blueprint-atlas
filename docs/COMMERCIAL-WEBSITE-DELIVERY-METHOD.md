@@ -81,3 +81,14 @@ For each meaningful batch update ROADMAP, PROGRESS, CONTINUITY-NEXT, DECISIONS a
 - Playwright best practices: https://playwright.dev/docs/best-practices
 - DORA small batches: https://dora.dev/capabilities/working-in-small-batches/
 - Cloudflare Pages Git integration: https://developers.cloudflare.com/pages/configuration/git-integration/
+
+
+## 2026-12-03 — Expanded reference set
+
+Use complementary references rather than treating one competitor as a universal design system:
+- VibeFather: prompt-to-demo-to-source and clear licence tiers.
+- SaaSFrame: screen taxonomy, searchable UI copy, flows, measured design tokens, desktop/mobile evidence and agent retrieval.
+- Framer Marketplace: image-led catalogue cards, category/style browsing, creator attribution, live preview and remix.
+- Cruip: live demos, stack variants, install docs and clear bundle packaging.
+
+Translate each observed pattern into a buyer benefit and a testable product decision. Only offer framework variants, creator attribution, pricing or remix when the package actually supports them and the relevant rights are granted. Keep popularity modes tied to real evidence.

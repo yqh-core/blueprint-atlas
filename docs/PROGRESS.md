@@ -334,3 +334,12 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Keep the single verify job, pinned caches and concurrency cancellation. Adopt one complete vertical slice per remote push. Main-push safety remains until branch protection is verified.
 - Four package manifests now reference the exact successful Run #135, tested source commit and verification timestamp rather than stale or pending test notes.
 - Current catalogue batch introduces five grouped buyer-task facets, with grounded tags, contextual counts and AND matching.
+
+
+## 2026-12-03 — CI harness diagnosis and P5 hardening
+
+- Run #137 passed clean Skill install, Node syntax/unit/build/HTTP smoke, ZIP/SHA, clean shadcn registry install, internal-document boundary and all four package Chromium suites. Full-site browser acceptance failed at the initial 12-card render.
+- Root cause: `scripts/browser-check.py` strips the application import in its inline test harness using a hard-coded import string. The catalogue UI import had changed to include `taxonomyGroups`, but the harness still stripped the old import. The browser test therefore executed an unresolved import and rendered no cards. This is a browser harness drift, not a product filtering failure.
+- Corrected the harness to strip the canonical current import and to report page errors before the first render assertion.
+- P5 review found two real release issues: a global `X-Frame-Options: DENY` / `frame-ancestors 'none'` blocked same-origin demo iframes; the sitemap omitted the homepage and methodology page and root pages had no canonical.
+- P5 build now uses stable `SITE_URL` for canonical metadata and sitemap; preview builds are noindex/disallowed via `CF_PAGES_BRANCH`. Production deployed smoke covers 16 routes plus canonical, sitemap, robots and frame policy.

@@ -261,3 +261,13 @@ This section supersedes older phase status above.
 ### Efficiency correction
 
 Actions history shows full CI around 60–90 seconds. Rapid pushes created repeated/cancelled PR runs, followed by a duplicate full run after merge. There is no demonstrated queue saturation. Keep one verify job, caches and concurrency cancellation; complete whole vertical slices before one push. Do not weaken test coverage.
+
+
+## 2026-12-03 — P5 SEO and live-demo deployment hardening
+
+- Build now emits canonical URLs for the homepage, methodology and verified detail pages when `SITE_URL` is configured.
+- Sitemap includes the homepage, methodology and four automated-verified detail pages; concept briefs remain noindex and are excluded.
+- Cloudflare Preview builds use `CF_PAGES_BRANCH` to noindex pages and disallow preview crawling while preserving production canonical URLs.
+- Fixed the global frame policy to allow same-origin embedded demos only (`SAMEORIGIN` + CSP `frame-ancestors 'self'`). A global deny policy would have blocked the detail-page demo iframe.
+- Expanded deployed smoke to verify all four demos/manifests/detail pages, canonical URLs, sitemap, robots and frame headers.
+- P5 is still not deployed: Cloudflare Git Integration, Pages URL and canonical origin must be connected/configured before live smoke can run.

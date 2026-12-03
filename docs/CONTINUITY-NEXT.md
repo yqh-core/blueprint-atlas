@@ -1,44 +1,45 @@
 # Continuity handoff — 2026-12-03 (authoritative)
 
-## Repository and baseline
+## Repository and release baseline
 
 - Repository: https://github.com/yqh-core/blueprint-atlas
-- Branch for this batch: `feat/atlas-taxonomy-efficiency-method`.
-- Main baseline: `7c6092446315fe5d3652241099b7404bc6a6d2a9`.
-- PR #17 merged; merge commit `991d44cb16066ad10108065efab89c3e2ddf3685`.
-- Exact PR head `a603d5ce2359689383de69e3dc543716724dc7dd` passed full CI Run #135 (`47004989629`).
-- Portfolio: eight concept specifications and four runnable packages — JSON Workbench, Developer Tool Launch Kit, Micro-SaaS Marketing Kit and Service & Agency Lead Generation Kit.
-- P2/P3 shipped: product-specific detail guidance, live demos, relevance search, contextual counts, clear filters and related recommendations.
-- Root LICENSE remains All Rights Reserved; every package has `commercialLicense: not granted`.
-- Cloudflare Pages Git Integration and production URL are not verified. No checkout, paid intent or revenue evidence is claimed.
+- Main baseline: PR #17 merge `991d44cb16066ad10108065efab89c3e2ddf3685`, followed by docs-only handoff commit `7c6092446315fe5d3652241099b7404bc6a6d2a9`.
+- Active PR #18: https://github.com/yqh-core/blueprint-atlas/pull/18
+- Branch: `feat/atlas-taxonomy-efficiency-method`
+- First PR head: `280d92205b2eb36e260b6e7affd9480fa4dfbba5`; Run #137 exposed a browser harness import mismatch. Follow-up hardening is batched on the same PR branch.
+- P1–P3 already merged: four runnable kits, product-specific detail guidance, live demo embeds, relevance search, contextual facets, clear filters and related recommendations.
+- Current portfolio: eight concepts and four automated-verified packages.
+- Root LICENSE remains All Rights Reserved; package commercial licence remains `not granted`.
+- Cloudflare Pages Git Integration and production URL are not connected/verified. No paid checkout, purchase intent or revenue is claimed.
 
-## Current batch
+## Current PR #18 batch
 
-- Group catalogue discovery into Type, Use case, Audience, Style and Interaction, grounded in actual catalogue metadata, with contextual counts and AND semantics.
-- Refresh package manifest evidence to point to exact successful CI Run #135 and exact source commit.
-- Add a reusable commercial website delivery method covering buyer research, competitor analysis, design, vertical slices, CI batching, layered evidence, rights and deployment.
-- Correct stale README and continuity status. Older log entries remain historical.
+- Group discovery into Type, Use case, Audience, Style and Interaction; all facets are catalogue-grounded and use AND matching with contextual counts.
+- Refresh all four package manifests with exact Run #135 evidence and source commit.
+- Add reusable Commercial Website Delivery Method and correct stale README/roadmap/continuity.
+- Fix CI harness import stripping for the renamed taxonomy import.
+- Correct frame headers so same-origin demo iframes work.
+- Generate homepage/methodology/detail canonical URLs, six-entry sitemap and preview noindex/robots.
+- Expand deployment smoke to 16 routes plus SEO and frame-policy checks.
+- Research VibeFather, SaaSFrame, Framer Marketplace and Cruip and record actionable design/product decisions.
 
-## CI operating facts
+## CI efficiency and exact-head rules
 
-- One Ubuntu 24.04 verify job; recent full runs took ~60–90 seconds.
-- Runs #131–#135 followed rapid branch pushes; several superseded heads were cancelled.
-- Run #135 passed the exact PR head; Run #136 repeated the full suite after squash merge.
-- Main waste was frequent commits/pushes and duplicate post-merge validation, not proven runner queue saturation.
-- Complete a full feature batch before one push. Keep the single job, pinned caches and concurrency cancellation; do not add a matrix or weaken package/browser tests.
-- Manual dispatch is recovery-only. Inspect exact-head CI once after its expected duration; inspect failed steps only.
-- Branch-protection read returned 403 from the integration. Keep main-push safety; do not assume main is protected.
+- One Ubuntu 24.04 verify job; typical full run ~60–90 seconds.
+- Rapid pushes in earlier work caused redundant/cancelled runs; post-merge main also repeated the full suite.
+- Keep the one-job CI, cache and concurrency cancellation. Finish all source, test, manifest and doc changes before one push. Do not use matrix/sharding or manually dispatch a duplicate run.
+- Run #137 failed only in full-site browser acceptance because the test harness did not strip the updated taxonomy import. All earlier CI steps and four package Chromium suites passed.
+- Merge only after the latest PR head passes full CI. Inspect the failed step only; do not repeatedly poll.
 
-## Remaining gates
+## P4–P6 gates
 
-1. **P4 licence/release:** ZIP + SHA and extracted-source checks exist. Release workflow blocks while any package has `commercialLicense: not granted`. Owner-approved rights and provenance/legal review are required before release assets or commercial download CTAs.
-2. **P5 Pages:** connect Git Integration; production branch `main`; build `npm run build` → `dist`; Node 22; enable PR previews. Record generated URL, smoke preview, add custom domain only after checks, then run `npm run smoke:deployed -- https://...`. Verify canonical, robots and sitemap.
-3. **P6 demand:** after rights and deployment, test one concrete one-off offer or paid pilot. No fake checkout; subscriptions only after repeat value is demonstrated.
+1. **P4 rights/release:** archive/SHA and extraction checks exist. Release workflow blocks while rights are `not granted`. Owner-approved rights and provenance/legal review required before public commercial downloads.
+2. **P5 Pages:** configure Git Integration, production branch `main`, build `npm run build` → `dist`, Node 22, stable `SITE_URL` in Production and Preview, PR previews enabled. Preview branch gets noindex/Disallow; production sitemap/canonical use SITE_URL. Record URL, then run `npm run smoke:deployed -- https://...`.
+3. **P6 demand:** after rights and deployment, validate one-off purchase intent/paid pilot. No fake checkout, subscriptions or user metrics.
 
 ## Working discipline
 
-- Work only in Blueprint Atlas.
-- Research current competitor behavior before material design/product decisions; record URL/date and translate observations into original decisions.
-- Implement UI, copy, responsive states, tests, manifest and docs in one batch.
-- One consolidated commit, one PR, one exact-head CI result. Inspect failures only; merge when green.
-- Update ROADMAP, PROGRESS, CONTINUITY-NEXT, DECISIONS and the reusable method when facts change.
+- Blueprint Atlas only.
+- One coherent product batch per push; no intermediate commits for tiny fixes.
+- Update README, ROADMAP, PROGRESS, CONTINUITY-NEXT, DELIVERY-EFFICIENCY and visual benchmark when the facts change.
+- Automated tests are the release gate; keep human review, production deployment and real-user evidence as distinct labels.

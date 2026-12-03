@@ -145,3 +145,63 @@ Atlas decisions:
 - Retain Atlas's warm editorial identity; improve hierarchy and scanability without copying VibeFather's dark/lime brand.
 - Keep four runnable kits and eight concepts honestly labelled. Do not imply hundreds of live builds.
 - Do not expose paid source downloads while All Rights Reserved remains active.
+
+
+## 2026-12-03 — Adjacent commercial references
+
+### SaaSFrame — screen-level discovery and measured design
+
+Sources:
+- https://www.saasframe.io/
+- https://www.saasframe.io/docs/getting-started
+- https://www.saasframe.io/docs/search-and-filters
+- https://www.saasframe.io/for-ai
+
+Observed strengths:
+- Separates marketing website pages from in-product screens, then indexes reusable patterns, flows and page sections.
+- Search can match actual copy inside captured screens; filters combine type, category, pattern, product, industry and theme.
+- Screen detail exposes measured colors, fonts, radii and button dimensions, plus related screens and flow context.
+- Desktop/mobile captures and agent/MCP distribution are part of the product, not hidden in a generic feature list.
+
+Atlas application:
+- Keep our current five grouped buyer-task facets; future package detail should expose page map and interaction patterns as separate concepts.
+- Treat desktop/mobile captures as evidence, with viewport/date and exact source commit.
+- A package's DESIGN.md should state real tokens (color, type, spacing, radius, component states) rather than vague adjectives.
+- Agent integration must retrieve the same canonical manifest and package version as the website.
+
+### Framer Marketplace — visual browsing and commercial metadata
+
+Sources:
+- https://www.framer.com/marketplace/templates/
+- https://www.framer.com/community/marketplace/templates/categories/
+
+Observed strengths:
+- Strong image-led cards and browse-by-industry/style categories.
+- Clear creator attribution, free/paid price, live preview and remix entry points.
+- Trending, Best and Recent are separate discovery modes.
+
+Atlas application:
+- Continue with real package captures and a concise buyer outcome on each card.
+- Add creator/price/remix metadata only when ownership, licence and actual delivery path are established.
+- Keep Featured as editorial ordering and Recently added as date ordering. Do not invent Trending/Popular without measured engagement or a transparent editorial rule.
+- Keep demo and source actions distinct: preview does not imply source redistribution rights.
+
+### Cruip — template product packaging
+
+Sources:
+- https://cruip.com/
+- https://cruip.com/docs/
+
+Observed strengths:
+- Clear live demo and purchase action on each template.
+- Product pages explain framework variants and bundles; documentation supports installation and adaptation.
+- A consistent catalogue shell allows different template art directions.
+
+Atlas application:
+- Preserve independent art direction per runnable kit.
+- Offer additional framework variants only when they are real, tested, versioned packages—not alternate badges over one implementation.
+- Build instructions, compatibility and support policy belong on the detail page before purchase.
+
+### Shared commercial design rule
+
+The common winning pattern is not one visual style. It is a coherent chain: clear category → strong visual preview → task-relevant detail → live demo → exact deliverables and compatibility → explicit rights → working next action. Atlas should be more precise than a generic template directory, not simply larger.

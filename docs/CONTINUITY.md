@@ -418,3 +418,12 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - P1–P3 complete. P4 rights/release, P5 Pages deployment and P6 purchase-intent validation remain separate gates.
 - Actions review: Run #135 took ~74 seconds; duplicate Run #136 took ~66 seconds. Rapid pushes caused cancelled/repeated runs. Do not add a matrix; complete whole slices before pushing.
 - Current batch groups catalogue discovery into Type, Use case, Audience, Style and Interaction, with metadata-grounded counts and AND matching. Package manifests cite exact CI evidence.
+
+
+## 2026-12-03 — PR #18 and P5 release hardening
+
+- PR #18: https://github.com/yqh-core/blueprint-atlas/pull/18; branch `feat/atlas-taxonomy-efficiency-method`.
+- The first PR head was `280d92205b2eb36e260b6e7affd9480fa4dfbba5`. Run #137 failed only in the full-site browser harness at the first catalogue card-count assertion. The harness was still stripping the old import line after `src/app.js` switched to `taxonomyGroups`; the fix updates the exact import and surfaces page errors.
+- The same release-hardening batch corrects the global frame policy that blocked embedded same-origin demos and expands canonical/sitemap generation and production smoke.
+- New Cloudflare Pages requirement: set stable `SITE_URL` in both Production and Preview environments. Preview builds keep production canonical links but add noindex and disallow crawling. Production sitemap includes home, methodology and four verified details.
+- P5 remains unverified until Pages Git Integration is connected and the generated production URL passes the expanded 16-route smoke.

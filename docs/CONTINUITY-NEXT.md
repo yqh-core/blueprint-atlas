@@ -6,11 +6,11 @@ Scope: Blueprint Atlas only.
 
 ## Current authority
 
-- Default branch: `main`; latest product-code commit and deployed source is `4479699b63dc812c311dbe08add862adbc531009` (PR #35). PR #36 test/evidence-only changes merged as `b7eb906af01cdfc022837f7a5d72610386866c40`; production assets did not change.
+- Default branch: `main`; latest verified product release is `a32d35e0c90cb94347e7ee7f560f48f31641d489` (PR #45). PR #46 added test-only coverage for the eight preview assets; it did not change product assets.
 - PR #35 head `2120379f71e21a0a0d4796a2dee381a238cf9b96` passed exact-head CI Run `47089095418`; squash merge `4479699`. PR #36 head `85b27dd96f1d97e1c03e40b4ff7d79020403410b` passed exact-head CI Run `47102743691`; squash merge `b7eb906` (test/evidence only).
 - Post-merge main CI Run `47101362567` passed on the merge SHA. Production online acceptance Run `47101362525` also passed against the same merge SHA.
 - Production: https://blueprint-atlas.yqhgry.workers.dev (Cloudflare Worker, root `worker.js`, `ASSETS` binding and generated `dist/`; not Cloudflare Pages).
-- Latest deployed product source verified by the online smoke workflow: `4479699b63dc812c311dbe08add862adbc531009`.
+- Latest deployed product source verified by production online smoke: `a32d35e0c90cb94347e7ee7f560f48f31641d489`.
 - The online acceptance workflow validates production routes, canonical URLs, sitemap, robots and same-origin demo framing.
 - Catalogue: 12 entries — 8 runnable packages and 4 concept briefs.
 
@@ -32,8 +32,8 @@ Atlas should differentiate with complete, runnable, inspectable packages; reprod
 
 ## Deployment and rights
 
-- Latest deployed product SHA: `4479699b63dc812c311dbe08add862adbc531009`; post-merge main CI Run `47101362567` and production online acceptance Run `47101362525` both passed.
-- PR #35 adds four task-oriented homepage entry cards and exact-route Chromium assertions. It complements the four existing real browser-captured hero previews; no fake ratings, popularity claims or new product count is introduced.
+- Latest deployed product SHA: `a32d35e0c90cb94347e7ee7f560f48f31641d489`; PR #45 exact-head CI Run `47113659915` and production online acceptance Run `47114062885` passed. PR #46 exact-head CI Run `47115122616`, main CI Run `47115561477` and production online smoke Run `47115561431` passed.
+- PR #45 integrates eight optimized WebP browser captures into homepage task cards, catalogue/dialog previews and all four generated product detail pages, selecting mobile captures on narrow viewports. PR #46 verifies all eight public image URLs return HTTP 200, `image/webp` and non-empty bytes. No fake ratings, popularity claims or inflated product count is introduced.
 - Root LICENSE remains All Rights Reserved. No external reuse, commercial deployment, client delivery, redistribution or resale rights are granted.
 - No public release asset, download CTA, checkout, paid entitlement or verified real-user revenue exists.
 - Do not change LICENSE or enable downloads until authorship/asset provenance is audited, the rights owner approves exact permissions and qualified legal review is complete.
@@ -51,11 +51,11 @@ Atlas should differentiate with complete, runnable, inspectable packages; reprod
 
 ## Next roadmap
 
-1. Integrate the four clean initial-state screenshots from PR #36 as optimized, versioned homepage preview assets; assert image loading, responsive crops and meaningful alt text.
-2. Run one detail-page copy/onboarding pass across all eight kits: lead with the buyer task, then demo, deliverables, prerequisites, guided first run, technical boundaries, evidence and rights.
-3. Select the next runnable package from a documented buyer-task gap. Interactive explainer / product configurator is a candidate; validate scope and a repeatable interaction before adding dependencies or heavy 3D.
-4. Complete package provenance and asset licence audit before any public ZIP release or commercial claim.
-5. Evaluate read-only MCP only after the package API and rights contract are stable; defer source-writing CLI and payment infrastructure until justified.
+1. Complete the buyer-oriented detail-page copy and onboarding pass across all eight runnable kits. Lead with buyer task and outcome; then live demo, deliverables, prerequisites, guided first run, precise technical boundaries, evidence and rights.
+2. Audit provenance for every package source file, font, icon, image, dependency and embedded asset. Keep All Rights Reserved and public downloads disabled until owner-approved rights and qualified legal review.
+3. Select the next runnable product from a documented buyer-task gap. Interactive explainer / product configurator is a candidate; validate a repeatable core interaction before adding dependencies or heavy 3D.
+4. Improve cross-product comparison and decision support only where it helps buyers choose between runnable kits; do not add empty taxonomy or thin SEO pages.
+5. Evaluate read-only MCP only after package API and rights contracts are stable; defer source-writing CLI and payment infrastructure until justified.
 
 ## Handoff rule
 
@@ -102,3 +102,13 @@ Update root `CONTINUITY-NEXT.md`, this file, `docs/ROADMAP.md`, `docs/PROGRESS.m
 - Issue #37 is closed. Eight optimized WebP assets and their provenance manifest remain versioned in `assets/previews/` (244,738 bytes total).
 - Preview promotion workflow is manual-only; do not run it for routine code changes.
 - Next planned slice: improve buyer-oriented information architecture and onboarding across the eight runnable detail pages, then audit package/source/font/icon/image/dependency provenance and rights. Keep All Rights Reserved until licensing rights are approved; no commercial-use promise, payment UI, account system or agent source-writing distribution before that gate.
+
+
+## Authoritative baseline refresh — 2026-12-03 late session
+
+- PR #45 (`a32d35e0c90cb94347e7ee7f560f48f31641d489`) is the latest verified product-code release. Exact-head CI Run `47113659915` passed; production acceptance Run `47114062885` verified the deployed source SHA, 43 routes and SEO/security checks.
+- PR #46 is test/acceptance hardening: exact-head CI Run `47115122616`, main CI Run `47115561477` and production online smoke Run `47115561431` passed. The production smoke covered 51 routes and verified all eight desktop/mobile WebP preview URLs as non-empty `image/webp` responses.
+- Issue #37 is closed. The eight real preview assets and provenance manifest are integrated; do not repeat the preview promotion task.
+- Product baseline remains 12 catalogue entries: 8 runnable packages and 4 concept briefs. All eight runnable packages have dedicated Chromium acceptance suites; the homepage, catalogue/dialog and four newer product details use real responsive captures.
+- The next product batch is the eight-kit buyer-oriented detail copy/onboarding pass, followed by a full source/asset/dependency provenance audit. Rights remain All Rights Reserved; no external-use licence, public download, paid entitlement, checkout or revenue claim is active.
+- CI policy remains one verify job. Finish one complete user-facing vertical slice, make one consolidated branch update, let the exact-head PR run validate it once, and inspect logs only on failure. Do not add a matrix or duplicate manual run without measured evidence.

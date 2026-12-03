@@ -1,4 +1,4 @@
-import { blueprints, categories, taxonomyGroups, filterBlueprints, buildBlueprintPrompt, buildCustomBrief, buildProjectArtifacts } from "./catalog.mjs";
+import { blueprints, categories, taxonomyGroups, filterBlueprints, buildBlueprintPrompt, buildProjectArtifacts } from "./catalog.mjs";
 
 const grid = document.querySelector("#blueprint-grid");
 const filterRow = document.querySelector("#filter-row");

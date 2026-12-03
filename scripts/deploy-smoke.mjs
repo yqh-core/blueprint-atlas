@@ -12,7 +12,7 @@ const packages = [
   {id:"operations-dashboard",detailId:"analytics-dashboard",title:"Northstar Operations Dashboard",demoTitle:"Northstar Ops"},
   {id:"appointment-booking",detailId:"local-booking",title:"Stillpoint Studio Appointment Booking",demoTitle:"Stillpoint Studio"},
   {id:"creative-portfolio",detailId:"creator-portfolio",title:"Aster Studio Creative Portfolio",demoTitle:"Aster Studio"},
-  {id:"forma-modular-desk-configurator",detailId:"forma-modular-desk-configurator",title:"FORMA Modular Desk Configurator",demoTitle:"FORMA / ONE"}
+  {id:"forma-modular-desk-configurator",detailId:"forma-modular-desk-configurator",title:"FORMA Modular Desk Configurator",demoTitle:"FORMA Modular Desk Configurator"}
 ];
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"

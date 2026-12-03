@@ -6,12 +6,13 @@ Scope: Blueprint Atlas only.
 
 ## Current authority
 
-- Default branch: `main`; baseline before the homepage refresh branch: `217cb7492168521aab39625f5ff42555540747d4`.
+- Default branch: `main`; current baseline `8c8b3f067702f4a1833805f592c44e54126bc5d7`.
 - Latest completed product vertical slice: PR #26, Aster Studio Creative Portfolio, merged as `ada83cf708832070f88575599521d21679c5e711`.
+- Initial homepage refresh: PR #27 merged at `8c8b3f0`; main CI Run `47062494943` passed.
 - Production target: https://blueprint-atlas.yqhgry.workers.dev
 - Hosting: Cloudflare Worker with root `worker.js`, `ASSETS` binding and generated `dist/` output; not a Pages project.
-- Latest main CI: Run #202 passed on exact HEAD `217cb749`: https://github.com/yqh-core/blueprint-atlas/actions/runs/47058279518
-- PR #26 exact-head CI: Run #197 passed: https://github.com/yqh-core/blueprint-atlas/actions/runs/47050090936
+- Production online acceptance Run `47062495116` passed on main SHA `8c8b3f0`.
+- Active follow-up: PR #28, `feat/homepage-first-screen-v2`; exact-head CI and post-merge production acceptance are pending.
 
 ## Product state
 

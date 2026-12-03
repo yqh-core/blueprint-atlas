@@ -305,6 +305,75 @@
       ]
     },
     {
+      "name": "operations-dashboard",
+      "type": "registry:item",
+      "title": "Northstar Operations Dashboard",
+      "description": "A responsive operations admin console with service health, performance trends, incident triage, activity and CSV reporting.",
+      "meta": {
+        "version": "0.1.0",
+        "runtime": "Static HTML, CSS and browser-native JavaScript. Serve with a local HTTP server; no build step or runtime dependency.",
+        "evidenceLevel": "automated-verified",
+        "commercialLicense": "not granted"
+      },
+      "files": [
+        {
+          "path": "blueprints/operations-dashboard/app.js",
+          "type": "registry:file",
+          "target": "blueprints/operations-dashboard/app.js"
+        },
+        {
+          "path": "blueprints/operations-dashboard/browser-check.py",
+          "type": "registry:file",
+          "target": "blueprints/operations-dashboard/browser-check.py"
+        },
+        {
+          "path": "blueprints/operations-dashboard/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/operations-dashboard/CHANGELOG.md"
+        },
+        {
+          "path": "blueprints/operations-dashboard/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/operations-dashboard/DESIGN.md"
+        },
+        {
+          "path": "blueprints/operations-dashboard/index.html",
+          "type": "registry:file",
+          "target": "blueprints/operations-dashboard/index.html"
+        },
+        {
+          "path": "blueprints/operations-dashboard/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/operations-dashboard/LICENSE.md"
+        },
+        {
+          "path": "blueprints/operations-dashboard/manifest.json",
+          "type": "registry:file",
+          "target": "blueprints/operations-dashboard/manifest.json"
+        },
+        {
+          "path": "blueprints/operations-dashboard/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/operations-dashboard/PROMPT.md"
+        },
+        {
+          "path": "blueprints/operations-dashboard/README.md",
+          "type": "registry:file",
+          "target": "blueprints/operations-dashboard/README.md"
+        },
+        {
+          "path": "blueprints/operations-dashboard/styles.css",
+          "type": "registry:file",
+          "target": "blueprints/operations-dashboard/styles.css"
+        },
+        {
+          "path": "blueprints/operations-dashboard/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/operations-dashboard/TESTING.md"
+        }
+      ]
+    },
+    {
       "name": "service-agency-leadgen-kit",
       "type": "registry:item",
       "title": "Service & Agency Lead Generation Kit",

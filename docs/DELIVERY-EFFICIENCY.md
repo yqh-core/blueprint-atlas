@@ -183,3 +183,12 @@ The detail-page mobile action bar was implemented on a frozen feature branch bef
 - No new workflow, job, matrix, runner, browser install or external dependency was introduced. The gate reuses the current Node process and checkout.
 - PR #32 exact-head CI Run #219 (`47081092500`) passed, including the catalogue check, all eight package Chromium suites and full-site browser acceptance.
 - Keep the current single-job topology. Optimise by removing repeated pushes and stale runs; do not trade away complete acceptance.
+
+
+## Structured build pack — PR #33
+
+- Added five deterministic, editable artifacts to the existing homepage builder: project brief, sitemap/page plan, design-system direction, agent prompt and QA/release checklist.
+- Added five Node unit tests and extended the existing full-site Chromium test to cover tab navigation, edit persistence, copy-one/copy-all, download contents and mobile overflow.
+- No new workflow, job, matrix, dependency or browser installation. Exact-head CI Run #224 (`47082829333`) passed the full pipeline.
+- The first two exact-head runs exposed a template-literal quoting issue and a case-sensitive assertion; both were fixed before the final green run. The browser harness now strips the catalogue import generically so future named exports do not break the in-memory source bundle.
+- Merge uses `[skip ci]` only after the exact tested tree passed; this avoids a duplicate full run on an unchanged squash-merge tree. Production deployment remains a separate gate.

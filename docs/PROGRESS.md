@@ -427,3 +427,14 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Added Ctrl+K / Cmd+K search focus and text selection; retained / shortcut.
 - Extended the existing Playwright site suite for card-surface and keyboard behavior.
 - No new Actions workflow, job, dependency or matrix. Exact-head CI pending; do not mark merged or deployed until checks pass.
+
+
+## 2026-12-03 — Commerce storefront vertical slice
+
+- Promoted the commerce concept into the fifth runnable package, FORMA Objects Commerce Storefront.
+- Added original editorial retail UI, six sample products, collection filters, price sorting, finish variants, cart drawer, quantity updates and subtotal.
+- Checkout remains an explicit hosted-provider integration boundary; no payment data, order creation, inventory, tax or fulfilment is claimed.
+- Added package README, build prompt, design system, manifest, repository licence bundle, testing guide and changelog.
+- Added dedicated Playwright Chromium acceptance to the existing single CI job; ZIP/SHA and extracted-source validation remain in the same pipeline.
+- Added catalogue detail walkthrough, technical boundaries, troubleshooting, registry entry and local/deployed smoke routes.
+- Automated evidence is provisional until exact-head CI passes; human visual review and real-user evidence remain separate.

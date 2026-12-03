@@ -6,19 +6,20 @@ import { verifyDeployment } from "../scripts/deploy-smoke.mjs";
 
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const html=(title,body="")=>`<!doctype html><html><head><title>${title}</title>${body}</head><body></body></html>`;
-const ids=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit"];
-const titles=["JSON Workbench","Developer Tool Launch Kit","Micro-SaaS Marketing Kit","Service & Agency Lead Generation Kit"];
-const demoTitles=["JSON Workbench","Hookscope","SignalDesk","Northline Studio"];
+const ids=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-storefront"];
+const detailIds=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-store"];
+const titles=["JSON Workbench","Developer Tool Launch Kit","Micro-SaaS Marketing Kit","Service & Agency Lead Generation Kit","FORMA Objects Commerce Storefront"];
+const demoTitles=["JSON Workbench","Hookscope","SignalDesk","Northline Studio","FORMA"];
 
 async function withServer(handler,callback){
  const server=createServer(handler);await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
  const address=server.address();try{await callback(`http://127.0.0.1:${address.port}/`);}finally{await new Promise((resolve,reject)=>server.close(error=>error?reject(error):resolve()));}
 }
 
-test("deployment smoke verifies all four kits, canonical URLs, sitemap and frame policy",async()=>{
+test("deployment smoke verifies all five kits, canonical URLs, sitemap and frame policy",async()=>{
  await withServer((request,response)=>{
   const origin=`http://${request.headers.host}`,canonical=path=>`<link rel="canonical" href="${origin}${path}">`;
-  const publicPaths=["/","/methodology.html",...ids.map(id=>`/blueprint/${id}/`)];
+  const publicPaths=["/","/methodology.html",...detailIds.map(id=>`/blueprint/${id}/`)];
   const sitemap=`<?xml version="1.0"?><urlset>${publicPaths.map(path=>`<url><loc>${origin}${path}</loc></url>`).join("")}</urlset>`;
   const routes={
    "/":["text/html; charset=utf-8",html("Blueprint Atlas",canonical("/"))],
@@ -33,11 +34,11 @@ test("deployment smoke verifies all four kits, canonical URLs, sitemap and frame
   ids.forEach((id,i)=>{
    routes[`/blueprints/${id}/`]=["text/html; charset=utf-8",html(demoTitles[i]),{"x-frame-options":"SAMEORIGIN","content-security-policy":"frame-ancestors 'self'"}];
    routes[`/blueprints/${id}/manifest.json`]=["application/json; charset=utf-8",JSON.stringify({id,evidence:{level:"automated-verified"}})];
-   routes[`/blueprint/${id}/`]=["text/html; charset=utf-8",html(`${escapeHtml(titles[i])} — Blueprint Atlas`,canonical(`/blueprint/${id}/`))];
+   routes[`/blueprint/${detailIds[i]}/`]=["text/html; charset=utf-8",html(`${escapeHtml(titles[i])} — Blueprint Atlas`,canonical(`/blueprint/${detailIds[i]}/`))];
   });
   const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
   response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);
- },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,31);});
+ },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,34);});
 });
 
 test("deployment smoke rejects an unverified package manifest",async()=>{

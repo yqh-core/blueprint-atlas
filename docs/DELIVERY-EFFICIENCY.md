@@ -118,3 +118,8 @@ The main-push CI remains a safety net. Consider replacing the duplicate full pos
 - The recent smoke failure sequence was caused by HTML-escaped title assertions and a trigger-path mismatch, not demonstrated runner queue saturation. The fix was followed by one final full CI and one production smoke.
 - PR #22 keeps discovery interaction tests inside the existing full-site Playwright suite. No extra workflow/job/dependency/matrix was added.
 - Continue one complete vertical slice per PR update. If a second commit is necessary, combine all code/test/docs changes before allowing the final exact-head run; do not manually dispatch duplicate validation.
+
+
+## Commerce package batch — 2026-12-03
+
+This slice follows the one-vertical-batch rule: package UI, copy, metadata, catalogue integration, registry entry, route/build assertions, browser acceptance and project memory are prepared together before the PR's final validation. The existing single verify job is retained. The new browser suite runs against the ZIP-extracted artifact, validating the same source the package pipeline distributes. No separate workflow or matrix is introduced. Use one exact-head PR run as the gate; avoid manual dispatch and duplicate post-merge CI when the tested tree is unchanged.

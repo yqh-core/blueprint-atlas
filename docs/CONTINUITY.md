@@ -444,3 +444,14 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - PR #18 adds grouped buyer-task facets, manifest evidence refresh, reusable commercial-site method, multi-competitor benchmark, same-origin iframe policy, canonical/sitemap/preview noindex and expanded deployed smoke.
 - CI caches pip and pinned Chromium, skipping browser download on cache hits. Main-push trigger remains for direct-push safety; the squash merge used `[skip ci]` to avoid duplicate validation of the exact tested tree.
 - Current P4–P6 gates are documented in `CONTINUITY-NEXT.md`; do not claim licence approval, production deployment or purchase intent.
+
+
+## 2026-12-03 — Commerce storefront vertical slice
+
+- Promoted the commerce concept into the fifth runnable package, FORMA Objects Commerce Storefront.
+- Added original editorial retail UI, six sample products, collection filters, price sorting, finish variants, cart drawer, quantity updates and subtotal.
+- Checkout remains an explicit hosted-provider integration boundary; no payment data, order creation, inventory, tax or fulfilment is claimed.
+- Added package README, build prompt, design system, manifest, repository licence bundle, testing guide and changelog.
+- Added dedicated Playwright Chromium acceptance to the existing single CI job; ZIP/SHA and extracted-source validation remain in the same pipeline.
+- Added catalogue detail walkthrough, technical boundaries, troubleshooting, registry entry and local/deployed smoke routes.
+- Automated evidence is provisional until exact-head CI passes; human visual review and real-user evidence remain separate.

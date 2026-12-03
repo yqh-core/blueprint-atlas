@@ -52,7 +52,9 @@ try {
     ['/blueprints/service-agency-leadgen-kit/process.html', 'text/html'],
     ['/blueprints/service-agency-leadgen-kit/pricing.html', 'text/html'],
     ['/blueprints/service-agency-leadgen-kit/about.html', 'text/html'],
-    ['/blueprints/service-agency-leadgen-kit/contact.html', 'text/html']
+    ['/blueprints/service-agency-leadgen-kit/contact.html', 'text/html'],
+    ['/blueprints/commerce-storefront/', 'text/html'],
+    ['/blueprints/commerce-storefront/manifest.json', 'application/json']
   ];
   for (const [route, expected] of routes) {
     const response = await fetch(base + route);
@@ -93,9 +95,12 @@ try {
   const microManifest = await (await fetch(base + '/blueprints/micro-saas-marketing-kit/manifest.json')).json(); assert.equal(microManifest.id, 'micro-saas-marketing-kit');
   const agencyHome = await (await fetch(base + '/blueprints/service-agency-leadgen-kit/')).text(); assert.match(agencyHome, /Northline Studio/);
   const agencyManifest = await (await fetch(base + '/blueprints/service-agency-leadgen-kit/manifest.json')).json(); assert.equal(agencyManifest.id, 'service-agency-leadgen-kit');
+  const commerceHome = await (await fetch(base + '/blueprints/commerce-storefront/')).text(); assert.match(commerceHome, /FORMA/);
+  const commerceManifest = await (await fetch(base + '/blueprints/commerce-storefront/manifest.json')).json(); assert.equal(commerceManifest.id, 'commerce-storefront'); assert.equal(commerceManifest.evidence.level, 'automated-verified');
+  const commerceDetail = await (await fetch(base + '/blueprint/commerce-store/')).text(); assert.match(commerceDetail, /What is—and is not—included/); assert.match(commerceDetail, /Choose a product finish/);
   const registry = await (await fetch(base + '/registry.json')).json();
   assert.equal(registry.name, 'blueprint-atlas');
-  assert.equal(registry.items.length, 4);
+  assert.equal(registry.items.length, 5)
   const internalDoc = await fetch(base + '/docs/CONTINUITY.md');
   assert.equal(internalDoc.status, 404, 'internal project continuity docs must not be published');
 
@@ -137,7 +142,7 @@ try {
 
   if (process.env.SITE_URL) {
     const sitemap = await (await fetch(base + '/sitemap.xml')).text();
-    assert.equal((sitemap.match(/<url>/g) || []).length, 6, 'sitemap should contain the homepage, methodology and four verified detail pages');
+    assert.equal((sitemap.match(/<url>/g) || []).length, 7, 'sitemap should contain the homepage, methodology and five verified detail pages');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/`), 'sitemap should include the homepage');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/methodology.html`), 'sitemap should include the public methodology page');
     assert.ok(sitemap.includes(process.env.SITE_URL), 'sitemap should use the configured site origin');

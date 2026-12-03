@@ -4,6 +4,75 @@
   "homepage": "https://github.com/yqh-core/blueprint-atlas",
   "items": [
     {
+      "name": "commerce-storefront",
+      "type": "registry:item",
+      "title": "FORMA Objects Commerce Storefront",
+      "description": "A responsive small-catalogue storefront with collection filters, product variants, cart state and a safe hosted-checkout boundary.",
+      "meta": {
+        "version": "0.1.0",
+        "runtime": "Static HTML, CSS and browser-native JavaScript. Serve with a local HTTP server; no package install or build step.",
+        "evidenceLevel": "automated-verified",
+        "commercialLicense": "not granted"
+      },
+      "files": [
+        {
+          "path": "blueprints/commerce-storefront/app.js",
+          "type": "registry:file",
+          "target": "blueprints/commerce-storefront/app.js"
+        },
+        {
+          "path": "blueprints/commerce-storefront/browser-check.py",
+          "type": "registry:file",
+          "target": "blueprints/commerce-storefront/browser-check.py"
+        },
+        {
+          "path": "blueprints/commerce-storefront/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/commerce-storefront/CHANGELOG.md"
+        },
+        {
+          "path": "blueprints/commerce-storefront/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/commerce-storefront/DESIGN.md"
+        },
+        {
+          "path": "blueprints/commerce-storefront/index.html",
+          "type": "registry:file",
+          "target": "blueprints/commerce-storefront/index.html"
+        },
+        {
+          "path": "blueprints/commerce-storefront/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/commerce-storefront/LICENSE.md"
+        },
+        {
+          "path": "blueprints/commerce-storefront/manifest.json",
+          "type": "registry:file",
+          "target": "blueprints/commerce-storefront/manifest.json"
+        },
+        {
+          "path": "blueprints/commerce-storefront/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/commerce-storefront/PROMPT.md"
+        },
+        {
+          "path": "blueprints/commerce-storefront/README.md",
+          "type": "registry:file",
+          "target": "blueprints/commerce-storefront/README.md"
+        },
+        {
+          "path": "blueprints/commerce-storefront/styles.css",
+          "type": "registry:file",
+          "target": "blueprints/commerce-storefront/styles.css"
+        },
+        {
+          "path": "blueprints/commerce-storefront/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/commerce-storefront/TESTING.md"
+        }
+      ]
+    },
+    {
       "name": "devtool-launch-kit",
       "type": "registry:item",
       "title": "Developer Tool Launch Kit",

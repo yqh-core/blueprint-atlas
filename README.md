@@ -4,7 +4,7 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> Current stage: 12 catalogue entries (8 concepts, 4 runnable kits). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. Production smoke passed 31/31 routes and full CI Run #163 passed package, Registry and Chromium acceptance. PR #22 is the next P1 discovery refinement; exact-head CI is pending.
+> Current stage: 12 catalogue entries (8 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. Homepage v2 and mobile detail actions are deployed; the latest recorded production acceptance passed 43 routes. Main HEAD: e5caa313; main CI Run #216 passed. The current product/release gates are recorded in [continuity](docs/CONTINUITY-NEXT.md).
 
 ## Current product
 
@@ -55,6 +55,7 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [Project charter](docs/PROJECT-CHARTER.md)
 - [Competitive research](docs/COMPETITIVE-RESEARCH.md)
 - [Competitive research addendum](docs/COMPETITIVE-RESEARCH-ADDENDUM.md)
+- [Competitive gap and execution plan](docs/COMPETITIVE-GAP-AND-EXECUTION-PLAN.md)
 - [Visual and interaction benchmark](docs/VISUAL-BENCHMARK.md)
 - [Delivery efficiency and CI policy](docs/DELIVERY-EFFICIENCY.md)
 - [Product strategy](docs/PRODUCT-STRATEGY.md)

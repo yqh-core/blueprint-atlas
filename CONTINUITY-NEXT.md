@@ -1,29 +1,50 @@
 # Blueprint Atlas — next-session entry point
 
-The authoritative project state, exact GitHub SHAs, CI evidence, deployment boundary, rights constraints and roadmap are maintained in [docs/CONTINUITY-NEXT.md](docs/CONTINUITY-NEXT.md).
+Authoritative repository: https://github.com/yqh-core/blueprint-atlas  
+Scope: Blueprint Atlas only. Read [docs/CONTINUITY-NEXT.md](docs/CONTINUITY-NEXT.md) before making changes.
 
-## Current baseline (2026-12-03)
+## Current baseline — 2026-12-03
 
-- Repository: https://github.com/yqh-core/blueprint-atlas
-- Current main HEAD: `92d00968ebc090939938361170a8d58b15bcfcef` (homepage v2 and mobile detail actions deployed).
-- Catalogue: 12 entries — 8 runnable packages and 4 concept briefs.
-- Latest completed vertical slice: PR #26, Aster Studio Creative Portfolio.
-- PR #28 homepage CI/main CI/online acceptance passed: `47065760994`, `47066020309`, `47066020301`.
-- PR #29 mobile detail CI/main CI/online acceptance passed: `47066798527`, `47067084744`, `47067085470`.
-- Production: https://blueprint-atlas.yqhgry.workers.dev — 43 routes and canonical/sitemap/robots/frame-policy checks pass.
-- Scope: Blueprint Atlas only.
+- Main HEAD: `e5caa31324569c858235794c9d9ce6e524dd596d` (commercial release readiness and continuity reconciliation).
+- Latest main CI: Run #216, ID `47068343047`, passed on this exact HEAD.
+- Latest deployed product code: `92d00968ebc090939938361170a8d58b15bcfcef`; the later `e5caa313` change is documentation-only.
+- Production: https://blueprint-atlas.yqhgry.workers.dev. Latest recorded online acceptance for deployed code: Run `47067085470`, 43 routes plus canonical, sitemap, robots and frame-policy checks.
+- Catalogue: 12 entries — 8 runnable packages and 4 concept briefs. Agent Skill is shipped. MCP and standalone CLI are not.
+- Homepage first-screen v2 and mobile detail-page actions are deployed. The home page shows four real browser captures; all eight runnable kits have dedicated Chromium suites and detail/demo routes.
 
-## Active batch
+## Current product and commercial boundaries
 
-Homepage first-screen v2 and mobile detail-page actions are merged at main SHA 92d00968. PR CI, main CI and production online acceptance passed. Current focus is the commercial release gate: asset provenance, owner-approved licensing and a stable versioned ZIP. Do not publish external-use rights or a download CTA until those gates are complete.
+- Discovery: relevance search, sorting, Type / Use case / Audience / Style / Interaction facets, evidence filters and local brief builder.
+- Product detail: live demo, audience/outcome, stack/runtime, package contents, prompt, quick start, automated evidence, limitations and rights.
+- Source ZIP, SHA-256 and Registry install are CI-validated prototypes; no public Release asset or download CTA is live.
+- Root LICENSE remains All Rights Reserved. No external-use, commercial, client-delivery, redistribution or resale rights are granted.
+- No verified real-user adoption, conversion or revenue evidence exists. Do not invent these claims.
 
-## Next action
+## Competitor-led product direction
 
-Continue competitor-led homepage and detail-page improvement. Read [docs/CONTINUITY-NEXT.md](docs/CONTINUITY-NEXT.md), [docs/ROADMAP.md](docs/ROADMAP.md), [docs/COMPETITOR-LED-DESIGN-PLAYBOOK.md](docs/COMPETITOR-LED-DESIGN-PLAYBOOK.md) and [docs/DELIVERY-EFFICIENCY.md](docs/DELIVERY-EFFICIENCY.md) before editing.
+Read [Competitive gap and execution plan](docs/COMPETITIVE-GAP-AND-EXECUTION-PLAN.md). VibeFather's strength is the end-to-end path: discovery taxonomy → compelling live preview → prompt/design/source → agent handoff → explicit commercial rights. Framer demonstrates strong template-detail merchandising and single-project licence clarity. Relume demonstrates a connected brief → sitemap → wireframe → style-guide workflow.
 
-## Boundaries
+Atlas should compete on usable, tested and inspectable packages—not inflated catalogue counts. Preserve a strong technical navy/cyan first-screen identity while allowing individual kits to have distinct art direction. Never copy competitor code, assets, prompts, protected copy or exact compositions.
 
-- Keep concept, runnable, automated-verified, human-reviewed and field-proven evidence distinct.
-- Repository licence is All Rights Reserved; no external commercial/client-use rights are granted.
-- Do not activate payment or claim revenue/buyer validation without evidence and approval.
-- Batch a complete user-facing slice and push once. Avoid duplicate CI dispatch and polling.
+## Next development sequence
+
+1. Audit authorship and provenance for all eight runnable packages: original code, fonts, icons, images, libraries, licences, notices and source attribution.
+2. Improve the four newest package detail journeys and ensure all eight pages answer the same buyer questions with concise, technically precise instructions.
+3. Expand homepage proof coverage so the full eight-kit portfolio is discoverable without weakening the first-screen hierarchy or using synthetic screenshots.
+4. Evaluate the next genuinely useful runnable package from a buyer-task gap (not another thin concept). Prefer a distinctive interactive/visual experience only when the complete demo, source, docs and tests can ship together.
+5. Obtain explicit owner decisions and qualified legal review before changing rights, publishing Release assets or enabling downloads.
+6. Consider read-only MCP only after the versioned package API and rights model are stable. Defer CLI/source-writing, accounts, subscriptions and checkout until actual usage or paid-pilot evidence supports them.
+
+## Delivery discipline
+
+- One complete vertical slice per branch/PR: research, UI, copy, responsive states, automated tests, evidence and docs.
+- Freeze the branch before opening the PR; push the finished batch once.
+- Let PR synchronization start CI. Do not manually dispatch a duplicate run.
+- Keep one verify job while full CI remains around 60–90 seconds. Do not add a matrix just to appear parallel; measure wall time and runner minutes first.
+- Check one exact-head run after its expected duration; inspect logs only for failed steps.
+- Merge only after exact-head green CI. For product changes, verify deployed SHA and online smoke before claiming production release.
+- Update this file, docs continuity, roadmap, progress and decision records in the same coherent batch. Preserve exact SHAs and run IDs.
+
+## Immediate entry point
+
+Start with the competitive gap plan and the eight-package provenance audit. Do not restart homepage redesign or repeat completed mobile-action work. Do not broaden scope beyond Blueprint Atlas.

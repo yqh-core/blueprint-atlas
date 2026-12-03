@@ -9,6 +9,9 @@ const packages = [
   {id:"micro-saas-marketing-kit",title:"Micro-SaaS Marketing Kit",demoTitle:"SignalDesk"},
   {id:"service-agency-leadgen-kit",title:"Service & Agency Lead Generation Kit",demoTitle:"Northline Studio"}
 ];
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+})[char]);
 const routes = [
   {path:"/",contentType:"text/html",validate:body=>body.includes("<title>Blueprint Atlas")},
   {path:"/methodology.html",contentType:"text/html",validate:body=>body.includes("Build methodology")},

@@ -142,7 +142,7 @@ try {
 
   if (process.env.SITE_URL) {
     const sitemap = await (await fetch(base + '/sitemap.xml')).text();
-    assert.equal((sitemap.match(/<url>/g) || []).length, 6, 'sitemap should contain the homepage, methodology and four verified detail pages');
+    assert.equal((sitemap.match(/<url>/g) || []).length, 7, 'sitemap should contain the homepage, methodology and five verified detail pages');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/`), 'sitemap should include the homepage');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/methodology.html`), 'sitemap should include the public methodology page');
     assert.ok(sitemap.includes(process.env.SITE_URL), 'sitemap should use the configured site origin');

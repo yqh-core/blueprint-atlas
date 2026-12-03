@@ -25,10 +25,31 @@ const routes = [
   {path:"/BUILD-INFO.txt",contentType:"text/plain",validate:body=>body.includes("Source commit:")&&body.includes("Build branch:")}
 ];
 
+async function waitForExpectedBuild(base,fetchImpl,expectedCommit){
+ if(!expectedCommit)return;
+ let lastObserved="BUILD-INFO.txt not available";
+ for(let attempt=1;attempt<=12;attempt++){
+  try{
+   const response=await fetchImpl(new URL("/BUILD-INFO.txt",base),{signal:AbortSignal.timeout(10000)});
+   if(response.status===200){
+    const info=await response.text();
+    if(info.includes(`Source commit: ${expectedCommit}`)){
+     console.log(`Confirmed deployed source commit: ${expectedCommit}`);
+     return;
+    }
+    lastObserved=info.trim().replace(/\\s+/g," ").slice(0,240);
+   }else lastObserved=`BUILD-INFO.txt returned HTTP ${response.status}`;
+  }catch(error){lastObserved=error.message;}
+  if(attempt<12)await new Promise(resolve=>setTimeout(resolve,15000));
+ }
+ throw new Error(`Timed out waiting for deployed commit ${expectedCommit}. Last observed: ${lastObserved}`);
+}
+
 export async function verifyDeployment(siteUrl,fetchImpl=fetch){
  const base=new URL(siteUrl);
  assert.ok(["https:","http:"].includes(base.protocol),"site URL must use HTTP or HTTPS");
  assert.ok(base.protocol==="https:"||["localhost","127.0.0.1"].includes(base.hostname),"non-local deployment URLs must use HTTPS");
+ await waitForExpectedBuild(base,fetchImpl,process.env.EXPECTED_DEPLOY_COMMIT);
  const checked=[];
  const failures=[];
  for(const route of routes){

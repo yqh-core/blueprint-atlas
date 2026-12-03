@@ -326,15 +326,34 @@ export function filterBlueprints(items, { query = "", category = "All", sort = "
     const categoryMatch = category === "All" || item.category === category;
     const tagsMatch = tags.every(tag => item.tags.includes(tag));
     const evidenceMatch = evidence === "All" || (item.evidenceLevel || "concept") === evidence;
-    const haystack = [item.title, item.description, item.audience, item.goal, item.revenue, item.category, item.stack, item.visual, item.complexity, ...item.tags, ...item.features].join(" ").toLowerCase();
+    const haystack = [item.title, item.description, item.audience, item.goal, item.revenue, item.category, item.stack, item.visual, ...item.tags, ...item.features].join(" ").toLowerCase();
     return categoryMatch && tagsMatch && evidenceMatch && (!normalizedQuery || haystack.includes(normalizedQuery));
   });
-  if (sort === "alpha") result.sort((a, b) => a.title.localeCompare(b.title));
+  if (sort === "relevance" && normalizedQuery) {
+    const score = item => {
+      const title = item.title.toLowerCase();
+      const categoryText = item.category.toLowerCase();
+      const tagsText = item.tags.join(" ").toLowerCase();
+      const audience = item.audience.toLowerCase();
+      const goal = item.goal.toLowerCase();
+      const description = item.description.toLowerCase();
+      const features = item.features.join(" ").toLowerCase();
+      return (title === normalizedQuery ? 1000 : 0)
+        + (title.startsWith(normalizedQuery) ? 600 : 0)
+        + (title.includes(normalizedQuery) ? 400 : 0)
+        + (categoryText.includes(normalizedQuery) ? 260 : 0)
+        + (tagsText.includes(normalizedQuery) ? 220 : 0)
+        + (audience.includes(normalizedQuery) ? 180 : 0)
+        + (goal.includes(normalizedQuery) ? 160 : 0)
+        + (description.includes(normalizedQuery) ? 120 : 0)
+        + (features.includes(normalizedQuery) ? 90 : 0);
+    };
+    result.sort((a, b) => score(b) - score(a) || a.featured - b.featured || a.title.localeCompare(b.title));
+  } else if (sort === "alpha") result.sort((a, b) => a.title.localeCompare(b.title));
   else if (sort === "newest") result.sort((a, b) => b.added - a.added || a.title.localeCompare(b.title));
   else result.sort((a, b) => a.featured - b.featured);
   return result;
 }
-
 export function buildBlueprintPrompt(item) {
   return `# ${item.title}\n\nBuild an original, responsive website based on this product blueprint. Treat this document as the implementation brief, not as permission to copy another website, brand, screenshot or proprietary design.\n\n## Product outcome\n- Audience: ${item.audience}.\n- Primary goal: ${item.goal}.\n- Revenue model: ${item.revenue}.\n- Conversion path: ${item.conversionPath}.\n\n## Visual direction\n${item.visual}. Create a coherent design system with named color tokens, type scale, spacing, component states and motion rules. Use original copy and assets. Avoid generic gradients and decorative interactions that do not support the task.\n\n## Required sections\n${item.sections.map((section, index) => `${index + 1}. ${section}`).join("\n")}\n\n## Required capabilities\n${item.features.map(feature => `- ${feature}`).join("\n")}\n\n## Suggested technical foundation\n${item.stack}. Keep data separate from presentation, components small, and integrations behind explicit adapters. Prefer a small dependency set and document every external service.\n\n## Release requirements\n- Build from a clean install and provide exact setup/build commands.\n- Implement real states for every control: loading, success, empty, invalid and error where relevant.\n- Verify keyboard use, visible focus, labels, contrast and reduced motion.\n- Test representative desktop and mobile viewports.\n- Add page metadata, crawlable content, a sitemap strategy and performance checks.\n- Record dependency licences, asset provenance and any external requests.\n- Do not invent customers, metrics, testimonials, availability or product capabilities.\n\n## Product-specific risks to resolve\n${item.risks.map(risk => `- ${risk}`).join("\n")}\n\n## Customisation variables\n${item.variables.map(variable => `- ${variable}`).join("\n")}\n\n## Definition of done\nA clean build passes; the main user journey works on desktop and mobile; no visible control is inert; empty/error states are useful; and limitations, data flows and licences are documented. Report what was tested and what remains unverified.`;
 }

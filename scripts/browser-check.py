@@ -91,6 +91,12 @@ def main() -> None:
 
             page.locator("#search-input").fill("calendar")
             assert page.locator(".blueprint-card").count() == 1
+            assert page.locator("#clear-search").is_visible()
+            page.locator("#clear-search").click()
+            assert page.locator(".blueprint-card").count() == 12
+            page.locator("#search-input").fill("JSON")
+            page.locator("#sort-select").select_option("relevance")
+            assert page.locator(".card-content h3").first.inner_text() == "JSON Workbench"
             page.locator("#search-input").fill("no-such-blueprint")
             assert page.locator("#empty-state").is_visible()
             page.locator("#clear-filters").click()
@@ -102,6 +108,10 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator(".card-content h3").first.inner_text() == "Local service booking site"
             page.locator("[data-clear-tags]").click()
+            assert page.locator(".blueprint-card").count() == 12
+            page.locator('[data-category="SaaS"]').click()
+            assert page.locator("#clear-filters-inline").is_visible()
+            page.locator("#clear-filters-inline").click()
             assert page.locator(".blueprint-card").count() == 12
 
             page.locator("#evidence-select").select_option("automated-verified")
@@ -207,9 +217,12 @@ def main() -> None:
             assert "CI verified" in detail_page.locator(".detail-status").inner_text()
             assert "Automated verified" not in detail_page.locator(".detail-status").inner_text()
             assert detail_page.locator(".detail-preview").count() == 1
+            assert detail_page.locator("#live-demo iframe").get_attribute("src") == "/blueprints/json-workbench/"
+            assert detail_page.locator(".detail-taxonomy span").count() >= 2
             assert detail_page.locator(".detail-prompt summary").count() == 1
             toc_links = detail_page.locator(".detail-toc a")
-            assert toc_links.count() == 8
+            assert toc_links.count() == 11
+            assert toc_links.filter(has_text="Live demo").get_attribute("href") == "#live-demo"
             assert toc_links.filter(has_text="Quick start").get_attribute("href") == "#quick-start"
             toc_links.filter(has_text="Package contents").click()
             assert detail_page.evaluate("window.location.hash") == "#package-contents"
@@ -253,7 +266,7 @@ def main() -> None:
                 method_page.screenshot(path=args.output / "methodology-mobile-390w.png", full_page=True)
 
             assert not page_errors, f"Unexpected JavaScript errors: {page_errors}"
-            print("Browser checks passed: 12-card render, search, filters, sort, detail dialog, shareable deep links, Agent Skill onboarding, crawlable detail pages, responsive detail pages, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
+            print("Browser checks passed: 12-card render, relevance search, dynamic facet counts, clear filters, detail dialog, shareable deep links, Agent Skill copy, embedded runnable demos, crawlable detail pages, responsive detail pages, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
             print(f"Downloaded brief: {download.suggested_filename}")
             if not args.no_screenshots:
                 print(f"Screenshots and sample output: {args.output}")

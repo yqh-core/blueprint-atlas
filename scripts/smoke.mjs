@@ -85,6 +85,9 @@ try {
 
   const html = await (await fetch(base)).text();
   assert.match(html, /id="blueprint-grid"/);
+  assert.match(html, /id="clear-search"/);
+  assert.match(html, /id="clear-filters-inline"/);
+  assert.match(html, /Best match/);
   assert.match(html, /id="brief-form"/);
   assert.match(html, /quality-section/);
   for (const item of blueprints) {
@@ -94,6 +97,11 @@ try {
     assert.match(page, /application\/ld\+json/);
     assert.match(page, /implementation-prompt/);
     assert.match(page, /data-copy-link/);
+    if (item.demoUrl) {
+      assert.match(page, /id="live-demo"/, `${item.id} should embed its runnable demo`);
+      assert.ok(page.includes(`src="${item.demoUrl}"`), `${item.id} iframe should point to its real demo route`);
+      assert.match(page, /detail-taxonomy/);
+    }
     if (item.demoWalkthrough) {
       assert.match(page, /id="demo-walkthrough"/, `${item.id} should include a product-specific demo walkthrough`);
       assert.match(page, /id="technical-boundaries"/, `${item.id} should disclose technical boundaries`);

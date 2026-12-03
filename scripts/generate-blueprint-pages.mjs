@@ -43,9 +43,19 @@ function renderPage(item) {
   const sourceAction = item.sourceUrl
     ? `<a class="detail-button detail-button-secondary" href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener">Inspect source <span>↗</span></a>`
     : "";
-  const related = blueprints.filter(other => other.id !== item.id && other.category === item.category).slice(0, 3);
+  const related = blueprints.filter(other => other.id !== item.id).map(other => {
+    const sharedTags = item.tags.filter(tag => other.tags.includes(tag));
+    const score = sharedTags.length * 4 + (item.category === other.category ? 2 : 0)
+      + (item.evidenceLevel === other.evidenceLevel ? 1 : 0);
+    return { item: other, sharedTags, score };
+  }).filter(entry => entry.score > 0)
+    .sort((a, b) => b.score - a.score || a.item.featured - b.item.featured)
+    .slice(0, 3);
   const relatedHtml = related.length
-    ? `<section class="detail-section" id="related-blueprints"><div class="detail-section-heading"><span>KEEP EXPLORING</span><h2>Related blueprints</h2></div><div class="detail-related-grid">${related.map(other => `<a href="/blueprint/${escapeHtml(other.id)}/"><strong>${escapeHtml(other.title)}</strong><span>${escapeHtml(other.description)}</span><small>${escapeHtml(other.evidenceLabel || "Concept brief")} ↗</small></a>`).join("")}</div></section>`
+    ? `<section class="detail-section" id="related-blueprints"><div class="detail-section-heading"><span>KEEP EXPLORING</span><h2>Related blueprints</h2><p>More starting points connected by shared buyer needs and capabilities.</p></div><div class="detail-related-grid">${related.map(({ item: other, sharedTags }) => `<a href="/blueprint/${escapeHtml(other.id)}/"><strong>${escapeHtml(other.title)}</strong><span>${escapeHtml(other.description)}</span><small>${escapeHtml(sharedTags.slice(0, 2).join(" · ") || other.category)} · ${escapeHtml(other.evidenceLabel || "Concept brief")} ↗</small></a>`).join("")}</div></section>`
+    : "";
+  const liveDemoHtml = item.demoUrl
+    ? `<section class="detail-live-demo shell" id="live-demo"><div class="detail-section-heading"><span>LIVE PRODUCT / INTERACTIVE PREVIEW</span><h2>Try the real workflow</h2><p>This is the runnable package, not a decorative mock-up. Use it here or open the demo in its own tab.</p></div><div class="detail-demo-frame-wrap"><iframe src="${escapeHtml(item.demoUrl)}" title="Interactive live demo: ${escapeHtml(item.title)}" loading="lazy" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="detail-demo-open"><a href="${escapeHtml(item.demoUrl)}" target="_blank" rel="noopener">Open the demo in a new tab ↗</a></p></section>`
     : "";
   const prompt = buildBlueprintPrompt(item);
   const rights = item.licenseNote || "Review the repository licence before any reuse. Public access does not itself grant copying, modification, deployment, client-delivery or resale rights.";
@@ -97,6 +107,7 @@ function renderPage(item) {
           <div class="detail-eyebrow"><span class="detail-status ${runnable ? "is-verified" : "is-concept"}">${escapeHtml(status)}</span><span>BA–${String(blueprints.indexOf(item) + 1).padStart(3, "0")}</span><span>${escapeHtml(item.category)}</span></div>
           <h1>${escapeHtml(item.title)}</h1>
           <p class="detail-lede">${escapeHtml(item.description)}</p>
+          <div class="detail-taxonomy">${item.tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
           <div class="detail-primary-goal"><span>PRIMARY OUTCOME</span><strong>${escapeHtml(item.goal)}</strong></div>
           <div class="detail-actions">${demoAction}${sourceAction}<button class="detail-button detail-button-secondary" type="button" data-copy-prompt>Copy build prompt <span>⧉</span></button><button class="detail-button detail-button-text" type="button" data-copy-link>Share page <span>↗</span></button></div>
           <p class="detail-feedback" role="status" aria-live="polite"></p>
@@ -105,6 +116,7 @@ function renderPage(item) {
       </div>
       <div class="detail-facts"><div><span>AUDIENCE</span><strong>${escapeHtml(item.audience)}</strong></div><div><span>REVENUE MODEL</span><strong>${escapeHtml(item.revenue)}</strong></div><div><span>TECHNICAL FOUNDATION</span><strong>${escapeHtml(item.stack)}</strong></div><div><span>EVIDENCE</span><strong>${escapeHtml(item.evidenceLabel || "Concept specification")}</strong></div></div>
     </section>
+    ${liveDemoHtml}
     <section class="detail-content shell">
       <div class="detail-main-column">
         <section class="detail-section" id="brief"><div class="detail-section-heading"><span>01 / THE BRIEF</span><h2>What this blueprint is designed to do</h2></div><p>${escapeHtml(item.description)}</p><div class="detail-callout"><span>CONVERSION PATH</span><p>${escapeHtml(item.conversionPath)}</p></div></section>
@@ -121,7 +133,7 @@ function renderPage(item) {
         <nav class="detail-toc" aria-label="On this page">
           <span class="detail-side-kicker">ON THIS PAGE</span>
           <div class="detail-toc-links">
-            <a href="#brief">Overview</a><a href="#capabilities">Capabilities</a><a href="#structure">Page map</a><a href="#demo-walkthrough">Demo walkthrough</a><a href="#technical-boundaries">Technical boundaries</a><a href="#implementation">Build requirements</a><a href="#quick-start">Quick start</a><a href="#build-prompt">Build prompt</a><a href="#package-contents">Package contents</a><a href="#questions">Questions</a>
+            ${item.demoUrl ? '<a href="#live-demo">Live demo</a>' : ""}<a href="#brief">Overview</a><a href="#capabilities">Capabilities</a><a href="#structure">Page map</a><a href="#demo-walkthrough">Demo walkthrough</a><a href="#technical-boundaries">Technical boundaries</a><a href="#implementation">Build requirements</a><a href="#quick-start">Quick start</a><a href="#build-prompt">Build prompt</a><a href="#package-contents">Package contents</a><a href="#questions">Questions</a>
           </div>
         </nav>
         <section class="detail-side-card"><span class="detail-side-kicker">QUALITY EVIDENCE</span><h2>${escapeHtml(status)}</h2><p>${escapeHtml(item.evidenceNote || "This entry is a concept specification. No completed build, automated verification or real-user outcome is claimed.")}</p><p class="detail-rights-note">Automated checks do not establish human design review, production deployment or market demand.</p></section>

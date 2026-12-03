@@ -290,3 +290,10 @@ Actions history shows full CI around 60–90 seconds. Rapid pushes created repea
 - Every Markdown record is generated from the canonical catalogue and build prompt. Runnable packages and concept briefs are separated; rights/evidence boundaries are explicit.
 - Local and deployed smoke coverage includes the machine-readable endpoints.
 - Next agent distribution decision remains demand-led: do not add MCP or a CLI until repeated user workflows require remote search or local package management.
+
+
+## 2026-12-03 — Accessibility quality gate
+
+- Added dependency-free Playwright semantic smoke assertions for visible controls, links, form labels, image alt attributes, named navigation landmarks, one main landmark and one visible H1.
+- Run against homepage, open detail dialog, runnable detail page, concept detail page and methodology page.
+- This is a regression guard, not a WCAG conformance claim. Manual keyboard/screen-reader review and contrast testing remain separate.

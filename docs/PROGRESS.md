@@ -396,3 +396,10 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Machine-readable output distinguishes four automated-verified runnable packages from eight concept briefs, and includes evidence, technical boundaries, source/demo availability and All Rights Reserved notices.
 - Extended build assertions, local HTTP smoke and deployed smoke to cover the new text endpoints.
 - No MCP, CLI, hosted API, commercial licence or production deployment is implied.
+
+
+## 2026-12-03 — Accessibility baseline
+
+- Added semantic accessibility smoke assertions to the existing full-site Chromium acceptance suite; no extra workflow, job or third-party package.
+- Covered homepage, open blueprint dialog, runnable detail, concept detail and methodology: accessible names, labelled controls, image alt attributes, navigation labels, main landmark and visible H1 count.
+- Exact test result will be recorded after the PR head completes CI. This does not replace manual keyboard/screen-reader or WCAG contrast review.

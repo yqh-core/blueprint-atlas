@@ -1,4 +1,5 @@
-> **Current-state override (2026-12-04):** PR #51 merged as `018d6d5294402c2aa467bd56a51425880271c850`; exact-head CI Run `47146881893` passed. The first buyer-first eight-detail-page implementation batch is in progress on `feat/buyer-first-detail-pages`; it is not yet merged or deployed.  PR #49 added the buyer comparison workspace and repeatable third-party asset audit. PR #50 merged as `a6ac96f97c0e564db8ffd3e508ae71e23e9437fb`; exact-head CI Run `47145212075` passed, including CSP-enforced Chromium acceptance. Production deployment of this SHA is not yet confirmed. Catalogue remains 12 entries (8 runnable, 4 concepts). Root licence remains All Rights Reserved; no external-use or client-delivery rights are granted. Next product: Product Configurator, with acceptance baseline in [PRODUCT-CONFIGURATOR-BRIEF.md](PRODUCT-CONFIGURATOR-BRIEF.md). Eight detail-page buyer-copy/onboarding pass remains open.
+> **Current-state override (2026-12-04):** PR #52 merged as `ecba9d3c0dfc403c9577586c6c1325aa2d281eb5`; exact-head CI Run `47150327668` passed and production online acceptance Run `47150770441` verified the exact deployed SHA across 54 routes, canonical URLs, sitemap, robots, same-origin demo framing and all eight buyer-first detail pages. Catalogue remains 12 entries (8 runnable, 4 concepts). Root rights remain All Rights Reserved. Next batch: full per-file source and third-party asset provenance audit, then Product Configurator.
+
 
 # Roadmap — Blueprint Atlas
 
@@ -538,3 +539,11 @@ Do not copy reference code, brand identity, imagery or protected layouts. Use th
 ## Next vertical slice — buyer-first detail pages
 
 For every runnable package, the detail route must answer five buyer questions without requiring a repository checkout: (1) Is this for my use case? (2) What actually works in the demo today? (3) What do I need to run or adapt it? (4) What is explicitly not included? (5) What must be integrated and verified before production? Each page therefore includes a best-fit / non-fit decision, real demo and walkthrough, runtime prerequisites, declared runtime dependency status, package inventory, automated evidence, limitations, rights and a package-specific production handoff checklist. All eight pages must pass responsive browser checks before merge.
+
+
+## 2026-12-04 — Buyer-first detail pages released
+
+- PR #52 merged as `ecba9d3c0dfc403c9577586c6c1325aa2d281eb5`.
+- Exact-head CI Run `47150327668` passed on `880677e44edda33064447e373e05202a4f117b16`.
+- Production online acceptance Run `47150770441` verified the deployed merge SHA and 54 routes, including the comparison workspace, all eight detail pages, their buyer-fit and production-handoff sections, canonical URLs, sitemap, robots and same-origin demo framing.
+- Next: expand the existing runtime-asset gate into a complete source/provenance/licence ledger for code, fonts, icons, images, dependencies and package assets. Then implement Product Configurator.

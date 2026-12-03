@@ -564,3 +564,13 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Generator labels distinguish demo functionality from future build scope; runtime dependency statements are grounded in manifests (zero declared third-party runtime dependencies).
 - Browser acceptance now checks all eight generated detail pages for buyer decision sections, production handoff, navigation, prerequisites, accessibility semantics and mobile overflow. Existing real-preview checks remain for the four packages with dedicated screenshots.
 - This is a PR branch pending full CI. No merge, deployment or live-page acceptance is claimed.
+
+
+## 2026-12-04 — Eight buyer-first detail pages released
+- PR #52 merged as `ecba9d3c0dfc403c9577586c6c1325aa2d281eb5`.
+- Added product-specific best-fit and non-fit guidance, runtime prerequisites, accurate runtime dependency status, clearer demo-versus-build wording and production handoff checklists for all eight runnable packages.
+- Extended browser acceptance to all eight generated detail pages, checking decision sections, TOC links, prerequisites, production handoff, accessibility semantics and 390px mobile overflow. Existing real-preview checks remain in place.
+- Extended deployed smoke to require buyer-fit and production-handoff sections on all eight runnable detail routes.
+- Exact-head full CI Run `47150327668` passed on `880677e44edda33064447e373e05202a4f117b16`.
+- Production online acceptance Run `47150770441` confirmed the exact deployed merge SHA `ecba9d3c0dfc403c9577586c6c1325aa2d281eb5`, 54 routes, canonical URLs, sitemap, robots and same-origin demo framing.
+- Next: complete source and third-party asset provenance/licence audit; Product Configurator follows.

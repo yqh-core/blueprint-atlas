@@ -10,13 +10,15 @@ Scope: Blueprint Atlas only.
 
 - Repository: `yqh-core/blueprint-atlas`; scope remains Blueprint Atlas only.
 - PR #49 merged the buyer comparison workspace and the repeatable third-party asset audit. It compares the eight runnable packages from the canonical catalogue; it does not invent rankings, prices or integration-hour estimates.
-- PR #50 merged as `a6ac96f97c0e564db8ffd3e508ae71e23e9437fb`. Exact-head CI Run `47145212075` (Run #265) passed. The comparison workspace now loads same-origin `/compare/comparison.js` and `/compare/comparison.json`, and its Chromium acceptance runs under an explicit same-origin CSP.
-- CI policy: full verification remains required on PRs and manual dispatch remains available; duplicate full CI on main push was removed. Do not infer that production has deployed the new SHA: no post-merge online smoke result has yet been confirmed for `a6ac96f`.
+- PR #50 merged as `a6ac96f97c0e564db8ffd3e508ae71e23e9437fb`; exact-head CI Run `47145212075` passed and production online acceptance Run `47146544533` passed for the comparison workspace and CSP-safe assets.
+- PR #51 merged as `018d6d5294402c2aa467bd56a51425880271c850`; exact-head CI Run `47146881893` passed, recording the Product Configurator brief and current project baseline.
+- PR #52 merged as `ecba9d3c0dfc403c9577586c6c1325aa2d281eb5`; exact-head CI Run `47150327668` passed. Production online acceptance Run `47150770441` confirmed the exact deployed SHA, 54 routes, buyer-fit and production-handoff sections, canonical URLs, sitemap, robots and same-origin demo framing.
+- CI policy: full verification remains required on PRs; manual dispatch remains available. Duplicate full CI on main push remains removed.
 - Catalogue baseline remains 12 entries: 8 runnable packages and 4 concept briefs. The eight packages are JSON Workbench, Hookscope, SignalDesk, Northline Studio, FORMA Objects Commerce Storefront, Northstar Operations Dashboard, Stillpoint Appointment Booking and Aster Creative Portfolio.
-- All eight packages have dedicated browser acceptance. The comparison workspace and asset audit are merged; their production deployment confirmation is a separate gate.
+- All eight packages have dedicated browser acceptance. The comparison workspace, repeatable asset audit and buyer-first detail-page experience are merged and production-verified on the current SHA.
 - Root licence remains All Rights Reserved. No commercial use, client delivery, redistribution, resale or external source reuse is granted. No public paid download, checkout or revenue evidence is claimed.
-- Next product is Product Configurator (ninth runnable package), with a research/acceptance brief in `docs/PRODUCT-CONFIGURATOR-BRIEF.md`. Interactive Explainer follows only after the configurator is complete and quality-gated.
-- The eight detail-page buyer-copy/onboarding pass remains an open product task; do not describe it as complete merely because generated detail routes exist.
+- Next work is the complete per-file source and third-party asset provenance audit. Product Configurator (ninth runnable package) follows; its acceptance baseline is `docs/PRODUCT-CONFIGURATOR-BRIEF.md`. Interactive Explainer follows only after the configurator is complete and quality-gated.
+- The eight detail-page buyer-copy/onboarding pass is complete and online-verified; route existence alone was not treated as completion.
 
 ## Current authority
 
@@ -152,7 +154,20 @@ Update root `CONTINUITY-NEXT.md`, this file, `docs/ROADMAP.md`, `docs/PROGRESS.m
 - All eight runnable detail pages receive explicit best-fit / non-fit guidance, prerequisites, first-run steps, functional demo walkthroughs, precise technical boundaries and product-specific production integration checklists.
 - Generator labels distinguish demo functionality from future build scope; runtime dependency statements are grounded in manifests (zero declared third-party runtime dependencies).
 - Browser acceptance now checks all eight generated detail pages for buyer decision sections, production handoff, navigation, prerequisites, accessibility semantics and mobile overflow. Existing real-preview checks remain for the four packages with dedicated screenshots.
-- This is a PR branch pending full CI. No merge, deployment or live-page acceptance is claimed.
+- PR #52 is merged and deployed. Exact-head CI Run `47150327668` and production online acceptance Run `47150770441` both passed; the latter confirmed the deployed merge SHA and all 54 public routes.
 
 ## Immediate next step
 Finish and merge the buyer-first eight-detail-page batch only after exact-head full CI passes. Then separately verify the deployed Worker SHA and all eight live detail routes, comparison JS/JSON under CSP, canonical tags and sitemap. Next batch is the complete source/third-party asset provenance and rights audit, followed by Product Configurator implementation. Do not start the ninth package before the detail-page batch is accepted.
+
+
+## Authoritative current baseline — 2026-12-04
+
+- Repository: `yqh-core/blueprint-atlas`; scope: Blueprint Atlas only.
+- Latest merged product release: PR #52, merge commit `ecba9d3c0dfc403c9577586c6c1325aa2d281eb5`.
+- Exact-head full CI: Run #272, `47150327668`, passed on `880677e44edda33064447e373e05202a4f117b16`.
+- Production online acceptance: Run #21, `47150770441`, passed against the exact deployed source SHA `ecba9d3c0dfc403c9577586c6c1325aa2d281eb5`.
+- Online smoke verified 54 routes plus canonical URLs, sitemap, robots policy, same-origin demo framing and the buyer-fit / production-handoff sections on all eight runnable detail pages.
+- Catalogue remains 12 entries: eight runnable packages and four concept briefs. Comparison workspace is live and CSP-safe. All eight runnable detail pages now have product-specific buyer fit/non-fit, demo walkthrough, prerequisites, technical boundaries, and production integration handoff guidance.
+- The existing third-party asset audit currently enforces zero undeclared runtime dependencies, no remote runtime asset/API calls and explicit All Rights Reserved notices. It is not yet a complete per-file authorship, font, icon, image, dependency licence and provenance ledger; that is the next work batch.
+- Root and package rights remain All Rights Reserved. No external-use, commercial, client-delivery, redistribution or resale permission is granted. No sales, revenue or user adoption claims are made.
+- Next: complete the full source and third-party asset provenance audit, then implement the FORMA Product Configurator as the ninth runnable package. Do not start Interactive Explainer until the Configurator passes its full release gate.

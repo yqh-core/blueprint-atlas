@@ -1,9 +1,22 @@
+
+
+## Authoritative current baseline — 2026-12-04
+
+- Repository: `yqh-core/blueprint-atlas`; scope: Blueprint Atlas only.
+- Latest merged product release: PR #52, merge commit `ecba9d3c0dfc403c9577586c6c1325aa2d281eb5`.
+- Exact-head full CI: Run #272, `47150327668`, passed on `880677e44edda33064447e373e05202a4f117b16`.
+- Production online acceptance: Run #21, `47150770441`, passed against the exact deployed source SHA `ecba9d3c0dfc403c9577586c6c1325aa2d281eb5`.
+- Online smoke verified 54 routes plus canonical URLs, sitemap, robots policy, same-origin demo framing and the buyer-fit / production-handoff sections on all eight runnable detail pages.
+- Catalogue remains 12 entries: eight runnable packages and four concept briefs. Comparison workspace is live and CSP-safe. All eight runnable detail pages now have product-specific buyer fit/non-fit, demo walkthrough, prerequisites, technical boundaries, and production integration handoff guidance.
+- The existing third-party asset audit currently enforces zero undeclared runtime dependencies, no remote runtime asset/API calls and explicit All Rights Reserved notices. It is not yet a complete per-file authorship, font, icon, image, dependency licence and provenance ledger; that is the next work batch.
+- Root and package rights remain All Rights Reserved. No external-use, commercial, client-delivery, redistribution or resale permission is granted. No sales, revenue or user adoption claims are made.
+- Next: complete the full source and third-party asset provenance audit, then implement the FORMA Product Configurator as the ninth runnable package. Do not start Interactive Explainer until the Configurator passes its full release gate.
 # Blueprint Atlas — next-session entry point
 
 Authoritative repository: https://github.com/yqh-core/blueprint-atlas  
 Scope: Blueprint Atlas only. Read [docs/CONTINUITY-NEXT.md](docs/CONTINUITY-NEXT.md) before making changes.
 
-## Current baseline — 2026-12-03 (verified after PR #35)
+## Historical baseline — 2026-12-03 (superseded by the current release below)
 
 - Latest product-code commit and deployed source: `4479699b63dc812c311dbe08add862adbc531009` (PR #35). PR #36 is a test/evidence-only merge at `b7eb906af01cdfc022837f7a5d72610386866c40`; production assets did not change.
 - PR #35 exact-head CI Run `47089095418`, post-merge main CI Run `47101362567` and production online acceptance Run `47101362525` passed. PR #36 exact-head CI Run `47102743691` passed on `85b27dd96f1d97e1c03e40b4ff7d79020403410b`; it was merged with `[skip ci]` because the tested changes only affect browser screenshot capture.

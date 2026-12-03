@@ -19,8 +19,8 @@ Turn the existing quick brief form into a practical handoff workflow. One set of
 
 - All generation runs in the visitor's browser from local form inputs.
 - No account, network request, model call or server-side data storage is involved.
-- The output panel uses five labelled buttons; the selected artifact is readable in one text area.
-- Users can copy the selected artifact, copy all five artifacts or download one combined `blueprint-atlas-build-pack.md` file.
+- The output panel uses five labelled buttons; the selected artifact is editable in one text area, and edits are preserved when switching between artifacts.
+- Users can copy the selected artifact, copy all five artifacts or download one combined `blueprint-atlas-build-pack.md` file. Edits made in the text area are included in copy and download output.
 - Generated content is a starting point. It does not claim to be a validated business plan, complete design, AI-generated output or production implementation.
 - Page plans are deterministic templates keyed by website type. Users must review them against the actual product and content.
 

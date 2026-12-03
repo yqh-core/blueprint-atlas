@@ -104,3 +104,8 @@ Acceptance requirements:
 - Verify Quick start targets the real quick-start section ID.
 - Verify fixed positioning at the viewport bottom, safe-area padding, scroll persistence and no horizontal overflow.
 - Verify concept pages have no runnable action bar.
+
+
+## Automated catalogue completeness gate — 2026-12-03
+
+`scripts/validate-catalog-quality.mjs` validates the canonical catalogue before the site build is accepted. It requires each runnable product to have buyer context, outcome, live-demo/source routes, complete package docs, quick start, walkthrough, implementation boundaries, troubleshooting, evidence and rights disclosure. Concept records are prevented from advertising runnable demos or source packages. Keep this gate aligned with any deliberate catalogue count or evidence-model change.

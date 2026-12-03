@@ -4,9 +4,9 @@ Updated: 2026-12-03
 
 ## Automatic promotion
 
-A successful CI run on `main` triggers this workflow after the CI workflow completes. It verifies the exact triggering run, downloads that run's `blueprint-atlas-browser-evidence` artifact, checks all eight clean desktop/mobile captures, converts them to optimized WebP, records source run ID/dimensions/bytes/alt text, then opens an asset-only PR automatically. The normal full CI suite remains the merge gate. No manual dispatch, hotlinked temporary artifacts, product-code changes or direct deployment are involved.
+A successful CI run on `main` triggers this workflow after the CI workflow completes. It verifies the exact triggering run, downloads that run's `blueprint-atlas-browser-evidence` artifact, checks all eight clean desktop/mobile captures, converts them to optimized WebP, records source run ID/dimensions/bytes/alt text, then pushes a uniquely named asset branch and records the branch name in the Actions job summary. Open an asset-only PR from that branch; the normal full CI suite remains the merge gate. The normal full CI suite remains the merge gate. No manual dispatch, hotlinked temporary artifacts, product-code changes or direct deployment are involved.
 
-If CI does not upload the expected artifact, promotion fails visibly and no PR is opened. Unique branch names include both source run and promotion run IDs so retries do not collide.
+If CI does not upload the expected artifact, promotion fails visibly and no branch is pushed. Unique branch names include both source run and promotion run IDs so retries do not collide. The workflow uses only Actions-read and Contents-write permissions; PR creation is kept outside the workflow permission boundary.
 
 ## Guardrails
 

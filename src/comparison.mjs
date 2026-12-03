@@ -24,7 +24,6 @@ export function comparablePackages(items) {
 export function buildComparisonMatrix(items, selectedIds) {
   const available = comparablePackages(items);
   const selected = selectedIds.map(id => available.find(item => item.id === id)).filter(Boolean);
-  if (selected.length > MAX_COMPARISON_ITEMS) throw new RangeError("Select no more than " + MAX_COMPARISON_ITEMS + " packages.");
   return comparisonFields.map(field => ({
     id: field.id,
     label: field.label,

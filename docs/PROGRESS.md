@@ -545,3 +545,13 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - New evidence artifact `15716516484` contains clean Commerce, Operations, Booking and Portfolio desktop/mobile previews. Review confirmed the desktop captures show first-use product states, not open carts, settings routes, confirmation dialogs or export toasts.
 - No new dependency, job, matrix or public website asset was added. PR #36 merged with `[skip ci]` after exact-head CI because it changed only browser acceptance capture code.
 - Next implementation slice: integrate optimized screenshots into the four homepage task cards and add Chromium image-load assertions.
+
+
+## 2026-12-03 — Preview asset integration and production acceptance closed
+
+- PR #45 merged as `a32d35e0c90cb94347e7ee7f560f48f31641d489`; exact-head CI Run `47113659915` passed and production acceptance Run `47114062885` verified the deployed source SHA, 43 routes and SEO/security policy.
+- Integrated eight optimized browser-captured WebP assets (desktop and mobile for Commerce, Operations, Booking and Portfolio) into homepage task cards, catalogue/dialog previews and generated detail pages. Narrow viewports use mobile captures; concepts remain clearly identified as concepts.
+- PR #46 added byte-level preview checks. Exact-head CI Run `47115122616`, main CI Run `47115561477` and production online smoke Run `47115561431` passed. Production smoke covered 51 routes and all eight preview URLs returned HTTP 200, `image/webp` and non-empty bytes.
+- Issue #37 closed. Preview asset pipeline is complete; do not spend another batch on screenshot promotion.
+- Next product work: buyer-oriented detail copy/onboarding across all eight runnable kits, then package/source/dependency/font/icon/image provenance and rights audit. Root and package rights remain All Rights Reserved; no public download or commercial licence is enabled.
+- CI operating rule reaffirmed: one verify job, one complete vertical slice per push, one exact-head PR run, no duplicate manual dispatch or routine polling. Keep full browser acceptance intact.

@@ -29,29 +29,54 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch){
  assert.ok(["https:","http:"].includes(base.protocol),"site URL must use HTTP or HTTPS");
  assert.ok(base.protocol==="https:"||["localhost","127.0.0.1"].includes(base.hostname),"non-local deployment URLs must use HTTPS");
  const checked=[];
+ const failures=[];
  for(const route of routes){
-  const response=await fetchImpl(new URL(route.path,base),{signal:AbortSignal.timeout(10000)});
-  assert.equal(response.status,200,`${route.path} should return HTTP 200 (received ${response.status})`);
-  assert.ok((response.headers.get("content-type")||"").includes(route.contentType),`${route.path} should return ${route.contentType}`);
-  const body=await response.text();
-  assert.ok(route.validate(body),`${route.path} failed its content/evidence assertion`);
-  if(route.path.startsWith("/blueprints/")&&route.path.endsWith("/")){
-   assert.equal((response.headers.get("x-frame-options")||"").toLowerCase(),"sameorigin","same-origin demo iframe must be allowed");
-   assert.ok((response.headers.get("content-security-policy")||"").includes("frame-ancestors 'self'"),"demo CSP must allow same-origin embedding only");
-  }
-  checked.push(route.path);
+  try{
+   const response=await fetchImpl(new URL(route.path,base),{signal:AbortSignal.timeout(10000)});
+   const contentType=response.headers.get("content-type")||"";
+   if(response.status!==200){
+    failures.push(`${route.path}: HTTP ${response.status} (content-type: ${contentType||"missing"})`);
+    continue;
+   }
+   assert.ok(contentType.includes(route.contentType),`${route.path} should return ${route.contentType} (received ${contentType||"missing"})`);
+   const body=await response.text();
+   assert.ok(route.validate(body),`${route.path} failed its content/evidence assertion`);
+   if(route.path.startsWith("/blueprints/")&&route.path.endsWith("/")){
+    assert.equal((response.headers.get("x-frame-options")||"").toLowerCase(),"sameorigin","same-origin demo iframe must be allowed");
+    assert.ok((response.headers.get("content-security-policy")||"").includes("frame-ancestors 'self'"),"demo CSP must allow same-origin embedding only");
+   }
+   checked.push(route.path);
+  }catch(error){failures.push(`${route.path}: ${error.message}`);}
  }
  const canonicalPaths=["/","/methodology.html",...packages.map(item=>`/blueprint/${item.id}/`)];
  for(const route of canonicalPaths){
-  const body=await (await fetchImpl(new URL(route,base))).text();
-  assert.ok(body.includes(`rel="canonical" href="${base.origin}${route}"`),`${route} canonical URL must use the production origin`);
+  try{
+   const response=await fetchImpl(new URL(route,base),{signal:AbortSignal.timeout(10000)});
+   if(response.status!==200){failures.push(`${route} canonical page: HTTP ${response.status}`);continue;}
+   const body=await response.text();
+   if(!body.includes(`rel="canonical" href="${base.origin}${route}"`))failures.push(`${route}: canonical URL does not match production origin`);
+  }catch(error){failures.push(`${route} canonical check: ${error.message}`);}
  }
- const sitemap=await (await fetchImpl(new URL("/sitemap.xml",base))).text();
- for(const route of canonicalPaths)assert.ok(sitemap.includes(`<loc>${base.origin}${route}</loc>`),`sitemap must include ${route}`);
- assert.equal((sitemap.match(/<url>/g)||[]).length,canonicalPaths.length,"sitemap should contain the homepage, methodology and four verified details");
- const robots=await (await fetchImpl(new URL("/robots.txt",base))).text();
- assert.ok(robots.includes(`Sitemap: ${base.origin}/sitemap.xml`),"robots.txt must reference the canonical sitemap");
- assert.ok(!robots.includes("Disallow: /"),"production robots.txt must not block the site");
+ try{
+  const response=await fetchImpl(new URL("/sitemap.xml",base),{signal:AbortSignal.timeout(10000)});
+  const sitemap=await response.text();
+  if(response.status!==200)failures.push(`/sitemap.xml: HTTP ${response.status}`);
+  else{
+   for(const route of canonicalPaths)if(!sitemap.includes(`<loc>${base.origin}${route}</loc>`))failures.push(`sitemap missing ${route}`);
+   const count=(sitemap.match(/<url>/g)||[]).length;
+   if(count!==canonicalPaths.length)failures.push(`sitemap expected ${canonicalPaths.length} entries, received ${count}`);
+  }
+ }catch(error){failures.push(`/sitemap.xml: ${error.message}`);}
+ try{
+  const response=await fetchImpl(new URL("/robots.txt",base),{signal:AbortSignal.timeout(10000)});
+  const robots=await response.text();
+  if(response.status!==200)failures.push(`/robots.txt: HTTP ${response.status}`);
+  else{
+   if(!robots.includes(`Sitemap: ${base.origin}/sitemap.xml`))failures.push("robots.txt does not reference the canonical sitemap");
+   if(robots.includes("Disallow: /"))failures.push("production robots.txt blocks the site");
+  }
+ }catch(error){failures.push(`/robots.txt: ${error.message}`);}
+ if(failures.length)throw new Error(`Deployed smoke failed: ${checked.length}/${routes.length} routes passed.\\n${failures.map(item=>"- "+item).join("\\n")}`);
  return checked;
 }
 const invokedPath=process.argv[1]?pathToFileURL(resolve(process.argv[1])).href:"";

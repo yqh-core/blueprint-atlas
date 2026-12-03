@@ -33,6 +33,8 @@ def source_bundle() -> tuple[str, str, str, str]:
         image = base64.b64encode((ROOT / "assets" / "previews" / f"{slug}-desktop.webp").read_bytes()).decode("ascii")
         preview_data[slug] = f"data:image/webp;base64,{image}"
         html = html.replace(f"/assets/previews/{slug}-desktop.webp", preview_data[slug])
+        mobile_image = base64.b64encode((ROOT / "assets" / "previews" / f"{slug}-mobile.webp").read_bytes()).decode("ascii")
+        html = html.replace(f"/assets/previews/{slug}-mobile.webp", f"data:image/webp;base64,{mobile_image}")
         catalog_path = f"/assets/previews/{slug}-desktop.webp"
         catalog = (ROOT / "src" / "catalog.mjs").read_text(encoding="utf-8") if "catalog" not in locals() else catalog
         catalog = catalog.replace(catalog_path, preview_data[slug])

@@ -55,7 +55,8 @@ try {
     ['/blueprints/service-agency-leadgen-kit/contact.html', 'text/html'],
     ['/blueprints/commerce-storefront/', 'text/html'],
     ['/blueprints/commerce-storefront/manifest.json', 'application/json'],
-    ['/blueprints/operations-dashboard/', 'text/html'],\n    ['/blueprints/operations-dashboard/manifest.json', 'application/json']
+    ['/blueprints/operations-dashboard/', 'text/html'],
+    ['/blueprints/operations-dashboard/manifest.json', 'application/json']
   ];
   for (const [route, expected] of routes) {
     const response = await fetch(base + route);
@@ -102,9 +103,10 @@ try {
   const operationsHome = await (await fetch(base + '/blueprints/operations-dashboard/')).text(); assert.match(operationsHome, /Northstar Ops/);
   const operationsManifest = await (await fetch(base + '/blueprints/operations-dashboard/manifest.json')).json(); assert.equal(operationsManifest.id, 'operations-dashboard'); assert.equal(operationsManifest.evidence.level, 'automated-verified');
   const operationsDetail = await (await fetch(base + '/blueprint/analytics-dashboard/')).text(); assert.match(operationsDetail, /What is—and is not—included/); assert.match(operationsDetail, /Review the KPI cards/);
+  const operationsDetail = await (await fetch(base + '/blueprint/analytics-dashboard/')).text(); assert.match(operationsDetail, /What is—and is not—included/); assert.match(operationsDetail, /Review the KPI cards/);
   const registry = await (await fetch(base + '/registry.json')).json();
   assert.equal(registry.name, 'blueprint-atlas');
-  assert.equal(registry.items.length, 5)
+  assert.equal(registry.items.length, 6)
   const internalDoc = await fetch(base + '/docs/CONTINUITY.md');
   assert.equal(internalDoc.status, 404, 'internal project continuity docs must not be published');
 

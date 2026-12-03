@@ -14,9 +14,9 @@ Blueprint Atlas is a build-to-ship system: original blueprint discovery, live de
 - Public repository: yqh-core/blueprint-atlas.
 - Current main and verified deployed product source: `4479699b63dc812c311dbe08add862adbc531009` (PR #35 merge). Main CI Run `47101362567` and production online acceptance Run `47101362525` passed.
 - Production: https://blueprint-atlas.yqhgry.workers.dev; latest main CI Run `47101362567` and online acceptance Run `47101362525` passed on `4479699`.
-- Catalogue: 12 entries — 8 runnable packages and 4 concept briefs.
-- All 8 runnable packages have dedicated Chromium acceptance suites and generated detail/demo/source/manifest routes.
-- Homepage: technical navy/cyan hero with four real browser-captured previews plus four outcome-led direct-entry cards for the other runnable kits; all eight runnable kits are discoverable from the homepage. PR #36 now produces clean initial-state screenshots for the four newer kits; public preview-asset integration is the next visual task. Search, sorting, grouped filters, evidence cues, five-artifact local Build Pack Builder and Agent Skill onboarding remain.
+- Main production baseline: 12 entries (8 runnable packages, 4 concept briefs). Current development branch candidate: 13 entries (9 runnable packages, 4 concept briefs) after adding FORMA Modular Desk Configurator.
+- All 9 candidate runnable packages have dedicated Chromium acceptance suites and generated detail/demo/source/manifest routes.
+- Homepage: technical navy/cyan hero with four real browser-captured previews plus four outcome-led direct-entry cards for the other runnable kits; all nine candidate runnable kits are discoverable from the homepage. PR #36 now produces clean initial-state screenshots for the four newer kits; public preview-asset integration is the next visual task. Search, sorting, grouped filters, evidence cues, five-artifact local Build Pack Builder and Agent Skill onboarding remain.
 - Detail pages: crawlable product pages with live demos, source, prompt, quick start, evidence, limitations and rights; runnable pages now keep Open demo and Quick start available in a mobile bottom action bar.
 - Agent Skill is shipped and validated from the exact checkout in a clean consumer project. MCP and standalone CLI are not shipped.
 - Versioned ZIP, SHA-256 verification and Registry install are CI-validated prototypes. No public GitHub Release asset or production download CTA is live.

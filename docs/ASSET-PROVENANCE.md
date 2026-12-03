@@ -2,7 +2,7 @@
 
 **Review date:** 2026-12-04  
 **Repository:** https://github.com/yqh-core/blueprint-atlas  
-**Scope:** eight runnable packages, shared site assets, package/runtime dependencies, CI-only tools and rights notices.
+**Scope:** nine runnable packages, shared site assets, package/runtime dependencies, CI-only tools and rights notices.
 
 ## Executive result
 

@@ -1,3 +1,6 @@
+
+> **Current branch handoff — 2026-12-04:** Main production baseline is 12 catalogue entries (8 runnable kits, 4 concept briefs). PR #53 asset/source audit is merged and production-verified: merge SHA 1dda0efd231b19e891f7e2a6f0915d3bd3c69825, exact-head CI Run 47152440336, online acceptance Run 47152991404 (54 routes). Current development branch feat/forma-modular-desk-configurator contains the ninth runnable package candidate, FORMA Modular Desk Configurator, and its catalogue, test, deployment-smoke and provenance integration. Candidate catalogue is 13 entries (9 runnable, 4 concepts). This branch is not yet merged or deployed; full CI, actual browser-capture previews and post-merge online smoke remain release gates. Rights remain All Rights Reserved; no external-use or commercial rights are granted.
+
 # Blueprint Atlas — authoritative continuity handoff
 
 Updated: 2026-12-04  
@@ -175,7 +178,7 @@ Finish and merge the buyer-first eight-detail-page batch only after exact-head f
 
 
 ## 2026-12-04 — Source and asset provenance audit
-- Completed a repository-wide technical inventory for all eight runnable packages, shared SVG/WebP media, fonts, icons, runtime dependencies, root npm lockfile and CI-only tools.
+- Completed a repository-wide technical inventory for all nine runnable packages, shared SVG/WebP media, fonts, icons, runtime dependencies, root npm lockfile and CI-only tools.
 - Added docs/ASSET-PROVENANCE.md and machine-readable assets/provenance.json; package manifests and shared schema now carry provenance declarations.
 - Expanded npm run audit:assets to inspect all package HTML/CSS/JS, local asset references, remote runtime requests, bundled fonts, dependencies, licence notices, shared media files and browser-capture byte sizes.
 - Screenshot provenance corrected: eight committed WebP previews came from CI Run #233, source commit c304140ab1a561f7788d865a68cc2604959fe582, artifact 15722985302. Older README wording incorrectly said they were not committed.

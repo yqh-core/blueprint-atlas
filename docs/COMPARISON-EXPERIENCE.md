@@ -39,7 +39,7 @@ The comparison only includes entries marked automated-verified that have both a 
 
 ## CSP and accessibility hardening — 2026-12-03
 
-The comparison page must not depend on inline executable JavaScript because the production Content Security Policy is intentionally strict (script-src 'self'). Its interaction code is emitted as /compare/comparison.js and loaded from the same origin. The JSON data block is inert application data; no inline event handlers are used.
+The comparison page must not depend on inline executable JavaScript because the production Content Security Policy is intentionally strict (script-src 'self'). Its interaction code is emitted as /compare/comparison.js and loaded from the same origin. The comparison data is served from a same-origin JSON endpoint; no inline executable script or event handler is used.
 
 Each product choice uses a label containing only its checkbox and descriptive text. The demo link is a sibling anchor, never nested inside the label. The integration row is named "Customisation and integration scope" because catalogue variables are not all production integrations and must not be misrepresented as priced engineering effort.
 

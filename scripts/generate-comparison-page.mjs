@@ -12,7 +12,8 @@ const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "
 const packages = comparablePackages(blueprints);
 const defaults = packages.slice(0, MAX_COMPARISON_ITEMS).map(item => item.id);
 const matrix = buildComparisonMatrix(packages, packages.map(item => item.id));
-const data = JSON.stringify({ packages: packages.map(({ id, title, category, description, demoUrl }) => ({ id, title, category, description, demoUrl })), matrix }).replace(/</g, "\\u003c");
+const dataObject = { packages: packages.map(({ id, title, category, description, demoUrl }) => ({ id, title, category, description, demoUrl })), matrix };
+const data = JSON.stringify(dataObject).replace(/</g, "\\u003c");
 const canonical = siteUrl ? '<link rel="canonical" href="' + siteUrl + '/compare/">' : "";
 const options = packages.map(item => {
   const checked = defaults.includes(item.id) ? " checked" : "";
@@ -20,8 +21,10 @@ const options = packages.map(item => {
 }).join("\n");
 
 const script = [
-'(() => {',
-'  const data = JSON.parse(document.querySelector("#comparison-data").textContent);',
+'(async () => {',
+'  const response = await fetch("/compare/comparison.json");',
+'  if (!response.ok) throw new Error("Could not load comparison data.");',
+'  const data = await response.json();',
 '  const grid = document.querySelector("#compare-kit-grid");',
 '  const count = document.querySelector("#compare-count");',
 '  const status = document.querySelector("#compare-selection-status");',
@@ -46,7 +49,7 @@ const script = [
 '  }',
 '  grid.addEventListener("change", event => { const input = event.target.closest("input[data-kit]"); if (!input) return; if (selectedIds().length > max) { input.checked = false; render("You can compare up to three kits at a time. Remove one selection first."); return; } render(); });',
 '  render();',
-'})();'
+'})().catch(error => { const status = document.querySelector("#compare-selection-status"); if (status) status.textContent = "Comparison data could not be loaded. Reload the page and try again."; console.error(error); });'
 ].join("\n");
 
 const page = [
@@ -83,7 +86,6 @@ canonical,
 '<p class="compare-method-note"><strong>About integration effort:</strong> this comparison lists the configuration variables and production work identified in each package. It does not assign hours or dollar costs because those depend on your existing stack, provider choices, data model and security requirements.</p></section>',
 '</main>',
 '<footer class="site-footer"><div class="shell footer-main"><div><a class="brand brand-footer" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>blueprint<span class="brand-light">atlas</span></span></a><p>Original concepts. Clear build briefs. Evidence before claims.</p></div><div class="footer-links"><div><b>EXPLORE</b><a href="/#library">Blueprint library</a><a href="/compare/">Compare kits</a></div><div><b>PROJECT</b><a href="/methodology.html">Build methodology</a><a href="https://github.com/yqh-core/blueprint-atlas" target="_blank" rel="noopener">GitHub repository ↗</a></div></div></div><div class="shell footer-bottom"><span>© 2026 Blueprint Atlas · Independent project</span><span>Comparison is based on documented package scope.</span></div></footer>',
-'<script type="application/json" id="comparison-data">' + data + '</script>',
 '<script src="/compare/comparison.js" defer></script>',
 '</body></html>'
 ].filter(Boolean).join("\n");
@@ -91,4 +93,5 @@ canonical,
 await mkdir(output, { recursive: true });
 await writeFile(path.join(output, "index.html"), page, "utf8");
 await writeFile(path.join(output, "comparison.js"), script, "utf8");
-console.log("Generated /compare/ and its same-origin CSP-safe script for " + packages.length + " runnable packages.");
+await writeFile(path.join(output, "comparison.json"), data, "utf8");
+console.log("Generated /compare/ with same-origin JavaScript and JSON for " + packages.length + " runnable packages.");

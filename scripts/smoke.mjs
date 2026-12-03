@@ -36,6 +36,7 @@ try {
     ['/methodology.html', 'text/html'],
     ['/compare/', 'text/html'],
     ['/compare/comparison.js', 'text/javascript'],
+    ['/compare/comparison.json', 'application/json'],
     ...blueprints.map(item => [`/blueprint/${item.id}/`, 'text/html']),
     ...blueprints.map(item => [`/blueprint/${item.id}.md`, 'text/markdown']),
     ['/blueprints/json-workbench/', 'text/html'],

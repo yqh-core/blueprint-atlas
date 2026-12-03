@@ -1322,9 +1322,10 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .compare-count { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; color: var(--muted); font-size: 11px; }
 .compare-count strong { color: var(--ink); font: 700 34px var(--sans); letter-spacing: -.07em; }
 .compare-kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
-.compare-kit-option { position: relative; display: flex; align-items: flex-start; gap: 14px; min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 9px; background: #fffefa; cursor: pointer; transition: border-color .18s ease, background .18s ease, transform .18s ease; }
+.compare-kit-option { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 9px; background: #fffefa; cursor: pointer; transition: border-color .18s ease, background .18s ease, transform .18s ease; }
 .compare-kit-option:has(input:checked) { border-color: var(--coral); background: #fff8f3; box-shadow: inset 0 0 0 1px rgba(232,115,82,.18); }
 .compare-kit-option:hover { transform: translateY(-2px); }
+.compare-kit-select { display: flex; align-items: flex-start; gap: 14px; min-width: 0; cursor: pointer; }
 .compare-kit-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .compare-kit-check { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 3px; border: 1px solid #aeb6b0; border-radius: 4px; background: white; }
 .compare-kit-option input:checked + .compare-kit-check { border-color: var(--coral); background: var(--coral); box-shadow: inset 0 0 0 4px white; }
@@ -1333,7 +1334,7 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .compare-kit-copy small, .compare-column-category { color: #87948c; font: 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .compare-kit-copy strong { font-size: 15px; line-height: 1.35; }
 .compare-kit-copy > span { color: var(--muted); font-size: 11px; line-height: 1.55; }
-.compare-kit-copy a { width: fit-content; margin-top: 4px; color: var(--coral-dark); font-size: 10px; font-weight: 700; }
+.compare-kit-demo { width: fit-content; margin-left: 32px; color: var(--coral-dark); font-size: 10px; font-weight: 700; }
 .compare-selection-status { min-height: 20px; margin: 20px 0 0; color: var(--muted); font-size: 11px; }
 .compare-results { padding-top: 68px; padding-bottom: 80px; }
 .compare-results-head { align-items: end; }

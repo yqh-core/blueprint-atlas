@@ -35,3 +35,12 @@ The comparison only includes entries marked automated-verified that have both a 
 - Rights remain explicit; comparison does not grant source reuse.
 - Keyboard operation, accessible labels, responsive overflow and empty-selection states are tested.
 - /compare/ is included in the production sitemap and online route acceptance.
+
+
+## CSP and accessibility hardening — 2026-12-03
+
+The comparison page must not depend on inline executable JavaScript because the production Content Security Policy is intentionally strict (script-src 'self'). Its interaction code is emitted as /compare/comparison.js and loaded from the same origin. The JSON data block is inert application data; no inline event handlers are used.
+
+Each product choice uses a label containing only its checkbox and descriptive text. The demo link is a sibling anchor, never nested inside the label. The integration row is named "Customisation and integration scope" because catalogue variables are not all production integrations and must not be misrepresented as priced engineering effort.
+
+The Chromium acceptance serves the built site over localhost with a same-origin CSP header and checks that the page loads, the script runs, all eight choices render, selection limits work, links remain separate and mobile layout has no page-level overflow.

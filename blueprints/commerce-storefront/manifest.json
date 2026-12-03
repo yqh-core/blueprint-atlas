@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "commerce-storefront",
+  "version": "0.1.0",
+  "title": "FORMA Objects Commerce Storefront",
+  "summary": "A responsive small-catalogue storefront with collection filters, product variants, cart state and a safe hosted-checkout boundary.",
+  "status": "automated-verified",
+  "evidence": {
+    "level": "automated-verified",
+    "automatedTests": "Playwright Chromium: product rendering, collection filters, price sorting, variant selection, cart quantity, checkout boundary, mobile overflow and browser exceptions.",
+    "browser": "Playwright 1.56.0 Chromium",
+    "humanReview": "Pending",
+    "userObserved": false
+  },
+  "runtime": "Static HTML, CSS and browser-native JavaScript. Serve with a local HTTP server; no package install or build step.",
+  "dependencies": [],
+  "dataHandling": "Catalogue and cart state remain in the browser. No user data or payment details are transmitted.",
+  "commercial": {
+    "commercialLicense": "not granted",
+    "samplePricing": true,
+    "checkout": false,
+    "formBackend": false
+  },
+  "limitations": [
+    "Catalogue, variants, prices and policy copy are fictional samples.",
+    "Cart state is in memory and resets on reload.",
+    "No inventory, tax, shipping, account, order, refund or payment backend.",
+    "Product artwork is CSS illustration, not product photography.",
+    "Human visual review and real-user validation remain pending."
+  ]
+}

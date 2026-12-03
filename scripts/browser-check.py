@@ -132,6 +132,19 @@ def main() -> None:
             }""")
             assert image_size == [480, 342], f"Unexpected screenshot sprite dimensions: {image_size}"
 
+            # Search shortcuts work from the page without stealing input keystrokes.
+            page.locator("h1").click()
+            page.keyboard.press("Control+k")
+            assert page.evaluate("document.activeElement.id") == "search-input"
+            page.locator("h1").click()
+            page.keyboard.press("/")
+            assert page.evaluate("document.activeElement.id") == "search-input"
+            page.locator("#search-input").fill("")
+            # Clicking a non-control card surface opens its details.
+            page.locator(".blueprint-card").first.click(position={"x": 24, "y": 90})
+            assert page.locator("#blueprint-dialog").evaluate("element => element.open")
+            assert "SaaS conversion system" in page.locator("#dialog-content").inner_text()
+            page.locator("[data-close-dialog]").click()
 
             for group in ["Type","Use case","Audience","Style","Interaction"]:
                 assert page.locator("#tag-filter-row").get_by_text(group, exact=True).is_visible()

@@ -137,7 +137,7 @@ h1, h2 { letter-spacing: -.065em; }
 .clear-filters-inline { border: 0; padding: 4px 0 4px 8px; background: transparent; color: var(--coral-dark); font: 8px var(--mono); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
 .clear-filters-inline[hidden] { display: none; }
 .blueprint-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 17px; }
-.blueprint-card { min-width: 0; background: #faf9f4; border: 1px solid #e1dfd6; border-radius: 8px; overflow: hidden; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.blueprint-card { min-width: 0; cursor: pointer; background: #faf9f4; border: 1px solid #e1dfd6; border-radius: 8px; overflow: hidden; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
 .blueprint-card:hover { transform: translateY(-5px); border-color: #c8c7bc; box-shadow: 0 15px 30px rgba(28,42,58,.08); }
 .preview { height: 174px; position: relative; overflow: hidden; padding: 18px; background: #e6e4dc; }
 .preview::before { content: ""; position: absolute; inset: 0; opacity: .4; background-image: linear-gradient(rgba(29,43,59,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(29,43,59,.055) 1px, transparent 1px); background-size: 20px 20px; }

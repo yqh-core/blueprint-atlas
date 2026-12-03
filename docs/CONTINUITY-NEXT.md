@@ -19,7 +19,7 @@
 - Sitemap contains homepage, methodology and four automated-verified detail pages; concept briefs remain noindex and excluded.
 - Cloudflare preview builds use `CF_PAGES_BRANCH` to add noindex and disallow crawling while retaining production canonical URLs.
 - Same-origin runnable demos use `X-Frame-Options: SAMEORIGIN` and CSP `frame-ancestors 'self'`.
-- Deployment smoke checks 16 routes, all four demos/manifests/detail pages, canonical URLs, six sitemap entries, robots and frame policy.
+- Deployment smoke checks 30 routes, including all four demos/manifests/detail pages, `/llms.txt`, `/llms-full.txt`, all 12 per-blueprint Markdown endpoints, canonical URLs, six sitemap entries, robots and frame policy.
 - Four package manifests preserve exact package verification evidence from Run #135; full site/portfolio acceptance is additionally verified by Run #144.
 
 ## CI operating discipline

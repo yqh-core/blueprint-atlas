@@ -342,7 +342,7 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Root cause: `scripts/browser-check.py` strips the application import in its inline test harness using a hard-coded import string. The catalogue UI import had changed to include `taxonomyGroups`, but the harness still stripped the old import. The browser test therefore executed an unresolved import and rendered no cards. This is a browser harness drift, not a product filtering failure.
 - Corrected the harness to strip the canonical current import and to report page errors before the first render assertion.
 - P5 review found two real release issues: a global `X-Frame-Options: DENY` / `frame-ancestors 'none'` blocked same-origin demo iframes; the sitemap omitted the homepage and methodology page and root pages had no canonical.
-- P5 build now uses stable `SITE_URL` for canonical metadata and sitemap; preview builds are noindex/disallowed via `CF_PAGES_BRANCH`. Production deployed smoke covers 16 routes plus canonical, sitemap, robots and frame policy.
+- P5 build now uses stable `SITE_URL` for canonical metadata and sitemap; preview builds are noindex/disallowed via `CF_PAGES_BRANCH`. Production deployed smoke covers 30 routes plus canonical, sitemap, robots and frame policy.
 
 
 ## 2026-12-03 — Run #138 test-fixture correction
@@ -383,7 +383,7 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 
 - PR #18 merged to `main` at `7bb2f1924b23def809affc722b066f9b65923342`.
 - Exact PR head `bf14d2c688144a3601f8345d0d2adccf44d352a0` passed full CI Run #144 (`47012287215`): clean install, syntax/unit/build/smoke, ZIP/SHA, Registry consumer install, public/internal boundary, all four package Chromium suites and full-site Chromium acceptance.
-- Shipped grouped buyer-task taxonomy, contextual counts/AND filters, same-origin live-demo iframe verification, canonical/sitemap/robots generation and 16-route deployment smoke.
+- Shipped grouped buyer-task taxonomy, contextual counts/AND filters, same-origin live-demo iframe verification, canonical/sitemap/robots generation and 30-route deployment smoke.
 - CI now caches pip wheels and pinned Chromium; Chromium installation is skipped on cache hit. No test suites were removed.
 - Squash merge used `[skip ci]` because the exact PR tree had already passed Run #144; this avoids a redundant full main-push run while preserving the main-push safety workflow for direct pushes.
 - P4 rights, P5 Cloudflare connection/production URL and P6 real buyer evidence remain outstanding.

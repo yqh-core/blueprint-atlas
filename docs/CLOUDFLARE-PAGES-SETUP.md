@@ -99,4 +99,4 @@ Do not set `SITE_URL` to the unique preview deployment URL. That URL changes per
 
 Blueprint detail pages embed the runnable package route in an iframe. The global Pages headers therefore use `X-Frame-Options: SAMEORIGIN` and CSP `frame-ancestors 'self'`. This permits the Atlas detail page to embed its own demo while continuing to block cross-origin framing. Do not restore `DENY` or `frame-ancestors 'none'` globally; those policies silently break the embedded demo.
 
-The deployed smoke now checks 16 routes: homepage, methodology, four demos, four manifests, four crawlable detail pages, sitemap and robots. It also checks each canonical URL, the six-entry sitemap, the production robots directive and same-origin frame headers.
+The deployed smoke now checks 30 routes: homepage, methodology, four demos, four manifests, four crawlable detail pages, sitemap, robots, `/llms.txt`, `/llms-full.txt` and all 12 per-blueprint Markdown endpoints. It also checks each canonical URL, the six-entry sitemap, the production robots directive and same-origin frame headers.

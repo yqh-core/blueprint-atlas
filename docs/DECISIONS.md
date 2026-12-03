@@ -94,3 +94,11 @@ Accepted decisions are recorded here. Revisit only when evidence or constraints 
 - **Decision:** CI packages every runnable blueprint as ZIP + SHA-256, extracts each archive and runs the existing browser acceptance suite against the extracted source. Registry install is validated with a pinned shadcn CLI version in a clean temporary project.
 - **Reason:** Testing only repository folders does not prove the downloadable artifact is complete or installable. Source export must be tested as a real delivery format.
 - **Consequence:** GitHub Release assets are published only from immutable version tags. No catalogue download CTA until the corresponding asset exists and checksum verification passes.
+
+
+## D-012 — Commerce starter stops before payment collection
+
+- **Date:** 2026-12-03
+- **Decision:** The commerce package demonstrates discovery, variant choice, cart and order summary, then stops at an explicit hosted-checkout boundary.
+- **Reason:** A static client cannot authoritatively price orders, reserve stock, calculate taxes or process payments. Collecting raw card details creates unnecessary security and compliance exposure.
+- **Consequence:** Production requires server-side catalogue/price/inventory validation, shipping/tax, hosted checkout, signed webhooks, idempotent order creation, refunds, privacy and fulfilment operations. Replace all sample product and policy content with verified business data.

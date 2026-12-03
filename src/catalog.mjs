@@ -136,7 +136,7 @@ export const blueprints = [
     demoWalkthrough: ["Compare the three session types and select one to update duration and fee.","Choose a date from tomorrow onward and select an available time slot.","Enter guest details and required consent; observe the booking button become enabled.","Review the local confirmation preview and its explicit no-calendar/no-email boundary; start another request to reset."],
     technicalBoundaries: ["Service catalogue, fees and availability are static examples in app.js; no live calendar is queried.","Date and time values use browser local time and are not normalized to a host timezone or UTC instant.","Submission renders a local preview only; no booking record, email, calendar event or payment is created.","A production service must revalidate and lock a slot server-side to prevent concurrent double booking."],
     troubleshooting: ["If no slots appear, choose another date; weekend and weekday sample schedules intentionally differ.","If the submit button remains disabled, choose an available time, complete name/email and check the consent box.","Before production, connect a calendar availability API, canonical UTC timestamps, IANA timezone handling, atomic slot reservation and transactional notifications."]
-  }
+  },
   {
     id: "analytics-dashboard",
     title: "Northstar Operations Dashboard",

@@ -1,0 +1,75 @@
+{
+  "source_run_id": "47110585272",
+  "format": "WebP",
+  "quality": 84,
+  "previews": {
+    "commerce-storefront": {
+      "alt": "FORMA Objects storefront with product collection and editorial hero",
+      "files": {
+        "desktop": {
+          "path": "/assets/previews/commerce-storefront-desktop.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 34166
+        },
+        "mobile": {
+          "path": "/assets/previews/commerce-storefront-mobile.webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 16620
+        }
+      }
+    },
+    "operations-dashboard": {
+      "alt": "Northstar Operations dashboard with service health metrics and incident overview",
+      "files": {
+        "desktop": {
+          "path": "/assets/previews/operations-dashboard-desktop.webp",
+          "width": 1440,
+          "height": 1000,
+          "bytes": 55702
+        },
+        "mobile": {
+          "path": "/assets/previews/operations-dashboard-mobile.webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 23118
+        }
+      }
+    },
+    "appointment-booking": {
+      "alt": "Stillpoint Studio appointment booking flow with service selection and session summary",
+      "files": {
+        "desktop": {
+          "path": "/assets/previews/appointment-booking-desktop.webp",
+          "width": 1440,
+          "height": 1000,
+          "bytes": 39586
+        },
+        "mobile": {
+          "path": "/assets/previews/appointment-booking-mobile.webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 19280
+        }
+      }
+    },
+    "creative-portfolio": {
+      "alt": "Aster Studio creative portfolio with editorial typography and selected projects",
+      "files": {
+        "desktop": {
+          "path": "/assets/previews/creative-portfolio-desktop.webp",
+          "width": 1440,
+          "height": 1000,
+          "bytes": 35256
+        },
+        "mobile": {
+          "path": "/assets/previews/creative-portfolio-mobile.webp",
+          "width": 390,
+          "height": 844,
+          "bytes": 21010
+        }
+      }
+    }
+  }
+}

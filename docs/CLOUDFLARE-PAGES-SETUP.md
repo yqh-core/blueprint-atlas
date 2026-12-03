@@ -20,7 +20,7 @@ Keep this workflow. Do not create a second Pages project or switch to Direct Upl
 
 - Workers Builds settings (Git repository, branch, build/deploy commands, root directory and build-time variables) are managed by Cloudflare under Worker → Settings → Build.
 - Worker runtime/static-asset configuration is committed in `wrangler.jsonc`.
-- `wrangler.jsonc` explicitly deploys `./dist`, not the repository root.
+- `wrangler.jsonc` explicitly deploys `./dist`, not the repository root, and points `main` to the small root-level `worker.js` pass-through handler. The handler uses the `ASSETS` binding for unmatched paths; matched static files are served directly by Cloudflare.
 - `npm run build` creates all HTML, demo, Markdown, LLM catalogue, sitemap, robots and build-provenance files in `dist/`.
 
 The explicit `assets.directory: "./dist"` setting is important. The repository root contains source files and runnable demo folders, but generated SEO and catalogue endpoints exist only in `dist/`.

@@ -5,12 +5,12 @@ Scope: Blueprint Atlas only. Read [docs/CONTINUITY-NEXT.md](docs/CONTINUITY-NEXT
 
 ## Current baseline — 2026-12-03
 
-- PR #31 merged at `6a644a1775a9d60e39d761d1f95a2205322152a5` (CI Run #217: `47080565368`). PR #32 merged at `00ad221ddfeade2809a8bd25431c64fc303018d5` (CI Run #219: `47081092500`, exact tested head `d8ac5a9`). The post-merge documentation refreshes do not change deployed product code.
+- PR #31 merged at `6a644a1775a9d60e39d761d1f95a2205322152a5` (CI Run #217: `47080565368`). PR #32 merged at `00ad221ddfeade2809a8bd25431c64fc303018d5` (CI Run #219: `47081092500`). PR #33 merged at `7ef4a32b1fe94c88eead5f1857e327875d5c7c2d` (CI Run #224: `47082829333`, exact tested head `4015b6c`).
 - Main CI Run #216 (`47068343047`) passed on `e5caa313`; PR #31 exact-head CI Run #217 (`47080565368`) and PR #32 exact-head CI Run #219 (`47081092500`) both passed before merge.
-- Latest deployed product code: `92d00968ebc090939938361170a8d58b15bcfcef`. PR #32 adds a catalogue content validator to the existing checks; it does not change the deployed site assets.
+- Latest previously verified deployed product code: `92d00968ebc090939938361170a8d58b15bcfcef`. PR #33 changes the homepage build-pack experience and must be confirmed on the Cloudflare Worker before claiming the feature is live.
 - Production: https://blueprint-atlas.yqhgry.workers.dev. Latest recorded online acceptance for deployed code: Run `47067085470`, 43 routes plus canonical, sitemap, robots and frame-policy checks.
 - Catalogue: 12 entries — 8 runnable packages and 4 concept briefs. Agent Skill is shipped. MCP and standalone CLI are not.
-- Homepage first-screen v2 and mobile detail-page actions are deployed. The home page shows four real browser captures; all eight runnable kits have dedicated Chromium suites and detail/demo routes.
+- Homepage first-screen v2 and mobile detail-page actions were previously deployed. PR #33 adds the five-artifact build-pack builder to the homepage; deployment/online acceptance for this new commit is still unverified.
 
 ## Current product and commercial boundaries
 

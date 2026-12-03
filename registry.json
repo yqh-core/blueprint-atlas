@@ -142,6 +142,75 @@
       ]
     },
     {
+      "name": "creative-portfolio",
+      "type": "registry:item",
+      "title": "Aster Studio Creative Portfolio",
+      "description": "A responsive creative portfolio with filterable concept case studies, service positioning, an accessible project detail drawer and a validated enquiry preview.",
+      "meta": {
+        "version": "0.1.0",
+        "runtime": "Static HTML, CSS and browser-native JavaScript. Serve with a local HTTP server; no build step or runtime dependency.",
+        "evidenceLevel": "automated-verified",
+        "commercialLicense": "not granted"
+      },
+      "files": [
+        {
+          "path": "blueprints/creative-portfolio/app.js",
+          "type": "registry:file",
+          "target": "blueprints/creative-portfolio/app.js"
+        },
+        {
+          "path": "blueprints/creative-portfolio/browser-check.py",
+          "type": "registry:file",
+          "target": "blueprints/creative-portfolio/browser-check.py"
+        },
+        {
+          "path": "blueprints/creative-portfolio/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/creative-portfolio/CHANGELOG.md"
+        },
+        {
+          "path": "blueprints/creative-portfolio/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/creative-portfolio/DESIGN.md"
+        },
+        {
+          "path": "blueprints/creative-portfolio/index.html",
+          "type": "registry:file",
+          "target": "blueprints/creative-portfolio/index.html"
+        },
+        {
+          "path": "blueprints/creative-portfolio/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/creative-portfolio/LICENSE.md"
+        },
+        {
+          "path": "blueprints/creative-portfolio/manifest.json",
+          "type": "registry:file",
+          "target": "blueprints/creative-portfolio/manifest.json"
+        },
+        {
+          "path": "blueprints/creative-portfolio/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/creative-portfolio/PROMPT.md"
+        },
+        {
+          "path": "blueprints/creative-portfolio/README.md",
+          "type": "registry:file",
+          "target": "blueprints/creative-portfolio/README.md"
+        },
+        {
+          "path": "blueprints/creative-portfolio/styles.css",
+          "type": "registry:file",
+          "target": "blueprints/creative-portfolio/styles.css"
+        },
+        {
+          "path": "blueprints/creative-portfolio/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/creative-portfolio/TESTING.md"
+        }
+      ]
+    },
+    {
       "name": "devtool-launch-kit",
       "type": "registry:item",
       "title": "Developer Tool Launch Kit",

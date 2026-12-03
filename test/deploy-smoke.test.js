@@ -44,7 +44,7 @@ test("deployment smoke verifies all eight kits, canonical URLs, sitemap and fram
   ids.forEach((id,i)=>{
    routes[`/blueprints/${id}/`]=["text/html; charset=utf-8",html(demoTitles[i]),{"x-frame-options":"SAMEORIGIN","content-security-policy":"frame-ancestors 'self'"}];
    routes[`/blueprints/${id}/manifest.json`]=["application/json; charset=utf-8",JSON.stringify({id,evidence:{level:"automated-verified"}})];
-   routes[`/blueprint/${detailIds[i]}/`]=["text/html; charset=utf-8",html(`${escapeHtml(titles[i])} — Blueprint Atlas`,canonical(`/blueprint/${detailIds[i]}/`))];
+   routes[`/blueprint/${detailIds[i]}/`]=["text/html; charset=utf-8",html(`${escapeHtml(titles[i])} — Blueprint Atlas`,canonical(`/blueprint/${detailIds[i]}/`)+'<section id="buyer-fit"></section><section id="production-handoff"></section>')];
   });
   const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
   response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);

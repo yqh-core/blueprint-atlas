@@ -1,6 +1,6 @@
 # Blueprint Atlas — authoritative continuity handoff
 
-Updated: 2026-12-03  
+Updated: 2026-12-04  
 Repository: https://github.com/yqh-core/blueprint-atlas  
 Scope: Blueprint Atlas only.
 
@@ -144,3 +144,15 @@ Update root `CONTINUITY-NEXT.md`, this file, `docs/ROADMAP.md`, `docs/PROGRESS.m
 - A production CSP review identified that the initial comparison page embedded executable inline JavaScript, which would be blocked by the site's script-src 'self' policy. This is being corrected in fix/compare-csp-safe-script before considering the comparison experience complete.
 - The correction emits a same-origin /compare/comparison.js file, moves demo links outside checkbox labels, and tests the page under an explicit same-origin CSP in Chromium.
 - CI workflow is also being adjusted to avoid repeating the entire test suite on main after an already-green PR merge. PR checks remain mandatory; manual workflow dispatch is retained; production online smoke remains on relevant main pushes.
+
+
+## 2026-12-04 — Buyer-first detail page vertical slice
+- PR #51 merged at `018d6d5294402c2aa467bd56a51425880271c850`; exact-head CI Run `47146881893` passed.
+- The first product-experience batch is now in progress on `feat/buyer-first-detail-pages`.
+- All eight runnable detail pages receive explicit best-fit / non-fit guidance, prerequisites, first-run steps, functional demo walkthroughs, precise technical boundaries and product-specific production integration checklists.
+- Generator labels distinguish demo functionality from future build scope; runtime dependency statements are grounded in manifests (zero declared third-party runtime dependencies).
+- Browser acceptance now checks all eight generated detail pages for buyer decision sections, production handoff, navigation, prerequisites, accessibility semantics and mobile overflow. Existing real-preview checks remain for the four packages with dedicated screenshots.
+- This is a PR branch pending full CI. No merge, deployment or live-page acceptance is claimed.
+
+## Immediate next step
+Finish and merge the buyer-first eight-detail-page batch only after exact-head full CI passes. Then separately verify the deployed Worker SHA and all eight live detail routes, comparison JS/JSON under CSP, canonical tags and sitemap. Next batch is the complete source/third-party asset provenance and rights audit, followed by Product Configurator implementation. Do not start the ninth package before the detail-page batch is accepted.

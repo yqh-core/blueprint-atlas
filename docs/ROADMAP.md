@@ -1,4 +1,4 @@
-> **Current-state override (2026-12-04):** PR #49 added the buyer comparison workspace and repeatable third-party asset audit. PR #50 merged as `a6ac96f97c0e564db8ffd3e508ae71e23e9437fb`; exact-head CI Run `47145212075` passed, including CSP-enforced Chromium acceptance. Production deployment of this SHA is not yet confirmed. Catalogue remains 12 entries (8 runnable, 4 concepts). Root licence remains All Rights Reserved; no external-use or client-delivery rights are granted. Next product: Product Configurator, with acceptance baseline in [PRODUCT-CONFIGURATOR-BRIEF.md](PRODUCT-CONFIGURATOR-BRIEF.md). Eight detail-page buyer-copy/onboarding pass remains open.
+> **Current-state override (2026-12-04):** PR #51 merged as `018d6d5294402c2aa467bd56a51425880271c850`; exact-head CI Run `47146881893` passed. The first buyer-first eight-detail-page implementation batch is in progress on `feat/buyer-first-detail-pages`; it is not yet merged or deployed.  PR #49 added the buyer comparison workspace and repeatable third-party asset audit. PR #50 merged as `a6ac96f97c0e564db8ffd3e508ae71e23e9437fb`; exact-head CI Run `47145212075` passed, including CSP-enforced Chromium acceptance. Production deployment of this SHA is not yet confirmed. Catalogue remains 12 entries (8 runnable, 4 concepts). Root licence remains All Rights Reserved; no external-use or client-delivery rights are granted. Next product: Product Configurator, with acceptance baseline in [PRODUCT-CONFIGURATOR-BRIEF.md](PRODUCT-CONFIGURATOR-BRIEF.md). Eight detail-page buyer-copy/onboarding pass remains open.
 
 # Roadmap — Blueprint Atlas
 
@@ -533,3 +533,8 @@ Do not copy reference code, brand identity, imagery or protected layouts. Use th
 - Reworked kit selection markup so demo links are outside checkbox labels, and clarified the matrix row as customisation and integration scope.
 - Extended unit/build/HTTP/deployed-smoke and Chromium acceptance to include the external script route and CSP behaviour.
 - Removed the duplicate full CI run on push to main. Pull requests remain the required full verification gate; workflow_dispatch remains available for deliberate manual main-branch verification. Online deployment smoke continues on relevant main-branch asset changes.
+
+
+## Next vertical slice — buyer-first detail pages
+
+For every runnable package, the detail route must answer five buyer questions without requiring a repository checkout: (1) Is this for my use case? (2) What actually works in the demo today? (3) What do I need to run or adapt it? (4) What is explicitly not included? (5) What must be integrated and verified before production? Each page therefore includes a best-fit / non-fit decision, real demo and walkthrough, runtime prerequisites, declared runtime dependency status, package inventory, automated evidence, limitations, rights and a package-specific production handoff checklist. All eight pages must pass responsive browser checks before merge.

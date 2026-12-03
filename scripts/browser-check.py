@@ -388,7 +388,7 @@ def main() -> None:
             assert detail_page.locator(".detail-taxonomy span").count() >= 2
             assert detail_page.locator(".detail-prompt summary").count() == 1
             toc_links = detail_page.locator(".detail-toc a")
-            assert toc_links.count() == 11
+            assert toc_links.count() == 13
             assert toc_links.filter(has_text="Live demo").get_attribute("href") == "#live-demo"
             assert toc_links.filter(has_text="Quick start").get_attribute("href") == "#quick-start"
             toc_links.filter(has_text="Package contents").click()
@@ -479,6 +479,29 @@ def main() -> None:
                 assert product_page.locator(".detail-mobile-actions").is_visible(), f"{blueprint_id} mobile actions must remain available"
                 product_page.close()
 
+            for blueprint_id in [
+                "json-workbench", "devtool-launch-kit", "micro-saas-marketing-kit", "service-agency-leadgen-kit",
+                "commerce-store", "analytics-dashboard", "local-booking", "creator-portfolio",
+            ]:
+                buyer_page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+                buyer_html = (ROOT / "dist" / "blueprint" / blueprint_id / "index.html").read_text(encoding="utf-8")
+                buyer_html = buyer_html.replace('<link rel="stylesheet" href="/styles.css">', "")
+                buyer_page.set_content(buyer_html, wait_until="domcontentloaded", timeout=10000)
+                buyer_page.add_style_tag(content=css)
+                assert buyer_page.locator("#buyer-fit").count() == 1, f"{blueprint_id} must explain buyer fit and non-fit"
+                assert buyer_page.locator(".detail-buyer-card.is-fit").count() == 1
+                assert buyer_page.locator(".detail-buyer-card.is-not-fit").count() == 1
+                assert buyer_page.locator("#production-handoff").count() == 1, f"{blueprint_id} must document production handoff"
+                assert buyer_page.locator("#quick-start").count() == 1
+                assert buyer_page.locator("#technical-boundaries").count() == 1
+                assert buyer_page.get_by_role("link", name="Buyer fit").count() == 1
+                assert buyer_page.get_by_role("link", name="Production handoff").count() == 1
+                assert "Prerequisites" in buyer_page.locator("#implementation").inner_text()
+                assert_accessible_semantics(buyer_page, f"{blueprint_id} buyer detail")
+                buyer_page.set_viewport_size({"width": 390, "height": 844})
+                assert buyer_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"{blueprint_id} buyer detail overflows on mobile"
+                buyer_page.close()
+
             method_page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
             method_page.set_content(methodology, wait_until="domcontentloaded", timeout=10000)
             method_page.add_style_tag(content=css)
@@ -494,7 +517,7 @@ def main() -> None:
                 method_page.screenshot(path=args.output / "methodology-mobile-390w.png", full_page=True)
 
             assert not page_errors, f"Unexpected JavaScript errors: {page_errors}"
-            print("Browser checks passed: 12-card render, relevance search, dynamic facet counts, clear filters, detail dialog, shareable deep links, Agent Skill copy, embedded runnable demos, crawlable detail pages, responsive detail pages, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
+            print("Browser checks passed: 12-card render, relevance search, dynamic facet counts, clear filters, detail dialog, shareable deep links, Agent Skill copy, embedded runnable demos, crawlable detail pages, buyer-fit and production-handoff guidance on all eight runnable detail pages, responsive detail pages, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
             print(f"Downloaded brief: {download.suggested_filename}")
             if not args.no_screenshots:
                 print(f"Screenshots and sample output: {args.output}")

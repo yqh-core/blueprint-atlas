@@ -28,7 +28,7 @@ const routes = [
 async function waitForExpectedBuild(base,fetchImpl,expectedCommit){
  if(!expectedCommit)return;
  let lastObserved="BUILD-INFO.txt not available";
- for(let attempt=1;attempt<=12;attempt++){
+ for(let attempt=1;attempt<=10;attempt++){
   try{
    const response=await fetchImpl(new URL("/BUILD-INFO.txt",base),{signal:AbortSignal.timeout(10000)});
    if(response.status===200){
@@ -37,10 +37,10 @@ async function waitForExpectedBuild(base,fetchImpl,expectedCommit){
      console.log(`Confirmed deployed source commit: ${expectedCommit}`);
      return;
     }
-    lastObserved=info.trim().replace(/\\s+/g," ").slice(0,240);
+    lastObserved=info.trim().replace(/\s+/g," ").slice(0,240);
    }else lastObserved=`BUILD-INFO.txt returned HTTP ${response.status}`;
   }catch(error){lastObserved=error.message;}
-  if(attempt<12)await new Promise(resolve=>setTimeout(resolve,15000));
+  if(attempt<10)await new Promise(resolve=>setTimeout(resolve,10000));
  }
  throw new Error(`Timed out waiting for deployed commit ${expectedCommit}. Last observed: ${lastObserved}`);
 }

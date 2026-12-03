@@ -382,3 +382,34 @@ Applied: clear collection categories, product count, price sorting, visible poli
 ### Product principle
 
 A dashboard is an operator tool, not a hero page with KPI-shaped decoration. A commerce page is a purchase journey, not a product grid alone. Every sample data point and non-production boundary must be explicit. Do not borrow code, assets, brand identity or protected expression from reference projects; learn interaction and information architecture patterns only.
+
+
+## 2026-12-03 — Operations dashboard production verification
+
+- PR #24 merged as `41eb5ec9b9711b826fb884ff6bf3ec754d623585`.
+- Exact PR head `859d4083697610b86eb8b8966dafeb9b766c7b87` passed CI Run #183.
+- Main CI Run #184 and online deployment acceptance Run #9 are the post-merge verification gates.
+- Sixth runnable package: `/blueprints/operations-dashboard/`; catalogue detail ID `analytics-dashboard`.
+- The demo is an operations console with deterministic fictional data; no auth, RBAC, telemetry, alerting, audit backend or persistence is claimed.
+
+
+## 2026-12-03 — Appointment Booking vertical slice in progress
+
+- Promoted `local-booking` into the seventh runnable package, Stillpoint Studio Appointment Booking.
+- Guest flow: service choice → date → sample available time → guest details/consent → local request preview.
+- Added service duration/fee, disabled sample slots, local time-zone label, validation, summary, reset and keyboard-dismissible confirmation dialog.
+- The local confirmation explicitly does not create a real appointment, send an email, check a calendar or process payment.
+- Dedicated Playwright Chromium acceptance is integrated into the existing single CI job. Exact-head CI and production deployment acceptance are pending.
+- Next P3 product: Portfolio. The Atlas shell's own technical visual identity remains a separate design-system batch.
+
+
+## 2026-12-03 — Scheduling product research
+
+- Cal.com v6.6 design system and scheduling-link redesign: https://site.cal.com/blog/calcom-v6-6
+- Cal.com product scope (booking links, calendar integrations, workflows, API and embeds): https://cal.com/about
+- Cal.com availability and booking changelog: https://site.cal.com/changelog
+- SaaS calendar and scheduling UX patterns: https://www.saasui.design/blog/saas-calendar-scheduling-ux-patterns
+
+Adopted patterns: make service duration and fee explicit before date selection; show only selectable slots; make the time zone visible; keep a concise session summary; make the confirmation state unambiguous. Production correctness must additionally address UTC storage, IANA time zones, daylight-saving changes, server-side availability revalidation, atomic slot holds, concurrent booking conflicts, reminders, cancellation and rescheduling.
+
+This starter intentionally stops at a local request preview. It does not mimic Cal.com's brand, assets or source code. The reference informs product architecture and interaction expectations only.

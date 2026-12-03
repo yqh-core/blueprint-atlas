@@ -128,11 +128,11 @@ def main() -> None:
             assert page.get_by_role("link", name=re.compile("Open a live demo")).get_attribute("href") == "/blueprints/json-workbench/"
             assert_accessible_semantics(page, "homepage")
             assert not page_errors, f"Homepage JavaScript errors: {page_errors}"
-            assert page.locator(".blueprint-card").count() == 13
-            assert "9 runnable kits" in page.locator(".hero-proofline").inner_text().lower()
+            assert page.locator(".blueprint-card").count() == 14
+            assert "10 runnable kits" in page.locator(".hero-proofline").inner_text().lower()
             assert "4 concept briefs" in page.locator(".hero-proofline").inner_text().lower()
             assert page.locator(".signal-inner > div").nth(1).locator("strong").inner_text() == "09"
-            assert "9 automated-verified packages" in page.locator(".quality-status").inner_text().lower()
+            assert "10 automated-verified packages" in page.locator(".quality-status").inner_text().lower()
             hero_tiles = page.locator(".hero-preview-tile")
             assert hero_tiles.count() == 4
             assert [hero_tiles.nth(index).get_attribute("href") for index in range(4)] == [
@@ -193,14 +193,14 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator("#clear-search").is_visible()
             page.locator("#clear-search").click()
-            assert page.locator(".blueprint-card").count() == 13
+            assert page.locator(".blueprint-card").count() == 14
             page.locator("#search-input").fill("JSON")
             page.locator("#sort-select").select_option("relevance")
             assert page.locator(".card-content h3").first.inner_text() == "JSON Workbench"
             page.locator("#search-input").fill("no-such-blueprint")
             assert page.locator("#empty-state").is_visible()
             page.locator("#clear-filters").click()
-            assert page.locator(".blueprint-card").count() == 13
+            assert page.locator(".blueprint-card").count() == 14
 
             page.locator('[data-tag="Lead generation"]').click()
             assert page.locator(".blueprint-card").count() == 4
@@ -209,7 +209,7 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator(".card-content h3").first.inner_text() == "Stillpoint Studio Appointment Booking"
             page.locator("[data-clear-tags]").click()
-            assert page.locator(".blueprint-card").count() == 13
+            assert page.locator(".blueprint-card").count() == 14
             page.locator("#tag-filter-row [data-tag='Landing page']").click()
             assert page.locator("#tag-filter-row [data-tag='Landing page']").get_attribute("aria-pressed") == "true"
             page.locator("#tag-filter-row [data-clear-tags]").click()
@@ -218,7 +218,7 @@ def main() -> None:
             page.locator('[data-category="SaaS"]').click()
             assert page.locator("#clear-filters-inline").is_visible()
             page.locator("#clear-filters-inline").click()
-            assert page.locator(".blueprint-card").count() == 13
+            assert page.locator(".blueprint-card").count() == 14
 
             page.locator("#evidence-select").select_option("automated-verified")
             assert page.locator(".blueprint-card").count() == 9
@@ -227,7 +227,7 @@ def main() -> None:
             page.locator("#evidence-select").select_option("built")
             assert page.locator(".blueprint-card").count() == 0
             page.locator("#evidence-select").select_option("All")
-            assert page.locator(".blueprint-card").count() == 13
+            assert page.locator(".blueprint-card").count() == 14
 
             page.locator("#sort-select").select_option("newest")
             assert page.locator(".card-content h3").first.inner_text() == "FORMA Modular Desk Configurator"
@@ -388,7 +388,7 @@ def main() -> None:
             assert detail_page.locator(".detail-taxonomy span").count() >= 2
             assert detail_page.locator(".detail-prompt summary").count() == 1
             toc_links = detail_page.locator(".detail-toc a")
-            assert toc_links.count() == 13
+            assert toc_links.count() == 14
             assert toc_links.filter(has_text="Live demo").get_attribute("href") == "#live-demo"
             assert toc_links.filter(has_text="Quick start").get_attribute("href") == "#quick-start"
             toc_links.filter(has_text="Package contents").click()
@@ -626,7 +626,7 @@ def main() -> None:
                 method_page.screenshot(path=args.output / "methodology-mobile-390w.png", full_page=True)
 
             assert not page_errors, f"Unexpected JavaScript errors: {page_errors}"
-            print("Browser checks passed: 13-card render, relevance search, dynamic facet counts, clear filters, detail dialog, shareable deep links, Agent Skill copy, embedded runnable demos, crawlable detail pages, buyer-fit and production-handoff guidance on all nine runnable detail pages, responsive detail pages, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
+            print("Browser checks passed: 14-card render, relevance search, dynamic facet counts, clear filters, detail dialog, shareable deep links, Agent Skill copy, embedded runnable demos, crawlable detail pages, buyer-fit and production-handoff guidance on all ten runnable detail pages, responsive detail pages, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
             print(f"Downloaded brief: {download.suggested_filename}")
             if not args.no_screenshots:
                 print(f"Screenshots and sample output: {args.output}")

@@ -130,3 +130,8 @@ Main includes PR #49 at a4fd56a3ccb7601156d01374167dc96d457949e5. The buyer comp
 A post-merge CSP review found the initial comparison page's inline executable script would be blocked by the production script-src 'self' policy. Do not treat /compare/ as production-ready until PR fix/compare-csp-safe-script replaces it with a same-origin external script and Chromium verifies the page under CSP.
 
 The next work remains: eight detail pages' buyer-first copy pass, then Product Configurator as the next high-value product. Keep All Rights Reserved and do not infer commercial rights from demo or source visibility.
+
+
+## Active development handoff — Tracepath
+
+Branch `feat/tracepath-interactive-explainer` adds the tenth runnable package and fourteenth catalogue entry. The package has five deterministic branches, SVG route highlighting, trace navigation, illustrative waterfall and versioned exports. Package docs, manifest, provenance, Node and Chromium tests are integrated. Complete CI validation and fix every failure before merge; then verify the exact deployed Worker SHA and new routes. All Rights Reserved remains active.

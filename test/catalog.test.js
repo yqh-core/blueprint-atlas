@@ -5,7 +5,7 @@ import { blueprints, categories, quickTags, taxonomyGroups, filterBlueprints, bu
 test("catalog has unique, complete blueprint records", () => {
   const ids = blueprints.map(item => item.id);
   assert.equal(new Set(ids).size, ids.length, "blueprint ids must be unique");
-  assert.ok(blueprints.length >= 12, "catalog should contain four concept briefs and nine runnable packages");
+  assert.ok(blueprints.length >= 14, "catalog should contain four concept briefs and ten runnable packages");
   for (const item of blueprints) {
     for (const field of ["title", "category", "description", "audience", "goal", "revenue", "stack", "visual", "preview"]) {
       assert.ok(typeof item[field] === "string" && item[field].trim(), `${item.id} is missing ${field}`);
@@ -44,7 +44,7 @@ test("category index matches actual catalog categories", () => {
 test("filters combine category and free-text query", () => {
   assert.equal(filterBlueprints(blueprints, { category: "SaaS" }).length, 3);
   assert.equal(filterBlueprints(blueprints, { category: "Services" }).length, 1);
-  assert.equal(filterBlueprints(blueprints, { category: "Developer Tools" }).length, 2);
+  assert.equal(filterBlueprints(blueprints, { category: "Developer Tools" }).length, 3);
   assert.equal(filterBlueprints(blueprints, { query: "calendar" }).length, 1);
   assert.equal(filterBlueprints(blueprints, { query: "cart", category: "Commerce" })[0].id, "commerce-store");
   assert.equal(filterBlueprints(blueprints, { query: "not-a-real-query" }).length, 0);
@@ -61,7 +61,7 @@ test("quick tags are grounded in package metadata and combine with AND semantics
 });
 
 test("evidence filter separates concept specifications from verified packages", () => {
-  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 9);
+  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 10);
   assert.equal(filterBlueprints(blueprints, { evidence: "concept" }).length, 4);
   assert.equal(filterBlueprints(blueprints, { evidence: "built" }).length, 0);
   assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).some(item => item.id === "devtool-launch-kit"), true);
@@ -71,7 +71,7 @@ test("evidence filter separates concept specifications from verified packages", 
 test("sort modes are deterministic", () => {
   assert.equal(filterBlueprints(blueprints, { sort: "featured" })[0].id, "json-workbench");
   assert.equal(filterBlueprints(blueprints, { sort: "alpha" })[0].title, "AI product launch page");
-  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "forma-modular-desk-configurator");
+  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "tracepath-api-lifecycle-explainer");
   assert.equal(filterBlueprints(blueprints, { query: "JSON", sort: "relevance" })[0].id, "json-workbench");
   assert.equal(filterBlueprints(blueprints, { query: "developer tool", sort: "relevance" })[0].id, "devtool-launch-kit");
 });
@@ -113,3 +113,5 @@ test("Appointment Booking is a complete runnable service-booking flow",()=>{cons
 test("FORMA configurator is a runnable product customisation experience",()=>{const item=blueprints.find(x=>x.id==="forma-modular-desk-configurator");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/forma-modular-desk-configurator/");assert.ok(item.features.some(x=>x.toLowerCase().includes("compatibility")));assert.ok(item.features.some(x=>x.toLowerCase().includes("price")));assert.match(item.licenseNote,/no external/i);});
 
 test("Creative Portfolio is a runnable case-study and enquiry experience",()=>{const item=blueprints.find(x=>x.id==="creator-portfolio");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/creative-portfolio/");assert.ok(item.features.some(x=>x.toLowerCase().includes("case stud")));assert.ok(item.features.some(x=>x.toLowerCase().includes("enquiry")));assert.match(item.licenseNote,/no external/i);});
+
+test("Tracepath is a runnable interactive explainer with explicit technical boundaries",()=>{const x=blueprints.find(p=>p.id==="tracepath-api-lifecycle-explainer");assert.ok(x);assert.equal(x.evidenceLevel,"automated-verified");assert.equal(x.demoUrl,"/blueprints/tracepath-api-lifecycle-explainer/");assert.ok(x.technicalBoundaries.some(t=>t.includes("not live telemetry")));assert.match(x.licenseStatus,/All rights reserved/i)});

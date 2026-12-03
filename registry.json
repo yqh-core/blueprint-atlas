@@ -683,6 +683,80 @@
           "target": "blueprints/service-agency-leadgen-kit/work.html"
         }
       ]
+    },
+    {
+      "name": "tracepath-api-lifecycle-explainer",
+      "type": "registry:item",
+      "title": "Tracepath — API Request Lifecycle Explorer",
+      "description": "Five interactive API request branches with SVG routing, inspectable trace steps, illustrative timing and versioned exports.",
+      "meta": {
+        "version": "0.1.0",
+        "runtime": "Static HTML, CSS, inline SVG and native JavaScript modules; serve over HTTP, no install or backend.",
+        "evidenceLevel": "automated-verified",
+        "commercialLicense": "not granted"
+      },
+      "files": [
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/CHANGELOG.md"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/DESIGN.md"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/LICENSE.md"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/PROMPT.md"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/README.md",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/README.md"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/TESTING.md"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/app.js",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/app.js"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/browser-check.py",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/browser-check.py"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/core.js",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/core.js"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/index.html",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/index.html"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/manifest.json",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/manifest.json"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/styles.css",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/styles.css"
+        }
+      ]
     }
   ]
 }

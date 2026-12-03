@@ -6,13 +6,14 @@ Scope: Blueprint Atlas only.
 
 ## Current authority
 
-- Default branch: `main`; current baseline `8c8b3f067702f4a1833805f592c44e54126bc5d7`.
+- Default branch: `main`; current baseline `cae34a3b75e32211562cc7ec4ef5cd7fe5901d8e`.
 - Latest completed product vertical slice: PR #26, Aster Studio Creative Portfolio, merged as `ada83cf708832070f88575599521d21679c5e711`.
 - Initial homepage refresh: PR #27 merged at `8c8b3f0`; main CI Run `47062494943` passed.
 - Production target: https://blueprint-atlas.yqhgry.workers.dev
 - Hosting: Cloudflare Worker with root `worker.js`, `ASSETS` binding and generated `dist/` output; not a Pages project.
 - Production online acceptance Run `47062495116` passed on main SHA `8c8b3f0`.
-- Active follow-up: PR #28, `feat/homepage-first-screen-v2`; exact-head CI and post-merge production acceptance are pending.
+- PR #28 homepage first-screen v2 merged at `cae34a3`; exact-head CI `47065760994`, main CI `47066020309` and production online acceptance `47066020301` passed.
+- Current development branch: `feat/detail-page-mobile-conversion-v2`; adds persistent mobile actions to runnable detail pages, with no action bar on concept pages. Not yet in a PR or deployed.
 
 ## Product state
 
@@ -26,8 +27,8 @@ Scope: Blueprint Atlas only.
 
 ## Deployment and rights
 
-- Last fully documented production acceptance: source `2f7a29aa`, HTTP smoke 31/31 routes, canonical/sitemap/robots and iframe security checks passed: https://github.com/yqh-core/blueprint-atlas/actions/runs/47039441078
-- Main has advanced beyond that deployment baseline. Do **not** assume latest main is deployed until exact production `BUILD-INFO.txt` SHA and online smoke confirm it.
+- Latest production acceptance: main SHA `cae34a3`; online acceptance Run `47066020301` passed with 43 routes plus canonical, sitemap, robots and frame-policy checks.
+- Production target: https://blueprint-atlas.yqhgry.workers.dev
 - Root licence remains All Rights Reserved. No external reuse, commercial/client delivery, redistribution or resale rights are granted. No paid source downloads or commercial-use claims.
 - No real-user conversion, revenue, buyer demand or field-proven evidence is established.
 

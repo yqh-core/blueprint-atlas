@@ -38,11 +38,11 @@ def main() -> None:
             assert response and response.status == 200
             assert "script-src 'self'" in response.headers.get("content-security-policy", "")
             choices = page.locator("input[data-kit]")
-            assert choices.count() == 8, "all eight runnable kits should be selectable"
+            assert choices.count() == 9, "all nine runnable kits should be selectable"
             assert page.locator("input[data-kit]:checked").count() == 3, "three products should be selected initially"
             assert page.locator("#compare-table tbody tr").count() == 9, "all nine comparison dimensions should render under CSP"
             assert page.locator(".compare-kit-option label a").count() == 0, "demo links must not be nested inside checkbox labels"
-            assert page.locator("a.compare-kit-demo").count() == 8
+            assert page.locator("a.compare-kit-demo").count() == 9
             choices.nth(0).uncheck()
             choices.nth(3).check()
             assert page.locator("input[data-kit]:checked").count() == 3

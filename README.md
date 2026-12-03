@@ -4,7 +4,7 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> **Current release:** 12 catalogue entries (8 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. Main is deployed at `4479699b63dc812c311dbe08add862adbc531009` (PR #35, workflow-first homepage discovery). Exact-head PR CI Run `47089095418`, post-merge main CI Run `47101362567` and production online acceptance Run `47101362525` all passed. The homepage now exposes all eight runnable kits through four real browser-captured hero previews plus four task-oriented direct-entry cards. The five-artifact local Build Pack Builder and catalogue content contract remain active. See [continuity](docs/CONTINUITY-NEXT.md).
+> **Current release:** 12 catalogue entries (8 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. The homepage and all four newer runnable-kit previews use real responsive browser captures (8 optimized WebP assets, 244,738 bytes total). PR #45 product release `a32d35e0c90cb94347e7ee7f560f48f31641d489` passed exact-head CI Run `47113659915`; production acceptance Run `47114062885` verified its deployed source, 43 routes and SEO/security policy. PR #46 added byte-level checks for all eight public preview assets; exact-head CI Run `47115122616`, main CI Run `47115561477` and production online smoke Run `47115561431` passed, with 51 routes and all eight WebP URLs verified. See [continuity](docs/CONTINUITY-NEXT.md).
 
 ## Current product
 

@@ -43,7 +43,8 @@ test("deployment smoke verifies all nine kits, canonical URLs, sitemap and frame
    "/robots.txt":["text/plain; charset=utf-8",`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`],
    "/llms.txt":["text/plain; charset=utf-8","Runnable packages — automated-verified\nConcept briefs — not runnable"],
    "/llms-full.txt":["text/plain; charset=utf-8","Full machine-readable catalogue\n## Rights"],
-   ...previewAssetRoutes
+   ...previewAssetRoutes,
+   ...configuratorAssetRoutes
   };
   blueprints.forEach(item=>{routes[`/blueprint/${item.id}.md`]=["text/markdown; charset=utf-8",`# ${item.title}\n\n## Evidence\n\n## Rights`];});
   ids.forEach((id,i)=>{
@@ -64,7 +65,7 @@ test("deployment smoke rejects an unverified package manifest",async()=>{
    "/methodology.html":["text/html; charset=utf-8",html("Build methodology")],
    "/compare/":["text/html; charset=utf-8",html("Compare kits",`<link rel="canonical" href="http://127.0.0.1:${request.headers.host}/compare/">BUYER DECISION WORKSPACE Side-by-side comparison <script src="/compare/comparison.js"></script>`)],
    "/compare/comparison.js":["text/javascript; charset=utf-8","window.comparisonDataPath=true;window.addEventListener(String.fromCharCode(108,111,97,100),function(){window.comparisonReady=true;});"],
-   "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:8},(_,i)=>({id:String(i)})),matrix:Array.from({length:9},(_,i)=>({id:String(i)}))})],
+   "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:9},(_,i)=>({id:String(i)})),matrix:Array.from({length:9},(_,i)=>({id:String(i)}))})],
    "/blueprints/json-workbench/":["text/html; charset=utf-8",html("JSON Workbench"),{"x-frame-options":"SAMEORIGIN","content-security-policy":"frame-ancestors 'self'"}],
    "/blueprints/json-workbench/manifest.json":["application/json; charset=utf-8",JSON.stringify({id:"json-workbench",evidence:{level:"built"}})]
   };

@@ -29,6 +29,7 @@ Official references:
 | Build command | npm run build |
 | Build output directory | dist |
 | Environment variable | NODE_VERSION = 22 |
+| Environment variable | SITE_URL = canonical origin (set after the first Pages URL is created; see below) |
 
 6. Enable preview deployments for pull requests and feature branches.
 7. Complete the initial deployment and record the generated Pages URL in the project handoff.

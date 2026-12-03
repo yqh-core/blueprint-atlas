@@ -107,7 +107,7 @@ def main() -> None:
             page.add_script_tag(content=script)
 
             assert page.title() == "Blueprint Atlas — Build from a better starting point"
-            assert re.sub(r"\\s+", " ", page.locator("h1").inner_text()).strip() == "Build a better website. Start with a real blueprint."
+            assert re.sub(r"\s+", " ", page.locator("h1").inner_text()).strip() == "Build a better website. Start with a real blueprint."
             assert page.locator("body").get_attribute("class") == "home-page"
             hero_theme = page.locator(".hero").evaluate("""element => ({
                 backdrop: getComputedStyle(element, "::before").backgroundImage,

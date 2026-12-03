@@ -102,3 +102,11 @@ Accepted decisions are recorded here. Revisit only when evidence or constraints 
 - **Decision:** The commerce package demonstrates discovery, variant choice, cart and order summary, then stops at an explicit hosted-checkout boundary.
 - **Reason:** A static client cannot authoritatively price orders, reserve stock, calculate taxes or process payments. Collecting raw card details creates unnecessary security and compliance exposure.
 - **Consequence:** Production requires server-side catalogue/price/inventory validation, shipping/tax, hosted checkout, signed webhooks, idempotent order creation, refunds, privacy and fulfilment operations. Replace all sample product and policy content with verified business data.
+
+
+## D-013 — Operations dashboard is an authenticated-workspace pattern, not a marketing page
+
+- **Date:** 2026-12-03
+- **Decision:** Promote the operations dashboard concept to a functional admin-console demo with KPI trends, service status, incident triage, detail, local acknowledgement, reports and CSV export.
+- **References:** Kiranism's dashboard starter and shadcn admin dashboard patterns for tables, charts, responsive app shells and interaction states.
+- **Boundaries:** The package uses fictional sample data. It does not claim auth, tenant isolation, RBAC, monitoring integrations, alert routing or persistence. Production authorization and mutations must be server-enforced.

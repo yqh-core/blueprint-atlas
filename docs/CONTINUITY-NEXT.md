@@ -171,3 +171,16 @@ Finish and merge the buyer-first eight-detail-page batch only after exact-head f
 - The existing third-party asset audit currently enforces zero undeclared runtime dependencies, no remote runtime asset/API calls and explicit All Rights Reserved notices. It is not yet a complete per-file authorship, font, icon, image, dependency licence and provenance ledger; that is the next work batch.
 - Root and package rights remain All Rights Reserved. No external-use, commercial, client-delivery, redistribution or resale permission is granted. No sales, revenue or user adoption claims are made.
 - Next: complete the full source and third-party asset provenance audit, then implement the FORMA Product Configurator as the ninth runnable package. Do not start Interactive Explainer until the Configurator passes its full release gate.
+
+
+## 2026-12-04 — Source and asset provenance audit
+- Completed a repository-wide technical inventory for all eight runnable packages, shared SVG/WebP media, fonts, icons, runtime dependencies, root npm lockfile and CI-only tools.
+- Added docs/ASSET-PROVENANCE.md and machine-readable assets/provenance.json; package manifests and shared schema now carry provenance declarations.
+- Expanded npm run audit:assets to inspect all package HTML/CSS/JS, local asset references, remote runtime requests, bundled fonts, dependencies, licence notices, shared media files and browser-capture byte sizes.
+- Screenshot provenance corrected: eight committed WebP previews came from CI Run #233, source commit c304140ab1a561f7788d865a68cc2604959fe582, artifact 15722985302. Older README wording incorrectly said they were not committed.
+- Current inventory found no third-party runtime assets, no bundled fonts, no third-party icon packages and no runtime dependencies in the eight packages. Root and package rights remain All Rights Reserved.
+- Publisher authorship attestation and final commercial licence approval remain pending. CI-only npx transitive dependency locking and immutable GitHub Action SHA pinning are recorded as future supply-chain hardening, not silently claimed as complete.
+- This batch is on chore/complete-asset-provenance-audit; exact-head CI and production smoke are pending. No merge or deployment is claimed.
+
+## Immediate next step
+Complete exact-head CI for the provenance audit. If green, merge and independently verify the deployed Worker. Then begin Product Configurator implementation from docs/PRODUCT-CONFIGURATOR-BRIEF.md; Interactive Explainer remains sequenced after it.

@@ -71,5 +71,13 @@
         }
       }
     }
-  }
+  },
+  "source_run_number": 233,
+  "source_commit": "c304140ab1a561f7788d865a68cc2604959fe582",
+  "source_artifact_id": "15722985302",
+  "source_artifact_name": "blueprint-atlas-browser-evidence",
+  "source_run_url": "https://github.com/yqh-core/blueprint-atlas/actions/runs/47110585272",
+  "source_artifact_url": "https://github.com/yqh-core/blueprint-atlas/actions/runs/47110585272/artifacts/15722985302",
+  "playwright": "1.56.0",
+  "chromium": "141.0.7390.37"
 }

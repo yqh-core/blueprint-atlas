@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewedAt": "2026-12-04",
+  "reviewScope": "Static inventory of all eight runnable package folders, root runtime HTML/CSS/JS, SVG and image assets, package manifests, root npm lockfile, and GitHub Actions/CI-only tools.",
+  "reviewMethod": "Repository tree and source inspection plus a repeatable CI audit for local asset references, remote asset/network calls, bundled fonts, runtime dependencies, manifest rights and asset provenance.",
+  "publisherAttestation": "pending",
+  "captureEvidence": {
+    "sourceRunId": "47110585272",
+    "sourceRunNumber": 233,
+    "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
+    "artifactId": "15722985302",
+    "playwright": "1.56.0",
+    "chromium": "141.0.7390.37"
+  },
+  "sharedAssets": [
+    {
+      "path": "assets/favicon.svg",
+      "kind": "brand-mark-vector",
+      "origin": "Original in-repository Blueprint Atlas SVG artwork",
+      "thirdParty": false,
+      "rights": "All Rights Reserved"
+    },
+    {
+      "path": "assets/og-blueprint-atlas.svg",
+      "kind": "open-graph-vector",
+      "origin": "Original in-repository Blueprint Atlas SVG composition; generic Arial/Georgia font-family declarations",
+      "thirdParty": false,
+      "rights": "All Rights Reserved"
+    },
+    {
+      "path": "assets/previews/runnable-kits.svg",
+      "kind": "browser-screenshot-sprite",
+      "origin": "Four embedded WebP screenshots from CI Run #87, source commit 230f56b83d084cf9c7103727f81522cd4c1eac14, artifact 15624985208",
+      "sourceRunNumber": 87,
+      "sourceCommit": "230f56b83d084cf9c7103727f81522cd4c1eac14",
+      "artifactId": "15624985208",
+      "thirdParty": false,
+      "rights": "All Rights Reserved"
+    },
+    {
+      "path": "assets/previews/commerce-storefront-desktop.webp",
+      "kind": "browser-captured-product-preview",
+      "origin": "Actual first-load package screenshot generated in project CI; not third-party photography or stock imagery",
+      "thirdParty": false,
+      "rights": "All Rights Reserved",
+      "sourceRunId": "47110585272",
+      "sourceRunNumber": 233,
+      "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
+      "artifactId": "15722985302",
+      "viewport": "1440x960",
+      "bytes": 34166
+    },
+    {
+      "path": "assets/previews/commerce-storefront-mobile.webp",
+      "kind": "browser-captured-product-preview",
+      "origin": "Actual first-load package screenshot generated in project CI; not third-party photography or stock imagery",
+      "thirdParty": false,
+      "rights": "All Rights Reserved",
+      "sourceRunId": "47110585272",
+      "sourceRunNumber": 233,
+      "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
+      "artifactId": "15722985302",
+      "viewport": "390x844",
+      "bytes": 16620
+    },
+    {
+      "path": "assets/previews/operations-dashboard-desktop.webp",
+      "kind": "browser-captured-product-preview",
+      "origin": "Actual first-load package screenshot generated in project CI; not third-party photography or stock imagery",
+      "thirdParty": false,
+      "rights": "All Rights Reserved",
+      "sourceRunId": "47110585272",
+      "sourceRunNumber": 233,
+      "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
+      "artifactId": "15722985302",
+      "viewport": "1440x1000",
+      "bytes": 55702
+    },
+    {
+      "path": "assets/previews/operations-dashboard-mobile.webp",
+      "kind": "browser-captured-product-preview",
+      "origin": "Actual first-load package screenshot generated in project CI; not third-party photography or stock imagery",
+      "thirdParty": false,
+      "rights": "All Rights Reserved",
+      "sourceRunId": "47110585272",
+      "sourceRunNumber": 233,
+      "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
+      "artifactId": "15722985302",
+      "viewport": "390x844",
+      "bytes": 23118
+    },
+    {
+      "path": "assets/previews/appointment-booking-desktop.webp",
+      "kind": "browser-captured-product-preview",
+      "origin": "Actual first-load package screenshot generated in project CI; not third-party photography or stock imagery",
+      "thirdParty": false,
+      "rights": "All Rights Reserved",
+      "sourceRunId": "47110585272",
+      "sourceRunNumber": 233,
+      "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
+      "artifactId": "15722985302",
+      "viewport": "1440x1000",
+      "bytes": 39586
+    },
+    {
+      "path": "assets/previews/appointment-booking-mobile.webp",
+      "kind": "browser-captured-product-preview",
+      "origin": "Actual first-load package screenshot generated in project CI; not third-party photography or stock imagery",
+      "thirdParty": false,
+      "rights": "All Rights Reserved",
+      "sourceRunId": "47110585272",
+      "sourceRunNumber": 233,
+      "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
+      "artifactId": "15722985302",
+      "viewport": "390x844",
+      "bytes": 19280
+    },
+    {
+      "path": "assets/previews/creative-portfolio-desktop.webp",
+      "kind": "browser-captured-product-preview",
+      "origin": "Actual first-load package screenshot generated in project CI; not third-party photography or stock imagery",
+      "thirdParty": false,
+      "rights": "All Rights Reserved",
+      "sourceRunId": "47110585272",
+      "sourceRunNumber": 233,
+      "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
+      "artifactId": "15722985302",
+      "viewport": "1440x1000",
+      "bytes": 35256
+    },
+    {
+      "path": "assets/previews/creative-portfolio-mobile.webp",
+      "kind": "browser-captured-product-preview",
+      "origin": "Actual first-load package screenshot generated in project CI; not third-party photography or stock imagery",
+      "thirdParty": false,
+      "rights": "All Rights Reserved",
+      "sourceRunId": "47110585272",
+      "sourceRunNumber": 233,
+      "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
+      "artifactId": "15722985302",
+      "viewport": "390x844",
+      "bytes": 21010
+    }
+  ],
+  "packages": [
+    {
+      "id": "json-workbench",
+      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "publisherAttestation": "pending",
+      "thirdPartyAssets": [],
+      "runtimeDependencies": [],
+      "fonts": [],
+      "icons": []
+    },
+    {
+      "id": "devtool-launch-kit",
+      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "publisherAttestation": "pending",
+      "thirdPartyAssets": [],
+      "runtimeDependencies": [],
+      "fonts": [],
+      "icons": []
+    },
+    {
+      "id": "micro-saas-marketing-kit",
+      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "publisherAttestation": "pending",
+      "thirdPartyAssets": [],
+      "runtimeDependencies": [],
+      "fonts": [],
+      "icons": []
+    },
+    {
+      "id": "service-agency-leadgen-kit",
+      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "publisherAttestation": "pending",
+      "thirdPartyAssets": [],
+      "runtimeDependencies": [],
+      "fonts": [],
+      "icons": []
+    },
+    {
+      "id": "commerce-storefront",
+      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "publisherAttestation": "pending",
+      "thirdPartyAssets": [],
+      "runtimeDependencies": [],
+      "fonts": [],
+      "icons": []
+    },
+    {
+      "id": "operations-dashboard",
+      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "publisherAttestation": "pending",
+      "thirdPartyAssets": [],
+      "runtimeDependencies": [],
+      "fonts": [],
+      "icons": []
+    },
+    {
+      "id": "appointment-booking",
+      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "publisherAttestation": "pending",
+      "thirdPartyAssets": [],
+      "runtimeDependencies": [],
+      "fonts": [],
+      "icons": []
+    },
+    {
+      "id": "creative-portfolio",
+      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "publisherAttestation": "pending",
+      "thirdPartyAssets": [],
+      "runtimeDependencies": [],
+      "fonts": [],
+      "icons": []
+    }
+  ],
+  "nonRuntimeEvidence": [
+    {
+      "path": "evidence/mvp-preview/desktop-fullpage-1440w.png",
+      "origin": "2026-12-02 Playwright/Chromium in-memory MVP capture; not a production deployment capture",
+      "runtime": false
+    },
+    {
+      "path": "evidence/mvp-preview/mobile-fullpage-390w.png",
+      "origin": "2026-12-02 Playwright/Chromium in-memory MVP capture; not a production deployment capture",
+      "runtime": false
+    },
+    {
+      "path": "evidence/mvp-preview/methodology-desktop-1440w.png",
+      "origin": "2026-12-02 Playwright/Chromium in-memory MVP capture; not a production deployment capture",
+      "runtime": false
+    },
+    {
+      "path": "evidence/mvp-preview/methodology-mobile-390w.png",
+      "origin": "2026-12-02 Playwright/Chromium in-memory MVP capture; not a production deployment capture",
+      "runtime": false
+    }
+  ],
+  "runtimeSummary": {
+    "packageRuntimeDependencies": 0,
+    "rootNpmDependencies": 0,
+    "bundledFonts": 0,
+    "thirdPartyIconPackages": 0,
+    "thirdPartyPackageImages": 0,
+    "remoteRuntimeAssets": 0
+  },
+  "toolchain": [
+    {
+      "name": "actions/checkout",
+      "version": "v7",
+      "license": "MIT",
+      "scope": "GitHub Actions CI only",
+      "source": "https://github.com/actions/checkout"
+    },
+    {
+      "name": "actions/setup-node",
+      "version": "v7",
+      "license": "MIT",
+      "scope": "GitHub Actions CI only",
+      "source": "https://github.com/actions/setup-node"
+    },
+    {
+      "name": "actions/cache",
+      "version": "v6",
+      "license": "MIT",
+      "scope": "GitHub Actions CI only",
+      "source": "https://github.com/actions/cache"
+    },
+    {
+      "name": "actions/setup-python",
+      "version": "v7",
+      "license": "MIT",
+      "scope": "GitHub Actions CI only",
+      "source": "https://github.com/actions/setup-python"
+    },
+    {
+      "name": "actions/upload-artifact",
+      "version": "v6",
+      "license": "MIT",
+      "scope": "GitHub Actions CI only",
+      "source": "https://github.com/actions/upload-artifact"
+    },
+    {
+      "name": "wrangler",
+      "version": "4.160.0",
+      "license": "MIT OR Apache-2.0",
+      "scope": "Transient CI dry-run/deployment tooling; not shipped in product packages",
+      "source": "https://www.npmjs.com/package/wrangler"
+    },
+    {
+      "name": "shadcn",
+      "version": "4.23.1",
+      "license": "MIT",
+      "scope": "Transient CI registry validation tooling; not shipped in product packages",
+      "source": "https://www.npmjs.com/package/shadcn"
+    },
+    {
+      "name": "skills",
+      "version": "1.10.0",
+      "license": "MIT",
+      "scope": "Transient CI Agent Skill installation verification; not shipped in product packages",
+      "source": "https://www.npmjs.com/package/skills"
+    },
+    {
+      "name": "playwright-python",
+      "version": "1.56.0",
+      "license": "Apache-2.0",
+      "scope": "CI browser acceptance only; not shipped in product packages",
+      "source": "https://github.com/microsoft/playwright"
+    },
+    {
+      "name": "Chromium",
+      "version": "141.0.7390.37",
+      "license": "Browser distribution licence bundle; not redistributed",
+      "scope": "CI browser binary only",
+      "source": "https://www.chromium.org"
+    }
+  ],
+  "rightsPolicy": {
+    "repository": "All Rights Reserved",
+    "packageExternalUse": "not granted",
+    "commercialUse": "not granted",
+    "clientDelivery": "not granted",
+    "redistribution": "not granted",
+    "resale": "not granted"
+  }
+}

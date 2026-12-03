@@ -5,7 +5,7 @@ import { blueprints, categories, quickTags, taxonomyGroups, filterBlueprints, bu
 test("catalog has unique, complete blueprint records", () => {
   const ids = blueprints.map(item => item.id);
   assert.equal(new Set(ids).size, ids.length, "blueprint ids must be unique");
-  assert.ok(blueprints.length >= 12, "catalog should contain seven concept records and five runnable packages");
+  assert.ok(blueprints.length >= 12, "catalog should contain six concept records and six runnable packages");
   for (const item of blueprints) {
     for (const field of ["title", "category", "description", "audience", "goal", "revenue", "stack", "visual", "preview"]) {
       assert.ok(typeof item[field] === "string" && item[field].trim(), `${item.id} is missing ${field}`);
@@ -71,7 +71,7 @@ test("evidence filter separates concept specifications from verified packages", 
 test("sort modes are deterministic", () => {
   assert.equal(filterBlueprints(blueprints, { sort: "featured" })[0].id, "json-workbench");
   assert.equal(filterBlueprints(blueprints, { sort: "alpha" })[0].title, "AI product launch page");
-  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "commerce-store");
+  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "analytics-dashboard");
   assert.equal(filterBlueprints(blueprints, { query: "JSON", sort: "relevance" })[0].id, "json-workbench");
   assert.equal(filterBlueprints(blueprints, { query: "developer tool", sort: "relevance" })[0].id, "devtool-launch-kit");
 });

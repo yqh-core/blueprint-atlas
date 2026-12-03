@@ -209,3 +209,12 @@ The detail-page mobile action bar was implemented on a frozen feature branch bef
   7. After merge, verify the main CI and the separate deployed online smoke once; record exact SHA and run IDs.
 - Documentation-only synchronization may use `[skip ci]` only when no build, route, package, manifest, workflow or runtime input changed. Never use it to bypass product acceptance.
 - Continue independent work while a run is active; do not poll cancelled or superseded runs. One result inspection after expected completion is sufficient.
+
+
+## 2026-12-03 — Screenshot evidence capture fix
+
+- PR #36 exact-head CI Run `47102743691` completed in 110 seconds with all checks green.
+- The four newest package checks previously captured screenshots after interactions, which made them unsuitable for product merchandising. They now capture clean desktop/mobile first-use states before any state mutation.
+- Existing artifact upload globs already collect all PNGs from each package output directory; no workflow/job changes were required.
+- The PR was merged with `[skip ci]` after exact-head validation because only browser-test capture code changed and no deployed assets or routes changed.
+- Reuse this rule: screenshot capture must happen before tests mutate state; keep post-interaction screenshots separately named as behavioural evidence.

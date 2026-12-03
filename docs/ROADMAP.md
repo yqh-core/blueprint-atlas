@@ -1,4 +1,4 @@
-> **Current-state override (2026-12-03):** Main is `4479699b63dc812c311dbe08add862adbc531009` after PR #35. PR #35 exact-head CI Run `47089095418`, post-merge main CI Run `47101362567` and production online acceptance Run `47101362525` passed. The homepage now exposes all eight runnable kits through four real hero captures and four task-oriented entry cards. Catalogue remains 12 entries: 8 runnable kits and 4 concept briefs. Build Pack Builder, catalogue content contract, ZIP/SHA-256 packaging and Registry consumer install are CI-validated. No public Release assets, download CTA, checkout or external-use licence exist; root licence remains All Rights Reserved. Next: clean initial-state screenshot coverage, then detail-page onboarding/copy, then a differentiated interactive product slice. See [CONTINUITY-NEXT.md](CONTINUITY-NEXT.md).
+> **Current-state override (2026-12-03):** Main is `4479699b63dc812c311dbe08add862adbc531009` after PR #35. PR #35 exact-head CI Run `47089095418`, post-merge main CI Run `47101362567` and production online acceptance Run `47101362525` passed. The homepage now exposes all eight runnable kits through four real hero captures and four task-oriented entry cards. Catalogue remains 12 entries: 8 runnable kits and 4 concept briefs. Build Pack Builder, catalogue content contract, ZIP/SHA-256 packaging and Registry consumer install are CI-validated. No public Release assets, download CTA, checkout or external-use licence exist; root licence remains All Rights Reserved. PR #36 also adds clean initial-state desktop/mobile screenshot capture for the four newer kits (exact-head CI Run `47102743691`, artifact `15716516484`); screenshots are evidence artifacts, not yet site assets. Next: integrate optimized previews into the four task cards, then detail-page onboarding/copy, then a differentiated interactive product slice. See [CONTINUITY-NEXT.md](CONTINUITY-NEXT.md).
 
 # Roadmap — Blueprint Atlas
 
@@ -14,7 +14,7 @@ Blueprint Atlas is a build-to-ship system: original blueprint discovery, live de
 - Production: https://blueprint-atlas.yqhgry.workers.dev; latest main CI Run `47101362567` and online acceptance Run `47101362525` passed on `4479699`.
 - Catalogue: 12 entries — 8 runnable packages and 4 concept briefs.
 - All 8 runnable packages have dedicated Chromium acceptance suites and generated detail/demo/source/manifest routes.
-- Homepage: technical navy/cyan hero with four real browser-captured previews plus four outcome-led direct-entry cards for the other runnable kits; all eight runnable kits are discoverable from the homepage. Search, sorting, grouped filters, evidence cues, five-artifact local Build Pack Builder and Agent Skill onboarding remain.
+- Homepage: technical navy/cyan hero with four real browser-captured previews plus four outcome-led direct-entry cards for the other runnable kits; all eight runnable kits are discoverable from the homepage. PR #36 now produces clean initial-state screenshots for the four newer kits; public preview-asset integration is the next visual task. Search, sorting, grouped filters, evidence cues, five-artifact local Build Pack Builder and Agent Skill onboarding remain.
 - Detail pages: crawlable product pages with live demos, source, prompt, quick start, evidence, limitations and rights; runnable pages now keep Open demo and Quick start available in a mobile bottom action bar.
 - Agent Skill is shipped and validated from the exact checkout in a clean consumer project. MCP and standalone CLI are not shipped.
 - Versioned ZIP, SHA-256 verification and Registry install are CI-validated prototypes. No public GitHub Release asset or production download CTA is live.
@@ -474,3 +474,12 @@ Do not copy reference code, brand identity, imagery or protected layouts. Use th
 - Exact-head PR CI Run `47089095418`, post-merge main CI Run `47101362567` and production online acceptance Run `47101362525` passed.
 - The homepage now gives all eight runnable kits a discovery path without inflating catalogue counts or claiming popularity.
 - Next: improve clean initial-state screenshot coverage for the four newly surfaced kits, then complete a buyer-oriented detail-page onboarding pass.
+
+
+## 2026-12-03 — Clean package preview evidence
+
+- PR #36 merged as `b7eb906af01cdfc022837f7a5d72610386866c40` (test/evidence only; no deployed asset changed).
+- Exact-head CI Run `47102743691` passed in 110 seconds.
+- New desktop and mobile screenshots are captured immediately after initial page load and before interactions for Commerce Storefront, Operations Dashboard, Appointment Booking and Creative Portfolio.
+- Artifact `15716516484` contains eight clean preview captures plus the existing full-page interaction evidence.
+- Next: optimize the four desktop captures into versioned site preview assets, add them to the homepage task cards and assert successful image loading in Chromium.

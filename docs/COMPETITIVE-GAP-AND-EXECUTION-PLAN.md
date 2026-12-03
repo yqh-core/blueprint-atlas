@@ -168,3 +168,10 @@ PR #35 is merged at `4479699b63dc812c311dbe08add862adbc531009`. The homepage now
 Exact-head PR CI Run `47089095418`, post-merge main CI Run `47101362567` and production online acceptance Run `47101362525` passed. This is engineering and deployment evidence, not popularity or conversion evidence.
 
 Next visual-proof gap: the four newly surfaced kits need clean initial-state screenshots suitable for merchandising. Existing CI screenshots for some packages are captured after test interactions (for example, an open cart, settings route or export toast); do not repurpose those as first-screen product previews. Update capture timing so screenshots are taken before state mutation, then review desktop/mobile crops before publishing them.
+
+
+## 2026-12-03 — Clean preview evidence captured
+
+PR #36 fixed a quality gap in our visual evidence pipeline. The four newer runnable packages now produce clean first-use desktop and mobile captures before browser tests open drawers, switch routes, submit forms or display toasts. Exact-head CI Run `47102743691` passed; artifact `15716516484` contains the eight new captures.
+
+The next step is to promote the four desktop captures into optimized, versioned homepage preview assets. Do not use post-interaction screenshots as merchandising; preserve them as behavioural test evidence instead.

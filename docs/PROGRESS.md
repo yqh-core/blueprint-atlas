@@ -535,3 +535,13 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Exact PR-head CI Run `47089095418` passed. Post-merge main CI Run `47101362567` passed all package and site browser checks; production online acceptance Run `47101362525` passed on the same merge SHA.
 - No new dependency, workflow, job, matrix or external request was introduced. The existing single-job CI and separate production smoke remain intact.
 - Current catalogue remains 12 entries: 8 runnable packages and 4 concept briefs. No public download asset, commercial licence, checkout, user adoption or revenue claim is introduced.
+
+
+## 2026-12-03 — Clean initial-state package preview evidence
+
+- PR #36 merged as `b7eb906af01cdfc022837f7a5d72610386866c40`; exact tested head `85b27dd96f1d97e1c03e40b4ff7d79020403410b`.
+- CI Run `47102743691` passed in 110 seconds. Existing full-page interaction screenshots remain unchanged.
+- Four package browser checks now capture desktop screenshots immediately after first load and mobile screenshots before opening menus or changing state.
+- New evidence artifact `15716516484` contains clean Commerce, Operations, Booking and Portfolio desktop/mobile previews. Review confirmed the desktop captures show first-use product states, not open carts, settings routes, confirmation dialogs or export toasts.
+- No new dependency, job, matrix or public website asset was added. PR #36 merged with `[skip ci]` after exact-head CI because it changed only browser acceptance capture code.
+- Next implementation slice: integrate optimized screenshots into the four homepage task cards and add Chromium image-load assertions.

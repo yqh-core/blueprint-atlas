@@ -5,11 +5,11 @@ Scope: Blueprint Atlas only. Read [docs/CONTINUITY-NEXT.md](docs/CONTINUITY-NEXT
 
 ## Current baseline — 2026-12-03 (verified after PR #35)
 
-- Latest main commit: `4479699b63dc812c311dbe08add862adbc531009` (PR #35, workflow-first homepage discovery).
-- PR #35 exact-head CI Run `47089095418` passed; post-merge main CI Run `47101362567` passed; production online acceptance Run `47101362525` passed against the same merge SHA.
+- Latest product-code commit and deployed source: `4479699b63dc812c311dbe08add862adbc531009` (PR #35). PR #36 is a test/evidence-only merge at `b7eb906af01cdfc022837f7a5d72610386866c40`; production assets did not change.
+- PR #35 exact-head CI Run `47089095418`, post-merge main CI Run `47101362567` and production online acceptance Run `47101362525` passed. PR #36 exact-head CI Run `47102743691` passed on `85b27dd96f1d97e1c03e40b4ff7d79020403410b`; it was merged with `[skip ci]` because the tested changes only affect browser screenshot capture.
 - Production: https://blueprint-atlas.yqhgry.workers.dev. The deployed source revision is `4479699`; homepage routes, canonical URLs, sitemap, robots and same-origin demo framing passed online smoke.
 - Catalogue: 12 entries — 8 runnable packages and 4 concept briefs. Agent Skill is shipped; MCP and standalone CLI are not.
-- Homepage: four real browser-captured hero previews plus four task-oriented direct-entry cards. All eight runnable kits are now discoverable without relying on the full filter interface.
+- Homepage: four real browser-captured hero previews plus four task-oriented direct-entry cards. All eight runnable kits are discoverable. PR #36 generated clean initial-state desktop/mobile screenshot artifacts for Commerce, Operations, Booking and Portfolio; these are not yet persisted as public site assets.
 
 
 ## Current product and commercial boundaries
@@ -29,7 +29,7 @@ Atlas should compete on usable, tested and inspectable packages—not inflated c
 ## Next development sequence
 
 1. Audit authorship and provenance for all eight runnable packages: original code, fonts, icons, images, libraries, licences, notices and source attribution.
-2. Capture clean initial-state desktop/mobile screenshots for all eight runnable packages. Capture before browser tests mutate state; do not use test-residue screenshots as merchandising assets.
+2. Integrate the four clean initial-state screenshots from PR #36 into the homepage task cards as optimized, versioned preview assets; add browser assertions for successful image loading and responsive crops.
 3. Improve all eight detail journeys with concise buyer-outcome copy, prerequisites, guided first run, exact technical boundaries, troubleshooting and rights.
 4. Evaluate the next genuinely useful runnable package from a buyer-task gap. Interactive explainer / product configurator is a candidate; ship only with original art direction, meaningful interaction, complete source, docs and tests.
 5. Obtain explicit owner decisions and qualified legal review before changing rights, publishing Release assets or enabling downloads.
@@ -40,11 +40,11 @@ Atlas should compete on usable, tested and inspectable packages—not inflated c
 - One complete vertical slice per branch/PR: research, UI, copy, responsive states, automated tests, evidence and docs.
 - Freeze the branch before opening the PR; push the finished batch once.
 - Let PR synchronization start CI. Do not manually dispatch a duplicate run.
-- Keep one verify job. PR #35 exact-head CI took 117 seconds; post-merge main CI took about 75 seconds. Recent repeated partial pushes caused avoidable failed/cancelled runs; do not add a matrix without measured bottleneck evidence.
+- Keep one verify job. PR #35 exact-head CI took 117 seconds; PR #36 exact-head CI took 110 seconds; post-merge main CI took about 75 seconds. Recent repeated partial pushes caused avoidable failed/cancelled runs; do not add a matrix without measured bottleneck evidence.
 - Check one exact-head run after its expected duration; inspect logs only for failed steps.
 - Merge only after exact-head green CI. For product changes, verify deployed SHA and online smoke before claiming production release.
 - Update this file, docs continuity, roadmap, progress and decision records in the same coherent batch. Preserve exact SHAs and run IDs.
 
 ## Immediate entry point
 
-Start with clean initial-state screenshot capture for the four newer kits, then detail-page onboarding/copy. The homepage now exposes all eight runnable kits. Do not restart homepage redesign or repeat completed mobile-action work. Do not broaden scope beyond Blueprint Atlas.
+Start by integrating the four clean initial-state screenshot artifacts into homepage task cards, then complete the detail-page onboarding/copy pass. The homepage now exposes all eight runnable kits. Do not restart homepage redesign or repeat completed mobile-action work. Do not broaden scope beyond Blueprint Atlas.

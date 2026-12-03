@@ -6,8 +6,8 @@ Scope: Blueprint Atlas only.
 
 ## Current authority
 
-- Default branch: `main`; latest main commit is `4479699b63dc812c311dbe08add862adbc531009`, merging PR #35 (workflow-first homepage discovery).
-- PR #35 head `2120379f71e21a0a0d4796a2dee381a238cf9b96` passed exact-head CI Run `47089095418`; the PR was squash-merged as `4479699`.
+- Default branch: `main`; latest product-code commit and deployed source is `4479699b63dc812c311dbe08add862adbc531009` (PR #35). PR #36 test/evidence-only changes merged as `b7eb906af01cdfc022837f7a5d72610386866c40`; production assets did not change.
+- PR #35 head `2120379f71e21a0a0d4796a2dee381a238cf9b96` passed exact-head CI Run `47089095418`; squash merge `4479699`. PR #36 head `85b27dd96f1d97e1c03e40b4ff7d79020403410b` passed exact-head CI Run `47102743691`; squash merge `b7eb906` (test/evidence only).
 - Post-merge main CI Run `47101362567` passed on the merge SHA. Production online acceptance Run `47101362525` also passed against the same merge SHA.
 - Production: https://blueprint-atlas.yqhgry.workers.dev (Cloudflare Worker, root `worker.js`, `ASSETS` binding and generated `dist/`; not Cloudflare Pages).
 - Latest deployed product source verified by the online smoke workflow: `4479699b63dc812c311dbe08add862adbc531009`.
@@ -17,7 +17,7 @@ Scope: Blueprint Atlas only.
 ## Product state
 
 - Eight runnable packages: JSON Workbench; Developer Tool Launch Kit (Hookscope); Micro-SaaS Marketing Kit (SignalDesk); Service & Agency Lead Generation Kit (Northline Studio); Commerce Storefront (FORMA Objects); Operations Dashboard (Northstar Ops); Appointment Booking (Stillpoint Studio); Creative Portfolio (Aster Studio).
-- Homepage: outcome-led technical navy/cyan hero, four real browser-captured hero previews, plus four outcome-led direct-entry cards for Commerce, Operations, Booking and Portfolio. All eight runnable kits now have an obvious homepage discovery path. Search, sorting, grouped Type / Use case / Audience / Style / Interaction facets, evidence filters, local Build Pack Builder and Agent Skill onboarding remain available.
+- Homepage: outcome-led technical navy/cyan hero, four real browser-captured hero previews, plus four outcome-led direct-entry cards for Commerce, Operations, Booking and Portfolio. All eight runnable kits now have an obvious homepage discovery path. PR #36 generated clean initial-state desktop/mobile screenshots for the four newer kits (artifact `15716516484`, Run `47102743691`); these are CI artifacts, not yet public preview assets. Search, sorting, grouped Type / Use case / Audience / Style / Interaction facets, evidence filters, local Build Pack Builder and Agent Skill onboarding remain available.
 - Product detail pages: crawlable routes, embedded runnable demo, audience/outcome, conversion path, features, page map, stack/runtime, package contents, prompt, quick start, evidence, limitations, rights and related recommendations.
 - Runnable detail pages have a safe-area-aware mobile Open demo + Quick start bar; concept pages do not show runnable actions.\n- Homepage Build Pack Builder now generates five editable local Markdown artifacts: project brief, type-specific sitemap/page plan, style-specific design-system direction, agent build prompt and QA/release checklist. Users can switch sections, preserve edits, copy one/all and download a single Markdown pack. No account, backend, AI call or external API is involved.
 - All eight runnable packages have dedicated Chromium acceptance suites. Full-site browser acceptance covers search, filters, keyboard shortcuts, cards/details, deep links, brief generation, mobile navigation and responsive overflow.
@@ -51,7 +51,7 @@ Atlas should differentiate with complete, runnable, inspectable packages; reprod
 
 ## Next roadmap
 
-1. Improve visual proof coverage: capture clean initial-state desktop/mobile screenshots for all eight runnable packages. Capture before tests open drawers, change routes, show toasts or mutate state; persist only screenshots that genuinely represent the package.
+1. Integrate the four clean initial-state screenshots from PR #36 as optimized, versioned homepage preview assets; assert image loading, responsive crops and meaningful alt text.
 2. Run one detail-page copy/onboarding pass across all eight kits: lead with the buyer task, then demo, deliverables, prerequisites, guided first run, technical boundaries, evidence and rights.
 3. Select the next runnable package from a documented buyer-task gap. Interactive explainer / product configurator is a candidate; validate scope and a repeatable interaction before adding dependencies or heavy 3D.
 4. Complete package provenance and asset licence audit before any public ZIP release or commercial claim.

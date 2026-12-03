@@ -5,16 +5,17 @@ The authoritative project state, exact GitHub SHAs, CI evidence, deployment boun
 ## Current baseline (2026-12-03)
 
 - Repository: https://github.com/yqh-core/blueprint-atlas
-- Current main HEAD: `8c8b3f067702f4a1833805f592c44e54126bc5d7` (initial homepage refresh).
+- Current main HEAD: `92d00968ebc090939938361170a8d58b15bcfcef` (homepage v2 and mobile detail actions deployed).
 - Catalogue: 12 entries — 8 runnable packages and 4 concept briefs.
 - Latest completed vertical slice: PR #26, Aster Studio Creative Portfolio.
-- Main CI Run `47062494943` passed; production online acceptance Run `47062495116` passed on this revision.
-- Production: https://blueprint-atlas.yqhgry.workers.dev — active PR #28 is not deployed until merge and its post-merge acceptance passes.
+- PR #28 homepage CI/main CI/online acceptance passed: `47065760994`, `47066020309`, `47066020301`.
+- PR #29 mobile detail CI/main CI/online acceptance passed: `47066798527`, `47067084744`, `47067085470`.
+- Production: https://blueprint-atlas.yqhgry.workers.dev — 43 routes and canonical/sitemap/robots/frame-policy checks pass.
 - Scope: Blueprint Atlas only.
 
 ## Active batch
 
-Homepage first-screen v2 is merged at main SHA cae34a3. PR CI, main CI and production online acceptance passed. The next active branch is feat/detail-page-mobile-conversion-v2.
+Homepage first-screen v2 and mobile detail-page actions are merged at main SHA 92d00968. PR CI, main CI and production online acceptance passed. Current focus is the commercial release gate: asset provenance, owner-approved licensing and a stable versioned ZIP. Do not publish external-use rights or a download CTA until those gates are complete.
 
 ## Next action
 

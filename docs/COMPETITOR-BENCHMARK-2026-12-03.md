@@ -217,3 +217,10 @@ The historical snapshot above has been reconciled with the current main branch a
 - Framer Marketplace currently exposes buyer-recognisable industry categories, Agent Templates, Trending/Best/Recent, price and creator attribution. Relume's current brief workflow accepts existing websites, documents or notes and generates a brief, sitemap, wireframes and style guide before publish/export. See the official links in the competitor-led design playbook.
 
 The evidence boundary is unchanged: automated Chromium checks do not establish human review, real-world adoption, demand, conversion or revenue. Public repository visibility does not grant commercial redistribution rights.
+
+
+## Licensing and monetization refresh — 2026-12-03
+
+VibeFather's current pricing page shows Free (personal, non-commercial), Pro at $9/month with commercial/client-work rights and source access, and Lifetime at $199. Pro also includes API access for CLI/MCP and new templates while subscribed. The pricing page reports 763 source projects, 369 templates and 117 Pro prompts; its homepage separately reports 740 live websites. These are different counters. A representative Framer Marketplace template is listed at $49 with a one-project commercial licence, preview/remix, feature list, setup steps, support and creator attribution. Relume separates its Pro AI workspace (from $24/month) from custom-domain hosting (from $12/site/month billed yearly), and sells a recurring brief-to-site workflow rather than only a static ZIP.
+
+Atlas should not copy competitor prices. The proposed first paid offer remains a one-time single-project licence; client delivery and agency rights are separate. Keep public demos free, preserve precise rights disclosures, and do not publish source downloads until the licence and provenance gates are passed. Full source links and terms are recorded in docs/COMPETITOR-LICENSING-AND-MONETIZATION-2026-12-03.md.

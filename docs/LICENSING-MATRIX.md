@@ -14,6 +14,10 @@ A public demo, public GitHub repository, generated ZIP, SHA-256 checksum or succ
 | Hookscope / Developer Tool Launch Kit | Evaluation context only; sample brand, domains and claims are fictional. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
 | SignalDesk / Micro-SaaS Marketing Kit | Fictional product; sample workflows and pricing are illustrative. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
 | Northline Studio / Service Agency Kit | Fictional studio and concept projects. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
+| FORMA Objects / Commerce Storefront | Demonstration storefront and sample product content. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
+| Northstar Ops / Operations Dashboard | Demonstration operations dashboard and sample data. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
+| Stillpoint Studio / Appointment Booking | Demonstration booking flow; no real booking, payment or notification service is implied. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
+| Aster Studio / Creative Portfolio | Demonstration portfolio; sample projects and client context are not endorsements. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
 
 Each package's LICENSE.md now includes the exact root [LICENSE](../LICENSE) text so the restriction travels with standalone ZIPs and registry installs. A package-specific note does not override the repository licence.
 
@@ -59,3 +63,8 @@ Before publishing any paid or external-use package:
 6. Keep a record of the licence version attached to each purchase/entitlement.
 
 **Current commercial status:** no paid offer, no commercial-use grant, no source redistribution grant. Do not add a purchase/download CTA until the release asset and licence are both approved.
+
+
+## Distribution clarification — 2026-12-03
+
+All 8 runnable packages are included in this matrix. The ZIP, checksum, Registry and Agent Skill paths are technical delivery mechanisms only; none grants external-use rights. The Agent Skill is shipped, but it must continue to respect each package's current All Rights Reserved status. There is still no public release asset or download CTA.

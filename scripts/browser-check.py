@@ -302,6 +302,12 @@ def main() -> None:
             download.save_as(download_path)
             downloaded_pack = download_path.read_text(encoding="utf-8")
             assert "# QA and release checklist" in downloaded_pack
+            assert "Keep this note in the exported pack." in downloaded_pack
+            page.set_viewport_size({"width": 390, "height": 844})
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            page.locator("[data-artifact-tab='design']").click()
+            assert page.locator("#artifact-title").inner_text() == "Design system direction"
+            page.set_viewport_size({"width": 1440, "height": 900})
             page.locator("#close-output").click()
 
             if not args.no_screenshots:

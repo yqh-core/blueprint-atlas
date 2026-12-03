@@ -104,4 +104,4 @@ test("buyer-task taxonomy is grouped, grounded and filterable", () => {
   assert.equal(filterBlueprints(blueprints,{tags:["Agency site","Showcase work","Freelancers"]})[0].id,"service-agency-leadgen-kit");
 });
 
-test("Commerce Storefront is a complete runnable ecommerce package",()=>{const item=blueprints.find(x=>x.id==="commerce-store");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/commerce-storefront/");assert.ok(item.features.some(x=>x.toLowerCase().includes("cart")));assert.ok(item.technicalBoundaries.some(x=>x.includes("inventory")));assert.match(item.licenseNote,/no external/i);});
+test("Commerce Storefront is a complete runnable ecommerce package",()=>{const item=blueprints.find(x=>x.id==="commerce-store");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/commerce-storefront/");assert.ok(item.features.some(x=>x.toLowerCase().includes("shopping-bag")));assert.ok(item.technicalBoundaries.some(x=>x.includes("inventory")));assert.match(item.licenseNote,/no external/i);});

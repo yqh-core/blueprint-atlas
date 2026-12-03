@@ -363,3 +363,10 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - All core checks, package archive/registry checks, and four standalone package Chromium suites passed.
 - Full-site browser acceptance reached the existing multi-filter scenario and failed because the old test still clicked the pre-taxonomy labels `Lead capture` and `Booking`, which are no longer rendered as facet labels.
 - Updated the acceptance scenario to the new buyer-facing terms `Lead generation` (four matching products) and `Book appointments` (one intersection: the local booking concept). This preserves the intended AND-filter test.
+
+
+## 2026-12-03 — CI cache efficiency
+
+- CI remains one Ubuntu 24.04 verify job with concurrency cancellation.
+- Refined Playwright caching: pip wheel cache + pinned Chromium cache; browser download runs only on cache miss. The Python package remains installed on each fresh runner, and all Chromium suites still execute.
+- This is a measured, low-risk optimisation; no tests were removed and no matrix was added.

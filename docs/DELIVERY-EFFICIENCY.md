@@ -86,3 +86,10 @@ Operating correction:
 7. Keep one verify job. Current runtime does not justify matrix/sharding.
 
 The main-push CI remains a safety net. Consider replacing the duplicate full post-merge run with a lightweight main smoke only after a required PR check and protected-main ruleset are verified.
+
+
+## Playwright cache refinement — 2026-12-03
+
+- Cache both `~/.cache/pip` and `~/.cache/ms-playwright` under the pinned Playwright 1.56.0 Chromium key.
+- Install the pinned Python package each fresh runner (using cached wheels), but install/download Chromium only when the cache action reports a miss.
+- This preserves the exact browser version used by the four package suites and full-site acceptance; it removes repeated browser-install work on cache hits rather than skipping tests.

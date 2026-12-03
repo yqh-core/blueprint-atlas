@@ -67,17 +67,21 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      # GitHub-hosted runners are fresh each time. Reuse the pinned Chromium
-      # browser download across PR heads; cache misses still install normally.
-      - name: Cache Playwright Chromium
+      # GitHub-hosted runners are fresh. Cache both pip wheels and the exact
+      # Playwright browser build; only download Chromium on a cache miss.
+      - name: Cache Playwright Python and Chromium
+        id: playwright-cache
         uses: actions/cache@v6
         with:
-          path: ~/.cache/ms-playwright
+          path: |
+            ~/.cache/pip
+            ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-chromium-1.56.0
+      - name: Install Playwright Python package
+        run: python -m pip install playwright==1.56.0
       - name: Install Playwright Chromium
-        run: |
-          python -m pip install playwright==1.56.0
-          python -m playwright install chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: python -m playwright install chromium
       - name: Verify JSON Workbench in Chromium
         run: python /tmp/blueprint-atlas-packages/extracted/json-workbench/browser-check.py --output /tmp/json-workbench-evidence
       - name: Verify Developer Tool Launch Kit in Chromium

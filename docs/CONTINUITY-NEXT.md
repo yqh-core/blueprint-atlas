@@ -56,3 +56,6 @@
 
 
 - Run #141 passed all core, package, registry and standalone Chromium checks. Full-site browser failed only because an older filter test still targeted the retired visible labels `Lead capture` and `Booking`; updated to `Lead generation` (4) + `Book appointments` (1) and retained the AND-intersection assertion.
+
+
+- CI refinement: `Cache Playwright Python and Chromium` now caches `~/.cache/pip` plus `~/.cache/ms-playwright` under the pinned 1.56.0 key. Chromium download runs only on cache miss; all browser tests still run on every PR.

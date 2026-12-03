@@ -93,7 +93,7 @@ for (const id of packageDirs) {
   if (manifest.commercial?.commercialLicense !== "not granted") failures.push(id + ": external-use licence must remain not granted");
   if (!/all rights reserved/i.test(await readFile(path.join(dir, "LICENSE.md"), "utf8").catch(() => ""))) failures.push(id + ": package rights notice must retain All Rights Reserved");
   const p = manifest.provenance;
-  if (!p || p.source?.publisherAttestation !== "pending" || !Array.isArray(p.runtimeDependencies) || p.runtimeDependencies.length) failures.push(id + ": missing or inconsistent package provenance");
+  if (!p || !["pending", "confirmed"].includes(p.source?.publisherAttestation) || !Array.isArray(p.runtimeDependencies) || p.runtimeDependencies.length) failures.push(id + ": missing or inconsistent package provenance");
   if (p && (p.fonts?.bundled?.length || p.fonts?.remote?.length || p.icons?.thirdPartyPackages?.length || p.images?.bundled?.length || p.images?.remote?.length)) failures.push(id + ": unreviewed third-party font/icon/image asset declared");
   const declared = provenance.packages.find(item => item.id === id);
   if (!declared || declared.runtimeDependencies.length || declared.thirdPartyAssets.length) failures.push(id + ": central provenance record is incomplete or declares unreviewed dependencies/assets");

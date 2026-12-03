@@ -256,7 +256,7 @@ def main() -> None:
             assert "Browser Check Project" in generated
             assert "Project context" in generated
             assert page.locator("#artifact-title").inner_text() == "Project brief"
-            page.locator("#generated-prompt").fill(generated + "\\n\\n## User edit\\nKeep this note in the exported pack.")
+            page.locator("#generated-prompt").fill(generated + "\n\n## User edit\nKeep this note in the exported pack.")
 
             page.locator("[data-artifact-tab='sitemap']").click()
             sitemap = page.locator("#generated-prompt").input_value()

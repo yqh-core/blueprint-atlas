@@ -1370,3 +1370,18 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
   .compare-table-wrap { margin-inline: -2px; }
 }
 @media (prefers-reduced-motion: reduce) { .compare-kit-option { transition: none; } .compare-kit-option:hover { transform: none; } }
+
+
+/* Buyer-first detail-page decision and production handoff */
+.detail-buyer-decision{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1.5rem 0 0}
+.detail-buyer-card{min-width:0;padding:1.1rem 1.2rem;border:1px solid #ded6c9;background:#f0ece3}
+.detail-buyer-card.is-fit{border-top:3px solid #64836b}
+.detail-buyer-card.is-not-fit{border-top:3px solid #a66a50}
+.detail-buyer-card>span{font:650 .62rem/1.4 var(--font-mono,monospace);letter-spacing:.12em;color:#817565}
+.detail-buyer-card p{margin:.65rem 0 0;color:#4f4a42;font-size:.82rem;line-height:1.7}
+.detail-section-heading>p{max-width:48rem;color:#6b6459;font-size:.82rem;line-height:1.65;margin:.55rem 0 0}
+.detail-handoff-list{list-style:none;padding:0;margin:0;border-top:1px solid #d8d1c5}
+.detail-handoff-list li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.8rem;padding:1rem 0;border-bottom:1px solid #d8d1c5}
+.detail-handoff-list li>span{font:650 .68rem/1.5 var(--font-mono,monospace);color:#9a543f}
+.detail-handoff-list p{margin:0;color:#555047;font-size:.84rem;line-height:1.7}
+@media(max-width:600px){.detail-buyer-decision{grid-template-columns:1fr}.detail-buyer-card{padding:1rem}.detail-handoff-list li{grid-template-columns:1.7rem minmax(0,1fr);gap:.55rem}}

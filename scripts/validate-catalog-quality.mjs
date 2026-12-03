@@ -14,7 +14,8 @@ const requiredStrings = [
 ];
 const requiredArrays = [
   "features", "sections", "risks", "variables", "packageFiles",
-  "quickStartSteps", "demoWalkthrough", "technicalBoundaries", "troubleshooting"
+  "quickStartSteps", "demoWalkthrough", "technicalBoundaries", "troubleshooting",
+  "prerequisites", "productionHandoff"
 ];
 const requiredPackageFiles = [
   "README.md", "PROMPT.md", "DESIGN.md", "manifest.json",
@@ -42,6 +43,10 @@ for (const item of runnable) {
   assert.ok(item.demoWalkthrough.length >= 3, `${item.id}: add a guided demo walkthrough`);
   assert.ok(item.technicalBoundaries.length >= 2, `${item.id}: explain what is and is not implemented`);
   assert.ok(item.troubleshooting.length >= 2, `${item.id}: add practical troubleshooting guidance`);
+  assert.ok(typeof item.buyerFit === "string" && item.buyerFit.length >= 40, `${item.id}: add a specific best-fit buyer description`);
+  assert.ok(typeof item.notFor === "string" && item.notFor.length >= 40, `${item.id}: state when the package is not a fit`);
+  assert.ok(item.prerequisites.length >= 1, `${item.id}: document prerequisites`);
+  assert.ok(item.productionHandoff.length >= 3, `${item.id}: document production integration handoff steps`);
   assert.ok(item.demoUrl.startsWith("/blueprints/") && item.demoUrl.endsWith("/"), `${item.id}: demoUrl must be a local package route`);
   assert.ok(item.sourceUrl.startsWith("https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/"), `${item.id}: sourceUrl must point to its repository package`);
   assert.match(item.licenseStatus.toLowerCase(), /all rights reserved/, `${item.id}: do not imply external-use rights before approval`);

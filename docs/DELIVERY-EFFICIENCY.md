@@ -132,3 +132,8 @@ This slice follows the one-vertical-batch rule: package UI, copy, metadata, cata
 - The final exact-head PR CI is the authoritative pre-merge gate. Do not label package evidence automated-verified until that run passes.
 - Do not use generic `[skip ci]` on changes that alter deployed assets: it also suppresses the separate online deployment acceptance workflow. Keep the online smoke after production-input changes.
 - After merge, verify both main CI and online deployment acceptance for the exact merge SHA. Docs-only changes may use a targeted no-build path only when the online-smoke path filter is unaffected.
+
+
+## Scheduling acceptance — 2026-12-03
+
+Booking flows need distinct test boundaries: service selection, date-window rules, disabled slots, timezone disclosure, required guest fields, consent, local/remote confirmation semantics, reset and mobile layout. Do not call a local confirmation a booking. In production, simulate concurrent requests and verify server-side conflict responses; a browser-only suite cannot prove atomic booking correctness.

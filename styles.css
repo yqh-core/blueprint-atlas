@@ -1242,3 +1242,43 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 @media (prefers-reduced-motion:reduce) {
   .detail-mobile-actions .detail-button { transition:none; }
 }
+
+
+/* Structured build-pack workspace: clear artifact navigation without adding a backend. */
+.artifact-workspace { display:grid; grid-template-columns:190px minmax(0,1fr); gap:18px; align-items:start; }
+.artifact-tabs { display:grid; gap:7px; }
+.artifact-tab {
+  display:flex; align-items:center; gap:10px; width:100%; min-height:43px;
+  padding:10px 12px; border:1px solid rgba(255,255,255,.12); border-radius:5px;
+  background:rgba(8,18,29,.24); color:#b8c3c8; text-align:left;
+  font:10px var(--sans); cursor:pointer; transition:background .18s,border-color .18s,color .18s;
+}
+.artifact-tab span { color:#d88a6a; font:9px var(--mono); }
+.artifact-tab:hover { border-color:rgba(232,138,104,.5); color:#f3f0e7; }
+.artifact-tab[aria-pressed="true"] { border-color:rgba(232,138,104,.8); background:rgba(232,138,104,.12); color:#fff; }
+.artifact-preview { min-width:0; }
+.artifact-preview-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0 0 9px; }
+.artifact-preview-heading strong { color:#f3f0e7; font:17px var(--serif); }
+.artifact-preview-heading span { color:#87989f; font:7px var(--mono); letter-spacing:.12em; }
+#artifact-summary { margin:6px 0 0; color:#a6b1b5; font-size:10px; line-height:1.6; }
+#generated-prompt { min-height:380px; max-height:650px; }
+.output-button-row { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+.output-button-row .button { min-height:38px; padding:9px 12px; font-size:9px; }
+@media (max-width:760px) {
+  .prompt-output { padding:19px 16px; }
+  .artifact-workspace { grid-template-columns:1fr; gap:13px; }
+  .artifact-tabs { display:flex; flex-wrap:wrap; gap:6px; }
+  .artifact-tab { width:auto; min-height:37px; padding:8px 10px; font-size:9px; }
+  .artifact-preview-heading { align-items:flex-start; }
+  #generated-prompt { min-height:330px; font-size:9px; }
+  .output-actions { align-items:stretch; flex-direction:column; }
+  .output-button-row { justify-content:flex-start; }
+}
+@media (max-width:420px) {
+  .artifact-tab { flex:1 1 calc(50% - 6px); justify-content:flex-start; }
+  .artifact-preview-heading span { font-size:6px; }
+  .output-button-row .button { flex:1 1 100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .artifact-tab { transition:none; }
+}

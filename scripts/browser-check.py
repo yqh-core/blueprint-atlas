@@ -455,6 +455,30 @@ def main() -> None:
             concept_page.close()
             detail_page.close()
 
+            for blueprint_id, slug, demo_path in [
+                ("commerce-store", "commerce-storefront", "/blueprints/commerce-storefront/"),
+                ("analytics-dashboard", "operations-dashboard", "/blueprints/operations-dashboard/"),
+                ("local-booking", "appointment-booking", "/blueprints/appointment-booking/"),
+                ("creator-portfolio", "creative-portfolio", "/blueprints/creative-portfolio/"),
+            ]:
+                product_page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+                product_html = (ROOT / "dist" / "blueprint" / blueprint_id / "index.html").read_text(encoding="utf-8")
+                product_html = product_html.replace('<link rel="stylesheet" href="/styles.css">', "")
+                image_bytes = base64.b64encode((ROOT / "assets" / "previews" / f"{slug}-desktop.webp").read_bytes()).decode("ascii")
+                product_html = product_html.replace(f'src="/assets/previews/{slug}-desktop.webp"', f'src="data:image/webp;base64,{image_bytes}"')
+                product_page.set_content(product_html, wait_until="domcontentloaded", timeout=10000)
+                product_page.add_style_tag(content=css)
+                preview = product_page.locator(".detail-preview-image")
+                assert preview.count() == 1, f"{blueprint_id} detail page must use its real browser capture"
+                assert preview.get_attribute("alt") and "browser-captured" in preview.get_attribute("alt").lower()
+                assert preview.evaluate("image => image.complete && image.naturalWidth > 0"), f"{blueprint_id} detail preview must load"
+                assert product_page.locator("#live-demo iframe").get_attribute("src") == demo_path
+                assert_accessible_semantics(product_page, f"{blueprint_id} detail page")
+                product_page.set_viewport_size({"width": 390, "height": 844})
+                assert product_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"{blueprint_id} detail page overflows on mobile"
+                assert product_page.locator(".detail-mobile-actions").is_visible(), f"{blueprint_id} mobile actions must remain available"
+                product_page.close()
+
             method_page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
             method_page.set_content(methodology, wait_until="domcontentloaded", timeout=10000)
             method_page.add_style_tag(content=css)

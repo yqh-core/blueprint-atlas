@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "appointment-booking",
+  "version": "0.1.0",
+  "title": "Stillpoint Studio Appointment Booking",
+  "summary": "A responsive appointment request flow with service selection, date and time slots, guest validation and an honest local confirmation preview.",
+  "status": "automated-verified",
+  "evidence": {
+    "level": "automated-verified",
+    "automatedTests": "Playwright Chromium: service selection, date/time slots, required guest validation, local confirmation preview, reset flow, mobile overflow and no external requests or browser errors.",
+    "browser": "Playwright 1.56.0 Chromium",
+    "humanReview": "Pending",
+    "userObserved": false
+  },
+  "runtime": "Static HTML, CSS and browser-native JavaScript. Serve with a local HTTP server; no build step or runtime dependency.",
+  "dependencies": [],
+  "dataHandling": "Guest fields are used only to render a local confirmation preview in the current page. No form data is transmitted or persisted.",
+  "commercial": {
+    "commercialLicense": "not granted",
+    "samplePricing": true,
+    "checkout": false,
+    "formBackend": false
+  },
+  "limitations": [
+    "Availability and service fees are sample data.",
+    "The confirmation is local only; no appointment is created and no email or calendar invite is sent.",
+    "No calendar sync, conflict prevention, slot locking, payment, authentication or backend exists.",
+    "Times are displayed in browser local time and are not converted or validated against a host time zone.",
+    "Production must handle daylight-saving transitions, concurrency, booking holds, cancellation and rescheduling."
+  ]
+}

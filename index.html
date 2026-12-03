@@ -24,30 +24,30 @@
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#library">Blueprints</a>
-        <a href="#composer">Build a brief</a>
-        <a href="#quality">Quality standard</a>
+        <a href="#composer">Brief builder</a>
+        <a href="#quality">Quality</a>
         <a href="#agents">For agents</a>
-        <a href="#business">Business model</a>
+        <a href="#roadmap">Roadmap</a>
       </nav>
-      <a class="header-cta" href="#library">Explore the library <span aria-hidden="true">↗</span></a>
+      <a class="header-cta" href="#library">Browse blueprints <span aria-hidden="true">↗</span></a>
       <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     </div>
     <div class="mobile-nav shell" hidden>
-      <a href="#library">Blueprints</a><a href="#composer">Build a brief</a><a href="#quality">Quality standard</a><a href="#agents">For agents</a><a href="#business">Business model</a>
+      <a href="#library">Blueprints</a><a href="#composer">Brief builder</a><a href="#quality">Quality</a><a href="#agents">For agents</a><a href="#roadmap">Roadmap</a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero shell" id="top">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> A practical library for AI-built websites <span class="eyebrow-line"></span> <span class="eyebrow-index">FIELD NOTE 001</span></div>
-        <h1>Build from a<br><em>better starting point.</em></h1>
-        <p class="hero-lede">Go beyond pretty screenshots. Start with a clear product brief, a reusable design system, an implementation prompt and a quality bar you can actually verify.</p>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A hands-on blueprint library for AI builders <span class="eyebrow-line"></span> <span class="eyebrow-index">FIELD NOTE 001</span></div>
+        <h1>Find your next build.<br><em>Start one step ahead.</em></h1>
+        <p class="hero-lede">Browse practical website blueprints, inspect working demos, then take a build brief your AI coding agent can use.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#library">Explore blueprints <span aria-hidden="true">↗</span></a>
           <a class="button button-quiet" href="#composer">Shape your next build <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="hero-proofline"><span class="proof-mark">✳</span><span>Four runnable kits. Browser-checked workflows. No invented traction.</span></div>
+        <div class="hero-proofline"><span class="proof-mark">✳</span><span>4 runnable kits with browser checks · 8 concept briefs clearly labeled</span></div>
       </div>
       <div class="hero-art hero-preview-art" aria-label="Real browser previews of four runnable Blueprint Atlas kits">
         <div class="hero-preview-board">
@@ -69,7 +69,7 @@
           </a>
         </div>
         <div class="hero-preview-proof"><span>04 / 04</span><strong>Runnable source kits</strong><small>Real browser captures · Chromium checked</small></div>
-        <div class="hero-preview-note"><span>↗</span> Inspect the actual experience</div>
+        <div class="hero-preview-note"><span>↗</span> Open a working demo</div>
       </div>
       <div class="hero-bottomline">
         <div class="hero-bottom-label">THE BUILD LOOP</div>
@@ -85,7 +85,7 @@
         <div><strong id="blueprint-count">12</strong><span>blueprints to explore</span></div>
         <div><strong>04</strong><span>runnable source kits</span></div>
         <div><strong>01</strong><span>local brief builder</span></div>
-        <p>Start with a clear pattern. Inspect the real demo. Take the source when it fits.</p>
+        <p>Search by what you are building, who it is for, or the job it needs to do. Open a blueprint to see its structure, prompt, stack and known limits.</p>
       </div>
     </section>
 
@@ -95,26 +95,26 @@
         <p>Each blueprint starts with a business outcome, not a trendy visual. Browse a pattern, inspect its build brief and adapt the prompt to your product.</p>
       </div>
       <div class="library-toolbar">
-        <label class="search-box"><span class="sr-only">Search blueprints</span><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search by product, audience, feature or tag…" autocomplete="off"><button class="search-clear" id="clear-search" type="button" aria-label="Clear search" hidden>×</button><kbd>/</kbd></label>
+        <label class="search-box"><span class="sr-only">Search blueprints</span><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search by site type, goal, audience or feature…" autocomplete="off"><button class="search-clear" id="clear-search" type="button" aria-label="Clear search" hidden>×</button><kbd>/</kbd></label>
         <label class="sort-control"><span>Sort</span><select id="sort-select"><option value="relevance" selected>Best match</option><option value="featured">Featured</option><option value="alpha">Name A–Z</option><option value="newest">Recently added</option></select></label>
-        <label class="evidence-control"><span>Evidence</span><select id="evidence-select"><option value="All">All evidence</option><option value="concept">Concept</option><option value="built">Built</option><option value="automated-verified">CI verified</option></select></label>
+        <label class="evidence-control"><span>Evidence</span><select id="evidence-select"><option value="All">All evidence</option><option value="concept">Concept</option><option value="built">Built</option><option value="automated-verified">Automated checks</option></select></label>
       </div>
       <div class="filter-row" id="filter-row" aria-label="Filter blueprints by category">
         <button class="filter-chip active" type="button" data-category="All" aria-pressed="true">All patterns <span>12</span></button>
       </div>
       <div class="tag-filter-row" id="tag-filter-row" aria-label="Browse by type, use case, audience, style and interaction"></div>
-      <div class="results-line"><span id="results-count">Showing 12 of 12 blueprints</span><span id="results-status">8 concepts · 4 CI-verified</span><button class="clear-filters-inline" id="clear-filters-inline" type="button" hidden>Clear all</button></div>
+      <div class="results-line"><span id="results-count">Showing 12 of 12 blueprints</span><span id="results-status">8 concepts · 4 automated checks</span><button class="clear-filters-inline" id="clear-filters-inline" type="button" hidden>Clear all</button></div>
       <div class="blueprint-grid" id="blueprint-grid" aria-live="polite"></div>
-      <div class="empty-state" id="empty-state" hidden><div class="empty-icon">⌕</div><h3>No blueprint found</h3><p>Try a broader search or clear selected categories, tags and evidence filters.</p><button class="text-button" id="clear-filters" type="button">Clear filters ↗</button></div>
+      <div class="empty-state" id="empty-state" hidden><div class="empty-icon">⌕</div><h3>No matching blueprint</h3><p>Try another keyword or remove a filter to see more blueprints.</p><button class="text-button" id="clear-filters" type="button">Clear filters ↗</button></div>
     </section>
 
     <section class="composer-section" id="composer">
       <div class="shell composer-layout">
         <div class="composer-intro">
           <div class="eyebrow">THE BRIEF BUILDER <span class="eyebrow-index">02 / ADAPT</span></div>
-          <h2>Turn a rough idea<br>into a <em>buildable brief.</em></h2>
-          <p>Give the project a goal, audience and commercial direction. The builder produces a structured starting prompt you can paste into your coding agent — without locking you into one model or stack.</p>
-          <div class="composer-points"><div><b>01</b><span>Define the outcome before the layout.</span></div><div><b>02</b><span>Choose a stack your team can maintain.</span></div><div><b>03</b><span>Include conversion and release checks from day one.</span></div></div>
+          <h2>Turn an idea into<br><em>a useful build brief.</em></h2>
+          <p>Set the goal, audience and stack. Get a structured brief you can review, edit and paste into your coding agent. It runs in your browser; no account or AI call needed.</p>
+          <div class="composer-points"><div><b>01</b><span>Start with the user outcome.</span></div><div><b>02</b><span>Choose a maintainable stack.</span></div><div><b>03</b><span>Add conversion and release criteria.</span></div></div>
         </div>
         <form class="brief-form" id="brief-form">
           <div class="form-head"><div><span class="form-kicker">NEW PROJECT / QUICK BRIEF</span><h3>Your next build</h3></div><span class="form-count">01—06</span></div>

@@ -33,4 +33,6 @@ jobs:
           echo "Testing branch: $GITHUB_REF_NAME"
           echo "Testing commit: $GITHUB_SHA"
       - name: Verify deployed Blueprint Atlas routes and SEO policy
+        env:
+          EXPECTED_DEPLOY_COMMIT: ${{ github.sha }}
         run: npm run smoke:deployed -- https://blueprint-atlas.yqhgry.workers.dev

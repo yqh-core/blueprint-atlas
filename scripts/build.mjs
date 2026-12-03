@@ -30,5 +30,7 @@ for (const file of ["styles.css", "src/app.js", "src/catalog.mjs", "assets/favic
   const fullPath = path.join(out, file);
   try { await readFile(fullPath); } catch { throw new Error(`Build output missing ${file}`); }
 }
-await writeFile(path.join(out, "BUILD-INFO.txt"), `Blueprint Atlas static build\nBuilt: ${new Date().toISOString()}\nSource: zero-dependency ES modules\n`);
+const sourceCommit = process.env.WORKERS_CI_COMMIT_SHA || process.env.GITHUB_SHA || "unknown";
+const sourceBranch = process.env.WORKERS_CI_BRANCH || process.env.GITHUB_REF_NAME || "local";
+await writeFile(path.join(out, "BUILD-INFO.txt"), `Blueprint Atlas static build\nBuilt: ${new Date().toISOString()}\nSource: zero-dependency ES modules\nSource commit: ${sourceCommit}\nBuild branch: ${sourceBranch}\n`);
 console.log(`Build OK: ${out}`);

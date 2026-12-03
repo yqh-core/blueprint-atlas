@@ -21,13 +21,35 @@ const routes = [
   {path:"/llms-full.txt",contentType:"text/plain",validate:body=>body.includes("Full machine-readable catalogue")&&body.includes("## Rights")},
   ...blueprints.map(item=>({path:`/blueprint/${item.id}.md`,contentType:"text/markdown",validate:body=>body.startsWith(`# ${item.title}`)&&body.includes("## Evidence")&&body.includes("## Rights")})),
   {path:"/sitemap.xml",contentType:"application/xml",validate:body=>body.includes("<urlset")},
-  {path:"/robots.txt",contentType:"text/plain",validate:body=>body.includes("Sitemap:")}
+  {path:"/robots.txt",contentType:"text/plain",validate:body=>body.includes("Sitemap:")},
+  {path:"/BUILD-INFO.txt",contentType:"text/plain",validate:body=>body.includes("Source commit:")&&body.includes("Build branch:")}
 ];
+
+async function waitForExpectedBuild(base,fetchImpl,expectedCommit){
+ if(!expectedCommit)return;
+ let lastObserved="BUILD-INFO.txt not available";
+ for(let attempt=1;attempt<=10;attempt++){
+  try{
+   const response=await fetchImpl(new URL("/BUILD-INFO.txt",base),{signal:AbortSignal.timeout(10000)});
+   if(response.status===200){
+    const info=await response.text();
+    if(info.includes(`Source commit: ${expectedCommit}`)){
+     console.log(`Confirmed deployed source commit: ${expectedCommit}`);
+     return;
+    }
+    lastObserved=info.trim().replace(/\s+/g," ").slice(0,240);
+   }else lastObserved=`BUILD-INFO.txt returned HTTP ${response.status}`;
+  }catch(error){lastObserved=error.message;}
+  if(attempt<10)await new Promise(resolve=>setTimeout(resolve,10000));
+ }
+ throw new Error(`Timed out waiting for deployed commit ${expectedCommit}. Last observed: ${lastObserved}`);
+}
 
 export async function verifyDeployment(siteUrl,fetchImpl=fetch){
  const base=new URL(siteUrl);
  assert.ok(["https:","http:"].includes(base.protocol),"site URL must use HTTP or HTTPS");
  assert.ok(base.protocol==="https:"||["localhost","127.0.0.1"].includes(base.hostname),"non-local deployment URLs must use HTTPS");
+ await waitForExpectedBuild(base,fetchImpl,process.env.EXPECTED_DEPLOY_COMMIT);
  const checked=[];
  const failures=[];
  for(const route of routes){
@@ -40,6 +62,7 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch){
    }
    assert.ok(contentType.includes(route.contentType),`${route.path} should return ${route.contentType} (received ${contentType||"missing"})`);
    const body=await response.text();
+   if(route.path==="/BUILD-INFO.txt")console.log(`Deployed build metadata:\n${body.trim()}`);
    assert.ok(route.validate(body),`${route.path} failed its content/evidence assertion`);
    if(route.path.startsWith("/blueprints/")&&route.path.endsWith("/")){
     assert.equal((response.headers.get("x-frame-options")||"").toLowerCase(),"sameorigin","same-origin demo iframe must be allowed");
@@ -76,7 +99,7 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch){
    if(robots.includes("Disallow: /"))failures.push("production robots.txt blocks the site");
   }
  }catch(error){failures.push(`/robots.txt: ${error.message}`);}
- if(failures.length)throw new Error(`Deployed smoke failed: ${checked.length}/${routes.length} routes passed.\\n${failures.map(item=>"- "+item).join("\\n")}`);
+ if(failures.length)throw new Error(`Deployed smoke failed: ${checked.length}/${routes.length} routes passed.\n${failures.map(item=>"- "+item).join("\n")}`);
  return checked;
 }
 const invokedPath=process.argv[1]?pathToFileURL(resolve(process.argv[1])).href:"";

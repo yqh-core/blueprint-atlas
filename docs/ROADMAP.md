@@ -235,3 +235,13 @@ Next product slices: (1) merge this agent/share-link batch; (2) generate dedicat
 - Agent Skill copy now binds directly to the actual copy button rather than relying on a parent element with a duplicate class name.
 - Added unit, HTTP smoke and Chromium assertions for these journeys.
 - CI topology remains one job; no workflow expansion or matrix was introduced.
+
+
+## 2026-12-03 — merged baseline and remaining gates
+
+- P1: complete — PR #17 merged to main at `991d44cb16066ad10108065efab89c3e2ddf3685`; exact PR head passed CI Run #135.
+- P2: complete — product-specific detail content for all four runnable kits, with clear walkthrough, quick start, boundaries and troubleshooting.
+- P3: complete — relevance search, contextual facets, clear controls, embedded demos and tag-based related recommendations.
+- P4: awaiting explicit licence-owner decisions and provenance/legal review. Keep All Rights Reserved until approved.
+- P5: awaiting one-time Cloudflare Pages Git integration and verified production smoke.
+- P6: awaiting real buyer/purchase-intent evidence after licence and deployment gates; no premature checkout.

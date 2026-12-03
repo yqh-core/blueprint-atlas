@@ -397,3 +397,15 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - Cloudflare Pages build settings are now specified as `npm run build` → `dist`. GitHub Actions owns the full test suite; Pages should only build and publish. This avoids duplicating all tests for each Git-integration preview.
 - Official Cloudflare build configuration: https://developers.cloudflare.com/pages/configuration/build-configuration/ (Vite: `npm run build`, output `dist`).
 - Next: exact-head CI must pass, then merge PR #17. P4 remains owner/licence-review gated; P5 still requires the one-time Pages Git integration and a real deployment URL; P6 requires actual purchase-intent evidence.
+
+
+## Merged baseline — 2026-12-03
+
+- PR #17 was merged into `main` by squash merge. Merge commit: `991d44cb16066ad10108065efab89c3e2ddf3685`.
+- Exact PR head `a603d5ce2359689383de69e3dc543716724dc7dd` passed CI Run #135 (`47004989629`) with conclusion `success`. The run covered clean Agent Skill installation, Node syntax/unit/build/HTTP smoke, package ZIP/SHA verification, clean shadcn Registry installation, public-page/internal-doc boundary, all four package Chromium suites and full-site Chromium acceptance.
+- P1 complete: PR merged. P2 complete: four runnable product detail pages have product-specific quick start, walkthrough, technical boundaries and troubleshooting. P3 complete: best-match search, contextual facet counts, clear-search/clear-all, live runnable demo embeds, taxonomy and related recommendations.
+- CI is still one verify job with concurrency cancellation and cached tools. No matrix or extra workflow was introduced.
+- P4 remains blocked: root `LICENSE` is All Rights Reserved. The tier proposal is not a licence grant. Owner decisions and qualified legal/provenance review are required before issuing commercial/client-delivery rights or publishing paid release assets.
+- P5 remains blocked: no Cloudflare Pages Git integration or production URL has been verified from this session. Configuration is documented as `npm run build` → `dist`, Node 22, production branch `main`, with PR previews. After connection, run `npm run smoke:deployed -- https://YOUR-PAGES-URL`.
+- P6 remains blocked: no real purchase-intent evidence exists. Do not add a fake checkout or claim demand. Validate one-off purchase intent only after the rights and production gates are resolved.
+- This handoff update is documentation-only; it uses a skip-CI commit so it does not trigger a redundant full Actions run.

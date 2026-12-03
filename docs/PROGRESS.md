@@ -315,3 +315,13 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Full-site browser acceptance reached the crawlable detail-page checks and failed because the clipboard mock was registered with `add_init_script` before `set_content`; that setup path did not reliably install the stub for the injected document.
 - The browser test now installs the secure-context and clipboard stub directly after `set_content`, matching the already-passing homepage test pattern. This is a test-harness correction, not a product clipboard defect.
 - Cloudflare Pages build configuration was also made leaner: Pages runs `npm run build` to produce `dist`; GitHub Actions remains responsible for the full verification suite.
+
+
+## Merged release checkpoint — 2026-12-03
+
+- PR #17 merged into `main`: `991d44cb16066ad10108065efab89c3e2ddf3685`.
+- Exact PR head `a603d5ce2359689383de69e3dc543716724dc7dd` passed CI Run #135 (`47004989629`), including full-site Chromium acceptance and all four package browser suites.
+- P1–P3 complete: Agent Skill/detail-page baseline merged; four runnable detail pages expanded; catalogue discovery and embedded demo conversion shipped.
+- P4 not released: All Rights Reserved remains active pending owner-approved licence terms and qualified review.
+- P5 not deployed: Cloudflare Pages Git integration and production smoke remain outstanding.
+- P6 not validated: no real paid-intent signal; no checkout built.

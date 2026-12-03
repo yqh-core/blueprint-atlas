@@ -227,3 +227,15 @@ Applied: clear collection categories, product count, price sorting, visible poli
 ### Product principle
 
 A dashboard is an operator tool, not a hero page with KPI-shaped decoration. A commerce page is a purchase journey, not a product grid alone. Every sample data point and non-production boundary must be explicit. Do not borrow code, assets, brand identity or protected expression from reference projects; learn interaction and information architecture patterns only.
+
+
+## 2026-12-03 — Scheduling product research
+
+- Cal.com v6.6 design system and scheduling-link redesign: https://site.cal.com/blog/calcom-v6-6
+- Cal.com product scope (booking links, calendar integrations, workflows, API and embeds): https://cal.com/about
+- Cal.com availability and booking changelog: https://site.cal.com/changelog
+- SaaS calendar and scheduling UX patterns: https://www.saasui.design/blog/saas-calendar-scheduling-ux-patterns
+
+Adopted patterns: make service duration and fee explicit before date selection; show only selectable slots; make the time zone visible; keep a concise session summary; make the confirmation state unambiguous. Production correctness must additionally address UTC storage, IANA time zones, daylight-saving changes, server-side availability revalidation, atomic slot holds, concurrent booking conflicts, reminders, cancellation and rescheduling.
+
+This starter intentionally stops at a local request preview. It does not mimic Cal.com's brand, assets or source code. The reference informs product architecture and interaction expectations only.

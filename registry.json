@@ -4,6 +4,75 @@
   "homepage": "https://github.com/yqh-core/blueprint-atlas",
   "items": [
     {
+      "name": "appointment-booking",
+      "type": "registry:item",
+      "title": "Stillpoint Studio Appointment Booking",
+      "description": "A responsive appointment request flow with service selection, date and time slots, guest validation and an honest local confirmation preview.",
+      "meta": {
+        "version": "0.1.0",
+        "runtime": "Static HTML, CSS and browser-native JavaScript. Serve with a local HTTP server; no build step or runtime dependency.",
+        "evidenceLevel": "automated-verified",
+        "commercialLicense": "not granted"
+      },
+      "files": [
+        {
+          "path": "blueprints/appointment-booking/app.js",
+          "type": "registry:file",
+          "target": "blueprints/appointment-booking/app.js"
+        },
+        {
+          "path": "blueprints/appointment-booking/browser-check.py",
+          "type": "registry:file",
+          "target": "blueprints/appointment-booking/browser-check.py"
+        },
+        {
+          "path": "blueprints/appointment-booking/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/appointment-booking/CHANGELOG.md"
+        },
+        {
+          "path": "blueprints/appointment-booking/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/appointment-booking/DESIGN.md"
+        },
+        {
+          "path": "blueprints/appointment-booking/index.html",
+          "type": "registry:file",
+          "target": "blueprints/appointment-booking/index.html"
+        },
+        {
+          "path": "blueprints/appointment-booking/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/appointment-booking/LICENSE.md"
+        },
+        {
+          "path": "blueprints/appointment-booking/manifest.json",
+          "type": "registry:file",
+          "target": "blueprints/appointment-booking/manifest.json"
+        },
+        {
+          "path": "blueprints/appointment-booking/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/appointment-booking/PROMPT.md"
+        },
+        {
+          "path": "blueprints/appointment-booking/README.md",
+          "type": "registry:file",
+          "target": "blueprints/appointment-booking/README.md"
+        },
+        {
+          "path": "blueprints/appointment-booking/styles.css",
+          "type": "registry:file",
+          "target": "blueprints/appointment-booking/styles.css"
+        },
+        {
+          "path": "blueprints/appointment-booking/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/appointment-booking/TESTING.md"
+        }
+      ]
+    },
+    {
       "name": "commerce-storefront",
       "type": "registry:item",
       "title": "FORMA Objects Commerce Storefront",

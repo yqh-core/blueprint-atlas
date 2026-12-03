@@ -4,6 +4,20 @@ Updated: 2026-12-03
 Repository: https://github.com/yqh-core/blueprint-atlas  
 Scope: Blueprint Atlas only.
 
+
+
+## Current state override — 2026-12-04 (authoritative)
+
+- Repository: `yqh-core/blueprint-atlas`; scope remains Blueprint Atlas only.
+- PR #49 merged the buyer comparison workspace and the repeatable third-party asset audit. It compares the eight runnable packages from the canonical catalogue; it does not invent rankings, prices or integration-hour estimates.
+- PR #50 merged as `a6ac96f97c0e564db8ffd3e508ae71e23e9437fb`. Exact-head CI Run `47145212075` (Run #265) passed. The comparison workspace now loads same-origin `/compare/comparison.js` and `/compare/comparison.json`, and its Chromium acceptance runs under an explicit same-origin CSP.
+- CI policy: full verification remains required on PRs and manual dispatch remains available; duplicate full CI on main push was removed. Do not infer that production has deployed the new SHA: no post-merge online smoke result has yet been confirmed for `a6ac96f`.
+- Catalogue baseline remains 12 entries: 8 runnable packages and 4 concept briefs. The eight packages are JSON Workbench, Hookscope, SignalDesk, Northline Studio, FORMA Objects Commerce Storefront, Northstar Operations Dashboard, Stillpoint Appointment Booking and Aster Creative Portfolio.
+- All eight packages have dedicated browser acceptance. The comparison workspace and asset audit are merged; their production deployment confirmation is a separate gate.
+- Root licence remains All Rights Reserved. No commercial use, client delivery, redistribution, resale or external source reuse is granted. No public paid download, checkout or revenue evidence is claimed.
+- Next product is Product Configurator (ninth runnable package), with a research/acceptance brief in `docs/PRODUCT-CONFIGURATOR-BRIEF.md`. Interactive Explainer follows only after the configurator is complete and quality-gated.
+- The eight detail-page buyer-copy/onboarding pass remains an open product task; do not describe it as complete merely because generated detail routes exist.
+
 ## Current authority
 
 - Default branch: `main`; latest product-code commit and deployed source is `4479699b63dc812c311dbe08add862adbc531009` (PR #35). PR #36 test/evidence-only changes merged as `b7eb906af01cdfc022837f7a5d72610386866c40`; production assets did not change.

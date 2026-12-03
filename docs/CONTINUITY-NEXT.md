@@ -93,3 +93,12 @@ Update root `CONTINUITY-NEXT.md`, this file, `docs/ROADMAP.md`, `docs/PROGRESS.m
 - PR #45 merged as `a32d35e0c90cb94347e7ee7f560f48f31641d489`; exact-head CI Run `47113659915` passed and deployed online smoke Run `47114062885` confirmed that exact SHA, 43 existing routes and SEO/security policy.
 - Follow-up Issue #37 remains open for one narrow acceptance gap: the current online smoke checked the deployed SHA and page routes but did not yet assert the eight WebP asset URLs themselves. PR #46 adds byte-level checks for desktop/mobile previews in both local HTTP smoke and production online smoke.
 - Close Issue #37 only after PR #46 exact-head CI and deployed smoke verify all eight image routes return HTTP 200, `image/webp` and non-empty bytes.
+
+## Preview integration completed — 2026-12-03
+
+- Product release PR #45 merged at `a32d35e0c90cb94347e7ee7f560f48f31641d489`. Homepage task cards, catalogue/dialog and all four generated product detail pages now use actual responsive browser captures for Commerce, Operations, Booking and Portfolio.
+- Exact-head PR CI Run `47113659915` passed; main CI Run `47114062956` passed; production deployment smoke Run `47114062885` confirmed deployed `BUILD-INFO.txt` source `a32d35e0c90cb94347e7ee7f560f48f31641d489` and the existing 43 route/SEO/security checks.
+- PR #46 added byte-level checks for all eight WebP asset URLs. Its exact-head CI Run `47115122616` and main CI Run `47115561477` passed. Production online smoke Run `47115561431` passed **51 routes**, including all eight desktop/mobile WebP URLs returning HTTP 200, `image/webp` and non-empty bytes; production build source remains the verified product release SHA `a32d35e`.
+- Issue #37 is closed. Eight optimized WebP assets and their provenance manifest remain versioned in `assets/previews/` (244,738 bytes total).
+- Preview promotion workflow is manual-only; do not run it for routine code changes.
+- Next planned slice: improve buyer-oriented information architecture and onboarding across the eight runnable detail pages, then audit package/source/font/icon/image/dependency provenance and rights. Keep All Rights Reserved until licensing rights are approved; no commercial-use promise, payment UI, account system or agent source-writing distribution before that gate.

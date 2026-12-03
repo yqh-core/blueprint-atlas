@@ -497,3 +497,10 @@ Do not copy reference code, brand identity, imagery or protected layouts. Use th
 
 - Real desktop/mobile preview assets are integrated and deployed at main SHA `a32d35e0c90cb94347e7ee7f560f48f31641d489`; exact-head CI and online smoke passed.
 - A final acceptance enhancement adds explicit production HTTP/content-type/byte checks for all eight WebP URLs before closing Issue #37.
+
+
+## 2026-12-03 — Preview integration completed
+
+- PR #45 integrated real desktop/mobile browser captures into homepage task cards and generated detail pages; PR #46 added explicit binary asset route checks.
+- PR CI, main CI and production online smoke are green. Final online smoke verified 51 routes, including all eight WebP assets (HTTP 200, `image/webp`, non-empty bytes) against deployed build source `a32d35e`.
+- Issue #37 closed. Next: buyer-oriented detail-page onboarding, then package provenance and rights audit.

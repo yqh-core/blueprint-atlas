@@ -33,10 +33,7 @@ def source_bundle() -> tuple[str, str, str, str]:
     html = html.replace('<link rel="stylesheet" href="/styles.css">', "")
     html = html.replace('  <script type="module" src="/src/app.js"></script>', "")
     catalog = catalog.replace("export const ", "const ").replace("export function ", "function ")
-    app = app.replace(
-        'import { blueprints, categories, taxonomyGroups, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";',
-        "",
-    )
+    app = re.sub(r'^import\\s+\\{[^}]+\\}\\s+from\\s+"\\./catalog\\.mjs";\\s*', "", app, count=1, flags=re.MULTILINE)
     return html, methodology, css, catalog + "\n" + app
 
 

@@ -128,10 +128,10 @@ def main() -> None:
             assert page.get_by_role("link", name=re.compile("Open a live demo")).get_attribute("href") == "/blueprints/json-workbench/"
             assert_accessible_semantics(page, "homepage")
             assert not page_errors, f"Homepage JavaScript errors: {page_errors}"
-            assert page.locator(".blueprint-card").count() == 12
+            assert page.locator(".blueprint-card").count() == 13
             assert "9 runnable kits" in page.locator(".hero-proofline").inner_text().lower()
             assert "4 concept briefs" in page.locator(".hero-proofline").inner_text().lower()
-            assert page.locator(".signal-inner > div").nth(1).locator("strong").inner_text() == "08"
+            assert page.locator(".signal-inner > div").nth(1).locator("strong").inner_text() == "09"
             assert "9 automated-verified packages" in page.locator(".quality-status").inner_text().lower()
             hero_tiles = page.locator(".hero-preview-tile")
             assert hero_tiles.count() == 4
@@ -193,14 +193,14 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator("#clear-search").is_visible()
             page.locator("#clear-search").click()
-            assert page.locator(".blueprint-card").count() == 12
+            assert page.locator(".blueprint-card").count() == 13
             page.locator("#search-input").fill("JSON")
             page.locator("#sort-select").select_option("relevance")
             assert page.locator(".card-content h3").first.inner_text() == "JSON Workbench"
             page.locator("#search-input").fill("no-such-blueprint")
             assert page.locator("#empty-state").is_visible()
             page.locator("#clear-filters").click()
-            assert page.locator(".blueprint-card").count() == 12
+            assert page.locator(".blueprint-card").count() == 13
 
             page.locator('[data-tag="Lead generation"]').click()
             assert page.locator(".blueprint-card").count() == 4
@@ -209,7 +209,7 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator(".card-content h3").first.inner_text() == "Stillpoint Studio Appointment Booking"
             page.locator("[data-clear-tags]").click()
-            assert page.locator(".blueprint-card").count() == 12
+            assert page.locator(".blueprint-card").count() == 13
             page.locator("#tag-filter-row [data-tag='Landing page']").click()
             assert page.locator("#tag-filter-row [data-tag='Landing page']").get_attribute("aria-pressed") == "true"
             page.locator("#tag-filter-row [data-clear-tags]").click()
@@ -218,19 +218,19 @@ def main() -> None:
             page.locator('[data-category="SaaS"]').click()
             assert page.locator("#clear-filters-inline").is_visible()
             page.locator("#clear-filters-inline").click()
-            assert page.locator(".blueprint-card").count() == 12
+            assert page.locator(".blueprint-card").count() == 13
 
             page.locator("#evidence-select").select_option("automated-verified")
-            assert page.locator(".blueprint-card").count() == 8
+            assert page.locator(".blueprint-card").count() == 9
             verified_titles = page.locator(".card-content h3").all_inner_texts()
-            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles and "Service & Agency Lead Generation Kit" in verified_titles and "FORMA Objects Commerce Storefront" in verified_titles and "Northstar Operations Dashboard" in verified_titles and "Stillpoint Studio Appointment Booking" in verified_titles and "Aster Studio Creative Portfolio" in verified_titles
+            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles and "Service & Agency Lead Generation Kit" in verified_titles and "FORMA Objects Commerce Storefront" in verified_titles and "Northstar Operations Dashboard" in verified_titles and "Stillpoint Studio Appointment Booking" in verified_titles and "Aster Studio Creative Portfolio" in verified_titles and "FORMA Modular Desk Configurator" in verified_titles
             page.locator("#evidence-select").select_option("built")
             assert page.locator(".blueprint-card").count() == 0
             page.locator("#evidence-select").select_option("All")
-            assert page.locator(".blueprint-card").count() == 12
+            assert page.locator(".blueprint-card").count() == 13
 
             page.locator("#sort-select").select_option("newest")
-            assert page.locator(".card-content h3").first.inner_text() == "Aster Studio Creative Portfolio"
+            assert page.locator(".card-content h3").first.inner_text() == "FORMA Modular Desk Configurator"
             page.locator("#sort-select").select_option("featured")
             evidence_summary = page.locator("#results-status").inner_text().strip()
             assert "concepts" in evidence_summary.lower() and "ci-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"

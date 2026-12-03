@@ -388,7 +388,7 @@ def main() -> None:
             assert detail_page.locator(".detail-taxonomy span").count() >= 2
             assert detail_page.locator(".detail-prompt summary").count() == 1
             toc_links = detail_page.locator(".detail-toc a")
-            assert toc_links.count() == 11
+            assert toc_links.count() == 13
             assert toc_links.filter(has_text="Live demo").get_attribute("href") == "#live-demo"
             assert toc_links.filter(has_text="Quick start").get_attribute("href") == "#quick-start"
             toc_links.filter(has_text="Package contents").click()
@@ -517,7 +517,7 @@ def main() -> None:
                 method_page.screenshot(path=args.output / "methodology-mobile-390w.png", full_page=True)
 
             assert not page_errors, f"Unexpected JavaScript errors: {page_errors}"
-            print("Browser checks passed: 12-card render, relevance search, dynamic facet counts, clear filters, detail dialog, shareable deep links, Agent Skill copy, embedded runnable demos, crawlable detail pages, responsive detail pages, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
+            print("Browser checks passed: 12-card render, relevance search, dynamic facet counts, clear filters, detail dialog, shareable deep links, Agent Skill copy, embedded runnable demos, crawlable detail pages, buyer-fit and production-handoff guidance on all eight runnable detail pages, responsive detail pages, brief generation, Markdown download, mobile navigation, methodology page, no horizontal overflow, no page errors.")
             print(f"Downloaded brief: {download.suggested_filename}")
             if not args.no_screenshots:
                 print(f"Screenshots and sample output: {args.output}")

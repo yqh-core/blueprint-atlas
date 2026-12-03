@@ -89,6 +89,9 @@ def main() -> None:
             assert image_size == [480, 342], f"Unexpected screenshot sprite dimensions: {image_size}"
 
 
+            for group in ["Type","Use case","Audience","Style","Interaction"]:
+                assert page.locator("#tag-filter-row").get_by_text(group, exact=True).is_visible()
+            assert page.locator("#tag-filter-row [data-tag='Landing page']").is_visible()
             page.locator("#search-input").fill("calendar")
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator("#clear-search").is_visible()
@@ -109,6 +112,10 @@ def main() -> None:
             assert page.locator(".card-content h3").first.inner_text() == "Local service booking site"
             page.locator("[data-clear-tags]").click()
             assert page.locator(".blueprint-card").count() == 12
+            page.locator("#tag-filter-row [data-tag='Landing page']").click()
+            assert page.locator("#tag-filter-row [data-tag='Landing page']").get_attribute("aria-pressed") == "true"
+            page.locator("#tag-filter-row [data-clear-tags]").click()
+            assert page.locator("#tag-filter-row [data-tag='Landing page']").get_attribute("aria-pressed") == "false"
             assert "03" in page.locator('[data-category="SaaS"]').inner_text()
             page.locator('[data-category="SaaS"]').click()
             assert page.locator("#clear-filters-inline").is_visible()

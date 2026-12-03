@@ -1,36 +1,44 @@
-# Continuity handoff — 2026-12-02 (latest)
+# Continuity handoff — 2026-12-03 (authoritative)
 
-## Repository and latest confirmed state
+## Repository and baseline
 
 - Repository: https://github.com/yqh-core/blueprint-atlas
-- Branch: `main`
-- Last confirmed main commit: `9800f2581f93b09bb9541afb1c43a64ed581ff44`
-- GitHub connector identity has admin/push permission.
-- Strategy docs are committed under `docs/`.
-- The source ZIP was reopened directly: 42 files, ~2.17 MB uncompressed. It contains the application, test/build scripts, docs, workflow and evidence captures.
-- Clean extraction to `/mnt/data/atlas-rebuild/blueprint-atlas` passed `npm run check` (6/6 tests, 33 structure checks, build, 8 HTTP smoke checks) and `npm run build`.
+- Branch for this batch: `feat/atlas-taxonomy-efficiency-method`.
+- Main baseline: `7c6092446315fe5d3652241099b7404bc6a6d2a9`.
+- PR #17 merged; merge commit `991d44cb16066ad10108065efab89c3e2ddf3685`.
+- Exact PR head `a603d5ce2359689383de69e3dc543716724dc7dd` passed full CI Run #135 (`47004989629`).
+- Portfolio: eight concept specifications and four runnable packages — JSON Workbench, Developer Tool Launch Kit, Micro-SaaS Marketing Kit and Service & Agency Lead Generation Kit.
+- P2/P3 shipped: product-specific detail guidance, live demos, relevance search, contextual counts, clear filters and related recommendations.
+- Root LICENSE remains All Rights Reserved; every package has `commercialLicense: not granted`.
+- Cloudflare Pages Git Integration and production URL are not verified. No checkout, paid intent or revenue evidence is claimed.
 
-## Critical distinction
+## Current batch
 
-The ZIP is validated locally but has NOT yet been imported to GitHub. The current GitHub tree still contains only bootstrap/docs files. Do not describe GitHub as fully integrated. The current runtime boundary prevents directly passing archive file bytes from the container to the GitHub connector. Earlier direct Git push failed due github.com DNS resolution. The next session should solve the transfer bridge or request one minimal user action only if technically unavoidable; do not ask for GitHub reauthorization because permission is already confirmed.
+- Group catalogue discovery into Type, Use case, Audience, Style and Interaction, grounded in actual catalogue metadata, with contextual counts and AND semantics.
+- Refresh package manifest evidence to point to exact successful CI Run #135 and exact source commit.
+- Add a reusable commercial website delivery method covering buyer research, competitor analysis, design, vertical slices, CI batching, layered evidence, rights and deployment.
+- Correct stale README and continuity status. Older log entries remain historical.
 
-## Product direction
+## CI operating facts
 
-Build a trustworthy, agent-native website blueprint platform. Compete with VibeFather's discovery/demo/prompt/source/agent integration loop, but differentiate through evidence-backed packages, conversion/business logic, functional acceptance journeys, provenance, explicit commercial rights, deployment/SEO/accessibility/security/maintenance handoff and version compatibility.
+- One Ubuntu 24.04 verify job; recent full runs took ~60–90 seconds.
+- Runs #131–#135 followed rapid branch pushes; several superseded heads were cancelled.
+- Run #135 passed the exact PR head; Run #136 repeated the full suite after squash merge.
+- Main waste was frequent commits/pushes and duplicate post-merge validation, not proven runner queue saturation.
+- Complete a full feature batch before one push. Keep the single job, pinned caches and concurrency cancellation; do not add a matrix or weaken package/browser tests.
+- Manual dispatch is recovery-only. Inspect exact-head CI once after its expected duration; inspect failed steps only.
+- Branch-protection read returned 403 from the integration. Keep main-push safety; do not assume main is protected.
 
-## Next tasks, in order
+## Remaining gates
 
-1. Transfer all required text/source files and CI workflow to GitHub; upload binary screenshots separately or omit if necessary. Preserve current docs and commit history.
-2. Verify the GitHub Actions workflow runs on the imported commit.
-3. Improve the Atlas public discovery and package detail experience based on current VibeFather patterns, without copying protected assets or design.
-4. Build one complete developer-tool flagship package, clean-clone tested and labelled honestly.
-5. Stabilise package manifest/evidence schema; then add ZIP and GitHub export.
-6. Add API/CLI/Skill/MCP only after a stable schema exists.
-7. Validate paid demand before accounts, payment and subscription infrastructure.
+1. **P4 licence/release:** ZIP + SHA and extracted-source checks exist. Release workflow blocks while any package has `commercialLicense: not granted`. Owner-approved rights and provenance/legal review are required before release assets or commercial download CTAs.
+2. **P5 Pages:** connect Git Integration; production branch `main`; build `npm run build` → `dist`; Node 22; enable PR previews. Record generated URL, smoke preview, add custom domain only after checks, then run `npm run smoke:deployed -- https://...`. Verify canonical, robots and sitemap.
+3. **P6 demand:** after rights and deployment, test one concrete one-off offer or paid pilot. No fake checkout; subscriptions only after repeat value is demonstrated.
 
-## Rules
+## Working discipline
 
-- No changes to other user repositories.
-- Do not invent real users, revenue, test results or deployments.
-- Move quickly on low-risk implementation; stop only for irreversible, payment, privacy or legal decisions.
-- Keep future handoffs and decisions in this repository.
+- Work only in Blueprint Atlas.
+- Research current competitor behavior before material design/product decisions; record URL/date and translate observations into original decisions.
+- Implement UI, copy, responsive states, tests, manifest and docs in one batch.
+- One consolidated commit, one PR, one exact-head CI result. Inspect failures only; merge when green.
+- Update ROADMAP, PROGRESS, CONTINUITY-NEXT, DECISIONS and the reusable method when facts change.

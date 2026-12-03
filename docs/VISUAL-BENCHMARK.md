@@ -122,3 +122,26 @@ Do not claim compatibility with an agent until the exact integration has been te
 - Credits/rewards, popularity rankings and contributor payouts.
 
 Community voting is not an MVP feature: it needs anti-abuse, eligibility, sample-size disclosure, moderation and clear separation from objective quality evidence.
+
+
+## 2026-12-03 — Fresh VibeFather discovery benchmark
+
+Checked:
+- Catalogue: https://vibefather.ai/templates
+- Detail/prompt example: https://vibefather.ai/templates/black-hole-interactive-explainer
+- Production method: https://vibefather.ai/how-we-make-templates
+- Pricing/licence: https://vibefather.ai/pricing
+
+Observed:
+- Discovery separates Type, Use case, Role, Style and Effect; tags combine with AND semantics and show counts.
+- Cards state a concrete outcome and expose useful tags. Popular/Latest are meaningful only when backed by real usage/editorial data.
+- Detail pages connect a real demo to the exact prompt, DESIGN.md, variables, stack/model/tool provenance, page list and FAQ.
+- The production method describes building from the published prompt in a clean project, testing desktop/mobile, console errors, external requests and dependency/font licences, then human review.
+- Pricing clearly separates free personal use from Pro commercial/client work and disallows reselling source as a competing template pack.
+
+Atlas decisions:
+- Adopt five grounded taxonomy facets with counts and AND matching.
+- Keep Featured editorial and Recently added date-based; no Popular without measured data.
+- Retain Atlas's warm editorial identity; improve hierarchy and scanability without copying VibeFather's dark/lime brand.
+- Keep four runnable kits and eight concepts honestly labelled. Do not imply hundreds of live builds.
+- Do not expose paid source downloads while All Rights Reserved remains active.

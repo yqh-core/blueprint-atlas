@@ -1,1 +1,41 @@
-{"id":"service-agency-leadgen-kit","version":"0.1.0","title":"Service & Agency Lead Generation Kit","summary":"An editorial seven-page service studio site with service detail, case-study filters, transparent sample packages, process and qualified enquiry.","status":"automated-verified","evidence":{"level":"automated-verified","automatedTests":"Awaiting exact-head PR Actions result","browser":"Playwright Chromium","humanReview":"pending","userObserved":false},"runtime":"Static HTML, CSS and browser JavaScript","dependencies":[],"pages":["/","/services.html","/work.html","/process.html","/pricing.html","/about.html","/contact.html"],"dataHandling":"Enquiry form is browser-side demonstration only; no data is sent or stored.","commercial":{"samplePricing":true,"formBackend":false,"commercialLicense":"not granted"},"limitations":["Fictional studio and concept case studies","No real clients, testimonials, credentials or results","Sample starting prices are not offers or quotes","No CRM, booking, email, analytics or server-side form endpoint","No legal privacy notice or production data controls"]}
+{
+  "id": "service-agency-leadgen-kit",
+  "version": "0.1.0",
+  "title": "Service & Agency Lead Generation Kit",
+  "summary": "An editorial seven-page service studio site with service detail, case-study filters, transparent sample packages, process and qualified enquiry.",
+  "status": "automated-verified",
+  "evidence": {
+    "level": "automated-verified",
+    "automatedTests": "passed: GitHub Actions CI Run #135, Ubuntu 24.04, Playwright Chromium 1.56.0, full package and site acceptance; exact source commit a603d5ce2359689383de69e3dc543716724dc7dd",
+    "browser": "Playwright Chromium",
+    "humanReview": "pending",
+    "userObserved": false,
+    "runUrl": "https://github.com/yqh-core/blueprint-atlas/actions/runs/47004989629",
+    "sourceCommit": "a603d5ce2359689383de69e3dc543716724dc7dd",
+    "verifiedAt": "2026-12-03T00:40:07Z"
+  },
+  "runtime": "Static HTML, CSS and browser JavaScript",
+  "dependencies": [],
+  "pages": [
+    "/",
+    "/services.html",
+    "/work.html",
+    "/process.html",
+    "/pricing.html",
+    "/about.html",
+    "/contact.html"
+  ],
+  "dataHandling": "Enquiry form is browser-side demonstration only; no data is sent or stored.",
+  "commercial": {
+    "samplePricing": true,
+    "formBackend": false,
+    "commercialLicense": "not granted"
+  },
+  "limitations": [
+    "Fictional studio and concept case studies",
+    "No real clients, testimonials, credentials or results",
+    "Sample starting prices are not offers or quotes",
+    "No CRM, booking, email, analytics or server-side form endpoint",
+    "No legal privacy notice or production data controls"
+  ]
+}

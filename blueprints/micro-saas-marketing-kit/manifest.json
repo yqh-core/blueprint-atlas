@@ -1,1 +1,39 @@
-{"id":"micro-saas-marketing-kit","version":"0.1.0","title":"Micro-SaaS Marketing Kit","summary":"Product-led SaaS website with interactive workflow preview, pricing, quickstart, changelog and privacy page.","status":"automated-verified","evidence":{"level":"automated-verified","automatedTests":"Awaiting exact-head PR Actions result","browser":"Playwright Chromium","humanReview":"pending","userObserved":false},"runtime":"Static HTML, CSS and browser JavaScript","dependencies":[],"pages":["/","/pricing.html","/docs/quickstart.html","/changelog.html","/privacy.html"],"dataHandling":"Fixed sample data; no network requests, form submission, account, persistence or AI calls.","commercial":{"samplePricing":true,"checkout":false,"commercialLicense":"not granted"},"limitations":["Fictional product and sample feedback","No backend, authentication, database or ingestion","No analytics, billing, checkout or email delivery","No production privacy controls or legal advice","Prices, limits and changelog are placeholders"]}
+{
+  "id": "micro-saas-marketing-kit",
+  "version": "0.1.0",
+  "title": "Micro-SaaS Marketing Kit",
+  "summary": "Product-led SaaS website with interactive workflow preview, pricing, quickstart, changelog and privacy page.",
+  "status": "automated-verified",
+  "evidence": {
+    "level": "automated-verified",
+    "automatedTests": "passed: GitHub Actions CI Run #135, Ubuntu 24.04, Playwright Chromium 1.56.0, full package and site acceptance; exact source commit a603d5ce2359689383de69e3dc543716724dc7dd",
+    "browser": "Playwright Chromium",
+    "humanReview": "pending",
+    "userObserved": false,
+    "runUrl": "https://github.com/yqh-core/blueprint-atlas/actions/runs/47004989629",
+    "sourceCommit": "a603d5ce2359689383de69e3dc543716724dc7dd",
+    "verifiedAt": "2026-12-03T00:40:07Z"
+  },
+  "runtime": "Static HTML, CSS and browser JavaScript",
+  "dependencies": [],
+  "pages": [
+    "/",
+    "/pricing.html",
+    "/docs/quickstart.html",
+    "/changelog.html",
+    "/privacy.html"
+  ],
+  "dataHandling": "Fixed sample data; no network requests, form submission, account, persistence or AI calls.",
+  "commercial": {
+    "samplePricing": true,
+    "checkout": false,
+    "commercialLicense": "not granted"
+  },
+  "limitations": [
+    "Fictional product and sample feedback",
+    "No backend, authentication, database or ingestion",
+    "No analytics, billing, checkout or email delivery",
+    "No production privacy controls or legal advice",
+    "Prices, limits and changelog are placeholders"
+  ]
+}

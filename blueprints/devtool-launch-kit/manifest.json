@@ -6,11 +6,13 @@
   "status": "automated-verified",
   "evidence": {
     "level": "automated-verified",
-    "automatedTests": "passed: GitHub Actions Run #55; 13 Node tests, 15 HTTP smoke routes, JSON Workbench Chromium acceptance, Hookscope four-page Chromium acceptance and full-site Chromium regression",
+    "automatedTests": "passed: GitHub Actions CI Run #135, Ubuntu 24.04, Playwright Chromium 1.56.0, full package and site acceptance; exact source commit a603d5ce2359689383de69e3dc543716724dc7dd",
     "browser": "Chromium 141.0.7390.37",
-    "runUrl": "https://github.com/yqh-core/blueprint-atlas/actions/runs/46879837716",
+    "runUrl": "https://github.com/yqh-core/blueprint-atlas/actions/runs/47004989629",
     "humanReview": "pending",
-    "userObserved": false
+    "userObserved": false,
+    "sourceCommit": "a603d5ce2359689383de69e3dc543716724dc7dd",
+    "verifiedAt": "2026-12-03T00:40:07Z"
   },
   "runtime": "Static HTML, CSS and browser JavaScript",
   "dependencies": [],

@@ -409,3 +409,12 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - P5 remains blocked: no Cloudflare Pages Git integration or production URL has been verified from this session. Configuration is documented as `npm run build` → `dist`, Node 22, production branch `main`, with PR previews. After connection, run `npm run smoke:deployed -- https://YOUR-PAGES-URL`.
 - P6 remains blocked: no real purchase-intent evidence exists. Do not add a fake checkout or claim demand. Validate one-off purchase intent only after the rights and production gates are resolved.
 - This handoff update is documentation-only; it uses a skip-CI commit so it does not trigger a redundant full Actions run.
+
+
+## 2026-12-03 — Current handoff correction
+
+- PR #17 is merged; exact PR head passed Run #135. Main baseline for this batch: `7c6092446315fe5d3652241099b7404bc6a6d2a9`.
+- Use `CONTINUITY-NEXT.md` as the authoritative short handoff; older notes are historical.
+- P1–P3 complete. P4 rights/release, P5 Pages deployment and P6 purchase-intent validation remain separate gates.
+- Actions review: Run #135 took ~74 seconds; duplicate Run #136 took ~66 seconds. Rapid pushes caused cancelled/repeated runs. Do not add a matrix; complete whole slices before pushing.
+- Current batch groups catalogue discovery into Type, Use case, Audience, Style and Interaction, with metadata-grounded counts and AND matching. Package manifests cite exact CI evidence.

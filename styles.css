@@ -773,3 +773,21 @@ h1, h2 { letter-spacing: -.065em; }
 .detail-demo-open { margin: .7rem 0 0; text-align: right; font-size: .78rem; color: #9a543f; }
 .detail-demo-open a:hover { text-decoration: underline; }
 @media(max-width:600px){.detail-live-demo{padding-block:1.2rem 2.2rem}.detail-demo-frame-wrap{height:680px;min-height:680px}.detail-taxonomy{gap:.3rem}.detail-taxonomy span{font-size:.58rem}}
+
+
+/* Grouped catalogue taxonomy — buyer-task facets, grounded in the catalogue. */
+.tag-filter-row{display:grid;gap:0;margin:4px 0 22px;border-bottom:1px solid var(--line)}
+.taxonomy-group{display:grid;grid-template-columns:176px minmax(0,1fr);gap:18px;padding:14px 0;border-top:1px solid var(--line)}
+.taxonomy-group-heading{display:grid;gap:3px;align-content:start}
+.taxonomy-group-heading strong{color:var(--ink);font-size:11px;font-weight:750}
+.taxonomy-group-heading span{color:#8b9189;font-size:9px;line-height:1.45}
+.taxonomy-group-options{display:flex;flex-wrap:wrap;gap:7px;align-items:flex-start}
+.tag-filter{min-height:29px;display:inline-flex;align-items:center;gap:8px;padding:0 10px;border:1px solid #d8d6cc;border-radius:999px;background:#f8f6f0;color:#68736f;font-size:9px;line-height:1.2;cursor:pointer;transition:border-color .18s ease,background .18s ease,color .18s ease}
+.tag-filter small{color:#a0a49a;font:8px var(--mono)}
+.tag-filter:hover:not(:disabled){border-color:#b5a99b;color:var(--ink)}
+.tag-filter.active{border-color:var(--ink);background:var(--ink);color:#fffaf3}
+.tag-filter.active small{color:#e8a48b}
+.tag-filter:disabled{opacity:.38;cursor:not-allowed}
+.taxonomy-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0 12px;color:#8b9189;font-size:9px}
+.tag-filter-clear{border:0;background:transparent;color:var(--coral-dark);font:650 9px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.taxonomy-group{grid-template-columns:1fr;gap:8px;padding:12px 0}.taxonomy-group-heading{grid-template-columns:auto 1fr;align-items:baseline;gap:9px}.taxonomy-group-options{gap:6px}.tag-filter{min-height:31px;padding-inline:9px;font-size:9px}.taxonomy-footer{align-items:flex-start}}

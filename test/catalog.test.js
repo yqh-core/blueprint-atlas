@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { blueprints, categories, quickTags, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "../src/catalog.mjs";
+import { blueprints, categories, quickTags, taxonomyGroups, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "../src/catalog.mjs";
 
 test("catalog has unique, complete blueprint records", () => {
   const ids = blueprints.map(item => item.id);
@@ -91,4 +91,15 @@ test("custom brief applies safe defaults and includes release gates", () => {
   assert.match(prompt, /Recommend the smallest useful feature set/);
   assert.match(prompt, /Clean install and repeatable production build/);
   assert.match(prompt, /Report automated results separately/);
+});
+
+
+test("buyer-task taxonomy is grouped, grounded and filterable", () => {
+  assert.deepEqual(taxonomyGroups.map(group => group.label), ["Type","Use case","Audience","Style","Interaction"]);
+  for (const group of taxonomyGroups) for (const tag of group.tags) {
+    assert.ok(blueprints.some(item => item.tags.includes(tag)), `${group.label} tag ${tag} must be grounded in catalogue metadata`);
+  }
+  assert.ok(filterBlueprints(blueprints,{tags:["Landing page","Lead generation","Startup founders"]}).some(item=>item.id==="saas-conversion"));
+  assert.equal(filterBlueprints(blueprints,{tags:["Developer utility","Inspect JSON"]})[0].id,"json-workbench");
+  assert.equal(filterBlueprints(blueprints,{tags:["Agency site","Showcase work","Freelancers"]})[0].id,"service-agency-leadgen-kit");
 });

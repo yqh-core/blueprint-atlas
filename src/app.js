@@ -1,4 +1,4 @@
-import { blueprints, categories, quickTags, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";
+import { blueprints, categories, taxonomyGroups, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";
 
 const grid = document.querySelector("#blueprint-grid");
 const filterRow = document.querySelector("#filter-row");
@@ -98,13 +98,16 @@ function renderFilters() {
     return `<button class="filter-chip${active ? " active" : ""}" type="button" data-category="${escapeHTML(category)}" aria-pressed="${active}" ${count === 0 && !active ? "disabled" : ""}>${category === "All" ? "All patterns" : escapeHTML(category)} <span>${String(count).padStart(2, "0")}</span></button>`;
   }).join("");
 
-  tagFilterRow.innerHTML = `<span class="tag-filter-label">Refine by need</span>${quickTags.map(tag => {
-    const active = activeTags.has(tag);
-    const tagsWithoutCurrent = [...activeTags].filter(value => value !== tag);
-    const matches = filterBlueprints(blueprints, { ...baseFilters, tags: tagsWithoutCurrent });
-    const count = matches.filter(item => item.tags.includes(tag)).length;
-    return `<button class="tag-filter${active ? " active" : ""}" type="button" data-tag="${escapeHTML(tag)}" aria-pressed="${active}" ${count === 0 && !active ? "disabled" : ""}>${escapeHTML(tag)} <small>${count}</small></button>`;
-  }).join("")}${activeTags.size ? '<button class="tag-filter-clear" type="button" data-clear-tags>Clear tags</button>' : ""}`;
+  tagFilterRow.innerHTML = taxonomyGroups.map(group => {
+    const chips = group.tags.map(tag => {
+      const active = activeTags.has(tag);
+      const withoutCurrent = [...activeTags].filter(value => value !== tag);
+      const matches = filterBlueprints(blueprints, { ...baseFilters, tags: withoutCurrent });
+      const count = matches.filter(item => item.tags.includes(tag)).length;
+      return `<button class="tag-filter${active ? " active" : ""}" type="button" data-tag="${escapeHTML(tag)}" aria-pressed="${active}" ${count === 0 && !active ? "disabled" : ""}>${escapeHTML(tag)} <small>${count}</small></button>`;
+    }).join("");
+    return `<section class="taxonomy-group" aria-labelledby="taxonomy-${group.id}"><div class="taxonomy-group-heading"><strong id="taxonomy-${group.id}">${escapeHTML(group.label)}</strong><span>${escapeHTML(group.hint)}</span></div><div class="taxonomy-group-options">${chips}</div></section>`;
+  }).join("") + (activeTags.size ? '<div class="taxonomy-footer"><span>Multiple selections use AND matching.</span><button class="tag-filter-clear" type="button" data-clear-tags>Clear selected tags</button></div>' : '<div class="taxonomy-footer"><span>Combine tags to narrow the library. Each selected tag must match.</span></div>');
 
   const activeFilterCount = Number(activeCategory !== "All") + activeTags.size + Number(evidenceSelect.value !== "All") + Number(Boolean(searchInput.value.trim()));
   clearFiltersInline.hidden = activeFilterCount === 0;

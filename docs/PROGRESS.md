@@ -325,3 +325,12 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - P4 not released: All Rights Reserved remains active pending owner-approved licence terms and qualified review.
 - P5 not deployed: Cloudflare Pages Git integration and production smoke remain outstanding.
 - P6 not validated: no real paid-intent signal; no checkout built.
+
+
+## 2026-12-03 — CI evidence and batch-cadence correction
+
+- Reviewed recent Actions history: Runs #131–#135 followed rapid PR-head updates; superseded heads were cancelled. Full CI typically completed in ~60–90 seconds.
+- Run #135 passed the exact PR head. Run #136 repeated the full suite on the squash merge commit (~66 seconds). This is push churn and duplicate post-merge validation, not demonstrated queue saturation.
+- Keep the single verify job, pinned caches and concurrency cancellation. Adopt one complete vertical slice per remote push. Main-push safety remains until branch protection is verified.
+- Four package manifests now reference the exact successful Run #135, tested source commit and verification timestamp rather than stale or pending test notes.
+- Current catalogue batch introduces five grouped buyer-task facets, with grounded tags, contextual counts and AND matching.

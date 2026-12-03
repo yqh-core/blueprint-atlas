@@ -2,22 +2,24 @@
 
 Updated: 2026-12-03
 
-## Automatic promotion
+## Purpose
 
-A successful CI run on `main` triggers this workflow after the CI workflow completes. It verifies the exact triggering run, downloads that run's `blueprint-atlas-browser-evidence` artifact, checks all eight clean desktop/mobile captures, converts them to optimized WebP, records source run ID/dimensions/bytes/alt text, then pushes a uniquely named asset branch and records the branch name in the Actions job summary. Open an asset-only PR from that branch; the normal full CI suite remains the merge gate. The normal full CI suite remains the merge gate. No manual dispatch, hotlinked temporary artifacts, product-code changes or direct deployment are involved.
+This manual workflow preserves selected clean initial-state browser captures as optimized, versioned WebP assets. It is not part of routine main-branch CI.
 
-If CI does not upload the expected artifact, promotion fails visibly and no branch is pushed. Unique branch names include both source run and promotion run IDs so retries do not collide. The workflow uses only Actions-read and Contents-write permissions; PR creation is kept outside the workflow permission boundary.
+## Run only when new preview evidence needs promotion
+
+1. Complete a successful CI run that uploaded `blueprint-atlas-browser-evidence`.
+2. Open Actions → Promote browser preview assets → Run workflow.
+3. Enter the successful CI run's numeric ID as `source_run_id`.
+4. The workflow validates the source run, checks exactly one desktop and mobile capture for each of the four products, converts eight images and records source run ID, dimensions, byte sizes and alt text in the manifest.
+5. Open a PR from the branch reported in the job summary. Normal full CI remains the merge gate.
+
+Do not dispatch for ordinary code changes. The current preview assets are already committed under `assets/previews/`; no further promotion is required for this release.
 
 ## Guardrails
 
-- Only clean initial-state screenshots are eligible for product previews.
-- Never hotlink temporary Actions artifact URLs.
-- Preserve source run ID, pixel dimensions and byte sizes in `assets/previews/browser-captures-manifest.json`.
-- Keep each product's distinct visual identity; do not use simulated CSS previews.
-- A browser capture proves what rendered at the tested commit and viewport; it does not prove demand, conversion or revenue.
-
-## Initial source evidence
-
-- CI run: https://github.com/yqh-core/blueprint-atlas/actions/runs/47102743691
-- Artifact: `blueprint-atlas-browser-evidence` (ID 15716516484; expires 2026-12-17)
-- Capture commit: `85b27dd96f1d97e1c03e40b4ff7d79020403410b`
+- Only clean initial-state screenshots are eligible.
+- Never hotlink temporary Actions artifacts.
+- Preserve provenance and dimensions in `assets/previews/browser-captures-manifest.json`.
+- Preserve each product's distinct visual identity; do not replace real captures with simulated CSS previews.
+- Screenshots show tested UI states, not real-user adoption, conversion or revenue.

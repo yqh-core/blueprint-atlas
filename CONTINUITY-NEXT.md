@@ -66,3 +66,12 @@ Start by integrating the four clean initial-state screenshot artifacts into home
 - The workflow verifies the selected run conclusion, downloads the named artifact, requires exactly one copy of each of eight expected captures, writes dimensions/byte sizes/source run ID into a manifest, and pushes a dedicated branch for normal PR review.
 - After PR #38 merges, dispatch the promotion workflow with source_run_id=47102743691, open the generated asset PR, then complete Issue #37 by integrating previews and adding browser acceptance.
 - No homepage or production code is changed in PR #38.
+
+## Preview integration status — 2026-12-03
+
+- Main commits: PR #38 pipeline `72993bd889caf4f1e051f122e7b7d1ae0e90b2b0`; PR #39 workflow transition `c304140ab1a561f7788d865a68cc2604959fe582`; PR #40 real screenshot assets `79da73c178c9024179b613c7c164704e000ab085`; PR #41 least-privilege workflow boundary `61ef50998f4c05b61c34f6350d93c8b2c99c5d28`.
+- Eight optimized WebP assets and manifest are committed under `assets/previews/` (244,738 bytes total).
+- PR #42 integrates the real screenshots into homepage task cards, catalogue/dialog previews and generated detail pages; it selects mobile captures on narrow viewports and tests all four detail previews.
+- PR #42 passed exact-head CI Run `47112021122` on `250e0cab3634abf61b4dc898ef3f3d1725492576`; a final commit is adding the detail-page image checks and making the promotion utility manual-only, so its exact-head CI must pass again before merge.
+- Asset-only main commit `79da73c` did not pass online deployed-SHA acceptance: the endpoint still reported `BUILD-INFO.txt` source `c304140`. Treat assets as committed but not yet production-verified.
+- Next: merge PR #42 only after exact-head green CI; verify Cloudflare build SHA and all eight public asset URLs; close Issue #37 only after live homepage/detail acceptance. Then perform the buyer-oriented eight-kit detail copy pass and provenance/licence audit. No commercial-use promise or payment UI until rights are approved.

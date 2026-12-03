@@ -483,3 +483,11 @@ Do not copy reference code, brand identity, imagery or protected layouts. Use th
 - New desktop and mobile screenshots are captured immediately after initial page load and before interactions for Commerce Storefront, Operations Dashboard, Appointment Booking and Creative Portfolio.
 - Artifact `15716516484` contains eight clean preview captures plus the existing full-page interaction evidence.
 - Next: optimize the four desktop captures into versioned site preview assets, add them to the homepage task cards and assert successful image loading in Chromium.
+
+
+## 2026-12-03 — Real browser preview integration in progress
+
+- Eight real desktop/mobile screenshots are now versioned under `assets/previews/` with a manifest; total payload 244,738 bytes.
+- PR #42 integrates the screenshots into the four homepage task cards and generated detail pages. Chromium checks cover actual image loading, alt text, mobile layout and demo destinations.
+- The previous exact-head CI passed before the final detail-page test additions; rerun the single final PR head before merge.
+- Production online verification remains pending because the asset-only deployment smoke observed stale `BUILD-INFO.txt`. The product-code release must confirm the exact deployed SHA and public image routes.

@@ -154,8 +154,8 @@ Automated tests do not replace human visual judgment or real-user evidence. A gr
 
 ## 7. Atlas structured build-pack workflow
 
-The browser-local brief builder is being extended into five linked artifacts: project brief, sitemap/page plan, design-system direction, agent implementation prompt and QA/release checklist. This adopts the useful sequence visible in Relume—clarify the brief, structure the site, define the visual system, then hand off implementation—without claiming to reproduce Relume's AI generation or hosted publishing.
+The browser-local brief builder now produces five linked artifacts: project brief, sitemap/page plan, design-system direction, agent implementation prompt and QA/release checklist. This adopts the useful sequence visible in Relume—clarify the brief, structure the site, define the visual system, then hand off implementation—without claiming to reproduce Relume's AI generation or hosted publishing.
 
 The Atlas distinction is deterministic and inspectable: the user can review every output, edit the source text, copy one artifact or export the entire pack as Markdown. No account, AI call, network request or backend is required. The page map is a starting template, not an assertion that every project needs the same pages.
 
-Acceptance is tied to real behaviour: browser tests switch all five artifacts, verify their contents, exercise copy-one/copy-all and inspect the downloaded Markdown file. Keep this workflow honest and local-first until actual demand justifies a hosted collaborative or AI-assisted workflow.
+Acceptance is tied to real behaviour: Node tests cover artifact generation and fallbacks; browser tests switch all five artifacts, preserve user edits, verify their contents, exercise copy-one/copy-all and inspect the downloaded Markdown file. PR #33 is merged with full exact-head CI green; production deployment remains separately unverified. Keep this workflow honest and local-first until actual demand justifies a hosted collaborative or AI-assisted workflow.

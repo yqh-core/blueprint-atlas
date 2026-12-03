@@ -173,3 +173,35 @@ Each new kit must include a working demo, exact build brief, design-system notes
 - Keep the production smoke path-aware: wait for an exact new deployment only when production build inputs changed; otherwise test the currently deployed build.
 - Inspect failed logs once, fix the root cause, and rerun the full gate.
 - Record the exact source commit, workflow run, route count and unresolved limits in this repository.
+
+
+## Fresh VibeFather interoperability and product benchmark — 2026-12-03
+
+First-party references checked:
+- Integration repository: https://github.com/liyupi/vibefather
+- Live catalogue: https://vibefather.ai/templates
+- E-commerce admin example: https://vibefather.ai/templates/e-commerce-admin-dashboard
+- Production method: https://vibefather.ai/how-we-make-templates
+
+### Agent workflow, not just a gallery
+
+The integration repository documents search_templates, get_template, get_prompt, get_design_md, list_tags and authenticated get_source tools, plus build_website and apply_design workflows. Its CLI command is npx vibefather add <slug>; its remote MCP endpoint uses Streamable HTTP. Skill, MCP and CLI are separate entry points into the same catalogue.
+
+The public catalogue currently reports 346 templates while the homepage reports 740 live websites. These are different displayed counters and must not be compared as the same unit or used as a direct Atlas comparison.
+
+### Product design implications
+
+- E-commerce admin is distinct from a storefront. Admin needs KPI definitions, revenue trends, order filtering, product editing and inventory exceptions. A storefront needs collection discovery, product detail, variant selection, cart state, delivery/returns and a secure checkout handoff.
+- SaaSFrame explicitly separates marketing pages from in-product screens and reusable patterns such as onboarding checklists, pricing toggles and command palettes.
+- Cruip offers stack variants and design/source handoff. Learn from the completeness of the delivery contract, not its visual identity.
+
+### Rights and provenance
+
+VibeFather's integration repository is MIT-licensed, but its template prompts/design files are separately licensed: free content uses CC BY-NC 4.0, while commercial source and use require Pro. Integration-code licensing does not license the underlying templates. Atlas's All Rights Reserved status remains controlling even if Atlas later publishes an open MCP/CLI connector.
+
+VibeFather's production-method page describes original briefs, attribution, prompt-to-demo reproducibility, desktop/mobile checks, console/network and dependency/font licence checks, and human visual review before release. Atlas should adopt the quality method, not competitor creative assets or protected expression.
+
+Additional sources:
+- https://www.saasframe.io/docs/getting-started
+- https://cruip.com/docs/
+- https://cruip.com/faq/

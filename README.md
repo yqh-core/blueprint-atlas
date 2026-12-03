@@ -4,7 +4,7 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> Current stage: eight concept specifications and four runnable kits. PRs #17 and #18 are merged; the latest PR #18 head passed full CI Run #144. Catalogue discovery, live demos, detail guidance and SEO/deployment smoke tooling are implemented. Production deployment, external-use rights and real purchase intent remain separate and unclaimed.
+> Current stage: 12 catalogue entries (8 concepts, 4 runnable kits). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. Production smoke passed 31/31 routes and full CI Run #163 passed package, Registry and Chromium acceptance. PR #22 is the next P1 discovery refinement; exact-head CI is pending.
 
 ## Current product
 
@@ -12,7 +12,7 @@ Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-ass
 - Crawlable product detail pages with embedded runnable demos, package/evidence/rights disclosure, related-kit discovery, copyable implementation prompts and a local Markdown brief composer.
 - JSON Workbench is published at the static route /blueprints/json-workbench/ with source, manifest, documentation and browser acceptance test.
 - Research, commercial strategy, quality gates and long-term operating method stored in this repository.
-- No account system, database, AI inference, payment checkout, paid download entitlement, CLI, MCP or verified production deployment yet.
+- No account system, database, AI inference, payment checkout or paid download entitlement. One Agent Skill and generated text-first catalogue endpoints are available; MCP and CLI are not yet shipped.
 
 ## Machine-readable catalogue
 
@@ -89,15 +89,17 @@ docs/                   Strategy, research, roadmap and continuity notes
 5. Ship thin vertical slices with reproducible tests and recorded release evidence.
 6. Preserve a durable decision log and continuity note for every new session.
 
-## Deployment direction
+## Deployment
 
-Cloudflare Pages Git integration is the intended hosting path. See [Cloudflare Pages release setup](docs/CLOUDFLARE-PAGES-SETUP.md). After the project is connected and deployed, verify it with:
+The current production target is a Cloudflare Worker serving generated dist assets through a root Worker entrypoint and ASSETS binding. Production URL: https://blueprint-atlas.yqhgry.workers.dev. The deployed source revision is recorded in BUILD-INFO.txt; the online smoke workflow validates routes, canonical URLs, sitemap, robots and same-origin demo framing.
+
+For local production acceptance:
 
 ```bash
-npm run smoke:deployed -- https://YOUR-PAGES-URL
+npm run smoke:deployed -- https://blueprint-atlas.yqhgry.workers.dev
 ```
 
-No production URL is claimed until a release is deployed and the live routes are checked.
+The Pages setup note is historical and is not the current deployment description.
 
 
 ## Source distribution (prototype)

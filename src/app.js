@@ -128,7 +128,7 @@ function renderCards() {
   const verifiedCount = items.filter(item => item.evidenceLevel === "automated-verified").length;
   resultsStatus.textContent = `${conceptCount} concepts · ${verifiedCount} CI-verified`;
   grid.innerHTML = items.map(item => `
-    <article class="blueprint-card">
+    <article class="blueprint-card" data-blueprint-card="${escapeHTML(item.id)}">
       ${renderCardPreview(item)}
       <div class="card-content">
         <div class="card-meta"><span>${escapeHTML(item.category)} · ${escapeHTML(item.complexity)}</span><span class="card-evidence${item.evidenceLevel === "automated-verified" ? " is-verified" : ""}">${escapeHTML(item.evidenceLabel || "Concept")}</span><span class="card-number">BA–${String(blueprints.indexOf(item) + 1).padStart(3, "0")}</span></div>
@@ -228,7 +228,14 @@ clearSearchButton.addEventListener("click", () => {
 });
 grid.addEventListener("click", event => {
   const button = event.target.closest("[data-open-blueprint]");
-  if (button) openBlueprint(button.dataset.openBlueprint);
+  if (button) {
+    openBlueprint(button.dataset.openBlueprint);
+    return;
+  }
+  const card = event.target.closest("[data-blueprint-card]");
+  if (card && !event.target.closest("a, button, input, select, textarea, [contenteditable='true']")) {
+    openBlueprint(card.dataset.blueprintCard);
+  }
 });
 dialog.addEventListener("click", event => {
   if (event.target === dialog || event.target.closest("[data-close-dialog]")) dialog.close();
@@ -295,9 +302,20 @@ mobileNav.addEventListener("click", event => {
 });
 
 document.addEventListener("keydown", event => {
-  if (event.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName) && !dialog.open) {
+  if (dialog.open) return;
+  const target = event.target instanceof HTMLElement ? event.target : document.activeElement;
+  const editing = target.isContentEditable || Boolean(target.closest("input, textarea, select, [contenteditable='true']"));
+  const commandK = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k";
+  if (commandK) {
     event.preventDefault();
     searchInput.focus();
+    searchInput.select();
+    return;
+  }
+  if (event.key === "/" && !editing && !event.altKey && !event.ctrlKey && !event.metaKey) {
+    event.preventDefault();
+    searchInput.focus();
+    searchInput.select();
   }
 });
 

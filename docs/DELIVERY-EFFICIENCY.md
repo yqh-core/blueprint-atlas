@@ -109,3 +109,12 @@ The main-push CI remains a safety net. Consider replacing the duplicate full pos
 - PR #20 exact head passed Run #147; semantic accessibility smoke merged with `[skip ci]` squash commit.
 - Both batches retained the single verify job and all existing package/browser checks. The only failed attempt in PR #19 was a mock deployment fixture missing the newly added text routes; the fixture was corrected in one follow-up commit before the successful exact-head run.
 - No workflow polling loop or manual dispatch was used; only one exact-head result was inspected for each final candidate.
+
+
+## 2026-12-03 — Production acceptance and PR #22
+
+- Production Worker smoke Run #6 passed 31/31 routes; full CI Run #163 passed all package, Registry, Wrangler and Chromium gates on its exact tested SHA.
+- The deployed artifact is source 2f7a29a; later smoke-tooling commits did not alter production assets.
+- The recent smoke failure sequence was caused by HTML-escaped title assertions and a trigger-path mismatch, not demonstrated runner queue saturation. The fix was followed by one final full CI and one production smoke.
+- PR #22 keeps discovery interaction tests inside the existing full-site Playwright suite. No extra workflow/job/dependency/matrix was added.
+- Continue one complete vertical slice per PR update. If a second commit is necessary, combine all code/test/docs changes before allowing the final exact-head run; do not manually dispatch duplicate validation.

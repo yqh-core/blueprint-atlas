@@ -163,11 +163,11 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 12
 
             page.locator('[data-tag="Lead generation"]').click()
-            assert page.locator(".blueprint-card").count() == 4
+            assert page.locator(".blueprint-card").count() == 5
             assert "Stillpoint Studio Appointment Booking" in page.locator(".card-content h3").all_inner_texts()
             page.locator('[data-tag="Book appointments"]').click()
             assert page.locator(".blueprint-card").count() == 1
-            assert page.locator(".card-content h3").first.inner_text() == "Stillpoint Studio Appointment Booking"
+            assert page.locator(".card-content h3").first.inner_text() == "Aster Studio Creative Portfolio"
             page.locator("[data-clear-tags]").click()
             assert page.locator(".blueprint-card").count() == 12
             page.locator("#tag-filter-row [data-tag='Landing page']").click()
@@ -181,9 +181,9 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 12
 
             page.locator("#evidence-select").select_option("automated-verified")
-            assert page.locator(".blueprint-card").count() == 7
+            assert page.locator(".blueprint-card").count() == 8
             verified_titles = page.locator(".card-content h3").all_inner_texts()
-            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles and "Service & Agency Lead Generation Kit" in verified_titles and "FORMA Objects Commerce Storefront" in verified_titles and "Northstar Operations Dashboard" in verified_titles and "Stillpoint Studio Appointment Booking" in verified_titles
+            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles and "Service & Agency Lead Generation Kit" in verified_titles and "FORMA Objects Commerce Storefront" in verified_titles and "Northstar Operations Dashboard" in verified_titles and "Stillpoint Studio Appointment Booking" in verified_titles and "Aster Studio Creative Portfolio" in verified_titles
             page.locator("#evidence-select").select_option("built")
             assert page.locator(".blueprint-card").count() == 0
             page.locator("#evidence-select").select_option("All")

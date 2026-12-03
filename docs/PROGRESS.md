@@ -593,3 +593,12 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - UI provides live SVG material/dimension/frame/accessory updates, disabled options with reasons, invalid-state price suppression, local-only two-variant save/compare, JSON/text download and clipboard feedback.
 - Added seven Node unit tests and package documentation; integrated the new package into the canonical catalogue.
 - In progress: full-site count/route updates, Chromium end-to-end acceptance, ZIP/Registry packaging, screenshot evidence and production smoke. The branch is not yet merged or deployed.
+
+
+## 2026-12-04 — FORMA Modular Desk Configurator released to production
+- PR #54 merged as `8c7ad594770b0f304701c275b8d68d4f022b8ce6`.
+- Exact-head full CI Run `47158422903` passed: Node tests, static build and HTTP smoke, schema/catalogue/provenance/asset audit, Worker dry-run, nine runnable package ZIP/SHA-256 archives, shadcn Registry clean-consumer install, nine package Chromium suites, full-site browser regression and comparison CSP acceptance.
+- Production online acceptance Run `47226486300` confirmed the deployed source SHA exactly matched the merge SHA and passed **61 routes**, canonical URLs, sitemap, robots and same-origin frame policy.
+- Production catalogue is now 13 entries: nine runnable packages and four concept briefs. FORMA is the ninth runnable package.
+- No commercial-use, client-delivery, redistribution or resale rights were granted; all package rights remain All Rights Reserved. No live inventory, supplier quote, order or payment integration is claimed.
+- Next product research is recorded in Issue #55: Tracepath Interactive API Request Lifecycle Explainer for technical B2B SaaS, DevTools and cloud-infrastructure teams.

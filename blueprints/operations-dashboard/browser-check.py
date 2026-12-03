@@ -44,7 +44,7 @@ with sync_playwright() as playwright:
 
     page.locator("#command-open").click()
     page.locator("#command-input").fill("reports")
-    assert page.locator("#command-results button:visible").count() == 1, "command palette should filter actions"
+    assert page.locator("#command-results button:not([hidden])").count() == 1, "command palette should filter actions"
     page.locator("#command-results [data-command='reports']").click()
     assert page.locator("#view-reports").is_visible(), "command palette should navigate to reports"
     page.locator("#theme-toggle").click()

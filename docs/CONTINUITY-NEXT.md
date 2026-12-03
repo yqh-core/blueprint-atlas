@@ -6,8 +6,8 @@ Scope: Blueprint Atlas only.
 
 ## Current authority
 
-- Default branch: `main`; latest main HEAD `e5caa31324569c858235794c9d9ce6e524dd596d`.
-- Latest main CI: Run #216 / ID `47068343047`, completed successfully on the exact HEAD above.
+- Default branch: `main`; PR #31 merged at `6a644a1775a9d60e39d761d1f95a2205322152a5`. Its exact-head CI Run #217 (`47080565368`) passed on `86c110437a0dfc81cc92f15418b3eebdae0c284f`.
+- Latest main CI before PR #31: Run #216 / ID `47068343047`, passed on `e5caa313`. PR #31 exact-head CI Run #217 passed before merge.
 - Latest deployed product code: `92d00968ebc090939938361170a8d58b15bcfcef`; subsequent `e5caa313` is documentation-only.
 - Production: https://blueprint-atlas.yqhgry.workers.dev (Cloudflare Worker, root `worker.js`, `ASSETS` binding and generated `dist/`; not Cloudflare Pages).
 - Latest recorded production online acceptance for deployed code: Run `47067085470`, 43 routes plus canonical, sitemap, robots and frame-policy checks passed.

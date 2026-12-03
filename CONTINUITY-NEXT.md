@@ -57,3 +57,12 @@ Start by integrating the four clean initial-state screenshot artifacts into home
 - The artifact is temporary and expires 2026-12-17. Preserve the four desktop captures as optimized, versioned static assets before expiry; do not hotlink the Actions artifact or use simulated CSS previews as a substitute.
 - GitHub Issue #37 tracks the complete integration, responsive presentation, accessibility and browser acceptance: https://github.com/yqh-core/blueprint-atlas/issues/37.
 - No product-code or production deployment change is claimed in this evidence-review step.
+
+
+## Preview asset pipeline PR — 2026-12-03
+
+- PR #38 adds a manual-only workflow to promote clean desktop/mobile captures from a successful CI artifact into optimized WebP assets; it does not deploy or bypass full PR CI.
+- Source run is 47102743691; artifact 15716516484 expires 2026-12-17.
+- The workflow verifies the selected run conclusion, downloads the named artifact, requires exactly one copy of each of eight expected captures, writes dimensions/byte sizes/source run ID into a manifest, and pushes a dedicated branch for normal PR review.
+- After PR #38 merges, dispatch the promotion workflow with source_run_id=47102743691, open the generated asset PR, then complete Issue #37 by integrating previews and adding browser acceptance.
+- No homepage or production code is changed in PR #38.

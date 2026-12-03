@@ -1,0 +1,80 @@
+name: Promote browser preview assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Successful CI run ID containing blueprint-atlas-browser-evidence
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: promote-preview-assets-${{ inputs.source_run_id }}
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Validate source run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          if ! [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo "::error::source_run_id must be numeric"
+            exit 1
+          fi
+          RUN_INFO="$(gh run view "$SOURCE_RUN_ID" --repo "$GITHUB_REPOSITORY" --json conclusion,headSha,workflowName)" || exit 1
+          echo "$RUN_INFO" | jq -e '.conclusion == "success"' >/dev/null || {
+            echo "::error::Source run must belong to this repository and have succeeded"
+            exit 1
+          }
+          echo "$RUN_INFO" | jq -r '"Verified successful run: " + .headSha + " / " + .workflowName'
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download the selected CI evidence artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/preview-evidence"
+          gh run download "$SOURCE_RUN_ID" --repo "$GITHUB_REPOSITORY" \
+            --name blueprint-atlas-browser-evidence \
+            --dir "$RUNNER_TEMP/preview-evidence"
+
+      - name: Convert real browser captures to optimized WebP
+        run: |
+          python -m pip install --disable-pip-version-check Pillow==12.0.0
+          python scripts/promote-preview-assets.py \
+            --source "$RUNNER_TEMP/preview-evidence" \
+            --run-id "${{ inputs.source_run_id }}"
+
+      - name: Create an asset-promotion branch
+        id: branch
+        env:
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          BRANCH="chore/promote-preview-assets-$SOURCE_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add assets/previews
+          git diff --cached --quiet && { echo "::error::No preview assets were generated"; exit 1; }
+          git commit -m "assets: promote verified browser preview captures"
+          git push origin "$BRANCH"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: Report pull request branch
+        run: |
+          echo "Preview assets are ready on branch: ${{ steps.branch.outputs.branch }}"
+          echo "Open a pull request against main and run the normal full CI gate."

@@ -1,6 +1,8 @@
+> **Current-state override (2026-12-03):** Historical phase notes below preserve prior decisions and may contain superseded counts/statuses. The authoritative baseline is 12 catalogue entries: 8 runnable packages and 4 concept briefs. PR #26 (Aster Studio Creative Portfolio) is merged. Main HEAD at this update is `217cb749`; exact-head CI Run #202 passed. Verify the exact production `BUILD-INFO.txt` SHA before claiming the latest catalogue is live. See [CONTINUITY-NEXT.md](CONTINUITY-NEXT.md) for the current roadmap and evidence.
+
 # Roadmap — Blueprint Atlas
 
-Updated: 2026-12-02. Rolling 12-month horizon; reprioritised by buyer evidence and shipped value.
+Updated: 2026-12-03. Rolling 12-month horizon; reprioritised by buyer evidence and shipped value.
 
 ## Product direction
 Blueprint Atlas is a build-to-ship system: original blueprint discovery, live demos, complete source kits, agent workflow exports, transparent verification and clear commercial rights. It is not a prompt dump or generic AI website generator.

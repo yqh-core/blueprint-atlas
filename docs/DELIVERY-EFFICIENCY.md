@@ -142,3 +142,18 @@ Booking flows need distinct test boundaries: service selection, date-window rule
 ## Portfolio acceptance — 2026-12-03
 
 Test case-study filtering, keyboard activation, dialog semantics, focus return, content sections, contact validation, local-vs-remote submission boundary, theme preference, mobile navigation, reduced motion and unexpected network requests. Content quality checks must flag fictional claims and require evidence/permission before public client work is published.
+
+
+## Current measured operating decision — 2026-12-03
+
+Main history after PR #26 shows four documentation commits landing within seconds. CI Runs #199, #200 and #201 were correctly cancelled by branch concurrency; Run #202 completed successfully on final main SHA `217cb7492168521aab39625f5ff42555540747d4`. This is evidence of commit-churn waste, not a slow runner queue: the full verify job remains one cached Ubuntu job and successful runs are approximately 60–90 seconds.
+
+- Reconcile all related docs together and commit the complete handoff update atomically.
+- Bundle homepage HTML/CSS, browser acceptance, progress, roadmap and continuity into one feature branch/PR.
+- Do not add broad path filters or weaken required PR checks: package docs, manifests and Skills can be release inputs.
+- Keep one CI job while it completes in roughly a minute; matrix splitting adds startup and artifact coordination without demonstrated benefit.
+- Keep `cancel-in-progress: true`; prevent unnecessary cancellations by batching, not by allowing obsolete heads to consume runners.
+- Use manual dispatch only if the exact-head automatic run is missing. Inspect one completed result; do not poll.
+- After merge, verify Cloudflare's deployed SHA and run the separate production smoke. Green PR CI is not proof of deployment.
+
+This supersedes older suggestions to split the verify job or introduce broad trigger filters without measurement.

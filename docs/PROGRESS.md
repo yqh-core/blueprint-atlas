@@ -325,3 +325,55 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - P4 not released: All Rights Reserved remains active pending owner-approved licence terms and qualified review.
 - P5 not deployed: Cloudflare Pages Git integration and production smoke remain outstanding.
 - P6 not validated: no real paid-intent signal; no checkout built.
+
+
+## 2026-12-03 — CI evidence and batch-cadence correction
+
+- Reviewed recent Actions history: Runs #131–#135 followed rapid PR-head updates; superseded heads were cancelled. Full CI typically completed in ~60–90 seconds.
+- Run #135 passed the exact PR head. Run #136 repeated the full suite on the squash merge commit (~66 seconds). This is push churn and duplicate post-merge validation, not demonstrated queue saturation.
+- Keep the single verify job, pinned caches and concurrency cancellation. Adopt one complete vertical slice per remote push. Main-push safety remains until branch protection is verified.
+- Four package manifests now reference the exact successful Run #135, tested source commit and verification timestamp rather than stale or pending test notes.
+- Current catalogue batch introduces five grouped buyer-task facets, with grounded tags, contextual counts and AND matching.
+
+
+## 2026-12-03 — CI harness diagnosis and P5 hardening
+
+- Run #137 passed clean Skill install, Node syntax/unit/build/HTTP smoke, ZIP/SHA, clean shadcn registry install, internal-document boundary and all four package Chromium suites. Full-site browser acceptance failed at the initial 12-card render.
+- Root cause: `scripts/browser-check.py` strips the application import in its inline test harness using a hard-coded import string. The catalogue UI import had changed to include `taxonomyGroups`, but the harness still stripped the old import. The browser test therefore executed an unresolved import and rendered no cards. This is a browser harness drift, not a product filtering failure.
+- Corrected the harness to strip the canonical current import and to report page errors before the first render assertion.
+- P5 review found two real release issues: a global `X-Frame-Options: DENY` / `frame-ancestors 'none'` blocked same-origin demo iframes; the sitemap omitted the homepage and methodology page and root pages had no canonical.
+- P5 build now uses stable `SITE_URL` for canonical metadata and sitemap; preview builds are noindex/disallowed via `CF_PAGES_BRANCH`. Production deployed smoke covers 16 routes plus canonical, sitemap, robots and frame policy.
+
+
+## 2026-12-03 — Run #138 test-fixture correction
+
+- The first full deploy-smoke contract test passed, including all four demos/manifests/detail routes, six canonical URLs, sitemap, robots and same-origin frame headers.
+- The negative test intended to prove that an unverified manifest is rejected failed earlier because its fake JSON Workbench demo response omitted the newly required same-origin frame headers. The deployment validator correctly stopped at that earlier security assertion.
+- Updated the negative fixture to include the required frame headers so the test reaches and verifies the intended bad-manifest rejection. No production behavior change.
+
+
+## 2026-12-03 — Browser fixture selector alignment
+
+- While the next exact-head CI was running, source inspection confirmed the JSON Workbench's actual H1 is “Make JSON make sense.” rather than the product name. The iframe acceptance now waits for the real H1 and asserts its task-oriented copy, avoiding a false timeout.
+- This remains a test-only selector correction; the actual iframe URL and package page are still exercised.
+
+
+## 2026-12-03 — Run #141 catalogue acceptance alignment
+
+- All core checks, package archive/registry checks, and four standalone package Chromium suites passed.
+- Full-site browser acceptance reached the existing multi-filter scenario and failed because the old test still clicked the pre-taxonomy labels `Lead capture` and `Booking`, which are no longer rendered as facet labels.
+- Updated the acceptance scenario to the new buyer-facing terms `Lead generation` (four matching products) and `Book appointments` (one intersection: the local booking concept). This preserves the intended AND-filter test.
+
+
+## 2026-12-03 — CI cache efficiency
+
+- CI remains one Ubuntu 24.04 verify job with concurrency cancellation.
+- Refined Playwright caching: pip wheel cache + pinned Chromium cache; browser download runs only on cache miss. The Python package remains installed on each fresh runner, and all Chromium suites still execute.
+- This is a measured, low-risk optimisation; no tests were removed and no matrix was added.
+
+
+## 2026-12-03 — Run #143 browser-context separation
+
+- Core checks, package archives/registry and all four package Chromium suites passed.
+- Full-site browser acceptance reached the detail page but the copy-link assertion did not observe the clipboard value after changing the test from `set_content` to a routed `goto` context.
+- Separated the two concerns: keep the established `set_content` fixture for copy/prompt/skill interactions, and use a dedicated routed browser page solely to verify that the same-origin live-demo iframe loads the real JSON Workbench H1. This avoids coupling clipboard stubs to iframe navigation.

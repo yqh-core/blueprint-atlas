@@ -4,11 +4,11 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> Current stage: static MVP with eight concept-level starter specifications and four runnable kits are merged: JSON Workbench, Developer Tool Launch Kit (Hookscope), Micro-SaaS Marketing Kit (SignalDesk) and Service & Agency Lead Generation Kit (Northline Studio). Previously shipped package suites passed in GitHub Actions; the new Micro-SaaS package awaits its exact-head PR run. Human review and real-user evidence remain pending.
+> Current stage: eight concept specifications and four runnable kits. PR #17 is merged; its exact final head passed full CI Run #135. All four packages have automated browser evidence; human visual review, real-user evidence and production deployment remain separate and unclaimed.
 
 ## Current product
 
-- Search with best-match ranking, live category/tag facet counts, AND-combined need filters, evidence-level filtering, sorting and clear-all controls across eight concept specifications plus four runnable kits.
+- Search with best-match ranking, live category counts, grouped Type / Use case / Audience / Style / Interaction facets, contextual counts, AND-combined filters, evidence-level filtering, sorting and clear-all controls.
 - Crawlable product detail pages with embedded runnable demos, package/evidence/rights disclosure, related-kit discovery, copyable implementation prompts and a local Markdown brief composer.
 - JSON Workbench is published at the static route /blueprints/json-workbench/ with source, manifest, documentation and browser acceptance test.
 - Research, commercial strategy, quality gates and long-term operating method stored in this repository.
@@ -52,9 +52,11 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [Competitive research](docs/COMPETITIVE-RESEARCH.md)
 - [Competitive research addendum](docs/COMPETITIVE-RESEARCH-ADDENDUM.md)
 - [Visual and interaction benchmark](docs/VISUAL-BENCHMARK.md)
+- [Delivery efficiency and CI policy](docs/DELIVERY-EFFICIENCY.md)
 - [Product strategy](docs/PRODUCT-STRATEGY.md)
 - [Commercial strategy](docs/COMMERCIAL-STRATEGY.md)
 - [Operating system and reusable methodology](docs/OPERATING-SYSTEM.md)
+- [Commercial website delivery method](docs/COMMERCIAL-WEBSITE-DELIVERY-METHOD.md)
 - [Product quality and presentation playbook](docs/PRODUCT-QUALITY-PLAYBOOK.md)
 - [Licensing and rights matrix](docs/LICENSING-MATRIX.md)
 - [Proposed licence tiers](docs/LICENCE-TIERS-PROPOSAL.md)

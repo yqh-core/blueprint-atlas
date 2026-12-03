@@ -70,3 +70,26 @@ A commercial-quality slice is not complete when the code compiles. It includes b
 - Git integration creates preview deployments on branch/PR pushes and automatically deploys the production branch. Batch changes into one coherent push.
 - Keep the chosen Git integration mode; Cloudflare does not allow a Git-integrated Pages project to be converted later to Direct Upload.
 - Verify the first production deployment with `npm run smoke:deployed -- https://YOUR-PAGES-URL`.
+
+
+## Measured correction — 2026-12-03 Actions history
+
+A 30-run snapshot showed full CI generally takes about 60–90 seconds. PR Runs #131–#135 launched within minutes as the branch was updated repeatedly; several obsolete heads were cancelled. Run #135 passed the exact PR head, then Run #136 repeated the full suite on the squash merge commit (~66 seconds). Evidence points to remote commit/push churn and duplicate post-merge validation, not a long queue.
+
+Operating correction:
+1. Finish the complete vertical slice before creating the remote commit.
+2. Push once; let PR synchronize start CI.
+3. Never dispatch manually while the same head has an automatic run.
+4. Inspect once after about two minutes; if still running, continue independent planning rather than polling.
+5. Inspect failed step logs only. Batch root-cause corrections before the next push.
+6. Keep main-push safety until required PR checks and protected-main rules are verified. Branch-protection read returned 403 from the integration; do not assume rules exist.
+7. Keep one verify job. Current runtime does not justify matrix/sharding.
+
+The main-push CI remains a safety net. Consider replacing the duplicate full post-merge run with a lightweight main smoke only after a required PR check and protected-main ruleset are verified.
+
+
+## Playwright cache refinement — 2026-12-03
+
+- Cache both `~/.cache/pip` and `~/.cache/ms-playwright` under the pinned Playwright 1.56.0 Chromium key.
+- Install the pinned Python package each fresh runner (using cached wheels), but install/download Chromium only when the cache action reports a miss.
+- This preserves the exact browser version used by the four package suites and full-site acceptance; it removes repeated browser-install work on cache hits rather than skipping tests.

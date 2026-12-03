@@ -29,6 +29,7 @@ Official references:
 | Build command | npm run build |
 | Build output directory | dist |
 | Environment variable | NODE_VERSION = 22 |
+| Environment variable | SITE_URL = canonical origin (set after the first Pages URL is created; see below) |
 
 6. Enable preview deployments for pull requests and feature branches.
 7. Complete the initial deployment and record the generated Pages URL in the project handoff.
@@ -76,3 +77,26 @@ The script has Node unit tests for both successful and failing deployment respon
 ## Current status
 
 The repository now contains a post-deployment smoke command and this setup guide. A Cloudflare Pages project is not yet connected or verified from this session, so no production URL or deployment is claimed. The one-time Cloudflare dashboard connection and build-setting confirmation remain outstanding.
+
+
+## Canonical origin, sitemap and preview indexing
+
+After the first Pages deployment generates its URL, set the Pages environment variable `SITE_URL` to the canonical site origin (scheme + hostname only, no trailing slash or path). Use the generated `https://<project>.pages.dev` origin initially if no custom domain is ready. When a custom domain is attached, change `SITE_URL` to that canonical origin and redeploy.
+
+Set `SITE_URL` in both Production and Preview environments. For previews, the Pages-provided `CF_PAGES_BRANCH` value causes the build to:
+- retain canonical links pointing to the production origin;
+- add `noindex,follow` to public HTML routes;
+- generate a `robots.txt` that disallows crawling of the preview deployment.
+
+For the production branch `main`, the build generates:
+- canonical URLs for the homepage, methodology page and all blueprint detail pages;
+- a sitemap containing the homepage, methodology page and the four automated-verified detail pages only (concept briefs remain noindex and are excluded);
+- a production `robots.txt` that allows crawling and references the canonical sitemap.
+
+Do not set `SITE_URL` to the unique preview deployment URL. That URL changes per preview and would create unstable canonical URLs. Use the stable production origin in both environments.
+
+## Same-origin live demo embedding
+
+Blueprint detail pages embed the runnable package route in an iframe. The global Pages headers therefore use `X-Frame-Options: SAMEORIGIN` and CSP `frame-ancestors 'self'`. This permits the Atlas detail page to embed its own demo while continuing to block cross-origin framing. Do not restore `DENY` or `frame-ancestors 'none'` globally; those policies silently break the embedded demo.
+
+The deployed smoke now checks 16 routes: homepage, methodology, four demos, four manifests, four crawlable detail pages, sitemap and robots. It also checks each canonical URL, the six-entry sitemap, the production robots directive and same-origin frame headers.

@@ -409,3 +409,28 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - P5 remains blocked: no Cloudflare Pages Git integration or production URL has been verified from this session. Configuration is documented as `npm run build` → `dist`, Node 22, production branch `main`, with PR previews. After connection, run `npm run smoke:deployed -- https://YOUR-PAGES-URL`.
 - P6 remains blocked: no real purchase-intent evidence exists. Do not add a fake checkout or claim demand. Validate one-off purchase intent only after the rights and production gates are resolved.
 - This handoff update is documentation-only; it uses a skip-CI commit so it does not trigger a redundant full Actions run.
+
+
+## 2026-12-03 — Current handoff correction
+
+- PR #17 is merged; exact PR head passed Run #135. Main baseline for this batch: `7c6092446315fe5d3652241099b7404bc6a6d2a9`.
+- Use `CONTINUITY-NEXT.md` as the authoritative short handoff; older notes are historical.
+- P1–P3 complete. P4 rights/release, P5 Pages deployment and P6 purchase-intent validation remain separate gates.
+- Actions review: Run #135 took ~74 seconds; duplicate Run #136 took ~66 seconds. Rapid pushes caused cancelled/repeated runs. Do not add a matrix; complete whole slices before pushing.
+- Current batch groups catalogue discovery into Type, Use case, Audience, Style and Interaction, with metadata-grounded counts and AND matching. Package manifests cite exact CI evidence.
+
+
+## 2026-12-03 — PR #18 and P5 release hardening
+
+- PR #18: https://github.com/yqh-core/blueprint-atlas/pull/18; branch `feat/atlas-taxonomy-efficiency-method`.
+- The first PR head was `280d92205b2eb36e260b6e7affd9480fa4dfbba5`. Run #137 failed only in the full-site browser harness at the first catalogue card-count assertion. The harness was still stripping the old import line after `src/app.js` switched to `taxonomyGroups`; the fix updates the exact import and surfaces page errors.
+- The same release-hardening batch corrects the global frame policy that blocked embedded same-origin demos and expands canonical/sitemap generation and production smoke.
+- New Cloudflare Pages requirement: set stable `SITE_URL` in both Production and Preview environments. Preview builds keep production canonical links but add noindex and disallow crawling. Production sitemap includes home, methodology and four verified details.
+- P5 remains unverified until Pages Git Integration is connected and the generated production URL passes the expanded 16-route smoke.
+
+
+## 2026-12-03 — Run #138 negative-fixture fix
+
+- PR #18 follow-up head `82cc615ca23242e171d4caf13f962d18997acbc1` passed the positive 16-route deployment smoke test.
+- `npm run check` failed only in the negative unverified-manifest test because its mock demo response omitted the newly required `SAMEORIGIN` and `frame-ancestors 'self'` headers. The validator correctly rejected the mock before reaching the bad manifest.
+- Updated the mock response headers; next exact-head CI will validate the corrected negative test and then run package/full-site Chromium acceptance.

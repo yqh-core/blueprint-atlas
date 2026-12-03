@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import base64
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -33,7 +34,7 @@ def source_bundle() -> tuple[str, str, str, str]:
     html = html.replace('  <script type="module" src="/src/app.js"></script>', "")
     catalog = catalog.replace("export const ", "const ").replace("export function ", "function ")
     app = app.replace(
-        'import { blueprints, categories, quickTags, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";',
+        'import { blueprints, categories, taxonomyGroups, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "./catalog.mjs";',
         "",
     )
     return html, methodology, css, catalog + "\n" + app
@@ -65,6 +66,7 @@ def main() -> None:
             page.add_script_tag(content=script)
 
             assert page.title() == "Blueprint Atlas — Build from a better starting point"
+            assert not page_errors, f"Homepage JavaScript errors: {page_errors}"
             assert page.locator(".blueprint-card").count() == 12
             hero_tiles = page.locator(".hero-preview-tile")
             assert hero_tiles.count() == 4
@@ -89,6 +91,9 @@ def main() -> None:
             assert image_size == [480, 342], f"Unexpected screenshot sprite dimensions: {image_size}"
 
 
+            for group in ["Type","Use case","Audience","Style","Interaction"]:
+                assert page.locator("#tag-filter-row").get_by_text(group, exact=True).is_visible()
+            assert page.locator("#tag-filter-row [data-tag='Landing page']").is_visible()
             page.locator("#search-input").fill("calendar")
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator("#clear-search").is_visible()
@@ -102,13 +107,17 @@ def main() -> None:
             page.locator("#clear-filters").click()
             assert page.locator(".blueprint-card").count() == 12
 
-            page.locator('[data-tag="Lead capture"]').click()
-            assert page.locator(".blueprint-card").count() == 3
-            page.locator('[data-tag="Booking"]').click()
+            page.locator('[data-tag="Lead generation"]').click()
+            assert page.locator(".blueprint-card").count() == 4
+            page.locator('[data-tag="Book appointments"]').click()
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator(".card-content h3").first.inner_text() == "Local service booking site"
             page.locator("[data-clear-tags]").click()
             assert page.locator(".blueprint-card").count() == 12
+            page.locator("#tag-filter-row [data-tag='Landing page']").click()
+            assert page.locator("#tag-filter-row [data-tag='Landing page']").get_attribute("aria-pressed") == "true"
+            page.locator("#tag-filter-row [data-clear-tags]").click()
+            assert page.locator("#tag-filter-row [data-tag='Landing page']").get_attribute("aria-pressed") == "false"
             assert "03" in page.locator('[data-category="SaaS"]').inner_text()
             page.locator('[data-category="SaaS"]').click()
             assert page.locator("#clear-filters-inline").is_visible()
@@ -250,6 +259,23 @@ def main() -> None:
             assert detail_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
             if not args.no_screenshots:
                 detail_page.screenshot(path=args.output / "json-workbench-detail-mobile.png", full_page=True)
+            iframe_page = browser.new_page(viewport={"width": 1440, "height": 1000})
+            demo_html = (ROOT / "blueprints" / "json-workbench" / "index.html").read_text(encoding="utf-8")
+            iframe_demo_html = re.sub(r"<link[^>]*stylesheet[^>]*>", "", demo_html)
+            iframe_demo_html = re.sub(r"<script[^>]*src=[^>]*></script>", "", iframe_demo_html)
+            def serve_iframe_route(route):
+                if route.request.url.endswith("/blueprint/json-workbench/"):
+                    route.fulfill(status=200, content_type="text/html", body=detail_html)
+                elif route.request.url.endswith("/blueprints/json-workbench/"):
+                    route.fulfill(status=200, content_type="text/html", body=iframe_demo_html)
+                else:
+                    route.fulfill(status=404, body="not found")
+            iframe_page.route("https://atlas-test.example/**", serve_iframe_route)
+            iframe_page.goto("https://atlas-test.example/blueprint/json-workbench/", wait_until="domcontentloaded", timeout=10000)
+            demo_frame = iframe_page.frame_locator("#live-demo iframe")
+            demo_frame.locator("h1").wait_for()
+            assert "Make JSON" in demo_frame.locator("h1").inner_text()
+            iframe_page.close()
             concept_page = browser.new_page(viewport={"width": 390, "height": 844})
             concept_html = (ROOT / "dist" / "blueprint" / "saas-conversion" / "index.html").read_text(encoding="utf-8")
             concept_html = concept_html.replace('<link rel="stylesheet" href="/styles.css">', "")

@@ -6,11 +6,14 @@
   "status": "automated-verified",
   "evidence": {
     "level": "automated-verified",
-    "automatedTests": "passed: GitHub Actions Run #11, Chromium on Ubuntu 24.04, commit b375f2abbed6a56bdeeb1a49c80b88b1b7f91ef6",
+    "automatedTests": "passed: GitHub Actions CI Run #135, Ubuntu 24.04, Playwright Chromium 1.56.0, full package and site acceptance; exact source commit a603d5ce2359689383de69e3dc543716724dc7dd",
     "humanReview": "pending",
     "userObserved": false,
     "siteIntegrationTests": "passed: GitHub Actions Run #22, 7 Node tests, 10-route HTTP smoke and full-site Chromium regression on Ubuntu 24.04, commit a174ee0174133d74e697f922ab4b2430871e1200",
-    "integrationRunUrl": "https://github.com/yqh-core/blueprint-atlas/actions/runs/46874318463"
+    "integrationRunUrl": "https://github.com/yqh-core/blueprint-atlas/actions/runs/46874318463",
+    "runUrl": "https://github.com/yqh-core/blueprint-atlas/actions/runs/47004989629",
+    "sourceCommit": "a603d5ce2359689383de69e3dc543716724dc7dd",
+    "verifiedAt": "2026-12-03T00:40:07Z"
   },
   "runtime": "Static HTML, CSS and browser JavaScript",
   "dependencies": [],

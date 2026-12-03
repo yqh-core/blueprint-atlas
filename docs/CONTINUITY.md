@@ -434,3 +434,13 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - PR #18 follow-up head `82cc615ca23242e171d4caf13f962d18997acbc1` passed the positive 16-route deployment smoke test.
 - `npm run check` failed only in the negative unverified-manifest test because its mock demo response omitted the newly required `SAMEORIGIN` and `frame-ancestors 'self'` headers. The validator correctly rejected the mock before reaching the bad manifest.
 - Updated the mock response headers; next exact-head CI will validate the corrected negative test and then run package/full-site Chromium acceptance.
+
+
+## 2026-12-03 — PR #18 merged
+
+- Merge commit: `7bb2f1924b23def809affc722b066f9b65923342`.
+- Exact PR head: `bf14d2c688144a3601f8345d0d2adccf44d352a0`.
+- Full CI Run #144 (`47012287215`) passed, including the full-site Chromium acceptance and all four package browser suites.
+- PR #18 adds grouped buyer-task facets, manifest evidence refresh, reusable commercial-site method, multi-competitor benchmark, same-origin iframe policy, canonical/sitemap/preview noindex and expanded deployed smoke.
+- CI caches pip and pinned Chromium, skipping browser download on cache hits. Main-push trigger remains for direct-push safety; the squash merge used `[skip ci]` to avoid duplicate validation of the exact tested tree.
+- Current P4–P6 gates are documented in `CONTINUITY-NEXT.md`; do not claim licence approval, production deployment or purchase intent.

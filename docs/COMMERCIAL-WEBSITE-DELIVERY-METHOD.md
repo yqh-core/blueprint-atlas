@@ -92,3 +92,11 @@ Use complementary references rather than treating one competitor as a universal 
 - Cruip: live demos, stack variants, install docs and clear bundle packaging.
 
 Translate each observed pattern into a buyer benefit and a testable product decision. Only offer framework variants, creator attribution, pricing or remix when the package actually supports them and the relevant rights are granted. Keep popularity modes tied to real evidence.
+
+
+## 11. Merge and CI cadence
+
+- Keep one full verification workflow until measured runtime or resource contention proves a matrix is necessary.
+- Cache package-manager artifacts and the exact browser build; skip only redundant browser downloads, never test execution.
+- Batch a complete product slice before pushing. Let PR synchronization trigger one full run; never dispatch another run for the same SHA.
+- Merge only after the exact PR head is green. If using squash merge and the merged tree is identical to the tested PR tree, add `[skip ci]` to the merge commit to avoid a redundant post-merge full run. Retain main-push CI for direct-push safety unless protected-branch rules are verified.

@@ -93,3 +93,11 @@ The main-push CI remains a safety net. Consider replacing the duplicate full pos
 - Cache both `~/.cache/pip` and `~/.cache/ms-playwright` under the pinned Playwright 1.56.0 Chromium key.
 - Install the pinned Python package each fresh runner (using cached wheels), but install/download Chromium only when the cache action reports a miss.
 - This preserves the exact browser version used by the four package suites and full-site acceptance; it removes repeated browser-install work on cache hits rather than skipping tests.
+
+
+## Final CI operating model — PR #18
+
+- One verify job is sufficient for the current project size; measured runtimes do not justify a matrix.
+- Cache `~/.cache/pip` and the pinned Playwright Chromium directory. Install the Python package from cached wheels; download Chromium only on a cache miss. Continue executing all package and full-site browser suites on every PR.
+- The exact PR head must pass all checks before squash merge. When the squash merge preserves the tested tree, append `[skip ci]` to the merge commit to avoid repeating the same full suite on main. Keep the main-push trigger for direct pushes because branch protection could not be independently verified.
+- The biggest historic waste was multiple remote pushes for partial work and duplicate post-merge runs, not runner queue congestion. One complete vertical slice per push is the default.

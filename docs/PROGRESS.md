@@ -377,3 +377,13 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Core checks, package archives/registry and all four package Chromium suites passed.
 - Full-site browser acceptance reached the detail page but the copy-link assertion did not observe the clipboard value after changing the test from `set_content` to a routed `goto` context.
 - Separated the two concerns: keep the established `set_content` fixture for copy/prompt/skill interactions, and use a dedicated routed browser page solely to verify that the same-origin live-demo iframe loads the real JSON Workbench H1. This avoids coupling clipboard stubs to iframe navigation.
+
+
+## 2026-12-03 — PR #18 merged and verified
+
+- PR #18 merged to `main` at `7bb2f1924b23def809affc722b066f9b65923342`.
+- Exact PR head `bf14d2c688144a3601f8345d0d2adccf44d352a0` passed full CI Run #144 (`47012287215`): clean install, syntax/unit/build/smoke, ZIP/SHA, Registry consumer install, public/internal boundary, all four package Chromium suites and full-site Chromium acceptance.
+- Shipped grouped buyer-task taxonomy, contextual counts/AND filters, same-origin live-demo iframe verification, canonical/sitemap/robots generation and 16-route deployment smoke.
+- CI now caches pip wheels and pinned Chromium; Chromium installation is skipped on cache hit. No test suites were removed.
+- Squash merge used `[skip ci]` because the exact PR tree had already passed Run #144; this avoids a redundant full main-push run while preserving the main-push safety workflow for direct pushes.
+- P4 rights, P5 Cloudflare connection/production URL and P6 real buyer evidence remain outstanding.

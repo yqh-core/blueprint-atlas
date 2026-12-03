@@ -271,3 +271,13 @@ Actions history shows full CI around 60–90 seconds. Rapid pushes created repea
 - Fixed the global frame policy to allow same-origin embedded demos only (`SAMEORIGIN` + CSP `frame-ancestors 'self'`). A global deny policy would have blocked the detail-page demo iframe.
 - Expanded deployed smoke to verify all four demos/manifests/detail pages, canonical URLs, sitemap, robots and frame headers.
 - P5 is still not deployed: Cloudflare Git Integration, Pages URL and canonical origin must be connected/configured before live smoke can run.
+
+
+## Authoritative merged status — 2026-12-03
+
+- **P1:** complete — PR #17 merged at `991d44cb16066ad10108065efab89c3e2ddf3685`; exact PR head passed Run #135.
+- **P2:** complete — all four runnable product details have product-specific demos, quick start, walkthroughs, technical boundaries and troubleshooting.
+- **P3:** complete — relevance search, grouped Type / Use case / Audience / Style / Interaction facets, contextual counts, AND filters, clear-all, embedded runnable demos and related recommendations. PR #18 merged at `7bb2f1924b23def809affc722b066f9b65923342`; exact head `bf14d2c688144a3601f8345d0d2adccf44d352a0` passed Run #144.
+- **P4:** ZIP/SHA, extracted-source and release-gate automation exist. Public commercial release remains blocked by All Rights Reserved and unapproved external-use rights.
+- **P5:** canonical/sitemap/robots, preview noindex, same-origin iframe policy and 16-route deployed smoke are implemented. Cloudflare Pages Git Integration and production URL remain unverified.
+- **P6:** no genuine paid-intent evidence. Validate a one-off offer only after rights and deployment; no checkout or subscriptions built prematurely.

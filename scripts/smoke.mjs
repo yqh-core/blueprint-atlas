@@ -35,6 +35,8 @@ try {
     ['/registry.json', 'application/json'],
     ['/methodology.html', 'text/html'],
     ['/compare/', 'text/html'],
+    ['/compare/comparison.js', 'text/javascript'],
+    ['/compare/comparison.json', 'application/json'],
     ...blueprints.map(item => [`/blueprint/${item.id}/`, 'text/html']),
     ...blueprints.map(item => [`/blueprint/${item.id}.md`, 'text/markdown']),
     ['/blueprints/json-workbench/', 'text/html'],
@@ -75,9 +77,12 @@ try {
   }
   const comparisonPage = await (await fetch(base + '/compare/')).text();
   assert.match(comparisonPage, /BUYER DECISION WORKSPACE/);
-  assert.match(comparisonPage, /Production integration work/);
-  assert.match(comparisonPage, /Usage rights/);
+  assert.match(comparisonPage, /About integration effort/);
   assert.equal((comparisonPage.match(/data-kit=/g) || []).length, 8, 'comparison must expose all eight runnable packages');
+  const comparisonData = await (await fetch(base + '/compare/comparison.json')).json();
+  const comparisonLabels = comparisonData.matrix.map(row => row.label);
+  assert.ok(comparisonLabels.includes('Customisation and integration scope'));
+  assert.ok(comparisonLabels.includes('Usage rights'));
 
   const llmsIndex = await (await fetch(base + '/llms.txt')).text();
   const llmsFull = await (await fetch(base + '/llms-full.txt')).text();

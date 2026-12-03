@@ -509,7 +509,7 @@ Do not copy reference code, brand identity, imagery or protected layouts. Use th
 ## 2026-12-03 — Buyer comparison experience (active PR)
 
 - Added a generated /compare/ workspace for the eight runnable kits; package facts are read from the canonical catalogue through a shared comparison matrix.
-- Buyers can compare two or three packages across audience/outcome, technology stack, runtime, delivered files, implemented capabilities, production integration work, functional boundaries, automated evidence and rights.
+- Buyers can compare two or three packages across audience/outcome, technology stack, runtime, delivered files, implemented capabilities, customisation and integration scope, functional boundaries, automated evidence and rights.
 - No fabricated scores, popularity, integration-hour estimates or prices are introduced. The page explicitly explains that integration cost depends on the buyer's existing environment and scope.
 - Concepts are excluded from runnable comparison. All Rights Reserved remains visible in every package comparison.
 - Release gates: Node tests for matrix completeness and selection limits; HTTP route/content checks; Chromium selection, table and responsive acceptance; sitemap and production route verification.
@@ -525,3 +525,11 @@ Do not copy reference code, brand identity, imagery or protected layouts. Use th
 - Added a CI asset-audit script for undeclared dependencies, remote fonts/images/scripts, direct remote fetches, package rights and evidence status.
 - All package licences remain All Rights Reserved; no external-use or commercial-use permission is created by the audit.
 - Research baseline recommends Product Configurator as the next product, followed by Interactive Explainer. Both must ship as genuinely interactive packages with source, docs, manifest, limits and Chromium acceptance.
+
+
+## 2026-12-03 — CSP-safe comparison and CI efficiency
+
+- Hardened /compare/ for the production CSP: executable logic is now a same-origin external script at /compare/comparison.js; no inline executable JavaScript is required.
+- Reworked kit selection markup so demo links are outside checkbox labels, and clarified the matrix row as customisation and integration scope.
+- Extended unit/build/HTTP/deployed-smoke and Chromium acceptance to include the external script route and CSP behaviour.
+- Removed the duplicate full CI run on push to main. Pull requests remain the required full verification gate; workflow_dispatch remains available for deliberate manual main-branch verification. Online deployment smoke continues on relevant main-branch asset changes.

@@ -108,3 +108,12 @@ The eight runnable packages have been inspected for package dependencies, remote
 All package and repository rights remain All Rights Reserved. No commercial-use, redistribution or client-delivery rights are granted.
 
 Next high-value product recommendation: Product Configurator first, Interactive Explainer second. The configurator must have real option and compatibility logic, price and preview updates, configuration summary/export, mobile/keyboard support and complete source/docs/tests. Use CSS/SVG by default; introduce 3D only when it materially improves the task.
+
+
+## Current state override — 2026-12-03
+
+Main includes PR #49 at a4fd56a3ccb7601156d01374167dc96d457949e5. The buyer comparison workspace and source provenance audit are merged. The exact-head PR CI passed; main CI and online deployment acceptance are still running.
+
+A post-merge CSP review found the initial comparison page's inline executable script would be blocked by the production script-src 'self' policy. Do not treat /compare/ as production-ready until PR fix/compare-csp-safe-script replaces it with a same-origin external script and Chromium verifies the page under CSP.
+
+The next work remains: eight detail pages' buyer-first copy pass, then Product Configurator as the next high-value product. Keep All Rights Reserved and do not infer commercial rights from demo or source visibility.

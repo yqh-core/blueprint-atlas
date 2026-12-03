@@ -122,3 +122,11 @@ Update root `CONTINUITY-NEXT.md`, this file, `docs/ROADMAP.md`, `docs/PROGRESS.m
 - New CI gate: scripts/audit-third-party-assets.mjs. It rejects undeclared dependencies, external runtime media/font/script requests, direct remote fetches and missing rights/evidence declarations.
 - Preview provenance remains in assets/previews/browser-captures-manifest.json (source run 47110585272).
 - Research recommends Product Configurator first, Interactive Explainer second. The first product must provide real option/compatibility logic, live price and preview updates, exportable configuration summary, local-only data boundary and complete engineering delivery.
+
+
+## 2026-12-03 — Production CSP fix in progress
+
+- PR #49 merged as a4fd56a3ccb7601156d01374167dc96d457949e5. Its exact-head PR CI passed (run 47137179735).
+- A production CSP review identified that the initial comparison page embedded executable inline JavaScript, which would be blocked by the site's script-src 'self' policy. This is being corrected in fix/compare-csp-safe-script before considering the comparison experience complete.
+- The correction emits a same-origin /compare/comparison.js file, moves demo links outside checkbox labels, and tests the page under an explicit same-origin CSP in Chromium.
+- CI workflow is also being adjusted to avoid repeating the entire test suite on main after an already-green PR merge. PR checks remain mandatory; manual workflow dispatch is retained; production online smoke remains on relevant main pushes.

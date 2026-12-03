@@ -115,7 +115,7 @@ Acceptance requirements:
 
 The generated /compare/ route is the decision layer between catalogue discovery and individual product detail pages. It compares only runnable packages with both a real demo route and a source reference.
 
-The matrix is generated from src/catalog.mjs through src/comparison.mjs; do not maintain a second copy of package facts. It compares buyer fit, stack, runtime, deliverables, working capabilities, production integration work, functional boundaries, verification evidence and rights. Users may select two or three kits.
+The matrix is generated from src/catalog.mjs through src/comparison.mjs; do not maintain a second copy of package facts. It compares buyer fit, stack, runtime, deliverables, working capabilities, customisation and integration scope, functional boundaries, verification evidence and rights. Users may select two or three kits.
 
 Do not invent implementation hours, prices, ratings or winners. Show the integration work documented by each package and explain why cost is context-dependent. Concepts remain excluded until they have a runnable package, demo and source.
 

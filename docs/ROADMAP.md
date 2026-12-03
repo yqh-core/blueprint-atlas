@@ -342,3 +342,43 @@ Successful automation and production smoke do not establish human design review,
 - Added dedicated Playwright Chromium acceptance to the existing single CI job; ZIP/SHA and extracted-source validation remain in the same pipeline.
 - Added catalogue detail walkthrough, technical boundaries, troubleshooting, registry entry and local/deployed smoke routes.
 - Automated evidence is provisional until exact-head CI passes; human visual review and real-user evidence remain separate.
+
+
+## 2026-12-03 — Commerce storefront production verification
+
+- PR #23 merged as `d5c3bbb44ab61a61749f953d5a2db6c7c201e6c2`.
+- Exact PR head `756861dd3269dc140404b7206ce10bf5345937e5` passed CI Run #175.
+- Main CI Run #176 passed and online deployment acceptance Run #8 passed against the merged revision.
+- The fifth runnable package is now part of the production build: `/blueprints/commerce-storefront/`; catalogue detail ID remains `commerce-store`.
+- This is automated verification of a static demo, not evidence of live inventory, payment, fulfilment, human usability or demand.
+
+
+## 2026-12-03 — Operations Dashboard vertical slice in progress
+
+- Promoted `analytics-dashboard` into the sixth runnable package, `operations-dashboard`, titled Northstar Operations Dashboard.
+- This is an in-product admin console, not a marketing landing page: service health, KPI trends, incident triage, record detail, local acknowledgement, activity, report views and CSV export.
+- Includes deterministic sample data, explicit no-auth/no-backend boundaries, local-only actions, dark theme, command palette and responsive off-canvas navigation.
+- Dedicated Playwright Chromium acceptance is integrated into the existing single CI job. Exact-head CI and production deployment acceptance are pending.
+- Next P3 work after this package: booking system, then portfolio. Improve the Atlas shell's own technical visual identity in a separate, measured visual-system batch.
+
+
+## 2026-12-03 — SaaS dashboard and commerce UX references
+
+### Operations dashboard references
+
+- Kiranism / next-shadcn-dashboard-starter: https://github.com/Kiranism/next-shadcn-dashboard-starter
+- shadcn admin dashboard examples: https://shadcnexamples.com/admin-dashboards
+- ShadcnStore dashboard kit: https://github.com/shadcnstore/shadcn-dashboard-landing-template
+
+Adopted patterns: a real app shell with workspace identity; metric cards paired with definitions; interactive trend views; searchable/filterable tables; detail drawers; explicit loading/empty/error boundaries; responsive sidebar; and a single data adapter boundary. Authentication, tenant isolation, billing and RBAC must be real server-enforced integrations, never decorative UI.
+
+### Commerce UX reference
+
+- Baymard product-page UX: https://baymard.com/research-articles/current-state-ecommerce-product-page-ux
+- Baymard product-list/filtering UX: https://baymard.com/blog/ecommerce-ux-best-practices
+
+Applied: clear collection categories, product count, price sorting, visible policy context and a predictable cart handoff. Follow-up improvement: replace generic finish dropdowns with visible variant buttons/swatches when the product type benefits from at-a-glance availability and comparison.
+
+### Product principle
+
+A dashboard is an operator tool, not a hero page with KPI-shaped decoration. A commerce page is a purchase journey, not a product grid alone. Every sample data point and non-production boundary must be explicit. Do not borrow code, assets, brand identity or protected expression from reference projects; learn interaction and information architecture patterns only.

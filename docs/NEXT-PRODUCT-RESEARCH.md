@@ -2,12 +2,17 @@
 
 Updated: 2026-12-03
 
-## Decision
+## Decision — 2026-12-04
 
-Build a Product Configurator first, then an Interactive Explainer. The configurator extends the existing Commerce package into a higher-value decision tool with a clear buyer task: select a real set of options, understand compatibility and price changes, and produce a configuration summary. The explainer remains a strong second product for education, technical storytelling and data-led content.
+The Product Configurator was implemented and released as the ninth runnable package in PR #54. The next product is an **Interactive Explainer**, specifically Tracepath — API Request Lifecycle Explorer (GitHub Issue #55).
 
-This is a product decision hypothesis, not proof of purchase demand. Validate with buyer interviews or a small paid-pilot test before investing in payment infrastructure.
+This choice is based on category signals and buyer fit, not a claim that Blueprint Atlas already has demand. Navattic's 2026 first-party report describes 40,000+ demos created on its platform during the prior year (+43% year over year) and interactive-demo CTAs on 18% of a sampled ~5,000 B2B SaaS websites. It identifies DevTools/cloud infrastructure, data infrastructure, cybersecurity and fintech among common sectors. These are vendor-reported category indicators, not independent market sizing or evidence of Atlas revenue: https://www.navattic.com/report/state-of-the-interactive-product-demo-2026/
 
+The product should not attempt to recreate Navattic, Supademo or a hosted demo-capture platform. Instead, Blueprint Atlas should ship a reusable, self-contained interactive technical explainer blueprint: scenario selection, branching request flow, inspectable system steps, a real SVG architecture visual, illustrative deterministic metrics and a versioned handoff export.
+
+The Configurator and the next Explainer share a standard: meaningful user input must change the underlying state and the visible result. Motion and scroll effects are presentation layers, not substitutes for interaction.
+
+Validate buyer interest through a focused pilot or real conversations before building payment, accounts, hosted analytics or other commercial infrastructure.
 ## What counts as real interaction
 
 An interactive experience must change its output in response to a meaningful user action. A carousel, hover animation or scroll reveal alone is not a complete interactive product.
@@ -73,3 +78,27 @@ If Three.js is used, resize the renderer to the displayed canvas dimensions, cap
 - No unlicensed 3D model or stock image.
 - No unsupported performance, sales, conversion or revenue claims.
 - No catalogue expansion by template duplication.
+
+
+## Interactive Explainer research and next product
+
+### Market and buyer signal
+- Navattic's 2026 first-party report analysed more than 40,000 demos built on its platform over the prior year and reports 43% year-over-year growth. It also found an interactive-demo CTA on 18% of a ~5,000 B2B SaaS website sample; common sectors include DevTools/cloud infrastructure, data infrastructure, cybersecurity, fintech, logistics and HR tech. Treat this as vendor-published category evidence, not independent market sizing or a guarantee of conversion: https://www.navattic.com/report/state-of-the-interactive-product-demo-2026/
+- In Navattic's top-performing cohort, 86% of captures were HTML web captures; common practices include short 5–13-step flows, concise dialog copy, navigation and mobile strategy. This supports real, editable interaction over decorative motion: https://www.navattic.com/report/state-of-the-interactive-product-demo-2026/
+- Supademo documents HTML/screenshot capture, hotspots, chapters, branching, embeds and viewer completion/drop-off analytics. These are useful mature-product patterns, but a single Atlas package should not pretend to be a complete demo SaaS: https://supademo.com/features/guided-demos
+
+### Implementation patterns
+- Prefer native sticky layout, semantic HTML/SVG and IntersectionObserver. Google's scrollytell documents sticky SVG/canvas charts, panels and progress handlers, with mobile-focused examples: https://google.github.io/scrollytell/
+- Scrollama 3.2.0 uses IntersectionObserver, supports resize observers and custom step offsets, and is MIT-licensed. Consider it only if native primitives prove insufficient; record the exact dependency and licence before adoption: https://github.com/russellsamora/scrollama
+- Avoid heavy 3D and scroll-jacking. Every explanation must remain understandable as static content and keyboard-operable without animation.
+
+### Chosen package: Tracepath — API Request Lifecycle Explorer
+- Buyer: product marketers, developer-relations teams and solution engineers at DevTools, cloud infrastructure, cybersecurity and technical SaaS companies; agencies and AI-assisted developers are secondary.
+- Job: explain a complex request path and show how the system behaves across success and failure scenarios without requiring a live backend or sales call.
+- Core scenarios: normal request, cache hit, unauthenticated request, rate-limited request and upstream timeout.
+- Required stateful interactions: scenario selection updates the active architecture path, step navigation, request/response metadata, explanatory guidance and a deterministic illustrative latency waterfall; direct step selection and free exploration remain available.
+- Handoff: versioned JSON and human-readable trace summary, clear sample-data and no-live-telemetry boundaries.
+- Release gates: deterministic Node tests for every branch; Chromium acceptance for all scenarios, keyboard/touch, reduced motion, mobile overflow, no console errors and no remote requests; full package documentation, provenance, ZIP/SHA-256, Registry, catalogue/detail/comparison/sitemap and deployed-SHA acceptance.
+- Non-goals: screenshot recorder, HTML cloning platform, hosted analytics, CRM integration, lead gating, accounts, payment or live backend.
+
+Implementation brief and acceptance criteria are tracked in [GitHub Issue #55](https://github.com/yqh-core/blueprint-atlas/issues/55).

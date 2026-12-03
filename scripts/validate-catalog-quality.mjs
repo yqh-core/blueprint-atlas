@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import { blueprints } from "../src/catalog.mjs";
+
+const runnable = blueprints.filter(item => item.evidenceLevel === "automated-verified");
+const concepts = blueprints.filter(item => item.evidenceLevel !== "automated-verified");
+
+assert.equal(blueprints.length, 12, "Catalogue count changed: update the public count and its browser assertions in the same batch.");
+assert.equal(runnable.length, 8, "Expected eight runnable packages with automated verification evidence.");
+assert.equal(concepts.length, 4, "Concept entries must remain distinct from runnable packages.");
+
+const requiredStrings = [
+  "title", "description", "audience", "goal", "conversionPath", "stack",
+  "runtime", "demoUrl", "sourceUrl", "evidenceNote", "licenseStatus", "licenseNote"
+];
+const requiredArrays = [
+  "features", "sections", "risks", "variables", "packageFiles",
+  "quickStartSteps", "demoWalkthrough", "technicalBoundaries", "troubleshooting"
+];
+const requiredPackageFiles = [
+  "README.md", "PROMPT.md", "DESIGN.md", "manifest.json",
+  "LICENSE.md", "TESTING.md", "CHANGELOG.md"
+];
+
+const ids = new Set();
+for (const item of blueprints) {
+  assert.ok(item.id && !ids.has(item.id), `Blueprint IDs must be unique: ${item.id}`);
+  ids.add(item.id);
+  assert.ok(item.title?.trim(), `Missing title: ${item.id}`);
+}
+
+for (const item of runnable) {
+  for (const field of requiredStrings) {
+    assert.ok(typeof item[field] === "string" && item[field].trim(), `${item.id}: missing ${field}`);
+  }
+  for (const field of requiredArrays) {
+    assert.ok(Array.isArray(item[field]) && item[field].length > 0, `${item.id}: missing ${field}`);
+  }
+  for (const file of requiredPackageFiles) {
+    assert.ok(item.packageFiles.includes(file), `${item.id}: package inventory must include ${file}`);
+  }
+  assert.ok(item.quickStartSteps.length >= 3, `${item.id}: add at least three task-oriented quick-start steps`);
+  assert.ok(item.demoWalkthrough.length >= 3, `${item.id}: add a guided demo walkthrough`);
+  assert.ok(item.technicalBoundaries.length >= 2, `${item.id}: explain what is and is not implemented`);
+  assert.ok(item.troubleshooting.length >= 2, `${item.id}: add practical troubleshooting guidance`);
+  assert.ok(item.demoUrl.startsWith("/blueprints/") && item.demoUrl.endsWith("/"), `${item.id}: demoUrl must be a local package route`);
+  assert.ok(item.sourceUrl.startsWith("https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/"), `${item.id}: sourceUrl must point to its repository package`);
+  assert.match(item.licenseStatus.toLowerCase(), /all rights reserved/, `${item.id}: do not imply external-use rights before approval`);
+}
+
+for (const item of concepts) {
+  assert.equal(item.demoUrl, undefined, `${item.id}: concept entries must not advertise a runnable demo`);
+  assert.equal(item.sourceUrl, undefined, `${item.id}: concept entries must not advertise a source package`);
+  assert.equal(item.packageFiles, undefined, `${item.id}: concept entries must not imply a complete source package`);
+}
+
+console.log(`Catalogue quality OK: ${blueprints.length} entries, ${runnable.length} runnable packages, ${concepts.length} concepts; required guidance, evidence and rights fields are present.`);

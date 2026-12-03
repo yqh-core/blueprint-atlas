@@ -14,7 +14,7 @@ The authoritative project state, exact GitHub SHAs, CI evidence, deployment boun
 
 ## Active batch
 
-Homepage first-screen v2 is being implemented on feat/homepage-first-screen-v2 from main SHA 8c8b3f0. It must pass exact-head CI and production SHA/HTTP smoke before it is considered complete.
+Homepage first-screen v2 is merged at main SHA cae34a3. PR CI, main CI and production online acceptance passed. The next active branch is feat/detail-page-mobile-conversion-v2.
 
 ## Next action
 

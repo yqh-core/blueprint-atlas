@@ -1216,3 +1216,29 @@ body.home-page .signal-inner p { color:#a2b5c8; }
 
 body.home-page .mobile-nav-toggle { border-color:rgba(148,183,216,.35); }
 body.home-page .mobile-nav-toggle span { background:#e5effa; }
+
+/* Mobile detail-page actions: keep the next useful step within reach while scrolling. */
+.detail-mobile-actions { display:none; }
+@media (max-width:760px) {
+  body.detail-page.is-runnable { padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
+  .detail-mobile-actions {
+    position:fixed; z-index:120; right:0; bottom:0; left:0;
+    display:grid; grid-template-columns:1.1fr 1fr; gap:8px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    border-top:1px solid rgba(179,201,236,.22);
+    background:rgba(8,20,36,.96);
+    box-shadow:0 -10px 32px rgba(7,23,45,.2);
+    backdrop-filter:blur(16px);
+  }
+  .detail-mobile-actions .detail-button {
+    display:flex; min-width:0; min-height:46px; align-items:center; justify-content:center;
+    padding:11px 9px; text-align:center; white-space:nowrap;
+  }
+}
+@media (max-width:380px) {
+  .detail-mobile-actions { gap:6px; padding-inline:10px; }
+  .detail-mobile-actions .detail-button { font-size:.68rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .detail-mobile-actions .detail-button { transition:none; }
+}

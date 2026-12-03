@@ -118,3 +118,11 @@ Accepted decisions are recorded here. Revisit only when evidence or constraints 
 - **Decision:** The local booking demo ends at a clearly labelled request preview, not a success state claiming that an appointment is booked.
 - **Reason:** Availability is static sample data. Without a server-side calendar check and atomic slot reservation, claiming a confirmed booking could create false expectations and double-booking risk.
 - **Production gate:** IANA time zones, canonical UTC instants, DST handling, live availability, server revalidation, atomic holds, transactional notifications, cancellation/reschedule and payment only if required.
+
+
+## D-015 — Portfolio case studies must distinguish concept work from client proof
+
+- **Date:** 2026-12-03
+- **Decision:** The portfolio package uses fictional concept case studies and labels them explicitly. No client identity, testimonial, award, conversion uplift, revenue or other outcome claim is invented.
+- **Reason:** Portfolio credibility depends on verifiable role, context and outcomes. A beautiful case study is not evidence of a commissioned engagement.
+- **Production gate:** Replace the sample profile and projects only with work the owner can substantiate and has permission to publish.

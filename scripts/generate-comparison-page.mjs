@@ -22,7 +22,8 @@ const options = packages.map(item => {
 
 const script = [
 '(async () => {',
-'  const response = await fetch("/compare/comparison.json");',
+'  const comparisonDataPath = "/compare/comparison.json";',
+'  const response = await fetch(comparisonDataPath)',
 '  if (!response.ok) throw new Error("Could not load comparison data.");',
 '  const data = await response.json();',
 '  const grid = document.querySelector("#compare-kit-grid");',

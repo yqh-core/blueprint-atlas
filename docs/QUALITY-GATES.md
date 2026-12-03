@@ -97,3 +97,8 @@ Suggested per-version package:
 - Report sample size, median, spread, failure count, date and constraints.
 - Separate automatic measurements from human preference votes.
 - Disclose missing data; no model ranking when evidence is incomplete.
+
+
+## Automated semantic accessibility smoke — 2026-12-03
+
+The full-site Playwright acceptance script checks visible buttons and links for accessible names, form controls for associated labels or ARIA names, images for explicit alt attributes, navigation landmarks for names, one main landmark and one visible H1 on the homepage, modal, runnable detail, concept detail and methodology surfaces. This catches common regressions without adding a third-party runtime dependency. It is not a complete WCAG 2.2 AA audit: colour contrast, screen-reader usability, zoom/reflow and manual keyboard review still require dedicated checks.

@@ -40,6 +40,47 @@ def source_bundle() -> tuple[str, str, str, str]:
     return html, methodology, css, catalog + "\n" + app
 
 
+
+def assert_accessible_semantics(page, surface: str) -> None:
+    """Catch common semantic naming/label regressions; this is not a WCAG audit."""
+    report = page.evaluate("""() => {
+        const visible = element => Boolean(element.getClientRects().length);
+        const referencedName = element => (element.getAttribute("aria-labelledby") || "")
+            .split(/\s+/).filter(Boolean)
+            .map(id => document.getElementById(id)?.innerText || "")
+            .join(" ").trim();
+        const name = element => (
+            element.getAttribute("aria-label") ||
+            referencedName(element) ||
+            element.innerText ||
+            element.textContent ||
+            element.getAttribute("title") ||
+            ""
+        ).trim();
+        const visibleElements = selector => [...document.querySelectorAll(selector)].filter(visible);
+        const unnamedButtons = visibleElements("button").filter(element => !name(element)).map(element => element.outerHTML.slice(0, 180));
+        const unnamedLinks = visibleElements("a[href]").filter(element => !name(element) && !element.querySelector("img[alt]")).map(element => element.outerHTML.slice(0, 180));
+        const unlabeledControls = visibleElements("input:not([type=hidden]), select, textarea").filter(element =>
+            !name(element) && !(element.labels && element.labels.length)
+        ).map(element => element.outerHTML.slice(0, 180));
+        const imagesWithoutAlt = [...document.querySelectorAll("img")].filter(element => !element.hasAttribute("alt")).map(element => element.outerHTML.slice(0, 180));
+        const unnamedNavigation = visibleElements("nav").filter(element => !name(element)).map(element => element.outerHTML.slice(0, 180));
+        return {
+            unnamedButtons,
+            unnamedLinks,
+            unlabeledControls,
+            imagesWithoutAlt,
+            unnamedNavigation,
+            mainCount: document.querySelectorAll("main").length,
+            visibleH1Count: visibleElements("h1").length
+        };
+    }""")
+    for key in ["unnamedButtons", "unnamedLinks", "unlabeledControls", "imagesWithoutAlt", "unnamedNavigation"]:
+        assert not report[key], f"{surface}: {key} must be empty, found {report[key]}"
+    assert report["mainCount"] == 1, f"{surface}: expected one main landmark, found {report['mainCount']}"
+    assert report["visibleH1Count"] == 1, f"{surface}: expected one visible H1, found {report['visibleH1Count']}"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the optional Blueprint Atlas browser checks")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Screenshot and sample output directory")
@@ -66,6 +107,7 @@ def main() -> None:
             page.add_script_tag(content=script)
 
             assert page.title() == "Blueprint Atlas — Build from a better starting point"
+            assert_accessible_semantics(page, "homepage")
             assert not page_errors, f"Homepage JavaScript errors: {page_errors}"
             assert page.locator(".blueprint-card").count() == 12
             hero_tiles = page.locator(".hero-preview-tile")
@@ -141,6 +183,7 @@ def main() -> None:
 
             page.locator('[data-open-blueprint="json-workbench"]').click()
             assert "CI verified" in page.locator("#dialog-content").inner_text()
+            assert_accessible_semantics(page, "homepage with blueprint dialog")
             package_links = page.locator("#dialog-content .dialog-package ul a")
             assert package_links.count() == 7
             assert package_links.filter(has_text="PROMPT.md").get_attribute("href").endswith("/PROMPT.md")
@@ -228,6 +271,7 @@ def main() -> None:
             }""")
             detail_page.add_style_tag(content=css)
             assert detail_page.title() == "JSON Workbench — Blueprint Atlas"
+            assert_accessible_semantics(detail_page, "runnable detail page")
             assert detail_page.get_by_role("heading", name="JSON Workbench", level=1).count() == 1
             assert detail_page.locator('meta[name="robots"]').get_attribute("content") == "index,follow"
             status_label = detail_page.locator(".detail-status")
@@ -283,6 +327,7 @@ def main() -> None:
             concept_page.add_style_tag(content=css)
             assert concept_page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow"
             assert "not a runnable demo" in concept_page.locator(".detail-concept-art").inner_text().lower()
+            assert_accessible_semantics(concept_page, "concept detail page")
             assert concept_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
             concept_page.close()
             detail_page.close()
@@ -291,6 +336,7 @@ def main() -> None:
             method_page.set_content(methodology, wait_until="domcontentloaded", timeout=10000)
             method_page.add_style_tag(content=css)
             assert method_page.title() == "Build methodology — Blueprint Atlas"
+            assert_accessible_semantics(method_page, "methodology page")
             assert method_page.get_by_role("heading", name="From a useful idea to a build you can trust.").count() == 1
             assert method_page.get_by_text("Rights and provenance", exact=True).count() == 1
             if not args.no_screenshots:

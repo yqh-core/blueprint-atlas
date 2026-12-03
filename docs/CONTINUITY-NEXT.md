@@ -55,3 +55,11 @@ Branch: `feat/agent-readable-catalogue` (PR pending).
 - Research basis: VibeFather exposes plain-text AI/crawler endpoints alongside Skill/MCP/CLI; Atlas adopts the text interoperability layer without copying their implementation.
 - Existing CI already installs the Atlas Skill into a clean Claude Code consumer project using pinned `skills@1.10.0`; do not duplicate this test or add a new workflow.
 - Next: validate the exact PR head once, merge only if fully green, then continue with quality pipeline improvements that do not require owner/legal/Cloudflare approvals. P4 licence, P5 Cloudflare and P6 demand remain external gates.
+
+
+## 2026-12-03 — Accessibility semantic smoke
+
+- Branch: `feat/accessibility-semantic-smoke` (PR pending).
+- Existing full-site Playwright suite gains a dependency-free semantic smoke check for accessible names, labels, alt text, named navigation, main landmark and H1 count across homepage, dialog, runnable detail, concept detail and methodology.
+- The check explicitly does not claim WCAG conformance or replace manual keyboard, screen-reader and contrast review.
+- PR #19 was merged as `3e60bf810f8c7100617bfd785761ef8da9dc4e36`; exact head `cf4386bd0e048bd8c41d09c230a43e022b1a863d` passed full CI Run #146.

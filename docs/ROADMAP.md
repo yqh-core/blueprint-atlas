@@ -10,11 +10,11 @@ Blueprint Atlas is a build-to-ship system: original blueprint discovery, live de
 ## Current baseline
 
 - Public repository: yqh-core/blueprint-atlas.
-- Current main: 92d00968ebc090939938361170a8d58b15bcfcef.
+- Current main at the last recorded handoff: `d9cd929a85006103f875aca4166ccd85f4527328` (after PR #33). The latest deployed product source remains `92d00968` until a separate deployment acceptance proves otherwise.
 - Production: https://blueprint-atlas.yqhgry.workers.dev; main CI Run 47067084744 and production online acceptance Run 47067085470 passed.
 - Catalogue: 12 entries — 8 runnable packages and 4 concept briefs.
 - All 8 runnable packages have dedicated Chromium acceptance suites and generated detail/demo/source/manifest routes.
-- Homepage: search, sorting, grouped filters, evidence cues, local brief builder and Agent Skill onboarding.
+- Homepage: technical navy/cyan hero with four real browser-captured previews, search, sorting, grouped filters, evidence cues, five-artifact local Build Pack Builder and Agent Skill onboarding. The next discovery refinement adds direct outcome-led routes to the four newer runnable kits.
 - Detail pages: crawlable product pages with live demos, source, prompt, quick start, evidence, limitations and rights; runnable pages now keep Open demo and Quick start available in a mobile bottom action bar.
 - Agent Skill is shipped and validated from the exact checkout in a clean consumer project. MCP and standalone CLI are not shipped.
 - Versioned ZIP, SHA-256 verification and Registry install are CI-validated prototypes. No public GitHub Release asset or production download CTA is live.

@@ -1,0 +1,35 @@
+name: Online deployment acceptance
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/online-smoke.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blueprint-atlas-online-smoke
+  cancel-in-progress: true
+
+jobs:
+  deployed-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout deployed acceptance target
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Print tested source revision
+        run: |
+          echo "Testing repository: $GITHUB_REPOSITORY"
+          echo "Testing branch: $GITHUB_REF_NAME"
+          echo "Testing commit: $GITHUB_SHA"
+      - name: Verify deployed Blueprint Atlas routes and SEO policy
+        run: npm run smoke:deployed -- https://blueprint-atlas.yqhgry.workers.dev

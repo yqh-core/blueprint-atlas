@@ -141,7 +141,7 @@ def main() -> None:
             assert page.evaluate("document.activeElement.id") == "search-input"
             page.locator("#search-input").fill("")
             # Clicking a non-control card surface opens its details.
-            page.locator(".blueprint-card").first.click(position={"x": 24, "y": 90})
+            page.locator('[data-blueprint-card="saas-conversion"]').click(position={"x": 24, "y": 90})
             assert page.locator("#blueprint-dialog").evaluate("element => element.open")
             assert "SaaS conversion system" in page.locator("#dialog-content").inner_text()
             page.locator("[data-close-dialog]").click()

@@ -3,7 +3,7 @@
 Updated: 2026-12-03  
 Scope: browser-local Blueprint Atlas feature; no backend or AI inference.
 
-## Purpose
+## Status\n\nShipped in PR #33; exact-head CI Run #224 passed. Cloudflare production deployment/online acceptance must be checked separately.\n\n## Purpose
 
 Turn the existing quick brief form into a practical handoff workflow. One set of project inputs produces five connected artifacts that a founder, designer or coding agent can review independently or download as one Markdown file.
 

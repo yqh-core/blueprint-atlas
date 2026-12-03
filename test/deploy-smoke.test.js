@@ -32,6 +32,7 @@ test("deployment smoke verifies all eight kits, canonical URLs, sitemap and fram
    "/methodology.html":["text/html; charset=utf-8",html("Build methodology",canonical("/methodology.html"))],
    "/compare/":["text/html; charset=utf-8",html("Compare kits",canonical("/compare/")+"BUYER DECISION WORKSPACE Side-by-side comparison <script src=\"/compare/comparison.js\"></script>")],
    "/compare/comparison.js":["text/javascript; charset=utf-8","window.addEventListener(String.fromCharCode(108,111,97,100),function(){window.comparisonReady=true;});"],
+   "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:8},(_,i)=>({id:String(i)})),matrix:Array.from({length:9},(_,i)=>({id:String(i)}))})],
    "/sitemap.xml":["application/xml; charset=utf-8",sitemap],
    "/BUILD-INFO.txt":["text/plain; charset=utf-8","Blueprint Atlas static build\nSource commit: test-commit\nBuild branch: main"],
    "/robots.txt":["text/plain; charset=utf-8",`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`],
@@ -47,7 +48,7 @@ test("deployment smoke verifies all eight kits, canonical URLs, sitemap and fram
   });
   const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
   response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);
- },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,53);});
+ },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,54);});
 });
 
 test("deployment smoke rejects an unverified package manifest",async()=>{

@@ -23,6 +23,7 @@ test("deployment smoke verifies all four kits, canonical URLs, sitemap and frame
    "/":["text/html; charset=utf-8",html("Blueprint Atlas",canonical("/"))],
    "/methodology.html":["text/html; charset=utf-8",html("Build methodology",canonical("/methodology.html"))],
    "/sitemap.xml":["application/xml; charset=utf-8",sitemap],
+   "/BUILD-INFO.txt":["text/plain; charset=utf-8","Blueprint Atlas static build\nSource commit: test-commit\nBuild branch: main"],
    "/robots.txt":["text/plain; charset=utf-8",`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`],
    "/llms.txt":["text/plain; charset=utf-8","Runnable packages — automated-verified\nConcept briefs — not runnable"],
    "/llms-full.txt":["text/plain; charset=utf-8","Full machine-readable catalogue\n## Rights"]
@@ -35,7 +36,7 @@ test("deployment smoke verifies all four kits, canonical URLs, sitemap and frame
   });
   const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
   response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);
- },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,30);});
+ },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,31);});
 });
 
 test("deployment smoke rejects an unverified package manifest",async()=>{

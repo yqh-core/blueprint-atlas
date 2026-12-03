@@ -15,7 +15,8 @@ const configuratorAssetRoutes = {
   "/blueprints/forma-modular-desk-configurator/app.js": ["text/javascript; charset=utf-8", "document.getElementById('save-config'); document.getElementById('export-json');"],
   "/blueprints/forma-modular-desk-configurator/styles.css": ["text/css; charset=utf-8", "@media(max-width:700px){} @media(prefers-reduced-motion:reduce){}"]
 };
-\nconst previewAssetRoutes = Object.fromEntries(
+
+const previewAssetRoutes = Object.fromEntries(
   ["commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio"].flatMap(slug => ["desktop", "mobile"].map(size => [
     `/assets/previews/${slug}-${size}.webp`,
     ["image/webp; charset=binary", Buffer.alloc(2048, 1)]

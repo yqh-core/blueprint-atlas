@@ -20,7 +20,7 @@ test("comparison matrix covers buyer, engineering, integration, evidence and rig
 test("comparison matrix can represent all nine packages while the UI caps selection at three", () => {
   const packages = comparablePackages(blueprints);
   const matrix = buildComparisonMatrix(packages, packages.map(item => item.id));
-  assert.ok(matrix.every(row => row.values.length === 8));
+  assert.ok(matrix.every(row => row.values.length === 9));
   assert.equal(MAX_COMPARISON_ITEMS, 3);
 });
 

@@ -506,3 +506,12 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - P3's four target product types (SaaS Dashboard, Ecommerce Storefront, Booking System and Portfolio) now have runnable demos, package documentation and dedicated Chromium acceptance in the existing CI job.
 - Evidence boundary: these are automated checks of deterministic local/static demos. They do not prove production authentication, real integrations, human usability, customer demand, revenue or third-party redistribution rights.
 - Next: improve Blueprint Atlas' own homepage/catalogue visual system and detail-page conversion experience; then specify read-only MCP/CLI contracts. Licensing/paid distribution remains gated on provenance and rights review.
+
+
+## 2026-12-03 — Competitor strategy and catalogue quality contract
+
+- PR #31 merged at `6a644a1775a9d60e39d761d1f95a2205322152a5`; exact-head CI Run #217 (`47080565368`) passed. Added the competitor gap and execution plan for VibeFather, Framer and Relume; reconciled README, root handoff, roadmap and authoritative continuity.
+- Competitor direction: VibeFather's discovery → live demo → prompt/design/source → agent handoff → rights path; Framer's live preview and clear template merchandising; Relume's brief → sitemap → wireframe → style guide workflow. Atlas should differentiate with runnable, inspectable packages and reproducible evidence, not inflated counts.
+- PR #32 merged at `00ad221ddfeade2809a8bd25431c64fc303018d5`; exact-head CI Run #219 (`47081092500`) passed. Added `scripts/validate-catalog-quality.mjs` to `npm run check`, enforcing the content contract for all eight runnable packages and preventing concept entries from advertising runnable demos/source packages.
+- CI topology unchanged: one `verify` job, no new workflow/matrix. The added check runs in the existing Node validation step. No site asset changed and no deployment is implied.
+- Product next slice: turn the browser-local brief builder into a structured build pack with project brief, sitemap, design-system direction, agent prompt and release checklist. Keep it deterministic, transparent and free of unclaimed AI generation.

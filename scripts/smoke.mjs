@@ -169,9 +169,10 @@ try {
 
   if (process.env.SITE_URL) {
     const sitemap = await (await fetch(base + '/sitemap.xml')).text();
-    assert.equal((sitemap.match(/<url>/g) || []).length, 10, 'sitemap should contain the homepage, methodology and eight verified detail pages');
+    assert.equal((sitemap.match(/<url>/g) || []).length, 11, 'sitemap should contain the homepage, methodology, comparison workspace and eight verified detail pages');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/`), 'sitemap should include the homepage');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/methodology.html`), 'sitemap should include the public methodology page');
+    assert.ok(sitemap.includes(`${process.env.SITE_URL}/compare/`), 'sitemap should include the public buyer comparison page');
     assert.ok(sitemap.includes(process.env.SITE_URL), 'sitemap should use the configured site origin');
     const robots = await (await fetch(base + '/robots.txt')).text();
     assert.ok(robots.includes(`Sitemap: ${process.env.SITE_URL}/sitemap.xml`));

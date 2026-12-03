@@ -9,7 +9,7 @@ const packages = [
   {id:"micro-saas-marketing-kit",title:"Micro-SaaS Marketing Kit",demoTitle:"SignalDesk"},
   {id:"service-agency-leadgen-kit",title:"Service & Agency Lead Generation Kit",demoTitle:"Northline Studio"},
   {id:"commerce-storefront",detailId:"commerce-store",title:"FORMA Objects Commerce Storefront",demoTitle:"FORMA"},
-  {id:"operations-dashboard",detailId:"analytics-dashboard",title:"Northstar Operations Dashboard",demoTitle:"Northstar Ops"}
+  {id:"operations-dashboard",detailId:"analytics-dashboard",title:"Northstar Operations Dashboard",demoTitle:"Northstar Ops"},\n  {id:"appointment-booking",detailId:"local-booking",title:"Stillpoint Studio Appointment Booking",demoTitle:"Stillpoint Studio"}
 ];
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"

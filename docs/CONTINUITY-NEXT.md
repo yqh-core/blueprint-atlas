@@ -58,6 +58,13 @@ Atlas should differentiate with complete, runnable, inspectable packages; reprod
 6. Approve actual licence terms and provenance before public ZIP release or commercial claims.
 7. Evaluate read-only MCP after the package API and rights contract are stable; defer source-writing CLI and payment infrastructure until justified.
 
+## Current in-flight batch
+
+- Branch: `feat/workflow-first-discovery-v2`.
+- Scope: add four outcome-led direct-entry cards for Commerce, Operations, Booking and Portfolio before the full catalogue controls; preserve the four actual screenshot previews in the hero.
+- Browser acceptance asserts the exact detail routes and task labels; existing responsive overflow and semantic checks remain active.
+- Status: implementation and documentation prepared; PR/CI/deployment evidence pending. Do not report as shipped until exact-head CI and production acceptance are verified.
+
 ## Handoff rule
 
 Update root `CONTINUITY-NEXT.md`, this file, `docs/ROADMAP.md`, `docs/PROGRESS.md` (or the dated progress log), and relevant decision/benchmark docs after each substantial batch. Preserve exact SHAs, run IDs and deployment evidence. Never mark work complete without evidence.

@@ -132,6 +132,17 @@ def main() -> None:
                 "/blueprint/service-agency-leadgen-kit/",
             ]
             assert page.locator(".hero-preview-image").count() == 4
+            workflow_shortcuts = page.locator(".workflow-shortcut")
+            assert workflow_shortcuts.count() == 4
+            assert [workflow_shortcuts.nth(index).get_attribute("href") for index in range(4)] == [
+                "/blueprint/commerce-store/",
+                "/blueprint/analytics-dashboard/",
+                "/blueprint/local-booking/",
+                "/blueprint/creator-portfolio/",
+            ]
+            assert [workflow_shortcuts.nth(index).locator("strong").inner_text() for index in range(4)] == [
+                "Sell online", "Run operations", "Take bookings", "Show your work"
+            ]
             for position in ["json-workbench", "devtool-launch-kit", "micro-saas-marketing-kit", "service-agency-leadgen-kit"]:
                 preview = page.locator(f".preview-sprite.sprite-{position}")
                 assert preview.count() == 1

@@ -515,3 +515,12 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - PR #32 merged at `00ad221ddfeade2809a8bd25431c64fc303018d5`; exact-head CI Run #219 (`47081092500`) passed. Added `scripts/validate-catalog-quality.mjs` to `npm run check`, enforcing the content contract for all eight runnable packages and preventing concept entries from advertising runnable demos/source packages.
 - CI topology unchanged: one `verify` job, no new workflow/matrix. The added check runs in the existing Node validation step. No site asset changed and no deployment is implied.
 - Product next slice: turn the browser-local brief builder into a structured build pack with project brief, sitemap, design-system direction, agent prompt and release checklist. Keep it deterministic, transparent and free of unclaimed AI generation.
+
+
+## 2026-12-03 — Workflow-first discovery refinement (in PR)
+
+- Added four direct, outcome-led entry cards for the four newer runnable packages: Commerce Storefront, Operations Dashboard, Appointment Booking and Creative Portfolio.
+- The cards sit between the library introduction and search controls, complementing the four real browser-captured hero previews without pretending the remaining kits have screenshot evidence in the hero.
+- Each card links to its existing crawlable detail route and describes only interactions already present in that package. The booking card explicitly says request preview; the commerce card says local cart flow.
+- Added full-site Chromium assertions for all four routes, labels and link order. Existing responsive overflow and accessibility checks remain the release gates.
+- This batch is pending exact-head CI; do not mark the change shipped or deployed until the PR check and production acceptance are recorded.

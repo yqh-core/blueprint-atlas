@@ -329,8 +329,24 @@ def main() -> None:
             assert not detail_errors, f"Detail page JavaScript errors: {detail_errors}"
             if not args.no_screenshots:
                 detail_page.screenshot(path=args.output / "json-workbench-detail-desktop.png", full_page=True)
+            assert detail_page.locator("body").get_attribute("class") == "detail-page is-runnable"
+            assert not detail_page.locator(".detail-mobile-actions").is_visible()
             detail_page.set_viewport_size({"width": 390, "height": 844})
             assert detail_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            mobile_actions = detail_page.locator(".detail-mobile-actions")
+            assert mobile_actions.is_visible(), "Runnable detail pages need persistent mobile actions"
+            assert mobile_actions.locator("a").count() == 2
+            assert mobile_actions.get_by_role("link", name=re.compile("Open demo")).get_attribute("href") == "/blueprints/json-workbench/"
+            assert mobile_actions.get_by_role("link", name=re.compile("Quick start")).get_attribute("href") == "#quick-start"
+            mobile_bar = mobile_actions.bounding_box()
+            assert abs((mobile_bar["y"] + mobile_bar["height"]) - 844) <= 1, f"Mobile action bar must stay at the viewport bottom: {mobile_bar}"
+            bottom_padding = detail_page.locator("body").evaluate("element => parseFloat(getComputedStyle(element).paddingBottom)")
+            assert bottom_padding >= 76, f"Page content needs clearance below the sticky actions: {bottom_padding}"
+            detail_page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            assert mobile_actions.is_visible(), "Mobile actions must remain available while scrolling"
+            mobile_actions.get_by_role("link", name=re.compile("Quick start")).click()
+            assert detail_page.evaluate("window.location.hash") == "#quick-start"
+            detail_page.evaluate("window.scrollTo(0, 0)")
             if not args.no_screenshots:
                 detail_page.screenshot(path=args.output / "json-workbench-detail-mobile.png", full_page=True)
             iframe_page = browser.new_page(viewport={"width": 1440, "height": 1000})
@@ -357,6 +373,8 @@ def main() -> None:
             concept_page.add_style_tag(content=css)
             assert concept_page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow"
             assert "not a runnable demo" in concept_page.locator(".detail-concept-art").inner_text().lower()
+            assert concept_page.locator("body").get_attribute("class") == "detail-page is-concept"
+            assert concept_page.locator(".detail-mobile-actions").count() == 0
             assert_accessible_semantics(concept_page, "concept detail page")
             assert concept_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
             concept_page.close()

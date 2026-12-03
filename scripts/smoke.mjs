@@ -26,9 +26,12 @@ try {
     ['/assets/favicon.svg', 'image/svg+xml'],
     ['/assets/og-blueprint-atlas.svg', 'image/svg+xml'],
     ['/robots.txt', 'text/plain'],
+    ['/llms.txt', 'text/plain'],
+    ['/llms-full.txt', 'text/plain'],
     ['/registry.json', 'application/json'],
     ['/methodology.html', 'text/html'],
     ...blueprints.map(item => [`/blueprint/${item.id}/`, 'text/html']),
+    ...blueprints.map(item => [`/blueprint/${item.id}.md`, 'text/markdown']),
     ['/blueprints/json-workbench/', 'text/html'],
     ['/blueprints/json-workbench/manifest.json', 'application/json'],
     ['/blueprints/devtool-launch-kit/', 'text/html'],
@@ -56,6 +59,22 @@ try {
     assert.equal(response.status, 200, `${route} should return 200`);
     assert.ok((response.headers.get('content-type') || '').includes(expected), `${route} should have ${expected} content type`);
   }
+  const llmsIndex = await (await fetch(base + '/llms.txt')).text();
+  const llmsFull = await (await fetch(base + '/llms-full.txt')).text();
+  assert.match(llmsIndex, /Runnable packages — automated-verified/);
+  assert.match(llmsIndex, /Concept briefs — not runnable/);
+  assert.match(llmsFull, /## Rights/);
+  for (const item of blueprints) {
+    const markdown = await (await fetch(base + '/blueprint/' + item.id + '.md')).text();
+    assert.ok(markdown.startsWith('# ' + item.title), item.id + ' Markdown should have its own title');
+    assert.match(markdown, /## Evidence/);
+    assert.match(markdown, /## Rights/);
+    if (item.evidenceLevel !== "automated-verified") {
+      assert.match(markdown, /Concept brief — not a runnable package/);
+      assert.match(markdown, /No runnable demo or source package/);
+    }
+  }
+
   const demoHtml = await (await fetch(base + '/blueprints/json-workbench/')).text();
   assert.match(demoHtml, /JSON Workbench/);
   const packageManifest = await (await fetch(base + '/blueprints/json-workbench/manifest.json')).json();

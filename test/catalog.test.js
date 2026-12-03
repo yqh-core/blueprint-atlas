@@ -46,7 +46,7 @@ test("filters combine category and free-text query", () => {
   assert.equal(filterBlueprints(blueprints, { category: "Services" }).length, 1);
   assert.equal(filterBlueprints(blueprints, { category: "Developer Tools" }).length, 2);
   assert.equal(filterBlueprints(blueprints, { query: "calendar" }).length, 1);
-  assert.equal(filterBlueprints(blueprints, { query: "cart", category: "Commerce" })[0].id, "operations-dashboard");
+  assert.equal(filterBlueprints(blueprints, { query: "cart", category: "Commerce" })[0].id, "commerce-store");
   assert.equal(filterBlueprints(blueprints, { query: "not-a-real-query" }).length, 0);
 });
 

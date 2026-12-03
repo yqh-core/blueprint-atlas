@@ -256,6 +256,7 @@ def main() -> None:
             assert "Browser Check Project" in generated
             assert "Project context" in generated
             assert page.locator("#artifact-title").inner_text() == "Project brief"
+            page.locator("#generated-prompt").fill(generated + "\\n\\n## User edit\\nKeep this note in the exported pack.")
 
             page.locator("[data-artifact-tab='sitemap']").click()
             sitemap = page.locator("#generated-prompt").input_value()
@@ -279,6 +280,8 @@ def main() -> None:
             assert "[ ]" in qa_checklist
 
             page.locator("[data-artifact-tab='brief']").click()
+            edited_brief = page.locator("#generated-prompt").input_value()
+            assert "Keep this note in the exported pack." in edited_brief
             writes_before_section_copy = page.evaluate("window.__clipboardWrites.length")
             page.locator("#copy-generated").click()
             page.wait_for_function("(count) => window.__clipboardWrites.length > count", arg=writes_before_section_copy)

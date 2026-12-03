@@ -365,3 +365,16 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - PR #17 still requires one complete green CI run on the final exact head before merge. Do not dispatch manually if automatic PR synchronization already created the run.
 - Keep CI as one `verify` job. The measured duration is short; the failure was test API misuse, not queueing, runner saturation or matrix capacity. Batch remaining changes and do not add a retry or extra job to hide deterministic failures.
 - P2 content is included in this consolidated PR. After merge, continue P3 discovery/conversion, P4 approved licence/provenance and immutable release, P5 Cloudflare Pages production verification, then P6 one-off purchase validation. No external-use licence or production deployment is currently claimed.
+
+
+## 2026-12-03 — P3 discovery, live demos and exact-head CI repair
+
+- Active repository: `yqh-core/blueprint-atlas`; active PR #17; branch `feat/blueprint-atlas-final`.
+- Latest pre-P3 head: `f5629603e2638c086a038c13f01a8aa4df1ed4bc`.
+- Run #131 passed clean Skill install, Node syntax/tests/build/HTTP smoke, all package ZIP/SHA checks, shadcn Registry consumer install, internal-document boundary, and four package Chromium suites.
+- Run #131 failed only at full-site browser acceptance: the Agent Skill copy-command test timed out waiting for a clipboard write after clicking `#agents [data-copy-command]`. The page already has a dedicated button selector; bind the handler directly to that button rather than a duplicated `.agent-copy` class shared by wrapper and button.
+- The next batch adds best-match relevance ranking, live category/tag counts under active filters, disabled zero-result facets, explicit clear-search/clear-all actions, actual runnable demo iframes, taxonomy chips and cross-category related recommendations.
+- Browser and smoke checks are extended for these user journeys. The detail iframe is lazy-loaded and keeps an open-in-new-tab fallback.
+- No CI pass is claimed for Run #131. Do not merge until a complete green run exists for the exact final PR head.
+- The current workflow remains one Ubuntu 24.04 verify job with cached tools/browser and concurrency cancellation; no matrix or extra workflow is justified.
+- P4 remains gated by an owner-approved licence and provenance review; P5 remains gated by a connected Cloudflare Pages Git integration and verified live smoke test; P6 remains a real one-off purchase-intent validation, not checkout engineering.

@@ -82,3 +82,13 @@ Each runnable product record in `src/catalog.mjs` owns its task-specific `quickS
 - Troubleshooting answers address likely failure modes and the next diagnostic action.
 - Every generated section must have a stable anchor, useful heading and readable mobile layout.
 - HTTP smoke checks assert that each runnable page renders its own first walkthrough, quick-start, boundary and troubleshooting content. Existing Chromium checks continue to cover site-level responsive interactions.
+
+
+## 2026-12-03 — runnable demo and discovery contract
+
+- Every runnable detail page embeds its own real static demo route in a lazy-loaded iframe, with a visible open-in-new-tab fallback. Do not embed a concept brief or a decorative preview in this slot.
+- Display taxonomy tags from the canonical catalogue so users can understand the use-case vocabulary and follow related needs.
+- Related blueprints are ranked by shared tags, category and evidence type; show the grounded shared tags as the reason. Do not recommend solely by arbitrary array order.
+- The catalogue search supports best-match ranking. Category and tag counts are recalculated against the other active filters; zero-match options are disabled unless already selected.
+- Provide explicit clear-search and clear-all controls, including when results are present. Empty states are not the only place where a user can recover from an over-filtered view.
+- Browser acceptance must cover search relevance, facet counts, clear controls, the actual iframe route, responsive overflow and the Agent Skill copy button.

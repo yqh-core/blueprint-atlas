@@ -155,3 +155,13 @@ As checked on 2026-12-03, VibeFather lists Free at $0 for personal/non-commercia
 
 ### Language and evidence terminology
 Atlas detail badges now use "CI verified" rather than the awkward "Automated verified". This label describes the actual evidence type and must not be confused with human design review, production deployment or real-user validation. The detail page also calls the product integration "Blueprint Atlas Agent Skill" rather than "open Agent Skill", avoiding any implication that the repository licence grants open-source reuse rights.
+
+
+## Discovery and demo-conversion upgrade — 2026-12-03
+
+The live VibeFather catalogue demonstrates a richer taxonomy than a simple category list: type, use case, role, style and interaction effect, with multi-tag AND filtering. Its detail pages put a real demo first, then explain the buyer job, show alternate variable builds where reproducible, expose the full prompt and design system, and make stack/model/tool context and FAQs scannable. The Atlas catalogue is much smaller, so it should not imitate the competitor's volume or fabricate popularity. The next useful step is stronger relevance ranking, live facet counts, clear active-filter recovery and direct interaction with the four actual runnable kits.
+
+Atlas now ranks search results by title/category/tag relevance when Best match is selected; category and need-tag counts update against the current query/evidence/filter state; zero-result facets are disabled; and search/clear-all controls remain visible and recoverable. Runnable detail pages now embed the real package route, show their grounded taxonomy tags and recommend related entries by shared buyer needs rather than category alone. This creates a more direct path from discovery to evaluation without adding accounts, tracking or speculative AI features.
+
+### Fresh detail-page reference
+A live VibeFather detail page checked on 2026-12-03 (Black Hole Interactive Explainer) demonstrates the value of a working preview, alternate builds from the same prompt with different variables, an explicit list of variables to replace, full prompt, stack, pages, model/tool provenance, use case/role/style/effect taxonomy and FAQ. Atlas should use the same information architecture only where evidence exists: its four kits have a real local demo and source, but no alternate model builds or AI provenance claims. Sources: https://vibefather.ai/templates/black-hole-interactive-explainer and https://vibefather.ai/how-we-make-templates.

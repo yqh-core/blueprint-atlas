@@ -225,3 +225,13 @@ Next product slices: (1) merge this agent/share-link batch; (2) generate dedicat
 - Fixed the Playwright call to pass `arg=` by keyword. Added task-specific demo walkthroughs, quick-start steps, technical boundaries and troubleshooting guidance to the four runnable product records; detail pages render them from the canonical catalogue.
 - Expanded HTTP smoke assertions to ensure each runnable detail route contains its own product-specific guidance. No new workflow or matrix is introduced.
 - Next: one exact-head CI run; merge PR #17 only after it is fully green. Then continue directory discovery, rights/release gate, Cloudflare Pages and one-off purchase validation in that order.
+
+
+## 2026-12-03 — P3 discovery and detail conversion implementation
+
+- Best-match search now scores title, category, tags, audience, goal, description and features; Featured/Name/Recently added remain available.
+- Category and need-tag counts are live against the current query, evidence selection and other facets. Impossible filters are disabled; active filters can be cleared without first reaching an empty state.
+- Runnable detail pages now include an embedded live demo, open-in-new-tab fallback, grounded taxonomy chips and cross-category related recommendations based on shared tags.
+- Agent Skill copy now binds directly to the actual copy button rather than relying on a parent element with a duplicate class name.
+- Added unit, HTTP smoke and Chromium assertions for these journeys.
+- CI topology remains one job; no workflow expansion or matrix was introduced.

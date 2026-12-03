@@ -291,3 +291,11 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Detail-page evidence badge wording corrected from "Automated verified" to "CI verified", matching the actual automated evidence level.
 - Agent onboarding copy now names the "Blueprint Atlas Agent Skill" without implying an open-source licence grant.
 - Refreshed the VibeFather benchmark against its current homepage, representative template detail page and pricing page; recorded dated counts, tier inclusions, alternate-build/variable pattern, prompt/DESIGN exposure and FAQ coverage.
+
+
+## 2026-12-03 — P3 catalogue and demo-conversion batch (active PR #17)
+
+- Fixed four missing commas in the four runnable catalogue records; syntax, unit tests, build, HTTP smoke, ZIP/SHA, Registry installation and all four package Chromium suites passed in Actions Run #131.
+- Run #131 then exposed a full-site browser failure: the Agent Skill install-command copy action did not trigger the clipboard write expected by the browser test. The event binding is being moved to the explicit `[data-copy-command]` button.
+- P3 implementation: relevance-ranked search, live category/tag facet counts, disabled zero-result options, clear-search/clear-all controls, live demo iframe on runnable detail pages, taxonomy chips and related products ranked by shared needs.
+- Run #131 is not a green release gate because the final full-site browser acceptance failed. The next coherent head must pass the complete exact-head workflow.

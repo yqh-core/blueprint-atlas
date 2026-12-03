@@ -285,6 +285,7 @@ document.querySelector("#brief-form").addEventListener("submit", event => {
   const form = event.currentTarget;
   const data = Object.fromEntries(new FormData(form).entries());
   currentBuildPack = buildProjectArtifacts(data);
+  activeArtifactKey = null;
   renderBuildArtifact("brief");
   document.querySelector("#prompt-output").hidden = false;
   document.querySelector("#output-status").textContent = "Five artifacts generated locally. Review assumptions; no AI service or external API was called.";

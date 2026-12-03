@@ -9,7 +9,6 @@ on:
 permissions:
   actions: read
   contents: write
-  pull-requests: write
 
 concurrency:
   group: promote-preview-assets-${{ github.event.workflow_run.id }}
@@ -70,9 +69,12 @@ jobs:
           git diff --cached --quiet && { echo "::error::No preview assets were generated"; exit 1; }
           git commit -m "assets: promote verified browser preview captures"
           git push origin "$BRANCH"
-          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
-            --title "assets: add verified desktop and mobile product previews" \
-            --body "Verified preview captures from successful main CI run $SOURCE_RUN_ID. Optimized WebP assets and manifest only; no product code or deployment config changed. Normal full CI remains required."
 
-      - name: Report generated asset pull request
-        run: echo "Asset PR created; normal full CI remains the merge gate."
+      - name: Report generated asset branch
+        env:
+          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          echo "## Browser preview assets promoted" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Source CI run: $SOURCE_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Branch: $BRANCH" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Open a PR from this branch; the normal full CI gate remains required." >> "$GITHUB_STEP_SUMMARY"

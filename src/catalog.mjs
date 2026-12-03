@@ -158,7 +158,7 @@ export const blueprints = [
     demoWalkthrough: ["Review the KPI cards, traffic chart and service-health panel in Overview.","Change the period selector and inspect how the sample KPI and chart values update.","Search or filter the incident queue, open a record and review its impact and timeline.","Acknowledge an incident, switch theme, use Ctrl/Cmd+K and export a report to CSV."],
     technicalBoundaries: ["Metrics, service records, incidents and activity are deterministic data bundled in app.js; there is no telemetry adapter.","Acknowledgement and theme state exist only in the browser session; no API, database or audit log is connected.","No authentication, RBAC, tenant isolation, alert delivery or server-side authorization is implemented.","CSV exports contain only sample data and are not access-controlled."],
     troubleshooting: ["If a filter returns no rows, clear the search and reset severity/status to All.","If a KPI does not reflect a selected period, confirm the range selector change event and the ranges data map in app.js.","Before connecting real systems, define units, aggregation windows, timezone, freshness, tenant scope and server-side permissions."]
-  }
+  },
   {
     id: "ai-product-waitlist",
     title: "AI product launch page",

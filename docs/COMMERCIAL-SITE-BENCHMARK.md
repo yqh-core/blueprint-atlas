@@ -183,3 +183,31 @@ Atlas already has a portable Agent Skill and CI verifies installing it into a cl
 - Local and deployed smoke checks cover the new endpoints. They are not added to the XML sitemap because they are agent-facing representations of existing product records, not additional human landing pages.
 
 This is an original adaptation of the interoperability pattern, not a copy of VibeFather's content or implementation. Atlas still does not expose MCP, a CLI, hosted API, commercial download rights or production deployment.
+
+
+## 2026-12-04 — Updated Atlas product and delivery baseline
+
+The current catalogue has eight runnable packages and four concept briefs (12 entries total). The eight runnable products now cover developer utilities, launch/marketing, agency lead generation, commerce, operations dashboard, booking and creative portfolio workflows. Do not repeat the earlier four-runnable baseline in new planning.
+
+PR #49 added a buyer decision workspace at `/compare/`, generated from the canonical catalogue. It compares two or three runnable kits on buyer fit, stack, runtime, deliverables, working capabilities, customisation/integration scope, functional boundaries, verification evidence and rights. The comparison intentionally avoids fabricated scores, winner labels, popularity claims, integration-hour estimates and prices.
+
+PR #49 also added a repeatable third-party asset audit to the existing check pipeline. It is a declaration and policy gate, not a blanket legal opinion or an automatic licence grant. Root and package rights remain All Rights Reserved unless a specific owner-approved licence says otherwise.
+
+PR #50 hardened the comparison page for strict CSP by serving interaction code and data from same-origin `/compare/comparison.js` and `/compare/comparison.json`. Exact-head CI Run `47145212075` passed. A green PR run does not prove that Cloudflare has deployed the merge SHA; online smoke must verify it separately.
+
+### Next product: Product Configurator
+
+The next product should be a genuinely interactive configurator, not another static storefront. The proposed FORMA Modular Desk Configurator uses typed options, explicit compatibility rules, integer-minor-unit pricing, an SVG preview, configuration review, two-variant local comparison and versioned JSON export. The complete acceptance contract is in [PRODUCT-CONFIGURATOR-BRIEF.md](PRODUCT-CONFIGURATOR-BRIEF.md).
+
+### Reusable commercial-site execution loop
+
+1. Confirm the buyer job and purchase context before choosing the visual metaphor.
+2. Inspect a small number of mature references deeply; separate proven patterns from subjective inspiration.
+3. Translate the buyer journey into actual states, rules, outputs and integration boundaries.
+4. Build the real interaction before polishing decorative motion.
+5. Write buyer-first copy and task-based onboarding alongside the implementation.
+6. Capture actual desktop/mobile browser evidence; never substitute simulated mockups for a running product.
+7. Test deterministic logic, keyboard/accessibility, responsive layouts, console/network behaviour, packaging and asset rights in one coherent CI batch.
+8. Merge only after exact-head CI; verify deployed SHA and public routes independently.
+9. Keep licence and commercial claims separate from technical verification.
+10. Record only evidence-backed outcomes, then update the roadmap and continuity handoff.

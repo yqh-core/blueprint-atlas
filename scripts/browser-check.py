@@ -199,7 +199,7 @@ def main() -> None:
             assert "CI verified" in page.locator("#dialog-content").inner_text()
             assert_accessible_semantics(page, "homepage with blueprint dialog")
             package_links = page.locator("#dialog-content .dialog-package ul a")
-            assert package_links.count() == 7
+            assert package_links.count() == 8
             assert package_links.filter(has_text="PROMPT.md").get_attribute("href").endswith("/PROMPT.md")
             assert page.locator('#dialog-content a[href="/blueprints/json-workbench/"]').count() == 1
             assert "github.com/yqh-core/blueprint-atlas" in package_links.first.get_attribute("href")

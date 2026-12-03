@@ -107,9 +107,9 @@ def main() -> None:
             page.locator("#clear-filters").click()
             assert page.locator(".blueprint-card").count() == 12
 
-            page.locator('[data-tag="Lead capture"]').click()
-            assert page.locator(".blueprint-card").count() == 3
-            page.locator('[data-tag="Booking"]').click()
+            page.locator('[data-tag="Lead generation"]').click()
+            assert page.locator(".blueprint-card").count() == 4
+            page.locator('[data-tag="Book appointments"]').click()
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator(".card-content h3").first.inner_text() == "Local service booking site"
             page.locator("[data-clear-tags]").click()

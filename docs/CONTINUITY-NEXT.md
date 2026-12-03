@@ -53,3 +53,6 @@
 
 
 - Browser acceptance uses the actual JSON Workbench H1 (“Make JSON make sense.”) inside the iframe; do not assert the product title as the H1. This selector was corrected in the latest follow-up after source inspection.
+
+
+- Run #141 passed all core, package, registry and standalone Chromium checks. Full-site browser failed only because an older filter test still targeted the retired visible labels `Lead capture` and `Booking`; updated to `Lead generation` (4) + `Book appointments` (1) and retained the AND-intersection assertion.

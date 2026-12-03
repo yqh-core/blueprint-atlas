@@ -356,3 +356,10 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 
 - While the next exact-head CI was running, source inspection confirmed the JSON Workbench's actual H1 is “Make JSON make sense.” rather than the product name. The iframe acceptance now waits for the real H1 and asserts its task-oriented copy, avoiding a false timeout.
 - This remains a test-only selector correction; the actual iframe URL and package page are still exercised.
+
+
+## 2026-12-03 — Run #141 catalogue acceptance alignment
+
+- All core checks, package archive/registry checks, and four standalone package Chromium suites passed.
+- Full-site browser acceptance reached the existing multi-filter scenario and failed because the old test still clicked the pre-taxonomy labels `Lead capture` and `Booking`, which are no longer rendered as facet labels.
+- Updated the acceptance scenario to the new buyer-facing terms `Lead generation` (four matching products) and `Book appointments` (one intersection: the local booking concept). This preserves the intended AND-filter test.

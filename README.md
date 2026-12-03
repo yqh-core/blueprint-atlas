@@ -56,6 +56,7 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [Competitive research](docs/COMPETITIVE-RESEARCH.md)
 - [Competitive research addendum](docs/COMPETITIVE-RESEARCH-ADDENDUM.md)
 - [Competitive gap and execution plan](docs/COMPETITIVE-GAP-AND-EXECUTION-PLAN.md)
+- [Structured build pack builder](docs/BUILD-PACK-BUILDER.md)
 - [Visual and interaction benchmark](docs/VISUAL-BENCHMARK.md)
 - [Delivery efficiency and CI policy](docs/DELIVERY-EFFICIENCY.md)
 - [Product strategy](docs/PRODUCT-STRATEGY.md)

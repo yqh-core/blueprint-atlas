@@ -110,6 +110,10 @@ def main() -> None:
             assert_accessible_semantics(page, "homepage")
             assert not page_errors, f"Homepage JavaScript errors: {page_errors}"
             assert page.locator(".blueprint-card").count() == 12
+            assert "8 runnable kits" in page.locator(".hero-proofline").inner_text().lower()
+            assert "4 concept briefs" in page.locator(".hero-proofline").inner_text().lower()
+            assert page.locator(".signal-inner > div").nth(1).locator("strong").inner_text() == "08"
+            assert "8 automated-verified packages" in page.locator(".quality-status").inner_text().lower()
             hero_tiles = page.locator(".hero-preview-tile")
             assert hero_tiles.count() == 4
             assert [hero_tiles.nth(index).get_attribute("href") for index in range(4)] == [

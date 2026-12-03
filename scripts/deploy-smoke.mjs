@@ -7,7 +7,8 @@ const packages = [
   {id:"json-workbench",title:"JSON Workbench",demoTitle:"JSON Workbench"},
   {id:"devtool-launch-kit",title:"Developer Tool Launch Kit",demoTitle:"Hookscope"},
   {id:"micro-saas-marketing-kit",title:"Micro-SaaS Marketing Kit",demoTitle:"SignalDesk"},
-  {id:"service-agency-leadgen-kit",title:"Service & Agency Lead Generation Kit",demoTitle:"Northline Studio"}
+  {id:"service-agency-leadgen-kit",title:"Service & Agency Lead Generation Kit",demoTitle:"Northline Studio"},
+  {id:"commerce-storefront",title:"FORMA Objects Commerce Storefront",demoTitle:"FORMA"}
 ];
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"

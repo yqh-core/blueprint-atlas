@@ -115,7 +115,7 @@ def main() -> None:
             })""")
             assert "linear-gradient" in hero_theme["backdrop"], f"Homepage hero must use the technical gradient system: {hero_theme}"
             assert hero_theme["heading"] == "rgb(247, 251, 255)", f"Homepage hero heading contrast changed: {hero_theme}"
-            assert page.get_by_role("link", name=re.compile("Browse blueprints")).is_visible()
+            assert page.locator(".hero-actions").get_by_role("link", name=re.compile("Browse blueprints")).is_visible()
             assert page.get_by_role("link", name=re.compile("Open a live demo")).get_attribute("href") == "/blueprint/json-workbench/"
             assert_accessible_semantics(page, "homepage")
             assert not page_errors, f"Homepage JavaScript errors: {page_errors}"

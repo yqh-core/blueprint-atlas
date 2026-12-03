@@ -48,3 +48,12 @@ Atlas should compete on usable, tested and inspectable packages—not inflated c
 ## Immediate entry point
 
 Start by integrating the four clean initial-state screenshot artifacts into homepage task cards, then complete the detail-page onboarding/copy pass. The homepage now exposes all eight runnable kits. Do not restart homepage redesign or repeat completed mobile-action work. Do not broaden scope beyond Blueprint Atlas.
+
+
+## Preview integration handoff — 2026-12-03 evening
+
+- Current main HEAD at handoff: `6ab55366f1591bde983650410358ba32744888f4` (documentation-only; latest deployed product source remains `4479699`).
+- The clean initial-state preview captures from CI Run `47102743691`, artifact `15716516484`, were recovered and visually inspected for Commerce, Operations, Booking and Portfolio. They show the actual runnable interfaces and preserve each kit's distinct art direction.
+- The artifact is temporary and expires 2026-12-17. Preserve the four desktop captures as optimized, versioned static assets before expiry; do not hotlink the Actions artifact or use simulated CSS previews as a substitute.
+- GitHub Issue #37 tracks the complete integration, responsive presentation, accessibility and browser acceptance: https://github.com/yqh-core/blueprint-atlas/issues/37.
+- No product-code or production deployment change is claimed in this evidence-review step.

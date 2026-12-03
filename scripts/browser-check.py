@@ -27,7 +27,15 @@ def source_bundle() -> tuple[str, str, str, str]:
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
     preview_svg = base64.b64encode((ROOT / "assets" / "previews" / "runnable-kits.svg").read_bytes()).decode("ascii")
     css = css.replace('url("/assets/previews/runnable-kits.svg")', f'url("data:image/svg+xml;base64,{preview_svg}")')
-    catalog = (ROOT / "src" / "catalog.mjs").read_text(encoding="utf-8")
+    preview_slugs = ["commerce-storefront", "operations-dashboard", "appointment-booking", "creative-portfolio"]
+    preview_data = {}
+    for slug in preview_slugs:
+        image = base64.b64encode((ROOT / "assets" / "previews" / f"{slug}-desktop.webp").read_bytes()).decode("ascii")
+        preview_data[slug] = f"data:image/webp;base64,{image}"
+        html = html.replace(f"/assets/previews/{slug}-desktop.webp", preview_data[slug])
+        catalog_path = f"/assets/previews/{slug}-desktop.webp"
+        catalog = (ROOT / "src" / "catalog.mjs").read_text(encoding="utf-8") if "catalog" not in locals() else catalog
+        catalog = catalog.replace(catalog_path, preview_data[slug])
     app = (ROOT / "src" / "app.js").read_text(encoding="utf-8")
 
     html = html.replace('<link rel="stylesheet" href="/styles.css">', "")
@@ -143,6 +151,12 @@ def main() -> None:
             assert [workflow_shortcuts.nth(index).locator("strong").inner_text() for index in range(4)] == [
                 "Sell online", "Run operations", "Take bookings", "Show your work"
             ]
+            for index, slug in enumerate(["commerce-storefront", "operations-dashboard", "appointment-booking", "creative-portfolio"]):
+                preview_image = workflow_shortcuts.nth(index).locator("img.workflow-shortcut-preview")
+                assert preview_image.count() == 1
+                assert preview_image.get_attribute("alt") and "real browser capture" in preview_image.get_attribute("alt").lower()
+                assert preview_image.evaluate("image => image.complete && image.naturalWidth > 0"), f"{slug} homepage screenshot must load"
+                assert preview_image.get_attribute("src").startswith("data:image/webp;base64,"), f"{slug} screenshot should be embedded in the isolated browser fixture"
             for position in ["json-workbench", "devtool-launch-kit", "micro-saas-marketing-kit", "service-agency-leadgen-kit"]:
                 preview = page.locator(f".preview-sprite.sprite-{position}")
                 assert preview.count() == 1
@@ -324,6 +338,8 @@ def main() -> None:
 
             page.set_viewport_size({"width": 390, "height": 844})
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            assert page.locator(".workflow-shortcut-preview").count() == 4
+            assert page.locator(".workflow-shortcut-preview").evaluate_all("images => images.every(image => image.complete && image.naturalWidth > 0 && image.getBoundingClientRect().width <= window.innerWidth)")
             page.locator(".mobile-nav-toggle").click()
             assert page.locator(".mobile-nav-toggle").get_attribute("aria-expanded") == "true"
             page.locator(".mobile-nav-toggle").click()

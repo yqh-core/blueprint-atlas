@@ -74,6 +74,12 @@ function previewMarkup(type) {
 }
 
 function renderCardPreview(item) {
+  if (item.previewAsset) {
+    return `<div class="preview preview-live">
+      <div class="preview-topline"><span>LIVE DEMO / BROWSER CAPTURE</span><span>↗</span></div>
+      <img class="preview-asset" src="${escapeHTML(item.previewAsset)}" alt="${escapeHTML(item.title)} real browser-captured product preview" width="1440" height="1000" loading="lazy" decoding="async">
+    </div>`;
+  }
   if (item.previewImage) {
     return `<div class="preview preview-live">
       <div class="preview-topline"><span>LIVE DEMO / BROWSER CAPTURE</span><span>↗</span></div>
@@ -165,7 +171,7 @@ function openBlueprint(id) {
       <p>${escapeHTML(item.description)}</p>
     </div>
     <div class="dialog-body">
-      ${item.previewImage ? `<figure class="dialog-preview"><div class="preview-sprite dialog-sprite sprite-${escapeHTML(item.previewPosition)}" role="img" aria-label="${escapeHTML(item.title)} browser-captured demo"></div></figure>` : ""}
+      ${item.previewAsset ? `<figure class="dialog-preview"><img class="preview-asset dialog-preview-asset" src="${escapeHTML(item.previewAsset)}" alt="${escapeHTML(item.title)} real browser-captured demo" width="1440" height="1000" loading="lazy" decoding="async"></figure>` : item.previewImage ? `<figure class="dialog-preview"><div class="preview-sprite dialog-sprite sprite-${escapeHTML(item.previewPosition)}" role="img" aria-label="${escapeHTML(item.title)} browser-captured demo"></div></figure>` : ""}
       <div class="dialog-stats">
         <div class="dialog-stat"><span>Primary goal</span><b>${escapeHTML(item.goal)}</b></div>
         <div class="dialog-stat"><span>Revenue model</span><b>${escapeHTML(item.revenue)}</b></div>

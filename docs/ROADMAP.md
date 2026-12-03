@@ -217,3 +217,11 @@ Next product slices: (1) merge this agent/share-link batch; (2) generate dedicat
 - Use "CI verified" for automated browser/build evidence; reserve "human reviewed", "production deployed" and "real-user validated" for their own evidence.
 - Agent distribution copy must name the Blueprint Atlas Agent Skill and never imply open-source rights from public availability.
 - VibeFather counts and prices are recorded only as dated competitor observations; do not copy its price or catalogue scale as Atlas targets.
+
+## 2026-12-03 — PR #17 validation and four-product guidance batch
+
+- PR #17 remains the active release candidate; exact latest validation must be checked against the current head SHA.
+- Run #123 failed only in the full-site Playwright suite because the Python Playwright `page.wait_for_function` second argument was passed positionally. The Agent Skill install, syntax/tests/build/HTTP smoke, archive checks, registry clean-project install, internal-doc boundary, and all four individual product Chromium suites passed.
+- Fixed the Playwright call to pass `arg=` by keyword. Added task-specific demo walkthroughs, quick-start steps, technical boundaries and troubleshooting guidance to the four runnable product records; detail pages render them from the canonical catalogue.
+- Expanded HTTP smoke assertions to ensure each runnable detail route contains its own product-specific guidance. No new workflow or matrix is introduced.
+- Next: one exact-head CI run; merge PR #17 only after it is fully green. Then continue directory discovery, rights/release gate, Cloudflare Pages and one-off purchase validation in that order.

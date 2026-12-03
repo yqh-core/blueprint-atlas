@@ -99,3 +99,12 @@ Main baseline before the current feature branch: 7ea56f5e75ee6f18e65c2e421fe2f88
 Current branch feat/buyer-comparison-experience adds a canonical-data-backed /compare/ experience for the eight runnable packages. It compares buyer fit, stack, runtime, package contents, working capabilities, integration scope, boundaries, evidence and rights. The comparison is limited to two or three items and must not invent cost estimates or rankings.
 
 After the comparison slice passes exact-head CI and is merged, continue with the eight detail-page buyer copy/onboarding pass, then provenance and third-party licence audit, then one differentiated Interactive Explainer or Product Configurator with real interaction and complete engineering delivery. Keep All Rights Reserved until explicit rights approval and qualified legal review.
+
+
+## Source audit and next-product baseline — 2026-12-03
+
+The eight runnable packages have been inspected for package dependencies, remote runtime assets, fonts, icons, images, sample endpoints and licence notices. Commerce Storefront's remote Google Fonts import was removed because the production CSP allows same-origin fonts only; it now uses local system fallbacks. Developer Tool Launch Kit's illustrative endpoint is now api.example.test. JSON Workbench explicitly declares an empty dependencies list. CI runs scripts/audit-third-party-assets.mjs.
+
+All package and repository rights remain All Rights Reserved. No commercial-use, redistribution or client-delivery rights are granted.
+
+Next high-value product recommendation: Product Configurator first, Interactive Explainer second. The configurator must have real option and compatibility logic, price and preview updates, configuration summary/export, mobile/keyboard support and complete source/docs/tests. Use CSS/SVG by default; introduce 3D only when it materially improves the task.

@@ -113,3 +113,12 @@ Update root `CONTINUITY-NEXT.md`, this file, `docs/ROADMAP.md`, `docs/PROGRESS.m
 - No unsupported integration-hour estimates, dollar costs, rankings, ratings or demand claims. Rights stay All Rights Reserved.
 - One PR CI run should cover unit, build, HTTP and Chromium acceptance. After merge, verify deployed SHA, /compare/ and sitemap independently before calling it production-ready.
 - Next sequence: eight-kit buyer-copy pass; package/source/font/icon/image/dependency provenance audit; then research and build one genuinely interactive high-value product (Interactive Explainer or Product Configurator). Do not add a static showcase page and call it a product.
+
+
+## 2026-12-03 — Source audit and next-product research
+
+- Eight runnable package manifests, licences and runtime HTML/CSS/JS were inspected. Root package-lock has no runtime dependencies; package demos are browser-native.
+- Removed Commerce's remote Google Fonts import (blocked by production font-src 'self') and changed its font stack to local system fallbacks. Replaced the Developer Tool sample endpoint with reserved api.example.test. Added JSON Workbench's explicit empty dependencies array.
+- New CI gate: scripts/audit-third-party-assets.mjs. It rejects undeclared dependencies, external runtime media/font/script requests, direct remote fetches and missing rights/evidence declarations.
+- Preview provenance remains in assets/previews/browser-captures-manifest.json (source run 47110585272).
+- Research recommends Product Configurator first, Interactive Explainer second. The first product must provide real option/compatibility logic, live price and preview updates, exportable configuration summary, local-only data boundary and complete engineering delivery.

@@ -11,6 +11,7 @@ Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-ass
 - Search with best-match ranking, live category counts, grouped Type / Use case / Audience / Style / Interaction facets, contextual counts, AND-combined filters, evidence-level filtering, sorting and clear-all controls.
 - Crawlable product detail pages with embedded runnable demos, package/evidence/rights disclosure, related-kit discovery, copyable implementation prompts and a local Markdown brief composer.
 - A buyer comparison workspace is in development to compare runnable kits by audience, stack, runtime, deliverables, working capabilities, integration scope, evidence and rights.
+- A repeatable third-party asset audit is part of the verification chain; current runnable packages have no unreviewed runtime dependencies or remote media requests.
 - JSON Workbench is published at the static route /blueprints/json-workbench/ with source, manifest, documentation and browser acceptance test.
 - Research, commercial strategy, quality gates and long-term operating method stored in this repository.
 - No account system, database, AI inference, payment checkout or paid download entitlement. One Agent Skill and generated text-first catalogue endpoints are available; MCP and CLI are not yet shipped.
@@ -71,6 +72,8 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [Commercial site benchmark and product gap plan](docs/COMMERCIAL-SITE-BENCHMARK.md)
 - [Dedicated detail page system](docs/DETAIL-PAGE-SYSTEM.md)
 - [Buyer comparison experience](docs/COMPARISON-EXPERIENCE.md)
+- [Source and third-party asset audit](docs/SOURCE-PROVENANCE-AUDIT.md)
+- [Next product research](docs/NEXT-PRODUCT-RESEARCH.md)
 - [Versioned package manifest schema](schemas/package-manifest.schema.v1.json)
 - [Agent Skill source](skills/blueprint-atlas/SKILL.md)
 - [Design system](docs/DESIGN-SYSTEM.md)

@@ -493,3 +493,16 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Fictional projects are explicitly labelled concept work. No client logos, testimonials, awards, revenue or performance results are fabricated.
 - Dedicated Playwright Chromium acceptance is integrated into the existing single CI job. Exact-head CI and production deployment acceptance are pending.
 - After this slice, all four requested P3 product types will have runnable packages. Next priority is the Atlas platform's own visual-system upgrade, followed by read-only MCP/CLI design and the licensing gate.
+
+
+## 2026-12-03 — P3 vertical-slice milestone complete
+
+- PR #24 Operations Dashboard merged: `41eb5ec9b9711b826fb884ff6bf3ec754d623585`.
+- PR #25 Appointment Booking merged: `e521493d711c031bd92e803a4ae9cc854526ac65`.
+- PR #26 Creative Portfolio merged: `ada83cf708832070f88575599521d21679c5e711`.
+- Creative Portfolio exact PR head `df9864227fbbc990cc52e771d3ae669dd1da0ab9` passed PR CI Run #197.
+- Merge SHA `ada83cf708832070f88575599521d21679c5e711` passed main CI Run #198 and online deployment acceptance Run #11.
+- Eight runnable packages are now represented in the generated shadcn registry: JSON Workbench, Hookscope, Micro-SaaS Marketing Kit, Service/Agency Lead Generation Kit, Commerce Storefront, Operations Dashboard, Appointment Booking and Creative Portfolio.
+- P3's four target product types (SaaS Dashboard, Ecommerce Storefront, Booking System and Portfolio) now have runnable demos, package documentation and dedicated Chromium acceptance in the existing CI job.
+- Evidence boundary: these are automated checks of deterministic local/static demos. They do not prove production authentication, real integrations, human usability, customer demand, revenue or third-party redistribution rights.
+- Next: improve Blueprint Atlas' own homepage/catalogue visual system and detail-page conversion experience; then specify read-only MCP/CLI contracts. Licensing/paid distribution remains gated on provenance and rights review.

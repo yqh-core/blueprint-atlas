@@ -455,3 +455,21 @@ Do not describe the draft licence as permission, the CI artifact as a permanent 
 - Added dedicated Playwright Chromium acceptance to the existing single CI job; ZIP/SHA and extracted-source validation remain in the same pipeline.
 - Added catalogue detail walkthrough, technical boundaries, troubleshooting, registry entry and local/deployed smoke routes.
 - Automated evidence is provisional until exact-head CI passes; human visual review and real-user evidence remain separate.
+
+
+## 2026-12-03 — Commerce storefront production verification
+
+- PR #23 merged as `d5c3bbb44ab61a61749f953d5a2db6c7c201e6c2`.
+- Exact PR head `756861dd3269dc140404b7206ce10bf5345937e5` passed CI Run #175.
+- Main CI Run #176 passed and online deployment acceptance Run #8 passed against the merged revision.
+- The fifth runnable package is now part of the production build: `/blueprints/commerce-storefront/`; catalogue detail ID remains `commerce-store`.
+- This is automated verification of a static demo, not evidence of live inventory, payment, fulfilment, human usability or demand.
+
+
+## 2026-12-03 — Operations Dashboard vertical slice in progress
+
+- Promoted `analytics-dashboard` into the sixth runnable package, `operations-dashboard`, titled Northstar Operations Dashboard.
+- This is an in-product admin console, not a marketing landing page: service health, KPI trends, incident triage, record detail, local acknowledgement, activity, report views and CSV export.
+- Includes deterministic sample data, explicit no-auth/no-backend boundaries, local-only actions, dark theme, command palette and responsive off-canvas navigation.
+- Dedicated Playwright Chromium acceptance is integrated into the existing single CI job. Exact-head CI and production deployment acceptance are pending.
+- Next P3 work after this package: booking system, then portfolio. Improve the Atlas shell's own technical visual identity in a separate, measured visual-system batch.

@@ -123,3 +123,12 @@ The main-push CI remains a safety net. Consider replacing the duplicate full pos
 ## Commerce package batch — 2026-12-03
 
 This slice follows the one-vertical-batch rule: package UI, copy, metadata, catalogue integration, registry entry, route/build assertions, browser acceptance and project memory are prepared together before the PR's final validation. The existing single verify job is retained. The new browser suite runs against the ZIP-extracted artifact, validating the same source the package pipeline distributes. No separate workflow or matrix is introduced. Use one exact-head PR run as the gate; avoid manual dispatch and duplicate post-merge CI when the tested tree is unchanged.
+
+
+## 2026-12-03 — Multi-file delivery and CI gating refinements
+
+- Prepare one coherent vertical slice before opening its PR; avoid running Actions for intermediate local edits.
+- Where GitHub Git Data APIs are available, create blobs in bounded batches, one tree and one commit. The contents API commits each file separately; do not use it for large multi-file changes if a single tree commit is practical.
+- The final exact-head PR CI is the authoritative pre-merge gate. Do not label package evidence automated-verified until that run passes.
+- Do not use generic `[skip ci]` on changes that alter deployed assets: it also suppresses the separate online deployment acceptance workflow. Keep the online smoke after production-input changes.
+- After merge, verify both main CI and online deployment acceptance for the exact merge SHA. Docs-only changes may use a targeted no-build path only when the online-smoke path filter is unaffected.

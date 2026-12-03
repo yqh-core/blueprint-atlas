@@ -6,17 +6,17 @@ import { verifyDeployment } from "../scripts/deploy-smoke.mjs";
 
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const html=(title,body="")=>`<!doctype html><html><head><title>${title}</title>${body}</head><body></body></html>`;
-const ids=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-storefront"];
-const detailIds=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-store"];
-const titles=["JSON Workbench","Developer Tool Launch Kit","Micro-SaaS Marketing Kit","Service & Agency Lead Generation Kit","FORMA Objects Commerce Storefront"];
-const demoTitles=["JSON Workbench","Hookscope","SignalDesk","Northline Studio","FORMA"];
+const ids=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-storefront","operations-dashboard"];
+const detailIds=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-store","analytics-dashboard"];
+const titles=["JSON Workbench","Developer Tool Launch Kit","Micro-SaaS Marketing Kit","Service & Agency Lead Generation Kit","FORMA Objects Commerce Storefront","Northstar Operations Dashboard"];
+const demoTitles=["JSON Workbench","Hookscope","SignalDesk","Northline Studio","FORMA","Northstar Ops"];
 
 async function withServer(handler,callback){
  const server=createServer(handler);await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
  const address=server.address();try{await callback(`http://127.0.0.1:${address.port}/`);}finally{await new Promise((resolve,reject)=>server.close(error=>error?reject(error):resolve()));}
 }
 
-test("deployment smoke verifies all five kits, canonical URLs, sitemap and frame policy",async()=>{
+test("deployment smoke verifies all six kits, canonical URLs, sitemap and frame policy",async()=>{
  await withServer((request,response)=>{
   const origin=`http://${request.headers.host}`,canonical=path=>`<link rel="canonical" href="${origin}${path}">`;
   const publicPaths=["/","/methodology.html",...detailIds.map(id=>`/blueprint/${id}/`)];
@@ -38,7 +38,7 @@ test("deployment smoke verifies all five kits, canonical URLs, sitemap and frame
   });
   const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
   response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);
- },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,34);});
+ },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,37);});
 });
 
 test("deployment smoke rejects an unverified package manifest",async()=>{

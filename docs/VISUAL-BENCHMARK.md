@@ -205,3 +205,25 @@ Atlas application:
 ### Shared commercial design rule
 
 The common winning pattern is not one visual style. It is a coherent chain: clear category → strong visual preview → task-relevant detail → live demo → exact deliverables and compatibility → explicit rights → working next action. Atlas should be more precise than a generic template directory, not simply larger.
+
+
+## 2026-12-03 — SaaS dashboard and commerce UX references
+
+### Operations dashboard references
+
+- Kiranism / next-shadcn-dashboard-starter: https://github.com/Kiranism/next-shadcn-dashboard-starter
+- shadcn admin dashboard examples: https://shadcnexamples.com/admin-dashboards
+- ShadcnStore dashboard kit: https://github.com/shadcnstore/shadcn-dashboard-landing-template
+
+Adopted patterns: a real app shell with workspace identity; metric cards paired with definitions; interactive trend views; searchable/filterable tables; detail drawers; explicit loading/empty/error boundaries; responsive sidebar; and a single data adapter boundary. Authentication, tenant isolation, billing and RBAC must be real server-enforced integrations, never decorative UI.
+
+### Commerce UX reference
+
+- Baymard product-page UX: https://baymard.com/research-articles/current-state-ecommerce-product-page-ux
+- Baymard product-list/filtering UX: https://baymard.com/blog/ecommerce-ux-best-practices
+
+Applied: clear collection categories, product count, price sorting, visible policy context and a predictable cart handoff. Follow-up improvement: replace generic finish dropdowns with visible variant buttons/swatches when the product type benefits from at-a-glance availability and comparison.
+
+### Product principle
+
+A dashboard is an operator tool, not a hero page with KPI-shaped decoration. A commerce page is a purchase journey, not a product grid alone. Every sample data point and non-production boundary must be explicit. Do not borrow code, assets, brand identity or protected expression from reference projects; learn interaction and information architecture patterns only.

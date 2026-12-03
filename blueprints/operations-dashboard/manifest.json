@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "operations-dashboard",
+  "version": "0.1.0",
+  "title": "Northstar Operations Dashboard",
+  "summary": "A responsive operations admin console with service health, performance trends, incident triage, activity and CSV reporting.",
+  "status": "automated-verified",
+  "evidence": {
+    "level": "automated-verified",
+    "automatedTests": "Playwright Chromium: dashboard metrics, date range, incident search and severity/status filters, detail drawer, acknowledgement, command palette, theme, CSV export, mobile navigation, no overflow and no external requests.",
+    "browser": "Playwright 1.56.0 Chromium",
+    "humanReview": "Pending",
+    "userObserved": false
+  },
+  "runtime": "Static HTML, CSS and browser-native JavaScript. Serve with a local HTTP server; no build step or runtime dependency.",
+  "dependencies": [],
+  "dataHandling": "Deterministic fictional records are bundled in app.js. No data is sent to a server; local acknowledgement and theme state are not persisted.",
+  "commercial": {
+    "commercialLicense": "not granted",
+    "samplePricing": false,
+    "checkout": false,
+    "formBackend": false
+  },
+  "limitations": [
+    "All metrics, incidents, service names and activity are fictional sample data.",
+    "No authentication, RBAC, tenant isolation, monitoring integration, alert routing or database exists.",
+    "Acknowledgements and preferences are local demo state only.",
+    "No production audit log, API, paging, data retention or export permissions are implemented."
+  ]
+}

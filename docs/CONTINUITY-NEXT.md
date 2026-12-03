@@ -6,9 +6,9 @@ Scope: Blueprint Atlas only.
 
 ## Current authority
 
-- Default branch: `main`; PR #31 merged at `6a644a1775a9d60e39d761d1f95a2205322152a5`. Its exact-head CI Run #217 (`47080565368`) passed on `86c110437a0dfc81cc92f15418b3eebdae0c284f`.
-- Latest main CI before PR #31: Run #216 / ID `47068343047`, passed on `e5caa313`. PR #31 exact-head CI Run #217 passed before merge.
-- Latest deployed product code: `92d00968ebc090939938361170a8d58b15bcfcef`; subsequent `e5caa313` is documentation-only.
+- Default branch: `main`; PR #31 merged at `6a644a1775a9d60e39d761d1f95a2205322152a5` (exact-head CI Run #217: `47080565368`). PR #32 merged at `00ad221ddfeade2809a8bd25431c64fc303018d5` (exact-head CI Run #219: `47081092500`, tested head `d8ac5a9`).
+- Main CI Run #216 / ID `47068343047` passed on `e5caa313`. PR #31 Run #217 and PR #32 Run #219 both passed all required checks on their exact heads before merge.
+- Latest deployed product code: `92d00968ebc090939938361170a8d58b15bcfcef`; PR #32 changes only project checks and documentation, not deployed site assets.
 - Production: https://blueprint-atlas.yqhgry.workers.dev (Cloudflare Worker, root `worker.js`, `ASSETS` binding and generated `dist/`; not Cloudflare Pages).
 - Latest recorded production online acceptance for deployed code: Run `47067085470`, 43 routes plus canonical, sitemap, robots and frame-policy checks passed.
 - Latest completed product slices: PR #28 homepage first-screen v2; PR #29 mobile detail-page actions. Both merged and deployed.
@@ -33,7 +33,7 @@ Atlas should differentiate with complete, runnable, inspectable packages; reprod
 ## Deployment and rights
 
 - Latest recorded deployed product SHA: `92d00968`; online acceptance Run `47067085470` passed.
-- Main HEAD `e5caa313` is documentation-only and has main CI Run #216 green; no new product deployment is implied.
+- PR #32 adds `scripts/validate-catalog-quality.mjs` to `npm run check` and syntax validation. It enforces required buyer, demo, package, tutorial, technical-boundary, evidence and rights fields for eight runnable catalogue entries, and prevents concept entries from advertising runnable demos/source packages. No new workflow/job/matrix was added.
 - Root LICENSE remains All Rights Reserved. No external reuse, commercial deployment, client delivery, redistribution or resale rights are granted.
 - No public release asset, download CTA, checkout, paid entitlement or verified real-user revenue exists.
 - Do not change LICENSE or enable downloads until authorship/asset provenance is audited, the rights owner approves exact permissions and qualified legal review is complete.

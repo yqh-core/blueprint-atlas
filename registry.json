@@ -295,6 +295,80 @@
       ]
     },
     {
+      "name": "forma-modular-desk-configurator",
+      "type": "registry:item",
+      "title": "FORMA Modular Desk Configurator",
+      "description": "A rule-driven modular desk builder with live SVG preview, compatibility feedback, integer-minor-unit pricing, local variant comparison and versioned export.",
+      "meta": {
+        "version": "0.1.0",
+        "runtime": "Static HTML, CSS, inline SVG and browser-native JavaScript modules. Serve with a local HTTP server; no package install or build step.",
+        "evidenceLevel": "automated-verified",
+        "commercialLicense": "not granted"
+      },
+      "files": [
+        {
+          "path": "blueprints/forma-modular-desk-configurator/app.js",
+          "type": "registry:file",
+          "target": "blueprints/forma-modular-desk-configurator/app.js"
+        },
+        {
+          "path": "blueprints/forma-modular-desk-configurator/browser-check.py",
+          "type": "registry:file",
+          "target": "blueprints/forma-modular-desk-configurator/browser-check.py"
+        },
+        {
+          "path": "blueprints/forma-modular-desk-configurator/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/forma-modular-desk-configurator/CHANGELOG.md"
+        },
+        {
+          "path": "blueprints/forma-modular-desk-configurator/core.js",
+          "type": "registry:file",
+          "target": "blueprints/forma-modular-desk-configurator/core.js"
+        },
+        {
+          "path": "blueprints/forma-modular-desk-configurator/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/forma-modular-desk-configurator/DESIGN.md"
+        },
+        {
+          "path": "blueprints/forma-modular-desk-configurator/index.html",
+          "type": "registry:file",
+          "target": "blueprints/forma-modular-desk-configurator/index.html"
+        },
+        {
+          "path": "blueprints/forma-modular-desk-configurator/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/forma-modular-desk-configurator/LICENSE.md"
+        },
+        {
+          "path": "blueprints/forma-modular-desk-configurator/manifest.json",
+          "type": "registry:file",
+          "target": "blueprints/forma-modular-desk-configurator/manifest.json"
+        },
+        {
+          "path": "blueprints/forma-modular-desk-configurator/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/forma-modular-desk-configurator/PROMPT.md"
+        },
+        {
+          "path": "blueprints/forma-modular-desk-configurator/README.md",
+          "type": "registry:file",
+          "target": "blueprints/forma-modular-desk-configurator/README.md"
+        },
+        {
+          "path": "blueprints/forma-modular-desk-configurator/styles.css",
+          "type": "registry:file",
+          "target": "blueprints/forma-modular-desk-configurator/styles.css"
+        },
+        {
+          "path": "blueprints/forma-modular-desk-configurator/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/forma-modular-desk-configurator/TESTING.md"
+        }
+      ]
+    },
+    {
       "name": "json-workbench",
       "type": "registry:item",
       "title": "JSON Workbench",

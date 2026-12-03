@@ -7,10 +7,10 @@
       "name": "commerce-storefront",
       "type": "registry:item",
       "title": "FORMA Objects Commerce Storefront",
-      "description": "A responsive ecommerce storefront with collection filters, variants, cart state and a safe hosted-checkout boundary.",
+      "description": "A responsive small-catalogue storefront with collection filters, product variants, cart state and a safe hosted-checkout boundary.",
       "meta": {
         "version": "0.1.0",
-        "runtime": "Static HTML, CSS and browser JavaScript",
+        "runtime": "Static HTML, CSS and browser-native JavaScript. Serve with a local HTTP server; no package install or build step.",
         "evidenceLevel": "automated-verified",
         "commercialLicense": "not granted"
       },

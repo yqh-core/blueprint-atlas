@@ -120,6 +120,7 @@ Visual principles:
 
 ### P2 — blueprint detail usefulness
 - Make the primary action, preview, intended audience, conversion path and stack immediately scannable.
+- Use the same technical visual tokens as the homepage while keeping the detail page focused on reading, preview and implementation.
 - Present setup, implementation sequence, acceptance criteria and known limitations in a consistent structure.
 - Add copy/download affordances only where rights permit.
 

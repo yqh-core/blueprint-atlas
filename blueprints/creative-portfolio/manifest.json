@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "creative-portfolio",
+  "version": "0.1.0",
+  "title": "Aster Studio Creative Portfolio",
+  "summary": "A responsive creative portfolio with filterable concept case studies, service positioning, an accessible project detail drawer and a validated enquiry preview.",
+  "status": "automated-verified",
+  "evidence": {
+    "level": "automated-verified",
+    "automatedTests": "Playwright Chromium: project filters, keyboard case-study opening, detail content, focus return, theme toggle, enquiry validation/preview, mobile navigation, horizontal overflow and no external requests.",
+    "browser": "Playwright 1.56.0 Chromium",
+    "humanReview": "Pending",
+    "userObserved": false
+  },
+  "runtime": "Static HTML, CSS and browser-native JavaScript. Serve with a local HTTP server; no build step or runtime dependency.",
+  "dependencies": [],
+  "dataHandling": "Fictional portfolio content is bundled in app.js. Enquiry fields are used only to render a local preview; no message is transmitted or persisted.",
+  "commercial": {
+    "commercialLicense": "not granted",
+    "samplePricing": false,
+    "checkout": false,
+    "formBackend": false
+  },
+  "limitations": [
+    "All six projects and the Aster Studio profile are fictional concept examples.",
+    "No client relationship, testimonial, award, performance result or revenue claim is represented.",
+    "The enquiry form is local-only; it does not send email or persist data.",
+    "No CRM, analytics, booking or backend integration exists."
+  ]
+}

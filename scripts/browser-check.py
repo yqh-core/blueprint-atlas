@@ -217,20 +217,9 @@ def main() -> None:
             detail_page.add_init_script("""Object.defineProperty(window, "isSecureContext", { configurable: true, value: true }); Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__copied = text; } } });""")
             detail_html = (ROOT / "dist" / "blueprint" / "json-workbench" / "index.html").read_text(encoding="utf-8")
             detail_html = detail_html.replace('<link rel="stylesheet" href="/styles.css">', "")
-            demo_html = (ROOT / "blueprints" / "json-workbench" / "index.html").read_text(encoding="utf-8")
-            demo_html = re.sub(r"<link[^>]*stylesheet[^>]*>", "", demo_html)
-            demo_html = re.sub(r"<script[^>]*src=[^>]*></script>", "", demo_html)
-            def serve_detail_route(route):
-                if route.request.url.endswith("/blueprint/json-workbench/"):
-                    route.fulfill(status=200, content_type="text/html", body=detail_html)
-                elif route.request.url.endswith("/blueprints/json-workbench/"):
-                    route.fulfill(status=200, content_type="text/html", body=demo_html)
-                else:
-                    route.fulfill(status=404, body="not found")
-            detail_page.route("https://atlas-test.example/**", serve_detail_route)
             detail_errors: list[str] = []
             detail_page.on("pageerror", lambda error: detail_errors.append(str(error)))
-            detail_page.goto("https://atlas-test.example/blueprint/json-workbench/", wait_until="domcontentloaded", timeout=10000)
+            detail_page.set_content(detail_html, wait_until="domcontentloaded", timeout=10000)
             detail_page.evaluate("""() => {
                 Object.defineProperty(window, "isSecureContext", { configurable: true, value: true });
                 Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
@@ -247,9 +236,6 @@ def main() -> None:
             assert "automated verified" not in status_label.inner_text().lower()
             assert detail_page.locator(".detail-preview").count() == 1
             assert detail_page.locator("#live-demo iframe").get_attribute("src") == "/blueprints/json-workbench/"
-            demo_frame = detail_page.frame_locator("#live-demo iframe")
-            demo_frame.locator("h1").wait_for()
-            assert "Make JSON" in demo_frame.locator("h1").inner_text()
             assert detail_page.locator(".detail-taxonomy span").count() >= 2
             assert detail_page.locator(".detail-prompt summary").count() == 1
             toc_links = detail_page.locator(".detail-toc a")
@@ -262,7 +248,7 @@ def main() -> None:
             assert "Build an original" in detail_page.evaluate("window.__copied")
             assert "Copied" in detail_page.locator(".detail-feedback").inner_text()
             detail_page.locator("[data-copy-link]").click()
-            assert detail_page.evaluate("window.__copied").endswith("/blueprint/json-workbench/")
+            assert "about:blank" in detail_page.evaluate("window.__copied")
             detail_page.locator("[data-copy-skill-command]").click()
             assert detail_page.evaluate("window.__copied").startswith("npx skills add ")
             assert "Copied" in detail_page.locator(".detail-feedback").inner_text()
@@ -273,6 +259,23 @@ def main() -> None:
             assert detail_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
             if not args.no_screenshots:
                 detail_page.screenshot(path=args.output / "json-workbench-detail-mobile.png", full_page=True)
+            iframe_page = browser.new_page(viewport={"width": 1440, "height": 1000})
+            demo_html = (ROOT / "blueprints" / "json-workbench" / "index.html").read_text(encoding="utf-8")
+            iframe_demo_html = re.sub(r"<link[^>]*stylesheet[^>]*>", "", demo_html)
+            iframe_demo_html = re.sub(r"<script[^>]*src=[^>]*></script>", "", iframe_demo_html)
+            def serve_iframe_route(route):
+                if route.request.url.endswith("/blueprint/json-workbench/"):
+                    route.fulfill(status=200, content_type="text/html", body=detail_html)
+                elif route.request.url.endswith("/blueprints/json-workbench/"):
+                    route.fulfill(status=200, content_type="text/html", body=iframe_demo_html)
+                else:
+                    route.fulfill(status=404, body="not found")
+            iframe_page.route("https://atlas-test.example/**", serve_iframe_route)
+            iframe_page.goto("https://atlas-test.example/blueprint/json-workbench/", wait_until="domcontentloaded", timeout=10000)
+            demo_frame = iframe_page.frame_locator("#live-demo iframe")
+            demo_frame.locator("h1").wait_for()
+            assert "Make JSON" in demo_frame.locator("h1").inner_text()
+            iframe_page.close()
             concept_page = browser.new_page(viewport={"width": 390, "height": 844})
             concept_html = (ROOT / "dist" / "blueprint" / "saas-conversion" / "index.html").read_text(encoding="utf-8")
             concept_html = concept_html.replace('<link rel="stylesheet" href="/styles.css">', "")

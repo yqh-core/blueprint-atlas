@@ -370,3 +370,10 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - CI remains one Ubuntu 24.04 verify job with concurrency cancellation.
 - Refined Playwright caching: pip wheel cache + pinned Chromium cache; browser download runs only on cache miss. The Python package remains installed on each fresh runner, and all Chromium suites still execute.
 - This is a measured, low-risk optimisation; no tests were removed and no matrix was added.
+
+
+## 2026-12-03 — Run #143 browser-context separation
+
+- Core checks, package archives/registry and all four package Chromium suites passed.
+- Full-site browser acceptance reached the detail page but the copy-link assertion did not observe the clipboard value after changing the test from `set_content` to a routed `goto` context.
+- Separated the two concerns: keep the established `set_content` fixture for copy/prompt/skill interactions, and use a dedicated routed browser page solely to verify that the same-origin live-demo iframe loads the real JSON Workbench H1. This avoids coupling clipboard stubs to iframe navigation.

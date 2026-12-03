@@ -59,3 +59,6 @@
 
 
 - CI refinement: `Cache Playwright Python and Chromium` now caches `~/.cache/pip` plus `~/.cache/ms-playwright` under the pinned 1.56.0 key. Chromium download runs only on cache miss; all browser tests still run on every PR.
+
+
+- Run #143 passed core checks and all package Chromium suites. Full-site test failed only in the clipboard assertion after the detail page test moved from `set_content` to routed navigation. Latest fixture separates copy-button checks (original `set_content` context) from a dedicated routed iframe-load test; next run validates both independently.

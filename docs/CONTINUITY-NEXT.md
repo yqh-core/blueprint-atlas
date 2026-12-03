@@ -196,3 +196,20 @@ Complete exact-head CI for the provenance audit. If green, merge and independent
 - Added product-specific README, PROMPT, DESIGN, TESTING, CHANGELOG, browser-check instructions and package manifest with provenance and All Rights Reserved rights boundary.
 - Integrated the ninth package into the canonical catalogue and began updating browser acceptance, package ZIP/Registry checks, deployment smoke, homepage counts and continuity documents.
 - The product batch is still in progress. Exact-head CI, real browser screenshots, ZIP/Registry verification and post-merge online smoke remain release gates. No claim of production deployment or commercial-use rights is made.
+
+
+## Authoritative current baseline — 2026-12-04 (post-FORMA release)
+
+- Repository: `yqh-core/blueprint-atlas`; scope remains Blueprint Atlas only.
+- Latest production release: PR #54, merge/deploy SHA `8c7ad594770b0f304701c275b8d68d4f022b8ce6`.
+- Exact-head full CI: Run `47158422903`, passed on PR head `55bd646dfc13a2fcf49ad201c9a08e3ba4378a18`.
+- Production online acceptance: Run `47226486300`, passed against the exact deployed SHA `8c7ad594770b0f304701c275b8d68d4f022b8ce6`.
+- Online smoke verified 61 routes, canonical URLs, sitemap, robots and same-origin demo framing at https://blueprint-atlas.yqhgry.workers.dev.
+- Production catalogue: 13 entries — 9 runnable packages and 4 concept briefs. The ninth package, FORMA Modular Desk Configurator, is live and included in the catalogue, comparison workspace, Registry, ZIP/SHA-256 packaging, product detail pages and release smoke.
+- Source/asset provenance inventory covers all nine runnable packages. No third-party runtime assets or dependencies were introduced. Publisher authorship attestation remains pending; this is a technical inventory, not a legal opinion.
+- Root and package rights remain All Rights Reserved. No external-use, commercial, client-delivery, redistribution or resale permission is granted. FORMA's catalogue, prices and compatibility rules are illustrative; there is no supplier quote, inventory, order or payment backend.
+- Next product: Tracepath — Interactive API Request Lifecycle Explainer, tracked in Issue #55. Build it as a real interactive package for technical B2B SaaS / DevTools / cloud-infrastructure product education, not as a static scrollytelling page or a clone of hosted demo-capture software.
+- Issue #55 acceptance: scenario branches, live SVG architecture route, guided/free exploration, inspectable request trace, clearly illustrative latency waterfall, versioned JSON/text export, responsive and accessible behaviour, package documentation, provenance, Node tests, Chromium tests, Registry/ZIP and exact deployed-SHA acceptance.
+- Keep batch-first development: complete the feature and docs, then one consolidated PR validation; do not poll superseded runs or weaken CI. Human visual review and real buyer validation remain separate evidence levels.
+
+This section supersedes earlier immediate-next-step notes above where they still describe the provenance audit or FORMA as pending.

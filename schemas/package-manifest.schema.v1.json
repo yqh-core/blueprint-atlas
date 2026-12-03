@@ -5,45 +5,277 @@
   "description": "Versioned interchange contract shared by the catalogue, ZIP exporter, Registry and agent distribution adapters.",
   "type": "object",
   "additionalProperties": true,
-  "required": ["id", "version", "title", "summary", "status", "evidence", "runtime", "dependencies", "commercial", "limitations"],
+  "required": [
+    "id",
+    "version",
+    "title",
+    "summary",
+    "status",
+    "evidence",
+    "runtime",
+    "dependencies",
+    "commercial",
+    "limitations",
+    "provenance"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
-    "schemaVersion": { "const": "1.0.0" },
-    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
-    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$" },
-    "title": { "type": "string", "minLength": 1 },
-    "summary": { "type": "string", "minLength": 1 },
-    "status": { "enum": ["concept", "built", "automated-verified", "human-reviewed", "user-observed"] },
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "concept",
+        "built",
+        "automated-verified",
+        "human-reviewed",
+        "user-observed"
+      ]
+    },
     "evidence": {
       "type": "object",
-      "required": ["level"],
+      "required": [
+        "level"
+      ],
       "properties": {
-        "level": { "enum": ["concept", "built", "automated-verified", "human-reviewed", "user-observed"] },
-        "automatedTests": { "type": "string" },
-        "runUrl": { "type": "string", "format": "uri" },
-        "integrationRunUrl": { "type": "string", "format": "uri" },
-        "browser": { "type": "string" },
-        "humanReview": { "type": "string" },
-        "userObserved": { "type": "boolean" }
+        "level": {
+          "enum": [
+            "concept",
+            "built",
+            "automated-verified",
+            "human-reviewed",
+            "user-observed"
+          ]
+        },
+        "automatedTests": {
+          "type": "string"
+        },
+        "runUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "integrationRunUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "browser": {
+          "type": "string"
+        },
+        "humanReview": {
+          "type": "string"
+        },
+        "userObserved": {
+          "type": "boolean"
+        }
       },
       "additionalProperties": true
     },
-    "runtime": { "type": "string", "minLength": 1 },
-    "dependencies": { "type": "array", "items": { "type": "string" } },
-    "pages": { "type": "array", "items": { "type": "string" } },
-    "dataHandling": { "type": "string" },
-    "license": { "type": "string" },
+    "runtime": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dataHandling": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
     "commercial": {
       "type": "object",
-      "required": ["commercialLicense"],
+      "required": [
+        "commercialLicense"
+      ],
       "properties": {
-        "commercialLicense": { "enum": ["not granted", "personal", "commercial", "client", "agency", "custom"] },
-        "samplePricing": { "type": "boolean" },
-        "checkout": { "type": "boolean" },
-        "formBackend": { "type": "boolean" }
+        "commercialLicense": {
+          "enum": [
+            "not granted",
+            "personal",
+            "commercial",
+            "client",
+            "agency",
+            "custom"
+          ]
+        },
+        "samplePricing": {
+          "type": "boolean"
+        },
+        "checkout": {
+          "type": "boolean"
+        },
+        "formBackend": {
+          "type": "boolean"
+        }
       },
       "additionalProperties": true
     },
-    "limitations": { "type": "array", "items": { "type": "string" } }
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source",
+        "fonts",
+        "icons",
+        "images",
+        "runtimeDependencies",
+        "rights"
+      ],
+      "properties": {
+        "source": {
+          "type": "object",
+          "required": [
+            "origin",
+            "externalSourceCode",
+            "publisherAttestation"
+          ],
+          "properties": {
+            "origin": {
+              "type": "string"
+            },
+            "externalSourceCode": {
+              "type": "string"
+            },
+            "publisherAttestation": {
+              "enum": [
+                "pending",
+                "confirmed"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "fonts": {
+          "type": "object",
+          "required": [
+            "bundled",
+            "remote",
+            "strategy"
+          ],
+          "properties": {
+            "bundled": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "remote": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "strategy": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "icons": {
+          "type": "object",
+          "required": [
+            "thirdPartyPackages",
+            "strategy"
+          ],
+          "properties": {
+            "thirdPartyPackages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "strategy": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "images": {
+          "type": "object",
+          "required": [
+            "bundled",
+            "remote",
+            "strategy"
+          ],
+          "properties": {
+            "bundled": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "remote": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "strategy": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "runtimeDependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rights": {
+          "type": "object",
+          "required": [
+            "repositoryLicense",
+            "externalUse"
+          ],
+          "properties": {
+            "repositoryLicense": {
+              "type": "string"
+            },
+            "externalUse": {
+              "enum": [
+                "not granted",
+                "granted"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
   }
 }

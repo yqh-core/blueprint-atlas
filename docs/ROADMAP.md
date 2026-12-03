@@ -1,4 +1,4 @@
-> **Current-state override (2026-12-04):** PR #52 merged as `ecba9d3c0dfc403c9577586c6c1325aa2d281eb5`; exact-head CI Run `47150327668` passed and production online acceptance Run `47150770441` verified the exact deployed SHA across 54 routes, canonical URLs, sitemap, robots, same-origin demo framing and all eight buyer-first detail pages. Catalogue remains 12 entries (8 runnable, 4 concepts). Root rights remain All Rights Reserved. Next batch: full per-file source and third-party asset provenance audit, then Product Configurator.
+> **Current-state override (2026-12-04):** PR #52 merged as ecba9d3c0dfc403c9577586c6c1325aa2d281eb5; exact-head CI Run 47150327668 and production online acceptance Run 47150770441 passed. The eight buyer-first detail pages and CSP-safe comparison workspace are live. The full source/asset provenance audit is now in progress on chore/complete-asset-provenance-audit; it is not yet merged.  PR #52 merged as `ecba9d3c0dfc403c9577586c6c1325aa2d281eb5`; exact-head CI Run `47150327668` passed and production online acceptance Run `47150770441` verified the exact deployed SHA across 54 routes, canonical URLs, sitemap, robots, same-origin demo framing and all eight buyer-first detail pages. Catalogue remains 12 entries (8 runnable, 4 concepts). Root rights remain All Rights Reserved. Next batch: full per-file source and third-party asset provenance audit, then Product Configurator.
 
 
 # Roadmap — Blueprint Atlas
@@ -547,3 +547,8 @@ For every runnable package, the detail route must answer five buyer questions wi
 - Exact-head CI Run `47150327668` passed on `880677e44edda33064447e373e05202a4f117b16`.
 - Production online acceptance Run `47150770441` verified the deployed merge SHA and 54 routes, including the comparison workspace, all eight detail pages, their buyer-fit and production-handoff sections, canonical URLs, sitemap, robots and same-origin demo framing.
 - Next: expand the existing runtime-asset gate into a complete source/provenance/licence ledger for code, fonts, icons, images, dependencies and package assets. Then implement Product Configurator.
+
+
+## Source and third-party asset provenance
+
+The next quality gate inventories code origin, fonts, icon systems, images, runtime dependencies, shared browser-capture evidence and licences. The central ledger is assets/provenance.json; the human-readable record is docs/ASSET-PROVENANCE.md. A green audit means the repository inventory and declared policy agree; it is not legal advice, an authorship certificate or a commercial-use grant. Publisher attestation remains pending and All Rights Reserved remains active.

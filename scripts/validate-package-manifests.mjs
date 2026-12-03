@@ -7,7 +7,7 @@ const schema = JSON.parse(await readFile(path.join(root, "schemas/package-manife
 assert.equal(schema.$schema, "https://json-schema.org/draft/2020-12/schema");
 assert.equal(schema.properties.schemaVersion.const, "1.0.0");
 const required = new Set(schema.required);
-for (const field of ["id", "version", "title", "summary", "status", "evidence", "runtime", "dependencies", "commercial", "limitations"]) {
+for (const field of ["id", "version", "title", "summary", "status", "evidence", "runtime", "dependencies", "commercial", "limitations", "provenance"]) {
   assert.ok(required.has(field), `Shared manifest contract must require ${field}`);
 }
 const skill = await readFile(path.join(root, "skills/blueprint-atlas/SKILL.md"), "utf8");
@@ -30,6 +30,11 @@ for (const dir of packageDirs) {
   assert.ok(Array.isArray(manifest.dependencies));
   assert.ok(manifest.commercial && ["not granted", "personal", "commercial", "client", "agency", "custom"].includes(manifest.commercial.commercialLicense), `Missing/invalid rights field: ${dir.name}`);
   assert.ok(Array.isArray(manifest.limitations));
+  assert.ok(manifest.provenance?.source?.publisherAttestation === "pending" || manifest.provenance?.source?.publisherAttestation === "confirmed", `Missing source provenance state: ${dir.name}`);
+  for (const key of ["fonts", "icons", "images"]) assert.ok(manifest.provenance[key], `Missing ${key} provenance: ${dir.name}`);
+  assert.ok(Array.isArray(manifest.provenance.runtimeDependencies));
+  assert.ok(manifest.provenance.rights?.repositoryLicense === "All Rights Reserved");
+  assert.equal(manifest.provenance.rights.externalUse, "not granted");
   if (manifest.evidence.userObserved === true) assert.equal(manifest.status, "user-observed", `User evidence must be reflected in status: ${dir.name}`);
   manifests.push(manifest);
 }

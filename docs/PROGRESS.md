@@ -574,3 +574,14 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Exact-head full CI Run `47150327668` passed on `880677e44edda33064447e373e05202a4f117b16`.
 - Production online acceptance Run `47150770441` confirmed the exact deployed merge SHA `ecba9d3c0dfc403c9577586c6c1325aa2d281eb5`, 54 routes, canonical URLs, sitemap, robots and same-origin demo framing.
 - Next: complete source and third-party asset provenance/licence audit; Product Configurator follows.
+
+
+## 2026-12-04 — Complete source and third-party asset provenance audit (in progress)
+- Added per-package provenance declarations to all eight runnable manifests and formalised the provenance object in Package Manifest Schema v1.0.0.
+- Added the central machine-readable inventory assets/provenance.json and human-readable docs/ASSET-PROVENANCE.md.
+- Expanded the repeatable asset gate to scan package HTML/CSS/JS, shared SVG assets, local resource references, direct network calls, remote fonts, dependency declarations, rights notices and committed screenshot provenance/byte sizes.
+- Corrected preview evidence: the eight committed WebP captures originate from CI Run #233, commit c304140ab1a561f7788d865a68cc2604959fe582, artifact 15722985302; old README language was stale.
+- Static inventory found zero package runtime dependencies, zero bundled font files, zero third-party icon packages and no third-party image files inside packages. Shared preview images are CI browser screenshots; favicon/OG artwork is in-repository vector material.
+- Root and package licences remain All Rights Reserved; commercial/client-delivery/redistribution rights remain not granted. Publisher authorship attestation remains pending.
+- CI-only tools and their declared licences are inventoried; transitive npx dependency locking and full-SHA pinning of GitHub Actions remain explicit future supply-chain hardening tasks.
+- PR branch is pending full CI; no merge or production deployment is claimed.

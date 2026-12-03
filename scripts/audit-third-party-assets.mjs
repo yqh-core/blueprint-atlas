@@ -1,51 +1,149 @@
-import { readdir, readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+import { access, readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const packageRoot = path.join(root, "blueprints");
-const entries = await readdir(packageRoot, { withFileTypes: true });
-const packages = entries.filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+const assetRoot = path.join(root, "assets");
 const failures = [];
-const runtimeFiles = ["index.html", "styles.css", "app.js"];
-const externalUrlPattern = /https?:\/\/[^\s"'<>]+/g;
-const remotePatterns = [
-  ["remote font import", /@import\s+(?:url\()?['"]?https?:\/\//i],
-  ["remote script, stylesheet or image", /<(?:script|link|img|source)\b[^>]*(?:href|src)=['"]https?:\/\//i],
-  ["remote CSS asset", /url\(\s*['"]?https?:\/\//i],
-  ["direct fetch to a remote endpoint", /\bfetch\s*\(\s*['"]https?:\/\//i],
-  ["remote WebSocket", /\bnew\s+WebSocket\s*\(\s*['"]wss?:\/\//i]
-];
+const mediaExtensions = new Set([".svg", ".webp", ".png", ".jpg", ".jpeg", ".avif", ".gif", ".woff", ".woff2", ".ttf", ".otf"]);
+const runtimeExtensions = new Set([".html", ".css", ".js", ".mjs", ".svg"]);
+const ignoredDirectories = new Set([".git", "node_modules", "dist"]);
 
-for (const id of packages) {
-  const dir = path.join(packageRoot, id);
-  let manifest;
-  try {
-    manifest = JSON.parse(await readFile(path.join(dir, "manifest.json"), "utf8"));
-  } catch (error) {
-    failures.push(id + ": manifest.json missing or invalid (" + error.message + ")");
-    continue;
+async function walk(directory) {
+  const entries = await readdir(directory, { withFileTypes: true }).catch(() => []);
+  const files = [];
+  for (const entry of entries) {
+    if (entry.isDirectory()) {
+      if (!ignoredDirectories.has(entry.name)) files.push(...await walk(path.join(directory, entry.name)));
+    } else if (entry.isFile()) files.push(path.join(directory, entry.name));
   }
-  if (!Array.isArray(manifest.dependencies)) failures.push(id + ": manifest must declare dependencies as an array, including when empty");
-  else if (manifest.dependencies.length) failures.push(id + ": unexpected unreviewed runtime dependencies: " + manifest.dependencies.join(", "));
-  if (manifest.evidence?.level !== "automated-verified") failures.push(id + ": package is not marked automated-verified");
-  if (manifest.commercial?.commercialLicense !== "not granted") failures.push(id + ": commercial licence state must remain explicitly not granted");
-  const licence = await readFile(path.join(dir, "LICENSE.md"), "utf8").catch(() => "");
-  if (!/all rights reserved/i.test(licence)) failures.push(id + ": package rights notice must retain All Rights Reserved");
-
-  for (const filename of runtimeFiles) {
-    const file = path.join(dir, filename);
-    const content = await readFile(file, "utf8").catch(() => null);
-    if (content === null) continue;
-    for (const [label, pattern] of remotePatterns) if (pattern.test(content)) failures.push(id + "/" + filename + ": " + label);
-    const urls = [...content.matchAll(externalUrlPattern)].map(match => match[0].replace(/[),;]+$/, ""));
-    for (const url of urls) if (!/\.example\.test(?:\/|$)/i.test(url)) failures.push(id + "/" + filename + ": external runtime URL " + url);
+  return files;
+}
+function relative(file) { return path.relative(root, file).split(path.sep).join("/"); }
+function attributes(raw) {
+  const result = {};
+  for (const match of raw.matchAll(/([a-zA-Z:-]+)\s*=\s*(["'])(.*?)\2/gs)) result[match[1].toLowerCase()] = match[3];
+  return result;
+}
+function isRemote(value) { return /^(?:https?:)?\/\//i.test(value); }
+function isSkippable(value) { return !value || /^(?:#|data:|blob:|mailto:|tel:|javascript:|about:)/i.test(value); }
+async function checkLocalReference(value, sourceFile, label) {
+  const clean = value.trim().split(/[?#]/)[0];
+  if (isSkippable(clean)) return;
+  if (isRemote(clean)) { failures.push(relative(sourceFile) + ": remote " + label + " reference " + value); return; }
+  let target = clean.startsWith("/") ? path.resolve(root, "." + clean) : path.resolve(path.dirname(sourceFile), clean);
+  let info = await stat(target).catch(() => null);
+  if (info?.isDirectory() || (!info && clean.endsWith("/"))) {
+    target = path.join(target, "index.html");
+    info = await stat(target).catch(() => null);
+  }
+  if (!info?.isFile()) failures.push(relative(sourceFile) + ": unresolved local " + label + " reference " + value);
+}
+async function scanHtml(file, content) {
+  const tags = /<(script|link|img|source|iframe|video|audio|image|use)\b([^>]*)>/gi;
+  for (const match of content.matchAll(tags)) {
+    const tag = match[1].toLowerCase();
+    const attrs = attributes(match[2]);
+    let values = [];
+    if (tag === "link") {
+      const rel = (attrs.rel || "").toLowerCase();
+      if (/stylesheet|icon|manifest|preload|modulepreload|preconnect|dns-prefetch/.test(rel)) values.push(attrs.href);
+    } else if (tag === "use" || tag === "image") values.push(attrs.href || attrs["xlink:href"]);
+    else values.push(attrs.src);
+    if (attrs.srcset && (tag === "img" || tag === "source")) values.push(...attrs.srcset.split(",").map(part => part.trim().split(/\s+/)[0]));
+    for (const value of values.filter(Boolean)) await checkLocalReference(value, file, tag + " asset");
+  }
+  for (const match of content.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+    const body = match[1];
+    if (/\bfetch\s*\(\s*["']https?:\/\//i.test(body)
+      || /\bnew\s+(?:WebSocket|EventSource)\s*\(\s*["']https?:\/\//i.test(body)
+      || /\bXMLHttpRequest\b[\s\S]{0,240}\.open\s*\([^,]+,\s*["']https?:\/\//i.test(body)) {
+      failures.push(relative(file) + ": inline script contains a direct remote network request");
+    }
   }
 }
+async function scanCss(file, content) {
+  if (/@import\s+(?:url\()?\s*["']?https?:\/\//i.test(content)) failures.push(relative(file) + ": remote CSS import");
+  for (const match of content.matchAll(/url\(\s*(["']?)(.*?)\1\s*\)/gi)) await checkLocalReference(match[2], file, "CSS url()");
+}
+function scanJavaScript(file, content) {
+  const patterns = [
+    ["direct fetch", /\bfetch\s*\(\s*["']https?:\/\//i],
+    ["remote WebSocket", /\bnew\s+WebSocket\s*\(\s*["']wss?:\/\//i],
+    ["remote EventSource", /\bnew\s+EventSource\s*\(\s*["']https?:\/\//i],
+    ["remote XHR", /\bXMLHttpRequest\b[\s\S]{0,240}\.open\s*\([^,]+,\s*["']https?:\/\//i],
+    ["remote sendBeacon", /\bsendBeacon\s*\(\s*["']https?:\/\//i]
+  ];
+  for (const [label, pattern] of patterns) if (pattern.test(content)) failures.push(relative(file) + ": " + label);
+}
 
+const provenance = JSON.parse(await readFile(path.join(assetRoot, "provenance.json"), "utf8"));
+const packageDirs = (await readdir(packageRoot, { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+const declaredPackages = provenance.packages.map(item => item.id).sort();
+assert.deepEqual(declaredPackages, packageDirs, "Asset provenance package inventory must match runnable package folders");
+for (const id of packageDirs) {
+  const dir = path.join(packageRoot, id);
+  let manifest;
+  try { manifest = JSON.parse(await readFile(path.join(dir, "manifest.json"), "utf8")); }
+  catch (error) { failures.push(id + ": manifest.json missing or invalid (" + error.message + ")"); continue; }
+  if (!Array.isArray(manifest.dependencies) || manifest.dependencies.length) failures.push(id + ": runtime dependencies must be declared and empty until individually reviewed");
+  if (manifest.evidence?.level !== "automated-verified") failures.push(id + ": package is not marked automated-verified");
+  if (manifest.commercial?.commercialLicense !== "not granted") failures.push(id + ": external-use licence must remain not granted");
+  if (!/all rights reserved/i.test(await readFile(path.join(dir, "LICENSE.md"), "utf8").catch(() => ""))) failures.push(id + ": package rights notice must retain All Rights Reserved");
+  const p = manifest.provenance;
+  if (!p || !["pending", "confirmed"].includes(p.source?.publisherAttestation) || !Array.isArray(p.runtimeDependencies) || p.runtimeDependencies.length) failures.push(id + ": missing or inconsistent package provenance");
+  if (p && (p.fonts?.bundled?.length || p.fonts?.remote?.length || p.icons?.thirdPartyPackages?.length || p.images?.bundled?.length || p.images?.remote?.length)) failures.push(id + ": unreviewed third-party font/icon/image asset declared");
+  const declared = provenance.packages.find(item => item.id === id);
+  if (!declared || declared.runtimeDependencies.length || declared.thirdPartyAssets.length) failures.push(id + ": central provenance record is incomplete or declares unreviewed dependencies/assets");
+}
+const packageJson = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
+const packageLock = JSON.parse(await readFile(path.join(root, "package-lock.json"), "utf8"));
+const directDependencies = Object.keys({ ...(packageJson.dependencies || {}), ...(packageJson.devDependencies || {}) });
+const lockedPackages = Object.keys(packageLock.packages || {}).filter(name => name !== "");
+if (directDependencies.length || lockedPackages.length) failures.push("Root npm dependency graph is no longer empty; add a reviewed dependency/licence inventory before introducing packages");
+
+const assetFiles = (await walk(assetRoot)).filter(file => mediaExtensions.has(path.extname(file).toLowerCase()));
+const actualAssets = assetFiles.map(relative).sort();
+const declaredAssets = provenance.sharedAssets.map(item => item.path).sort();
+if (JSON.stringify(actualAssets) !== JSON.stringify(declaredAssets)) failures.push("Shared asset inventory differs from assets/provenance.json");
+for (const item of provenance.sharedAssets) {
+  const file = path.join(root, item.path);
+  if (!await access(file).then(() => true).catch(() => false)) failures.push("Declared shared asset is missing: " + item.path);
+  if (item.thirdParty !== false || item.rights !== "All Rights Reserved") failures.push("Shared asset requires explicit source/licence review: " + item.path);
+}
+for (const item of provenance.nonRuntimeEvidence) if (!await access(path.join(root, item.path)).then(() => true).catch(() => false)) failures.push("Declared evidence asset is missing: " + item.path);
+const fontFiles = (await walk(root)).filter(file => [".woff", ".woff2", ".ttf", ".otf"].includes(path.extname(file).toLowerCase()));
+if (fontFiles.length) failures.push("Bundled font files require individual licence records: " + fontFiles.map(relative).join(", "));
+
+const runtimeFiles = [
+  ...["index.html", "methodology.html", "styles.css"].map(file => path.join(root, file)),
+  ...(await walk(path.join(root, "src"))).filter(file => runtimeExtensions.has(path.extname(file).toLowerCase())),
+  ...(await walk(packageRoot)).filter(file => runtimeExtensions.has(path.extname(file).toLowerCase())),
+  ...(await walk(assetRoot)).filter(file => path.extname(file).toLowerCase() === ".svg")
+];
+for (const file of runtimeFiles) {
+  const content = await readFile(file, "utf8");
+  const ext = path.extname(file).toLowerCase();
+  if (ext === ".html" || ext === ".svg") await scanHtml(file, content);
+  if (ext === ".css") await scanCss(file, content);
+  if ([".js", ".mjs"].includes(ext) && file.startsWith(packageRoot + path.sep)) scanJavaScript(file, content);
+}
+const captures = JSON.parse(await readFile(path.join(assetRoot, "previews/browser-captures-manifest.json"), "utf8"));
+if (String(captures.source_commit) !== provenance.captureEvidence.sourceCommit || String(captures.source_run_id) !== provenance.captureEvidence.sourceRunId || String(captures.source_artifact_id) !== provenance.captureEvidence.artifactId) failures.push("Browser capture metadata does not match central asset provenance");
+for (const [slug, record] of Object.entries(captures.previews)) {
+  for (const size of ["desktop", "mobile"]) {
+    const item = record.files[size];
+    const file = path.join(root, item.path.replace(/^\//, ""));
+    const info = await stat(file).catch(() => null);
+    if (!info?.isFile()) failures.push("Missing browser preview: " + item.path);
+    else if (info.size !== item.bytes) failures.push("Browser preview byte size differs from manifest: " + item.path);
+  }
+}
 if (failures.length) {
-  console.error("Third-party asset audit failed:");
+  console.error("Source and third-party asset audit failed:");
   for (const failure of failures) console.error("- " + failure);
   process.exit(1);
 }
-console.log("Third-party asset audit OK: " + packages.length + " runnable packages; no unreviewed runtime dependencies or remote asset requests; explicit rights boundary retained.");
+console.log("Source and third-party asset audit OK: " + packageDirs.length + " runnable packages, " + actualAssets.length + " shared media assets, no bundled fonts, no third-party runtime assets/dependencies or remote runtime requests. Publisher authorship attestation and commercial licence approval remain separate gates.");

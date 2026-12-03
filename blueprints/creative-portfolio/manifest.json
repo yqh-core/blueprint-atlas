@@ -26,5 +26,31 @@
     "No client relationship, testimonial, award, performance result or revenue claim is represented.",
     "The enquiry form is local-only; it does not send email or persist data.",
     "No CRM, analytics, booking or backend integration exists."
-  ]
+  ],
+  "provenance": {
+    "source": {
+      "origin": "Blueprint Atlas in-repository implementation",
+      "externalSourceCode": "No third-party source files identified in the package inventory; static inventory is not a legal authorship certification.",
+      "publisherAttestation": "pending"
+    },
+    "fonts": {
+      "bundled": [],
+      "remote": [],
+      "strategy": "System/installed font stacks only; no bundled web-font files or remote font service."
+    },
+    "icons": {
+      "thirdPartyPackages": [],
+      "strategy": "Inline SVG, CSS shapes and Unicode glyphs; no third-party icon package."
+    },
+    "images": {
+      "bundled": [],
+      "remote": [],
+      "strategy": "No package-local raster image assets; product artwork is CSS-generated or inline SVG."
+    },
+    "runtimeDependencies": [],
+    "rights": {
+      "repositoryLicense": "All Rights Reserved",
+      "externalUse": "not granted"
+    }
+  }
 }

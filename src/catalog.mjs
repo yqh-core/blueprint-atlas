@@ -112,7 +112,7 @@ export const blueprints = [
     complexity: "Medium",
     stack: "Static HTML + CSS + browser JavaScript · Live calendar and booking API required for production",
     visual: "Warm service-brand editorial design with a focused date/time picker and persistent session summary",
-    tags: ["Booking","Appointment","Calendar","Scheduling","Book appointments","Lead capture","Local services","Service business","Forms","Warm","Minimal","Conversion"],
+    tags: ["Booking","Appointment","Calendar","Scheduling","Book appointments","Lead capture","Lead generation","Local services","Service business","Forms","Warm","Minimal","Conversion"],
     features: ["Three service types with duration and fee details","Date picker and deterministic sample availability","Available/unavailable time-slot states","Browser-local time-zone label","Guest name, email and optional context fields","Required consent and form validation","Session summary and local confirmation preview","Responsive layout and keyboard-operable controls"],
     sections: ["Service introduction and host profile","Service selection","Date and time availability","Guest details and consent","Session summary","Local confirmation preview","Scheduling FAQ"],
     conversionPath: "Service selection → date → available time → guest details → local request preview → production calendar confirmation",

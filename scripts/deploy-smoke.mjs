@@ -21,7 +21,8 @@ const routes = [
   {path:"/llms-full.txt",contentType:"text/plain",validate:body=>body.includes("Full machine-readable catalogue")&&body.includes("## Rights")},
   ...blueprints.map(item=>({path:`/blueprint/${item.id}.md`,contentType:"text/markdown",validate:body=>body.startsWith(`# ${item.title}`)&&body.includes("## Evidence")&&body.includes("## Rights")})),
   {path:"/sitemap.xml",contentType:"application/xml",validate:body=>body.includes("<urlset")},
-  {path:"/robots.txt",contentType:"text/plain",validate:body=>body.includes("Sitemap:")}
+  {path:"/robots.txt",contentType:"text/plain",validate:body=>body.includes("Sitemap:")},
+  {path:"/BUILD-INFO.txt",contentType:"text/plain",validate:body=>body.includes("Source commit:")&&body.includes("Build branch:")}
 ];
 
 export async function verifyDeployment(siteUrl,fetchImpl=fetch){

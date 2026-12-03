@@ -5,7 +5,7 @@ import { blueprints, categories, quickTags, taxonomyGroups, filterBlueprints, bu
 test("catalog has unique, complete blueprint records", () => {
   const ids = blueprints.map(item => item.id);
   assert.equal(new Set(ids).size, ids.length, "blueprint ids must be unique");
-  assert.ok(blueprints.length >= 12, "catalog should contain eight concept records and four runnable packages");
+  assert.ok(blueprints.length >= 12, "catalog should contain seven concept records and five runnable packages");
   for (const item of blueprints) {
     for (const field of ["title", "category", "description", "audience", "goal", "revenue", "stack", "visual", "preview"]) {
       assert.ok(typeof item[field] === "string" && item[field].trim(), `${item.id} is missing ${field}`);
@@ -61,8 +61,8 @@ test("quick tags are grounded in package metadata and combine with AND semantics
 });
 
 test("evidence filter separates concept specifications from verified packages", () => {
-  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 4);
-  assert.equal(filterBlueprints(blueprints, { evidence: "concept" }).length, 8);
+  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 5);
+  assert.equal(filterBlueprints(blueprints, { evidence: "concept" }).length, 7);
   assert.equal(filterBlueprints(blueprints, { evidence: "built" }).length, 0);
   assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).some(item => item.id === "devtool-launch-kit"), true);
   assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified", tags: ["JSON"] })[0].id, "json-workbench");
@@ -103,3 +103,5 @@ test("buyer-task taxonomy is grouped, grounded and filterable", () => {
   assert.equal(filterBlueprints(blueprints,{tags:["Developer utility","Inspect JSON"]})[0].id,"json-workbench");
   assert.equal(filterBlueprints(blueprints,{tags:["Agency site","Showcase work","Freelancers"]})[0].id,"service-agency-leadgen-kit");
 });
+
+test("Commerce Storefront is a complete runnable ecommerce package",()=>{const item=blueprints.find(x=>x.id==="commerce-store");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/commerce-storefront/");assert.ok(item.features.some(x=>x.toLowerCase().includes("cart")));assert.ok(item.technicalBoundaries.some(x=>x.includes("inventory")));assert.match(item.licenseNote,/no external/i);});

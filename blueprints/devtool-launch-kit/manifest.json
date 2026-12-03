@@ -34,6 +34,7 @@
     "No signature verification or replay API",
     "No authentication, accounts or backend",
     "No payment checkout or billing",
+    "Code snippets use the reserved example.test domain; no live webhook endpoint is provided",
     "All prices, claims and changelog entries are placeholders"
   ]
 }

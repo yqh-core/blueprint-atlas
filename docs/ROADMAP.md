@@ -504,3 +504,24 @@ Do not copy reference code, brand identity, imagery or protected layouts. Use th
 - PR #45 integrated real desktop/mobile browser captures into homepage task cards and generated detail pages; PR #46 added explicit binary asset route checks.
 - PR CI, main CI and production online smoke are green. Final online smoke verified 51 routes, including all eight WebP assets (HTTP 200, `image/webp`, non-empty bytes) against deployed build source `a32d35e`.
 - Issue #37 closed. Next: buyer-oriented detail-page onboarding, then package provenance and rights audit.
+
+
+## 2026-12-03 — Buyer comparison experience (active PR)
+
+- Added a generated /compare/ workspace for the eight runnable kits; package facts are read from the canonical catalogue through a shared comparison matrix.
+- Buyers can compare two or three packages across audience/outcome, technology stack, runtime, delivered files, implemented capabilities, production integration work, functional boundaries, automated evidence and rights.
+- No fabricated scores, popularity, integration-hour estimates or prices are introduced. The page explicitly explains that integration cost depends on the buyer's existing environment and scope.
+- Concepts are excluded from runnable comparison. All Rights Reserved remains visible in every package comparison.
+- Release gates: Node tests for matrix completeness and selection limits; HTTP route/content checks; Chromium selection, table and responsive acceptance; sitemap and production route verification.
+- Next after this slice: complete buyer-oriented copy/onboarding across all eight individual detail pages, then finish source/font/icon/image/dependency provenance audit. Only after that choose and build the next high-value interactive product.
+
+
+## 2026-12-03 — Source and third-party asset audit
+
+- Inspected all eight runnable package manifests, package-specific licences, runtime HTML/CSS/JavaScript and preview provenance.
+- Removed the Commerce Storefront's external Google Fonts import because the production CSP intentionally allows fonts only from the same origin; system sans-serif and Georgia fallbacks preserve the art direction without a third-party request.
+- Changed the Developer Tool Launch Kit's illustrative webhook URL to the reserved example.test domain. The demo remains local-only and does not call an endpoint.
+- Added an explicit empty dependencies array to JSON Workbench's manifest so every runnable package declares the same package contract.
+- Added a CI asset-audit script for undeclared dependencies, remote fonts/images/scripts, direct remote fetches, package rights and evidence status.
+- All package licences remain All Rights Reserved; no external-use or commercial-use permission is created by the audit.
+- Research baseline recommends Product Configurator as the next product, followed by Interactive Explainer. Both must ship as genuinely interactive packages with source, docs, manifest, limits and Chromium acceptance.

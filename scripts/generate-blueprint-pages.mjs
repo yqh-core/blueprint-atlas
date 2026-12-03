@@ -103,7 +103,7 @@ function renderPage(item) {
   <a class="skip-link" href="#detail-main">Skip to blueprint details</a>
   <header class="site-header detail-site-header"><div class="header-inner shell">
     <a class="brand" href="/" aria-label="Blueprint Atlas home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>blueprint<span class="brand-light">atlas</span></span></a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="/#library">Blueprint library</a><a href="/#agents">For agents</a><a href="/methodology.html">Methodology</a></nav>
+    <nav class="main-nav" aria-label="Main navigation"><a href="/#library">Blueprint library</a><a href="/compare/">Compare kits</a><a href="/#agents">For agents</a><a href="/methodology.html">Methodology</a></nav>
     <a class="header-cta" href="/#library">Explore all blueprints <span aria-hidden="true">↗</span></a>
   </div></header>
   <main id="detail-main">
@@ -264,7 +264,7 @@ if (siteUrl) {
   }
 
   const publicPaths = [
-    "/", "/methodology.html",
+    "/", "/methodology.html", "/compare/",
     ...blueprints.filter(item => item.evidenceLevel === "automated-verified").map(item => `/blueprint/${item.id}/`)
   ];
   const urls = publicPaths.map(route => `  <url><loc>${siteUrl}${route}</loc></url>`).join("\n");

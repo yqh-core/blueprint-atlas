@@ -34,6 +34,7 @@ try {
     ['/llms-full.txt', 'text/plain'],
     ['/registry.json', 'application/json'],
     ['/methodology.html', 'text/html'],
+    ['/compare/', 'text/html'],
     ...blueprints.map(item => [`/blueprint/${item.id}/`, 'text/html']),
     ...blueprints.map(item => [`/blueprint/${item.id}.md`, 'text/markdown']),
     ['/blueprints/json-workbench/', 'text/html'],
@@ -72,6 +73,12 @@ try {
     assert.ok((response.headers.get('content-type') || '').includes(expected), `${route} should have ${expected} content type`);
     if (expected === 'image/webp') assert.ok((await response.arrayBuffer()).byteLength > 1024, `${route} should serve non-empty optimized WebP bytes`);
   }
+  const comparisonPage = await (await fetch(base + '/compare/')).text();
+  assert.match(comparisonPage, /BUYER DECISION WORKSPACE/);
+  assert.match(comparisonPage, /Production integration work/);
+  assert.match(comparisonPage, /Usage rights/);
+  assert.equal((comparisonPage.match(/data-kit=/g) || []).length, 8, 'comparison must expose all eight runnable packages');
+
   const llmsIndex = await (await fetch(base + '/llms.txt')).text();
   const llmsFull = await (await fetch(base + '/llms-full.txt')).text();
   assert.match(llmsIndex, /Runnable packages — automated-verified/);
@@ -162,9 +169,10 @@ try {
 
   if (process.env.SITE_URL) {
     const sitemap = await (await fetch(base + '/sitemap.xml')).text();
-    assert.equal((sitemap.match(/<url>/g) || []).length, 10, 'sitemap should contain the homepage, methodology and eight verified detail pages');
+    assert.equal((sitemap.match(/<url>/g) || []).length, 11, 'sitemap should contain the homepage, methodology, comparison workspace and eight verified detail pages');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/`), 'sitemap should include the homepage');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/methodology.html`), 'sitemap should include the public methodology page');
+    assert.ok(sitemap.includes(`${process.env.SITE_URL}/compare/`), 'sitemap should include the public buyer comparison page');
     assert.ok(sitemap.includes(process.env.SITE_URL), 'sitemap should use the configured site origin');
     const robots = await (await fetch(base + '/robots.txt')).text();
     assert.ok(robots.includes(`Sitemap: ${process.env.SITE_URL}/sitemap.xml`));

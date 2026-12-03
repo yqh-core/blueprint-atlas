@@ -412,7 +412,7 @@ export const blueprints = [
     complexity:"Medium",
     stack:"Semantic HTML, CSS, SVG and browser-native JavaScript modules; no external runtime dependencies",
     visual:"Premium industrial editorial with warm stone, graphite, oak and walnut finishes, restrained copper accents and technical labels",
-    tags:["Product configurator","Product customization","E-commerce","Selling online","DTC brands","Furniture","Interactive","Live preview","Compatibility rules","Price calculation","Local comparison"],
+    tags:["Product configurator","Product customization","E-commerce","Selling online","DTC brands","Furniture","Industrial","Interactive","Live preview","Compatibility rules","Price calculation","Local comparison"],
     features:["Typed product options for tabletop, dimensions, frame and accessories","Deterministic compatibility rules with disabled choices and explanatory reasons","Live SVG product preview reflecting material, frame, dimensions and accessories","Itemised price calculation using integer minor currency units","Versioned JSON configuration export and human-readable specification download","Two-slot local configuration save and side-by-side comparison","Keyboard-operable controls, visible focus, status announcements and responsive layout"],
     sections:["Configure product options","Compatibility rules","Live product preview","Itemised price summary","Saved configurations","Comparison and export","Production integration boundary"],
     conversionPath:"Product discovery → configure options → resolve compatibility → inspect preview and indicative price → save and compare → export a specification for sales or implementation",
@@ -442,16 +442,16 @@ export const categories = ["All", ...new Set(blueprints.map(item => item.categor
 
 export const quickTags = [
   "Lead capture", "Product tour", "Commerce", "Developer tool",
-  "Portfolio", "Booking", "Dashboard", "Waitlist",
+  "Portfolio", "Booking", "Dashboard", "Waitlist", "Product configurator", "Product customization",
   "Knowledge base", "JSON", "Privacy", "Local processing"
 ];
 
 export const taxonomyGroups = [
- {id:"type",label:"Type",hint:"What are you building?",tags:["Landing page","Online store","Dashboard","Developer utility","Developer tool site","Documentation hub","SaaS product site","Agency site","Interactive product"]},
- {id:"use-case",label:"Use case",hint:"What should it help people do?",tags:["Lead generation","Sell online","Book appointments","Showcase work","Monitor operations","Product launch","Explain a workflow","Publish documentation","Join a waitlist","Inspect JSON","Test webhooks","Improve onboarding"]},
- {id:"audience",label:"Audience",hint:"Who is it for?",tags:["Startup founders","Developers","Small businesses","Creators","Operations teams","Product marketers","Freelancers"]},
- {id:"style",label:"Style",hint:"What should it feel like?",tags:["Editorial","Minimal","Technical","Warm","Expressive","Product-led"]},
- {id:"interaction",label:"Interaction",hint:"What does the experience include?",tags:["Product tour","Interactive demo","Filterable content","Data visualization","Local processing","Case-study filtering","Responsive editor","Live event simulation","Pricing toggle"]}
+ {id:"type",label:"Type",hint:"What are you building?",tags:["Landing page","Online store","Dashboard","Developer utility","Developer tool site","Documentation hub","SaaS product site","Agency site","Interactive product","Product configurator"]},
+ {id:"use-case",label:"Use case",hint:"What should it help people do?",tags:["Lead generation","Sell online","Book appointments","Showcase work","Monitor operations","Product launch","Explain a workflow","Publish documentation","Join a waitlist","Inspect JSON","Test webhooks","Improve onboarding","Product customization"]},
+ {id:"audience",label:"Audience",hint:"Who is it for?",tags:["Startup founders","Developers","Small businesses","Creators","Operations teams","Product marketers","Freelancers","DTC brands"]},
+ {id:"style",label:"Style",hint:"What should it feel like?",tags:["Editorial","Minimal","Technical","Warm","Expressive","Product-led","Industrial"]},
+ {id:"interaction",label:"Interaction",hint:"What does the experience include?",tags:["Product tour","Interactive demo","Filterable content","Data visualization","Local processing","Case-study filtering","Responsive editor","Live event simulation","Pricing toggle","Compatibility rules"]}
 ];
 
 

@@ -7,10 +7,15 @@ import { verifyDeployment } from "../scripts/deploy-smoke.mjs";
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const html=(title,body="")=>`<!doctype html><html><head><title>${title}</title>${body}</head><body></body></html>`;
 const ids=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio","forma-modular-desk-configurator"];
-const detailIds=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-store","analytics-dashboard","local-booking","creator-portfolio"];
-const titles=["JSON Workbench","Developer Tool Launch Kit","Micro-SaaS Marketing Kit","Service & Agency Lead Generation Kit","FORMA Objects Commerce Storefront","Northstar Operations Dashboard","Stillpoint Studio Appointment Booking","Aster Studio Creative Portfolio"];
-const demoTitles=["JSON Workbench","Hookscope","SignalDesk","Northline Studio","FORMA","Northstar Ops","Stillpoint Studio","Aster Studio"];
-const previewAssetRoutes = Object.fromEntries(
+const detailIds=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-store","analytics-dashboard","local-booking","creator-portfolio","forma-modular-desk-configurator"];
+const titles=["JSON Workbench","Developer Tool Launch Kit","Micro-SaaS Marketing Kit","Service & Agency Lead Generation Kit","FORMA Objects Commerce Storefront","Northstar Operations Dashboard","Stillpoint Studio Appointment Booking","Aster Studio Creative Portfolio","FORMA Modular Desk Configurator"];
+const demoTitles=["JSON Workbench","Hookscope","SignalDesk","Northline Studio","FORMA","Northstar Ops","Stillpoint Studio","Aster Studio","FORMA / ONE"];
+const configuratorAssetRoutes = {
+  "/blueprints/forma-modular-desk-configurator/core.js": ["text/javascript; charset=utf-8", "export function calculatePrice(){} export function validateConfiguration(){}"],
+  "/blueprints/forma-modular-desk-configurator/app.js": ["text/javascript; charset=utf-8", "document.getElementById('save-config'); document.getElementById('export-json');"],
+  "/blueprints/forma-modular-desk-configurator/styles.css": ["text/css; charset=utf-8", "@media(max-width:700px){} @media(prefers-reduced-motion:reduce){}"]
+};
+\nconst previewAssetRoutes = Object.fromEntries(
   ["commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio"].flatMap(slug => ["desktop", "mobile"].map(size => [
     `/assets/previews/${slug}-${size}.webp`,
     ["image/webp; charset=binary", Buffer.alloc(2048, 1)]
@@ -32,7 +37,7 @@ test("deployment smoke verifies all nine kits, canonical URLs, sitemap and frame
    "/methodology.html":["text/html; charset=utf-8",html("Build methodology",canonical("/methodology.html"))],
    "/compare/":["text/html; charset=utf-8",html("Compare kits",canonical("/compare/")+"BUYER DECISION WORKSPACE Side-by-side comparison <script src=\"/compare/comparison.js\"></script>")],
    "/compare/comparison.js":["text/javascript; charset=utf-8","window.comparisonDataPath=true;window.addEventListener(String.fromCharCode(108,111,97,100),function(){window.comparisonReady=true;});"],
-   "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:8},(_,i)=>({id:String(i)})),matrix:Array.from({length:9},(_,i)=>({id:String(i)}))})],
+   "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:9},(_,i)=>({id:String(i)})),matrix:Array.from({length:9},(_,i)=>({id:String(i)}))})],
    "/sitemap.xml":["application/xml; charset=utf-8",sitemap],
    "/BUILD-INFO.txt":["text/plain; charset=utf-8","Blueprint Atlas static build\nSource commit: test-commit\nBuild branch: main"],
    "/robots.txt":["text/plain; charset=utf-8",`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`],
@@ -48,7 +53,7 @@ test("deployment smoke verifies all nine kits, canonical URLs, sitemap and frame
   });
   const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
   response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);
- },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,58);});
+ },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,61);});
 });
 
 test("deployment smoke rejects an unverified package manifest",async()=>{

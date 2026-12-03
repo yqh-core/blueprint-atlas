@@ -591,6 +591,7 @@ def main() -> None:
             assert config_page.locator("#save-config").is_disabled()
 
             config_page.locator("#copy-json").click()
+            config_page.wait_for_function("window.__copiedText !== undefined")
             assert "forma-modular-desk-configurator" in config_page.evaluate("window.__copiedText")
             with config_page.expect_download(timeout=10000) as json_download_info:
                 config_page.locator("#export-json").click()

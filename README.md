@@ -112,3 +112,6 @@ The root `registry.json` is generated from the eight runnable packages and uses 
 ## Real product previews
 
 The homepage task cards and runnable blueprint detail pages use optimized browser captures of the actual Commerce, Operations, Booking and Portfolio demos. Desktop and mobile captures are versioned under `assets/previews/`, with source run, dimensions, byte sizes and accessible alt text recorded in `browser-captures-manifest.json`. These screenshots are visual evidence of the tested interface, not claims of real-user adoption or production integrations.
+
+
+Preview files are tested in the isolated Chromium fixture with embedded WebP data, so the browser checks validate actual image decoding rather than merely checking that a path exists.

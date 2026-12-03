@@ -34,7 +34,7 @@ function renderPage(item) {
   const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
   const preview = item.previewImage
     ? `<figure class="detail-preview-wrap"><div class="preview-sprite detail-preview sprite-${escapeHtml(item.previewPosition)}" role="img" aria-label="Browser-captured preview of ${escapeHtml(item.title)}"></div><figcaption>Browser-captured product preview · ${escapeHtml(status)}</figcaption></figure>`
-    : `<div class="detail-concept-art"><span>BA / CONCEPT</span><strong>${escapeHtml(item.title)}</strong><small>Illustrative layout study · not a runnable demo</small></div>`;
+    : runnable ? `<div class="detail-concept-art detail-runnable-art"><span>RUNNABLE / BROWSER DEMO</span><strong>${escapeHtml(item.title)}</strong><small>Open the interactive demo below to test the shopping workflow</small></div>` : `<div class="detail-concept-art"><span>BA / CONCEPT</span><strong>${escapeHtml(item.title)}</strong><small>Illustrative layout study · not a runnable demo</small></div>`;
   const packageLinks = item.packageFiles && item.sourceUrl
     ? `<ul class="detail-file-list">${item.packageFiles.map(file => `<li><a href="${escapeHtml(item.sourceUrl.replace("/tree/main/", "/blob/main/") + "/" + file)}" target="_blank" rel="noopener">${escapeHtml(file)} <span>↗</span></a></li>`).join("")}</ul>`
     : `<p class="detail-muted">No runnable source package is published for this concept brief.</p>`;

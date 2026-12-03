@@ -33,6 +33,6 @@ for (const dir of packageDirs) {
   if (manifest.evidence.userObserved === true) assert.equal(manifest.status, "user-observed", `User evidence must be reflected in status: ${dir.name}`);
   manifests.push(manifest);
 }
-assert.equal(manifests.length, 5, "Expected five runnable package manifests");
+assert.equal(manifests.length, 6, "Expected six runnable package manifests");
 for (const manifest of manifests) assert.equal(manifest.commercial.commercialLicense, "not granted", "No external-use grant is active until approved licence text ships");
 console.log(`Package contract OK: schema v1.0.0, ${manifests.length} manifests, rights fields enforced.`);

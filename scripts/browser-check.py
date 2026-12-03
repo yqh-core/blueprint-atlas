@@ -181,7 +181,7 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 12
 
             page.locator("#evidence-select").select_option("automated-verified")
-            assert page.locator(".blueprint-card").count() == 6
+            assert page.locator(".blueprint-card").count() == 7
             verified_titles = page.locator(".card-content h3").all_inner_texts()
             assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles and "Service & Agency Lead Generation Kit" in verified_titles and "FORMA Objects Commerce Storefront" in verified_titles and "Northstar Operations Dashboard" in verified_titles and "Stillpoint Studio Appointment Booking" in verified_titles
             page.locator("#evidence-select").select_option("built")

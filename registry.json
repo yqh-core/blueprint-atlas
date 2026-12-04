@@ -697,9 +697,24 @@
       },
       "files": [
         {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/app.js",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/app.js"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/browser-check.py",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/browser-check.py"
+        },
+        {
           "path": "blueprints/tracepath-api-lifecycle-explainer/CHANGELOG.md",
           "type": "registry:file",
           "target": "blueprints/tracepath-api-lifecycle-explainer/CHANGELOG.md"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/core.js",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/core.js"
         },
         {
           "path": "blueprints/tracepath-api-lifecycle-explainer/DESIGN.md",
@@ -707,9 +722,19 @@
           "target": "blueprints/tracepath-api-lifecycle-explainer/DESIGN.md"
         },
         {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/index.html",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/index.html"
+        },
+        {
           "path": "blueprints/tracepath-api-lifecycle-explainer/LICENSE.md",
           "type": "registry:file",
           "target": "blueprints/tracepath-api-lifecycle-explainer/LICENSE.md"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/manifest.json",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/manifest.json"
         },
         {
           "path": "blueprints/tracepath-api-lifecycle-explainer/PROMPT.md",
@@ -722,39 +747,14 @@
           "target": "blueprints/tracepath-api-lifecycle-explainer/README.md"
         },
         {
-          "path": "blueprints/tracepath-api-lifecycle-explainer/TESTING.md",
-          "type": "registry:file",
-          "target": "blueprints/tracepath-api-lifecycle-explainer/TESTING.md"
-        },
-        {
-          "path": "blueprints/tracepath-api-lifecycle-explainer/app.js",
-          "type": "registry:file",
-          "target": "blueprints/tracepath-api-lifecycle-explainer/app.js"
-        },
-        {
-          "path": "blueprints/tracepath-api-lifecycle-explainer/browser-check.py",
-          "type": "registry:file",
-          "target": "blueprints/tracepath-api-lifecycle-explainer/browser-check.py"
-        },
-        {
-          "path": "blueprints/tracepath-api-lifecycle-explainer/core.js",
-          "type": "registry:file",
-          "target": "blueprints/tracepath-api-lifecycle-explainer/core.js"
-        },
-        {
-          "path": "blueprints/tracepath-api-lifecycle-explainer/index.html",
-          "type": "registry:file",
-          "target": "blueprints/tracepath-api-lifecycle-explainer/index.html"
-        },
-        {
-          "path": "blueprints/tracepath-api-lifecycle-explainer/manifest.json",
-          "type": "registry:file",
-          "target": "blueprints/tracepath-api-lifecycle-explainer/manifest.json"
-        },
-        {
           "path": "blueprints/tracepath-api-lifecycle-explainer/styles.css",
           "type": "registry:file",
           "target": "blueprints/tracepath-api-lifecycle-explainer/styles.css"
+        },
+        {
+          "path": "blueprints/tracepath-api-lifecycle-explainer/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/tracepath-api-lifecycle-explainer/TESTING.md"
         }
       ]
     }

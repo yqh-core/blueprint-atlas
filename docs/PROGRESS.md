@@ -673,3 +673,12 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Continuous provenance checks now detect drift between package manifests and the central ledger for source origin, publisher attestation, runtime dependencies and third-party asset inventory. Central source-origin entries were normalized to the package manifests.
 - Production online acceptance Run #47325603095 passed 70 routes plus canonical URLs, sitemap, robots and frame policy. The deployed source SHA is `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
 - No new products were added. Package Schema v1.0.0 and Agent Skill remain stable; MCP/CLI remain deferred. All ten packages remain All Rights Reserved, publisher attestation remains pending, and commercial use, checkout and paid source distribution remain disabled.
+
+
+## 2026-12-04 — Buyer decision comparison clarity (PR #69 follow-up)
+
+- Exact PR #69 head `73dda6d4e323d46ff001767944669a426ae83271` passed CI Run #350 (`47345186600`): the single `verify` job completed Node, build, package archive/checksum, Registry consumer, ten package Chromium, ten detail-page desktop/mobile and comparison browser checks.
+- Comparison summary separates **package dependencies** (what the package declares), **buyer prerequisites** (what the buyer must prepare or provide), and **production integration** (work required to connect real services and operate safely). The matrix preserves these as separate build-requirement and production-integration dimensions.
+- Added Chromium assertions for the three separate summary fields and the production integration checklist. No scores, hours, costs or unsupported claims are introduced.
+- Package Schema v1.0.0 and Agent Skill unchanged. All ten packages remain All Rights Reserved; external-use, commercial use, client delivery and redistribution remain ungranted. No release workflow was dispatched.
+- Cloudflare PR preview had an earlier failed build on an intermediate commit and no deployment. Exact-head CI success is not treated as preview or production acceptance; confirm a fresh preview build after this follow-up and run deployed online smoke only after a verified deployment.

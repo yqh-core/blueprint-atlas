@@ -12,7 +12,11 @@ const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "
 const packages = comparablePackages(blueprints);
 const defaults = packages.slice(0, MAX_COMPARISON_ITEMS).map(item => item.id);
 const manifests = Object.fromEntries(await Promise.all(packages.map(async item => {
-  const manifest = JSON.parse(await readFile(path.join(root, "blueprints", item.id, "manifest.json"), "utf8"));
+  // Catalogue IDs are public route identifiers; resolve package storage from the canonical source URL.
+  const packageDirectory = item.sourceUrl ? new URL(item.sourceUrl).pathname.split("/").filter(Boolean).at(-1) : item.id;
+  if (!packageDirectory) throw new Error(`Runnable catalogue entry ${item.id} has no package source directory.`);
+  const manifestPath = path.join(root, "blueprints", packageDirectory, "manifest.json");
+  const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
   return [item.id, manifest];
 })));
 const matrix = buildComparisonMatrix(packages, packages.map(item => item.id), manifests);

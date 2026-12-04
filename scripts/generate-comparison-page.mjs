@@ -58,7 +58,7 @@ const script = [
 '    chosen.forEach(item => {',
 '      const card = document.createElement("article"); card.className = "compare-summary-card";',
 '      addCell(card, "span", item.category, "compare-column-category"); addCell(card, "h3", item.title);',
-''      addCell(card, "p", item.buyerFit || "Buyer fit is not separately documented.");',
+'      addCell(card, "p", item.buyerFit || "Buyer fit is not separately documented.");',
 '      const delivery = document.createElement("dl"); delivery.className = "compare-delivery-profile";',
 '      const addProfile = (label, value) => { const row = document.createElement("div"); addCell(row, "dt", label); addCell(row, "dd", value); delivery.append(row); };',
 '      addProfile("Runtime", item.runtime || "Not documented");',

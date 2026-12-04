@@ -642,3 +642,14 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Added \`docs/BUYER-VALIDATION-PLAN.md\`: 8–12 interview protocol, task-based demo observation, evidence levels E0–E4 and paid-pilot decision rules. This is a research protocol only; no buyer interview, purchase or revenue is claimed.
 - Updated the comparison and Agent distribution guides. Publisher authorship attestation remains pending; all ten package rights remain All Rights Reserved and \`commercialLicense: not granted\`.
 - CI policy remains one full PR validation per current head with superseded runs cancelled. No extra manual workflow dispatch, test sharding or quality-gate bypass is introduced.
+
+## 2026-12-04 — Online acceptance workflow repair and live preview slice
+
+- Inspected PR #64 and found the online smoke workflow's manual SHA-validation shell block had been truncated, with the production-build decision and final smoke steps displaced. The first repair exposed a second issue: double-escaped newline sequences in the `printf` and file-matcher expressions.
+- Corrected the workflow on the PR branch; final exact head `2f23b216bff29e385a721dbd060c9b639c1de460` passed CI Run #321 (`47298038267`) and PR #64 merged as `c584ad6ed8b161e50954d2f7717f098d466005a1`.
+- The repair preserves strict 40-character SHA validation and separates production build inputs from acceptance-tool-only changes. The workflow now self-triggers when its own YAML changes, so workflow-only edits receive an online acceptance run against the current deployed build.
+- Workflow repair did not change product code or production deployment. Product source remains PR #57 merge `850c656ad6b04b0ca2c6c25d4431d3f2ee50a310`.
+- Started `feat/complete-interactive-kit-previews`: FORMA and Tracepath will use their actual package routes as live homepage and detail-hero previews rather than CSS-simulated artwork. Added a catalogue preview-mode contract, responsive iframe presentation, real-package Chromium assertions, Tracepath HTTP smoke coverage and reusable preview guidance.
+- This feature branch is not yet merged or production-verified. Do not report its live embeds as deployed until exact-head CI, merge, Cloudflare deployment and online acceptance all pass.
+
+- PR #65 initial exact-head CI Run #322 failed at the syntax/build gate because the new FORMA catalogue property lacked a separating comma. The syntax issue was corrected before the next exact-head run; the same consolidated update also added the live preview to the quick-detail modal and a browser assertion for it.

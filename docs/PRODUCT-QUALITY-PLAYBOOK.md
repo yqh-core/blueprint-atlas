@@ -156,7 +156,7 @@ Before taking payment:
 - Use hosted checkout and signed/idempotent webhooks.
 - Implement refunds, revocation and download controls.
 - Test the complete payment lifecycle.
-- Validate demand with interviews and a small paid pilot before subscriptions or lifetime access.
+- Treat interviews as optional research, not a development or release prerequisite. Do not claim demand from internal QA; require rights approval and measured voluntary transactions before claiming commercial validation.
 
 ## 10. Operating metrics
 
@@ -173,3 +173,11 @@ Never count internal QA as customer activity. Publish no traffic or revenue numb
 ## Definition of done
 
 A visitor can understand the offer quickly, inspect a real demo, identify what is included, understand technical and legal boundaries, and take a working next step on desktop and mobile. The team can reproduce the package from a versioned source and prove the published claims.
+
+## Real preview rule — 2026-12-04
+
+Every runnable catalogue entry must have one of two honest preview treatments:
+- A real browser-captured screenshot with source run, commit, viewport and file provenance; or
+- A live iframe of the actual runnable package when meaningful interaction is more persuasive than a static image.
+
+CSS-only miniatures may be used for concept briefs only when they are explicitly labelled as concept art. They must not stand in for the preview of a runnable product. For live embeds, test the actual package heading and route, lazy-load homepage frames, preserve a clear full-demo link, and verify the package's own mobile/keyboard/browser acceptance independently.

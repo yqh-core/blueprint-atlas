@@ -73,6 +73,11 @@ try {
     ['/blueprints/forma-modular-desk-configurator/core.js', 'javascript'],
     ['/blueprints/forma-modular-desk-configurator/app.js', 'javascript'],
     ['/blueprints/forma-modular-desk-configurator/styles.css', 'text/css'],
+    ['/blueprints/tracepath-api-lifecycle-explainer/', 'text/html'],
+    ['/blueprints/tracepath-api-lifecycle-explainer/manifest.json', 'application/json'],
+    ['/blueprints/tracepath-api-lifecycle-explainer/core.js', 'javascript'],
+    ['/blueprints/tracepath-api-lifecycle-explainer/app.js', 'javascript'],
+    ['/blueprints/tracepath-api-lifecycle-explainer/styles.css', 'text/css'],
     ['/assets/provenance.json', 'application/json']
   ];
   for (const [route, expected] of routes) {
@@ -142,6 +147,11 @@ try {
   assert.equal(configuratorManifest.provenance.rights.externalUse, 'not granted');
   const configuratorCore = await (await fetch(base + '/blueprints/forma-modular-desk-configurator/core.js')).text(); assert.match(configuratorCore, /calculatePrice/); assert.match(configuratorCore, /validateConfiguration/);
   const configuratorDetail = await (await fetch(base + '/blueprint/forma-modular-desk-configurator/')).text(); assert.match(configuratorDetail, /Production handoff/);
+  const tracepathHome = await (await fetch(base + '/blueprints/tracepath-api-lifecycle-explainer/')).text(); assert.match(tracepathHome, /Follow every request/);
+  const tracepathManifest = await (await fetch(base + '/blueprints/tracepath-api-lifecycle-explainer/manifest.json')).json();
+  assert.equal(tracepathManifest.id, 'tracepath-api-lifecycle-explainer'); assert.equal(tracepathManifest.evidence.level, 'automated-verified');
+  const tracepathDetail = await (await fetch(base + '/blueprint/tracepath-api-lifecycle-explainer/')).text(); assert.match(tracepathDetail, /Production handoff/);
+
   const registry = await (await fetch(base + '/registry.json')).json();
   assert.equal(registry.name, 'blueprint-atlas');
   assert.equal(registry.items.length, 10)

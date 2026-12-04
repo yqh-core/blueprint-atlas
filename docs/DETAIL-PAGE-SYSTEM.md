@@ -20,7 +20,7 @@ Every blueprint needs a stable, crawlable page that explains the buyer outcome a
 
 1. Breadcrumb and product identity.
 2. Outcome-led title and concise description.
-3. Real browser-captured preview for runnable packages; explicit concept treatment otherwise.
+3. Real browser-captured preview or live interactive package embed for runnable products; explicit concept treatment otherwise. Never substitute CSS-drawn fake screenshots for a runnable product preview.
 4. Primary outcome, audience, revenue model, stack and evidence status.
 5. Conversion path and intended user journey.
 6. Core capabilities and page/workflow map.
@@ -120,3 +120,13 @@ The matrix is generated from src/catalog.mjs through src/comparison.mjs; do not 
 Do not invent implementation hours, prices, ratings or winners. Show the integration work documented by each package and explain why cost is context-dependent. Concepts remain excluded until they have a runnable package, demo and source.
 
 Acceptance covers the route, all eight runnable choices, matrix dimensions, two/three-selection limits, rights disclosure, keyboard operation and mobile overflow.
+
+## Live interactive preview mode — 2026-12-04
+
+Two runnable products without committed static preview images (FORMA Modular Desk Configurator and Tracepath) use the actual package route as the detail-page hero preview. The preview itself owns the `#live-demo` anchor, so the user sees and can operate the real product without a duplicate iframe further down the page. The homepage catalogue and quick-detail modal use the same package route in live previews; homepage card frames are lazy-loaded.
+
+Requirements:
+- Keep the preview URL sourced from the canonical catalogue `demoUrl`; never hard-code a second route.
+- Use a descriptive iframe title, same-origin package route, sandboxed permissions, lazy loading on cards and an explicit open-in-new-tab link.
+- Test that the embedded heading comes from the real package page, not placeholder HTML.
+- Test the package's own desktop/mobile interaction suite separately; an embedded frame alone is not proof of complete product functionality.

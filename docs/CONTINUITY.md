@@ -1,3 +1,7 @@
+> **Current update — 2026-12-04:** PR #64 merged as `c584ad6ed8b161e50954d2f7717f098d466005a1` after exact-head CI Run #321 passed. It changes only the online acceptance workflow; production product source remains PR #57 merge `850c656ad6b04b0ca2c6c25d4431d3f2ee50a310`. The active feature slice is `feat/complete-interactive-kit-previews`; it is not merged or deployed.
+>
+> For the next session, use the root [CONTINUITY-NEXT.md](../CONTINUITY-NEXT.md) as the authoritative handoff; this document preserves the previous project snapshot.
+>
 # Blueprint Atlas — authoritative continuity handoff
 
 Updated: 2026-12-04  

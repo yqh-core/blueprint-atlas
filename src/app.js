@@ -74,6 +74,12 @@ function previewMarkup(type) {
 }
 
 function renderCardPreview(item) {
+  if (item.previewMode === "live-embed" && item.demoUrl) {
+    return `<div class="preview preview-live preview-interactive">
+      <div class="preview-topline"><span>INTERACTIVE DEMO / LIVE PACKAGE</span><a class="preview-demo-open" href="${escapeHTML(item.demoUrl)}" target="_blank" rel="noopener">OPEN ↗</a></div>
+      <iframe class="preview-demo-frame" src="${escapeHTML(item.demoUrl)}" title="Interactive preview: ${escapeHTML(item.title)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads" allow="clipboard-read; clipboard-write" referrerpolicy="no-referrer"></iframe>
+    </div>`;
+  }
   if (item.previewAsset) {
     return `<div class="preview preview-live">
       <div class="preview-topline"><span>LIVE DEMO / BROWSER CAPTURE</span><span>↗</span></div>
@@ -171,7 +177,7 @@ function openBlueprint(id) {
       <p>${escapeHTML(item.description)}</p>
     </div>
     <div class="dialog-body">
-      ${item.previewAsset ? `<figure class="dialog-preview"><img class="preview-asset dialog-preview-asset" src="${escapeHTML(item.previewAsset)}" alt="${escapeHTML(item.title)} real browser-captured demo" width="1440" height="1000" loading="lazy" decoding="async"></figure>` : item.previewImage ? `<figure class="dialog-preview"><div class="preview-sprite dialog-sprite sprite-${escapeHTML(item.previewPosition)}" role="img" aria-label="${escapeHTML(item.title)} browser-captured demo"></div></figure>` : ""}
+      ${item.previewMode === "live-embed" && item.demoUrl ? `<figure class="dialog-preview dialog-live-preview"><div class="dialog-preview-topline">INTERACTIVE DEMO / LIVE PACKAGE</div><iframe class="dialog-live-preview-frame" src="${escapeHTML(item.demoUrl)}" title="Interactive preview: ${escapeHTML(item.title)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads" allow="clipboard-read; clipboard-write" referrerpolicy="no-referrer"></iframe><figcaption>Live interactive package preview · use the full demo for detailed work</figcaption></figure>` : item.previewAsset ? `<figure class="dialog-preview"><img class="preview-asset dialog-preview-asset" src="${escapeHTML(item.previewAsset)}" alt="${escapeHTML(item.title)} real browser-captured demo" width="1440" height="1000" loading="lazy" decoding="async"></figure>` : item.previewImage ? `<figure class="dialog-preview"><div class="preview-sprite dialog-sprite sprite-${escapeHTML(item.previewPosition)}" role="img" aria-label="${escapeHTML(item.title)} browser-captured demo"></div></figure>` : ""}
       <div class="dialog-stats">
         <div class="dialog-stat"><span>Primary goal</span><b>${escapeHTML(item.goal)}</b></div>
         <div class="dialog-stat"><span>Revenue model</span><b>${escapeHTML(item.revenue)}</b></div>

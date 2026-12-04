@@ -43,11 +43,13 @@ function renderPage(item) {
   };
   if (siteUrl) structuredData.url = `${siteUrl}/blueprint/${item.id}/`;
   const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
-  const preview = item.previewAsset
-    ? `<figure class="detail-preview-wrap"><img class="detail-preview-image" src="${escapeHtml(item.previewAsset)}" alt="Real browser-captured preview of ${escapeHtml(item.title)}" width="1440" height="1000" fetchpriority="high"><figcaption>Real browser-captured product preview · ${escapeHtml(status)}</figcaption></figure>`
-    : item.previewImage
-      ? `<figure class="detail-preview-wrap"><div class="preview-sprite detail-preview sprite-${escapeHtml(item.previewPosition)}" role="img" aria-label="Browser-captured preview of ${escapeHtml(item.title)}"></div><figcaption>Browser-captured product preview · ${escapeHtml(status)}</figcaption></figure>`
-      : runnable ? `<div class="detail-concept-art detail-runnable-art"><span>RUNNABLE / BROWSER DEMO</span><strong>${escapeHtml(item.title)}</strong><small>Open the interactive demo below to test the shopping workflow</small></div>` : `<div class="detail-concept-art"><span>BA / CONCEPT</span><strong>${escapeHtml(item.title)}</strong><small>Illustrative layout study · not a runnable demo</small></div>`;
+  const preview = item.previewMode === "live-embed" && item.demoUrl
+    ? `<figure class="detail-preview-wrap detail-preview-live" id="live-demo"><div class="detail-preview-live-heading"><span>INTERACTIVE DEMO / LIVE PACKAGE</span><a href="${escapeHtml(item.demoUrl)}" target="_blank" rel="noopener">Open in new tab ↗</a></div><iframe class="detail-preview-live-frame" src="${escapeHtml(item.demoUrl)}" title="Interactive live demo: ${escapeHtml(item.title)}" loading="eager" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads" allow="clipboard-read; clipboard-write" referrerpolicy="no-referrer"></iframe><figcaption>Live browser demo · ${escapeHtml(status)}</figcaption></figure>`
+    : item.previewAsset
+      ? `<figure class="detail-preview-wrap"><img class="detail-preview-image" src="${escapeHtml(item.previewAsset)}" alt="Real browser-captured preview of ${escapeHtml(item.title)}" width="1440" height="1000" fetchpriority="high"><figcaption>Real browser-captured product preview · ${escapeHtml(status)}</figcaption></figure>`
+      : item.previewImage
+        ? `<figure class="detail-preview-wrap"><div class="preview-sprite detail-preview sprite-${escapeHtml(item.previewPosition)}" role="img" aria-label="Browser-captured preview of ${escapeHtml(item.title)}"></div><figcaption>Browser-captured product preview · ${escapeHtml(status)}</figcaption></figure>`
+        : runnable ? `<div class="detail-concept-art detail-runnable-art"><span>RUNNABLE / BROWSER DEMO</span><strong>${escapeHtml(item.title)}</strong><small>Open the interactive demo below to test the workflow</small></div>` : `<div class="detail-concept-art"><span>BA / CONCEPT</span><strong>${escapeHtml(item.title)}</strong><small>Illustrative layout study · not a runnable demo</small></div>`;
   const packageLinks = item.packageFiles && item.sourceUrl
     ? `<ul class="detail-file-list">${item.packageFiles.map(file => `<li><a href="${escapeHtml(item.sourceUrl.replace("/tree/main/", "/blob/main/") + "/" + file)}" target="_blank" rel="noopener">${escapeHtml(file)} <span>↗</span></a></li>`).join("")}</ul>`
     : `<p class="detail-muted">No runnable source package is published for this concept brief.</p>`;
@@ -72,7 +74,7 @@ function renderPage(item) {
   const relatedHtml = related.length
     ? `<section class="detail-section" id="related-blueprints"><div class="detail-section-heading"><span>KEEP EXPLORING</span><h2>Related blueprints</h2><p>More starting points connected by shared buyer needs and capabilities.</p></div><div class="detail-related-grid">${related.map(({ item: other, sharedTags }) => `<a href="/blueprint/${escapeHtml(other.id)}/"><strong>${escapeHtml(other.title)}</strong><span>${escapeHtml(other.description)}</span><small>${escapeHtml(sharedTags.slice(0, 2).join(" · ") || other.category)} · ${escapeHtml(other.evidenceLabel || "Concept brief")} ↗</small></a>`).join("")}</div></section>`
     : "";
-  const liveDemoHtml = item.demoUrl
+  const liveDemoHtml = item.demoUrl && item.previewMode !== "live-embed"
     ? `<section class="detail-live-demo shell" id="live-demo"><div class="detail-section-heading"><span>LIVE PRODUCT / INTERACTIVE PREVIEW</span><h2>Try the real workflow</h2><p>This is the runnable package, not a decorative mock-up. Use it here or open the demo in its own tab.</p></div><div class="detail-demo-frame-wrap"><iframe src="${escapeHtml(item.demoUrl)}" title="Interactive live demo: ${escapeHtml(item.title)}" loading="lazy" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="detail-demo-open"><a href="${escapeHtml(item.demoUrl)}" target="_blank" rel="noopener">Open the demo in a new tab ↗</a></p></section>`
     : "";
   const prompt = buildBlueprintPrompt(item);

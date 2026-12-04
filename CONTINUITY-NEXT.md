@@ -25,7 +25,7 @@ Scope: Blueprint Atlas only.
 - External interviews are not an active development or release prerequisite. Automated tests are the engineering gate; they are not proof of user adoption, purchase intent or revenue.
 - No traffic, user, conversion or revenue claims without measured evidence.
 
-## Next development batch
+## Active second-pass batch\n\n- Branch: `feat/second-pass-product-art-direction`.\n- Scope: product-specific art direction on ten runnable detail pages; delivery profiles in comparison summaries; manifest-to-ledger provenance consistency checks.\n- Validation required: full `npm run check`, package ZIP/SHA and Registry validation, all ten product Chromium checks, homepage/detail browser checks, comparison browser checks and deployed online acceptance after merge.\n- Rights remain All Rights Reserved; publisher attestation remains pending; commercial entitlement and checkout remain disabled.\n\n## Next development batch
 
 1. Buyer-first refinement across all ten product detail pages: first-screen hierarchy, clear outcomes, real demo visibility, concise task-led tutorials, technically precise terminology and explicit capability boundaries.
 2. Comparison workspace visual refinement: preserve all 16 evidence-backed dimensions while improving scanability, selected-kit summaries, mobile table use and production handoff clarity.

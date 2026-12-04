@@ -42,7 +42,7 @@ def main() -> None:
             assert page.locator("#compare-table tbody tr[data-dimension]").count() == 16
             assert page.locator("#compare-summary-grid .compare-summary-card").count() == 3
             assert page.locator(".compare-delivery-profile").count() == 3
-            assert page.locator(".compare-delivery-profile dt").count() == 12
+            assert page.locator(".compare-delivery-profile dt").count() == 18
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Production handoff").count() == 3
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Data handling").count() == 3
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Evidence status").count() == 3

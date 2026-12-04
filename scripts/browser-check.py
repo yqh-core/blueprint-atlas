@@ -452,7 +452,7 @@ def main() -> None:
             assert not detail_errors, f"Detail page JavaScript errors: {detail_errors}"
             if not args.no_screenshots:
                 detail_page.screenshot(path=args.output / "json-workbench-detail-desktop.png", full_page=True)
-            assert detail_page.locator("body").get_attribute("class") == "detail-page is-runnable"
+            assert "detail-page" in detail_page.locator("body").get_attribute("class") and "is-runnable" in detail_page.locator("body").get_attribute("class") and "detail-theme-json-workbench" in detail_page.locator("body").get_attribute("class")
             assert not detail_page.locator(".detail-mobile-actions").is_visible()
             detail_page.set_viewport_size({"width": 390, "height": 844})
             assert detail_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
@@ -537,6 +537,8 @@ def main() -> None:
                 buyer_page.set_content(buyer_html, wait_until="domcontentloaded", timeout=10000)
                 buyer_page.add_style_tag(content=css)
                 assert buyer_page.locator("#buyer-fit").count() == 1, f"{blueprint_id} must explain buyer fit and non-fit"
+                assert buyer_page.locator(".detail-art-direction strong").count() == 1, f"{blueprint_id} must expose its product-specific visual direction"
+                assert f"detail-theme-{blueprint_id}" in buyer_page.locator("body").get_attribute("class"), f"{blueprint_id} must have its own art-direction theme"
                 assert buyer_page.locator(".detail-buyer-card.is-fit").count() == 1
                 assert buyer_page.locator(".detail-buyer-card.is-not-fit").count() == 1
                 assert buyer_page.locator("#production-handoff").count() == 1, f"{blueprint_id} must document production handoff"

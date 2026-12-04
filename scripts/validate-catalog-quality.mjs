@@ -13,7 +13,7 @@ assert.equal(runnable.length, 10, "Expected ten runnable packages with automated
 assert.equal(concepts.length, 4, "Concept entries must remain distinct from runnable packages.");
 
 const requiredStrings = [
-  "title", "description", "audience", "goal", "conversionPath", "stack",
+  "title", "description", "audience", "goal", "conversionPath", "stack", "visual",
   "runtime", "demoUrl", "sourceUrl", "evidenceNote", "licenseStatus", "licenseNote"
 ];
 const requiredArrays = [
@@ -27,6 +27,7 @@ const requiredPackageFiles = [
 ];
 
 const ids = new Set();
+const runnableVisualDirections = new Set();
 for (const item of blueprints) {
   assert.ok(item.id && !ids.has(item.id), `Blueprint IDs must be unique: ${item.id}`);
   ids.add(item.id);
@@ -34,6 +35,8 @@ for (const item of blueprints) {
 }
 
 for (const item of runnable) {
+  assert.ok(!runnableVisualDirections.has(item.visual), `${item.id}: each runnable product needs a distinct visual direction`);
+  runnableVisualDirections.add(item.visual);
   for (const field of requiredStrings) {
     assert.ok(typeof item[field] === "string" && item[field].trim(), `${item.id}: missing ${field}`);
   }

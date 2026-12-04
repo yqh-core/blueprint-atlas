@@ -662,3 +662,11 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - PR #66 updated the smoke assertions to match the canonical page generator and expanded production coverage to include `/src/app.js` and `/src/catalog.mjs`. Exact-head CI Run #327 (`47303484547`) passed; PR #66 merged as `5216abe9fe05a848ff89e44928a4e6220f3689a8`.
 - Production online acceptance Run #34 (`47303800935`) passed 70 routes plus canonical URLs, sitemap, robots and frame policy. BUILD-INFO confirmed deployed product source `03961259bc674dbba07d264f4f75d1ba9e18f890`. PR #66 changed only acceptance tooling; no extra product deployment was needed.
 - The comparison smoke now validates the current generated UI and its real JSON data request; deployed smoke also confirms the live-preview renderer and canonical catalogue fields are present in production.
+
+
+## 2026-12-04 — Second-pass product experience
+
+- Started product-specific art direction for all ten runnable detail pages, using each product's own visual brief and a distinct palette/type treatment rather than one generic detail-page skin.
+- Added a concise delivery profile to comparison selections: runtime, manifest-declared dependencies, documented production handoff task count and manifest data handling.
+- Extended the repeatable provenance audit to compare package-manifest source origin, publisher attestation, runtime dependencies and third-party asset inventory against the central ledger.
+- Changes are in PR branch `feat/second-pass-product-art-direction`; CI and browser acceptance are pending. No production deployment or licence/checkout activation is claimed.

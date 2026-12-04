@@ -52,3 +52,15 @@ Scope: Blueprint Atlas only.
 6. Merge only after green exact-head CI. Product changes require Cloudflare deployment and the self-triggered online smoke against the deployed source SHA. Acceptance-tool-only changes trigger smoke against the current deployed source.
 7. Keep the single-job CI topology; avoid matrices, repeated polling and duplicate runs.
 8. Update README, ROADMAP, PROGRESS, continuity and reusable playbooks with verified SHAs and run IDs.
+
+
+
+## Current follow-up batch — structural UX and CI supply-chain hardening
+
+- Active branch: `feat/structural-detail-and-comparison-ux`, based on main `5663b9dfada0e62646c991adc0f1761d053eb6e8`.
+- Added product-specific structural compositions for all ten runnable detail pages: each has a distinct hero grid, demo proportion/placement, reading hierarchy and product-specific visual treatment. Responsive breakpoints restore a predictable copy → demo reading order; real iframe demos remain real package routes.
+- Improved comparison ergonomics without deleting or summarising away any of the 16 dimensions: sticky row labels/header, safer long-text wrapping, zebra scan lines, differences emphasis, scroll containment and mobile horizontal scroll snapping.
+- Pinned external GitHub Actions in all five workflows to full commit SHAs; added `scripts/audit-workflow-pins.mjs`, package script and CI gate. Provenance ledger now records the exact upstream action commits.
+- **Not yet complete:** exact-head CI and production smoke have not yet been run for this branch. Do not claim this batch shipped until checks pass and PR is merged.
+- **Transitive CI tools:** root package lock remains empty; `npx` tools have exact top-level versions, but their full transitive dependency/SBOM and licence closure is not yet captured. This is an explicit remaining audit task, not a completed audit.
+- Package Schema v1.0.0 and Agent Skill remain unchanged. MCP/CLI deferred. All ten packages remain All Rights Reserved; `commercialLicense: not granted`; publisher authorship attestation pending; no checkout or paid distribution authorised.

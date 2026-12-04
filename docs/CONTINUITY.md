@@ -1,3 +1,7 @@
+> **Current update — 2026-12-04:** PR #65 product release `03961259bc674dbba07d264f4f75d1ba9e18f890` is deployed and passed production online acceptance Run #34 (70 routes). PR #66 acceptance-tooling correction merged as `5216abe9fe05a848ff89e44928a4e6220f3689a8` after CI Run #327; it did not change product code.
+>
+> Use the root [CONTINUITY-NEXT.md](../CONTINUITY-NEXT.md) as the authoritative next-session handoff; this file retains the prior project snapshot.
+>
 > **Current update — 2026-12-04:** PR #64 merged as `c584ad6ed8b161e50954d2f7717f098d466005a1` after exact-head CI Run #321 passed. It changes only the online acceptance workflow; production product source remains PR #57 merge `850c656ad6b04b0ca2c6c25d4431d3f2ee50a310`. The active feature slice is `feat/complete-interactive-kit-previews`; it is not merged or deployed.
 >
 > For the next session, use the root [CONTINUITY-NEXT.md](../CONTINUITY-NEXT.md) as the authoritative handoff; this document preserves the previous project snapshot.

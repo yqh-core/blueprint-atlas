@@ -650,6 +650,15 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - The repair preserves strict 40-character SHA validation and separates production build inputs from acceptance-tool-only changes. The workflow now self-triggers when its own YAML changes, so workflow-only edits receive an online acceptance run against the current deployed build.
 - Workflow repair did not change product code or production deployment. Product source remains PR #57 merge `850c656ad6b04b0ca2c6c25d4431d3f2ee50a310`.
 - Started `feat/complete-interactive-kit-previews`: FORMA and Tracepath will use their actual package routes as live homepage and detail-hero previews rather than CSS-simulated artwork. Added a catalogue preview-mode contract, responsive iframe presentation, real-package Chromium assertions, Tracepath HTTP smoke coverage and reusable preview guidance.
-- This feature branch is not yet merged or production-verified. Do not report its live embeds as deployed until exact-head CI, merge, Cloudflare deployment and online acceptance all pass.
+- At the time of this entry the feature branch was not yet merged; PR #65 later merged and its production deployment was verified in the follow-up entry below.
 
 - PR #65 initial exact-head CI Run #322 failed at the syntax/build gate because the new FORMA catalogue property lacked a separating comma. The syntax issue was corrected before the next exact-head run; the same consolidated update also added the live preview to the quick-detail modal and a browser assertion for it.
+
+## 2026-12-04 — Live preview release and production acceptance repair
+
+- PR #65 merged as `03961259bc674dbba07d264f4f75d1ba9e18f890`. Exact-head CI Run #324 (`47302530064`) passed all ten package browser suites, the Blueprint Atlas homepage browser suite and buyer comparison interactions.
+- Product result: FORMA and Tracepath use real same-origin package routes in homepage cards, quick-detail modal and detail-page hero. The two former CSS-style runnable preview treatments are removed from buyer-facing paths. The catalogue quality gate requires a runnable package to have a real screenshot or live interactive preview.
+- Online acceptance Run #33 confirmed the deployed source SHA `03961259bc674dbba07d264f4f75d1ba9e18f890`, but reported 66/68 because two comparison-route assertions still expected obsolete strings from an older generated page. The production comparison page was not broken: its current generator emits `Check fit before features` and fetches `/compare/comparison.json`.
+- PR #66 updated the smoke assertions to match the canonical page generator and expanded production coverage to include `/src/app.js` and `/src/catalog.mjs`. Exact-head CI Run #327 (`47303484547`) passed; PR #66 merged as `5216abe9fe05a848ff89e44928a4e6220f3689a8`.
+- Production online acceptance Run #34 (`47303800935`) passed 70 routes plus canonical URLs, sitemap, robots and frame policy. BUILD-INFO confirmed deployed product source `03961259bc674dbba07d264f4f75d1ba9e18f890`. PR #66 changed only acceptance tooling; no extra product deployment was needed.
+- The comparison smoke now validates the current generated UI and its real JSON data request; deployed smoke also confirms the live-preview renderer and canonical catalogue fields are present in production.

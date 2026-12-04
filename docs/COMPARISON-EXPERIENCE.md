@@ -41,3 +41,9 @@ All ten current package manifests declare \`commercialLicense: not granted\`. Th
 - Rights and missing data are explicit.
 - Keyboard operation, labels, CSP, mobile overflow and browser errors are tested.
 - \`/compare/\` remains in sitemap and production online acceptance.
+
+## Production acceptance markers — 2026-12-04
+
+The generated comparison page uses the eyebrow `BUYER DECISION WORKSPACE`, the results heading `Check fit before features`, and loads its matrix from `/compare/comparison.json` through `/compare/comparison.js`. Production smoke must assert these generated markers and the actual JSON request rather than older copy or removed implementation identifiers.
+
+The production smoke also checks `/src/app.js` for the live card/modal preview renderers and `/src/catalog.mjs` for the `live-embed` catalogue records used by FORMA and Tracepath. This verifies the deployed buyer path, not only the comparison HTML shell.

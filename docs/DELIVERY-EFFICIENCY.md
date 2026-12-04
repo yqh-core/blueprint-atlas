@@ -221,7 +221,7 @@ The detail-page mobile action bar was implemented on a frozen feature branch bef
 
 ## Workflow repair lesson — 2026-12-04
 
-PR #64 repaired a corrupted `.github/workflows/online-smoke.yml` shell block. The failure was not runner saturation: a truncated regular expression and displaced YAML/Shell lines had broken manual SHA validation and the push decision. The first repair also contained double-escaped newline sequences; the final workflow uses literal Shell format escapes (`printf '%s\\n'`) and an exact 40-character lowercase SHA check.
+PR #64 repaired a corrupted `.github/workflows/online-smoke.yml` shell block. The failure was not runner saturation: a truncated regular expression and displaced YAML/Shell lines had broken manual SHA validation and the push decision. The first repair also contained double-escaped newline sequences; the final workflow uses literal Shell format escapes (`printf '%s\n'`) and an exact 40-character lowercase SHA check.
 
 - Final PR head: `2f23b216bff29e385a721dbd060c9b639c1de460`.
 - Exact-head CI: Run #321 (`47298038267`) passed.
@@ -230,3 +230,13 @@ PR #64 repaired a corrupted `.github/workflows/online-smoke.yml` shell block. Th
 - Do not manually dispatch a duplicate online smoke when the push-triggered run exists. Do not treat a PR's Cloudflare preview status as production acceptance.
 
 This is a measured trigger improvement: the full PR CI remains one job; the separate production smoke runs only when deployment inputs or acceptance tooling change.
+
+## Production-smoke marker drift — 2026-12-04
+
+PR #65 deployed the expected product SHA, but online smoke Run #33 initially returned 66/68 because the comparison checks still expected stale copy (`Side-by-side comparison`) and a removed JavaScript identifier (`comparisonDataPath`). The current comparison generator emits `Check fit before features` and calls `fetch("/compare/comparison.json")`; the product route itself was correct.
+
+PR #66 updated the smoke expectations from the canonical generator output and added direct production checks for `/src/app.js` and `/src/catalog.mjs`. Exact-head CI Run #327 passed; the acceptance-only merge triggered Run #34 against the current deployed source, which passed 70/70 routes plus canonical, sitemap, robots and frame policy.
+
+Reusable rule: when a page generator or client bundle changes, update its deployed smoke markers and test fixtures in the same batch. Prefer stable semantic markers and actual data/API wiring over stale marketing copy or implementation identifiers. Include critical client bundles in production smoke so CI evidence covers the deployed user path, not just the HTML shell.
+
+Preflight rule: run `node --check` for changed JavaScript modules, `python -m py_compile` for changed Python checks, YAML/Shell syntax validation for workflow changes, and the relevant unit/smoke suite before pushing whenever a local runtime is available. The PR CI remains the final exact-head gate, not the first syntax parser.

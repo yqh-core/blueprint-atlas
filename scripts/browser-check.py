@@ -230,7 +230,7 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 14
 
             page.locator("#sort-select").select_option("newest")
-            assert page.locator(".card-content h3").first.inner_text() == "FORMA Modular Desk Configurator"
+            assert page.locator(".card-content h3").first.inner_text() == "Tracepath — API Request Lifecycle Explorer"
             page.locator("#sort-select").select_option("featured")
             evidence_summary = page.locator("#results-status").inner_text().strip()
             assert "concepts" in evidence_summary.lower() and "ci-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"

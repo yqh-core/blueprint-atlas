@@ -21,8 +21,8 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
 const routes = [
   {path:"/",contentType:"text/html",validate:body=>body.includes("<title>Blueprint Atlas")},
   {path:"/methodology",contentType:"text/html",validate:body=>body.includes("Build methodology")},
-  {path:"/compare/",contentType:"text/html",validate:body=>body.includes("BUYER DECISION WORKSPACE")&&body.includes("Side-by-side comparison")&&body.includes("/compare/comparison.js")},
-  {path:"/compare/comparison.js",contentType:"text/javascript",validate:body=>body.includes("comparisonDataPath")&&body.includes("addEventListener")},
+  {path:"/compare/",contentType:"text/html",validate:body=>body.includes("BUYER DECISION WORKSPACE")&&body.includes("Check fit before features")&&body.includes("/compare/comparison.js")},
+  {path:"/compare/comparison.js",contentType:"text/javascript",validate:body=>body.includes('fetch("/compare/comparison.json")')&&body.includes("addEventListener")},
   {path:"/compare/comparison.json",contentType:"application/json",validate:body=>{const data=JSON.parse(body);return data.packages.length===10&&data.matrix.length===16;}},
   ...packages.flatMap(item=>[
     {path:`/blueprints/${item.id}/`,contentType:"text/html",validate:body=>body.includes(`<title>${item.demoTitle}`)},

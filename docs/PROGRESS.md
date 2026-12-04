@@ -664,9 +664,12 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - The comparison smoke now validates the current generated UI and its real JSON data request; deployed smoke also confirms the live-preview renderer and canonical catalogue fields are present in production.
 
 
-## 2026-12-04 — Second-pass product experience
+## 2026-12-04 — Second-pass product experience shipped
 
-- Started product-specific art direction for all ten runnable detail pages, using each product's own visual brief and a distinct palette/type treatment rather than one generic detail-page skin.
-- Added a concise delivery profile to comparison selections: runtime, manifest-declared dependencies, documented production handoff task count and manifest data handling.
-- Extended the repeatable provenance audit to compare package-manifest source origin, publisher attestation, runtime dependencies and third-party asset inventory against the central ledger.
-- Changes are in PR branch `feat/second-pass-product-art-direction`; CI and browser acceptance are pending. No production deployment or licence/checkout activation is claimed.
+- PR #67 merged as `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
+- Exact-head CI Run #47325297482 passed the full validation suite: syntax, Node tests, build/HTTP smoke, Registry, package schema, catalogue quality, continuous provenance audit, Worker dry-run, ZIP/SHA verification, all ten package Chromium suites, full-site browser acceptance and comparison interaction acceptance.
+- All ten runnable detail pages now have distinct product-level art-direction themes derived from their own catalogue visual briefs. The real demo routes, product-specific copy, boundaries, and rights disclosures remain intact.
+- Comparison selected-product summaries now surface runtime, manifest-declared dependencies, production handoff task count and manifest-backed data handling before the full 16-dimension matrix.
+- Continuous provenance checks now detect drift between package manifests and the central ledger for source origin, publisher attestation, runtime dependencies and third-party asset inventory. Central source-origin entries were normalized to the package manifests.
+- Production online acceptance Run #47325603095 passed 70 routes plus canonical URLs, sitemap, robots and frame policy. The deployed source SHA is `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
+- No new products were added. Package Schema v1.0.0 and Agent Skill remain stable; MCP/CLI remain deferred. All ten packages remain All Rights Reserved, publisher attestation remains pending, and commercial use, checkout and paid source distribution remain disabled.

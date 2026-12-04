@@ -1406,3 +1406,5 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
   .compare-summary-grid { grid-template-columns: 1fr; }
   .compare-matrix-heading { align-items: flex-start; flex-direction: column; }
 }
+
+.compare-summary-grid[hidden] { display: none; }

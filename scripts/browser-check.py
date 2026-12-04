@@ -131,7 +131,7 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 14
             assert "10 runnable kits" in page.locator(".hero-proofline").inner_text().lower()
             assert "4 concept briefs" in page.locator(".hero-proofline").inner_text().lower()
-            assert page.locator(".signal-inner > div").nth(1).locator("strong").inner_text() == "09"
+            assert page.locator(".signal-inner > div").nth(1).locator("strong").inner_text() == "10"
             assert "10 automated-verified packages" in page.locator(".quality-status").inner_text().lower()
             hero_tiles = page.locator(".hero-preview-tile")
             assert hero_tiles.count() == 4
@@ -221,9 +221,9 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 14
 
             page.locator("#evidence-select").select_option("automated-verified")
-            assert page.locator(".blueprint-card").count() == 9
+            assert page.locator(".blueprint-card").count() == 10
             verified_titles = page.locator(".card-content h3").all_inner_texts()
-            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles and "Service & Agency Lead Generation Kit" in verified_titles and "FORMA Objects Commerce Storefront" in verified_titles and "Northstar Operations Dashboard" in verified_titles and "Stillpoint Studio Appointment Booking" in verified_titles and "Aster Studio Creative Portfolio" in verified_titles and "FORMA Modular Desk Configurator" in verified_titles
+            assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles and "Service & Agency Lead Generation Kit" in verified_titles and "FORMA Objects Commerce Storefront" in verified_titles and "Northstar Operations Dashboard" in verified_titles and "Stillpoint Studio Appointment Booking" in verified_titles and "Aster Studio Creative Portfolio" in verified_titles and "FORMA Modular Desk Configurator" in verified_titles and "Tracepath — API Request Lifecycle Explorer" in verified_titles
             page.locator("#evidence-select").select_option("built")
             assert page.locator(".blueprint-card").count() == 0
             page.locator("#evidence-select").select_option("All")

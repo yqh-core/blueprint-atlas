@@ -131,3 +131,21 @@ The audit now cross-checks, for every runnable package:
 - the complete shared-media file inventory and screenshot hashes/byte sizes.
 
 A new or changed third-party asset remains fail-closed until its exact creator, canonical source, licence identifier/text, attribution, permitted use and file hash are recorded. The automated inventory does not approve legal rights. Publisher attestation remains a separate owner action.
+
+
+
+## 8. CI action pinning and transitive-tool boundary — 2026-12-04
+
+All external GitHub Actions references in the five repository workflows are now pinned to full commit SHAs rather than movable version tags. The exact resolved commits are recorded in `assets/provenance.json` and checked by `npm run audit:workflows` during full CI.
+
+| Action | Pinned revision | Upstream release |
+|---|---|---|
+| actions/checkout | `3d3c42e5aac5ba805825da76410c181273ba90b1` | v7.0.1 |
+| actions/setup-node | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` | v7.2.0 |
+| actions/cache | `55cc8345863c7cc4c66a329aec7e433d2d1c52a9` | v6 |
+| actions/setup-python | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` | v7.1.0 |
+| actions/upload-artifact | `b7c566a772e6b6bfb58ed0dc250532a479d7789f` | v6 |
+
+The workflow audit also compares each workflow reference with the central toolchain ledger. A new external action must be pinned and entered in that ledger before CI passes.
+
+**Remaining limitation:** this closes mutable GitHub Action tag references, but it does not yet produce a complete SBOM for each upstream action's bundled/transitive Node dependencies. The repository root has no npm dependencies in its lockfile; CI invokes versioned `npx` tools (Wrangler, shadcn and skills) and installs pinned Playwright/Pillow tooling. Their complete transitive dependency closures and licence texts are not yet captured as a reproducible CI-tool SBOM. Treat that as a separate audit item; do not describe the current ledger as a complete transitive-dependency audit. These tools run in CI only and are not shipped inside the ten buyer packages.

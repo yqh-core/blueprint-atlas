@@ -188,7 +188,7 @@ try {
     const sitemap = await (await fetch(base + '/sitemap.xml')).text();
     assert.equal((sitemap.match(/<url>/g) || []).length, 13, 'sitemap should contain the homepage, methodology, comparison workspace and ten verified detail pages');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/`), 'sitemap should include the homepage');
-    assert.ok(sitemap.includes(`${process.env.SITE_URL}/methodology.html`), 'sitemap should include the public methodology page');
+    assert.ok(sitemap.includes(`${process.env.SITE_URL}/methodology`), 'sitemap should include the public methodology page');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/compare/`), 'sitemap should include the public buyer comparison page');
     assert.ok(sitemap.includes(process.env.SITE_URL), 'sitemap should use the configured site origin');
     const robots = await (await fetch(base + '/robots.txt')).text();
@@ -196,7 +196,7 @@ try {
     const home = await (await fetch(base)).text();
     assert.ok(home.includes(`rel="canonical" href="${process.env.SITE_URL}/"`), 'homepage should have a canonical URL');
     const method = await (await fetch(base + '/methodology.html')).text();
-    assert.ok(method.includes(`rel="canonical" href="${process.env.SITE_URL}/methodology.html"`), 'methodology should have a canonical URL');
+    assert.ok(method.includes(`rel="canonical" href="${process.env.SITE_URL}/methodology"`), 'methodology should have a canonical URL');
     const detail = await (await fetch(base + '/blueprint/json-workbench/')).text();
     assert.ok(detail.includes(`rel="canonical" href="${process.env.SITE_URL}/blueprint/json-workbench/"`));
   }

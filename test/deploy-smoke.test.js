@@ -34,14 +34,14 @@ async function withServer(handler,callback){
 test("deployment smoke verifies all ten kits, canonical URLs, sitemap and frame policy",async()=>{
  await withServer((request,response)=>{
   const origin=`http://${request.headers.host}`,canonical=path=>`<link rel="canonical" href="${origin}${path}">`;
-  const publicPaths=["/","/methodology.html","/compare/",...detailIds.map(id=>`/blueprint/${id}/`)];
+  const publicPaths=["/","/methodology","/compare/",...detailIds.map(id=>`/blueprint/${id}/`)];
   const sitemap=`<?xml version="1.0"?><urlset>${publicPaths.map(path=>`<url><loc>${origin}${path}</loc></url>`).join("")}</urlset>`;
   const routes={
    "/":["text/html; charset=utf-8",html("Blueprint Atlas",canonical("/"))],
-   "/methodology.html":["text/html; charset=utf-8",html("Build methodology",canonical("/methodology.html"))],
+   "/methodology":["text/html; charset=utf-8",html("Build methodology",canonical("/methodology"))],
    "/compare/":["text/html; charset=utf-8",html("Compare kits",canonical("/compare/")+"BUYER DECISION WORKSPACE Side-by-side comparison <script src=\"/compare/comparison.js\"></script>")],
    "/compare/comparison.js":["text/javascript; charset=utf-8","window.comparisonDataPath=true;window.addEventListener(String.fromCharCode(108,111,97,100),function(){window.comparisonReady=true;});"],
-   "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:10},(_,i)=>({id:String(i)})),matrix:Array.from({length:9},(_,i)=>({id:String(i)}))})],
+   "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:10},(_,i)=>({id:String(i)})),matrix:Array.from({length:16},(_,i)=>({id:String(i)}))})],
    "/sitemap.xml":["application/xml; charset=utf-8",sitemap],
    "/BUILD-INFO.txt":["text/plain; charset=utf-8","Blueprint Atlas static build\nSource commit: test-commit\nBuild branch: main"],
    "/robots.txt":["text/plain; charset=utf-8",`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`],
@@ -56,8 +56,9 @@ test("deployment smoke verifies all ten kits, canonical URLs, sitemap and frame 
    routes[`/blueprints/${id}/manifest.json`]=["application/json; charset=utf-8",JSON.stringify({id,evidence:{level:"automated-verified"}})];
    routes[`/blueprint/${detailIds[i]}/`]=["text/html; charset=utf-8",html(`${escapeHtml(titles[i])} — Blueprint Atlas`,canonical(`/blueprint/${detailIds[i]}/`)+'<section id="buyer-fit"></section><section id="production-handoff"></section>')];
   });
-  const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
-  response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);
+   if(request.url==="/methodology.html"){response.writeHead(307,{"location":"/methodology"});response.end();return;}
+   const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
+   response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);
  },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,68);});
 });
 
@@ -66,14 +67,15 @@ test("deployment smoke rejects an unverified package manifest",async()=>{
   const routes={
    ...previewAssetRoutes,
    "/":["text/html; charset=utf-8",html("Blueprint Atlas")],
-   "/methodology.html":["text/html; charset=utf-8",html("Build methodology")],
+   "/methodology":["text/html; charset=utf-8",html("Build methodology")],
    "/compare/":["text/html; charset=utf-8",html("Compare kits",`<link rel="canonical" href="http://127.0.0.1:${request.headers.host}/compare/">BUYER DECISION WORKSPACE Side-by-side comparison <script src="/compare/comparison.js"></script>`)],
    "/compare/comparison.js":["text/javascript; charset=utf-8","window.comparisonDataPath=true;window.addEventListener(String.fromCharCode(108,111,97,100),function(){window.comparisonReady=true;});"],
-   "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:9},(_,i)=>({id:String(i)})),matrix:Array.from({length:9},(_,i)=>({id:String(i)}))})],
+   "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:9},(_,i)=>({id:String(i)})),matrix:Array.from({length:16},(_,i)=>({id:String(i)}))})],
    "/blueprints/json-workbench/":["text/html; charset=utf-8",html("JSON Workbench"),{"x-frame-options":"SAMEORIGIN","content-security-policy":"frame-ancestors 'self'"}],
    "/blueprints/json-workbench/manifest.json":["application/json; charset=utf-8",JSON.stringify({id:"json-workbench",evidence:{level:"built"}})]
   };
-  const route=routes[request.url];response.writeHead(route?200:404,route?{"content-type":route[0],...(route[2]||{})}:{});response.end(route?route[1]:"not found");
+   if(request.url==="/methodology.html"){response.writeHead(307,{"location":"/methodology"});response.end();return;}
+   const route=routes[request.url];response.writeHead(route?200:404,route?{"content-type":route[0],...(route[2]||{})}:{});response.end(route?route[1]:"not found");
  },async siteUrl=>{await assert.rejects(verifyDeployment(siteUrl),/failed its content\/evidence assertion/);});
 });
 

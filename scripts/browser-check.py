@@ -203,6 +203,14 @@ def main() -> None:
                 live_frame = page.frame_locator(f'.blueprint-card[data-blueprint-card="{slug}"] iframe.preview-demo-frame')
                 live_frame.locator("h1").wait_for()
                 assert heading in live_frame.locator("h1").inner_text(), f"{slug} homepage preview must load the real package"
+                card.locator("[data-open-blueprint]").click()
+                dialog_frame = page.locator("#dialog-content iframe.dialog-live-preview-frame")
+                assert dialog_frame.count() == 1, f"{slug} detail modal must retain the live demo preview"
+                assert dialog_frame.get_attribute("src") == f"/blueprints/{slug}/"
+                modal_package = page.frame_locator("#dialog-content iframe.dialog-live-preview-frame")
+                modal_package.locator("h1").wait_for()
+                assert heading in modal_package.locator("h1").inner_text(), f"{slug} modal must load the real package"
+                page.locator("[data-close-dialog]").click()
             image_size = page.evaluate("""async () => {
                 const source = getComputedStyle(document.querySelector(".preview-sprite")).backgroundImage.slice(5, -2);
                 const image = new Image();

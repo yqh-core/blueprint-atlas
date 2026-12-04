@@ -123,7 +123,7 @@ Acceptance covers the route, all eight runnable choices, matrix dimensions, two/
 
 ## Live interactive preview mode — 2026-12-04
 
-Two runnable products without committed static preview images (FORMA Modular Desk Configurator and Tracepath) use the actual package route as the detail-page hero preview. The preview itself owns the `#live-demo` anchor, so the user sees and can operate the real product without a duplicate iframe further down the page. The homepage catalogue uses the same package route in a lazy-loaded card preview.
+Two runnable products without committed static preview images (FORMA Modular Desk Configurator and Tracepath) use the actual package route as the detail-page hero preview. The preview itself owns the `#live-demo` anchor, so the user sees and can operate the real product without a duplicate iframe further down the page. The homepage catalogue and quick-detail modal use the same package route in live previews; homepage card frames are lazy-loaded.
 
 Requirements:
 - Keep the preview URL sourced from the canonical catalogue `demoUrl`; never hard-code a second route.

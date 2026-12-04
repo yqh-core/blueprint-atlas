@@ -1421,3 +1421,9 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .detail-preview-live-frame { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; border: 0; background: #fff; }
 .detail-preview-live figcaption { padding: 10px 14px; color: #72808c; background: #f8f9f9; font-size: 11px; }
 @media (max-width: 700px) { .preview-demo-frame { width: 100%; height: 100%; transform: none; } .detail-preview-live-frame { aspect-ratio: 4 / 5; } }
+
+.dialog-live-preview { overflow: hidden; padding: 0; background: #fff; }
+.dialog-preview-topline { padding: 9px 12px; color: #607487; background: #f3f6f7; font: 9px var(--mono); letter-spacing: .1em; }
+.dialog-live-preview-frame { display: block; width: 100%; height: 250px; border: 0; background: #fff; }
+.dialog-live-preview figcaption { padding: 8px 12px; color: #72808c; background: #f8f9f9; font-size: 10px; }
+@media (max-width: 600px) { .dialog-live-preview-frame { height: 220px; } }

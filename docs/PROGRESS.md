@@ -651,3 +651,5 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Workflow repair did not change product code or production deployment. Product source remains PR #57 merge `850c656ad6b04b0ca2c6c25d4431d3f2ee50a310`.
 - Started `feat/complete-interactive-kit-previews`: FORMA and Tracepath will use their actual package routes as live homepage and detail-hero previews rather than CSS-simulated artwork. Added a catalogue preview-mode contract, responsive iframe presentation, real-package Chromium assertions, Tracepath HTTP smoke coverage and reusable preview guidance.
 - This feature branch is not yet merged or production-verified. Do not report its live embeds as deployed until exact-head CI, merge, Cloudflare deployment and online acceptance all pass.
+
+- PR #65 initial exact-head CI Run #322 failed at the syntax/build gate because the new FORMA catalogue property lacked a separating comma. The syntax issue was corrected before the next exact-head run; the same consolidated update also added the live preview to the quick-detail modal and a browser assertion for it.

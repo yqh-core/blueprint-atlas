@@ -118,7 +118,7 @@ The root `registry.json` is generated from the ten runnable packages and uses th
 
 ## Real product previews
 
-The homepage and runnable detail pages use real browser captures for screenshot-backed kits. FORMA Modular Desk Configurator and Tracepath use live interactive embeds of their actual package routes, so visitors can test meaningful controls directly rather than seeing CSS-simulated preview art. Static capture provenance is recorded under `assets/previews/`; the live embeds are covered by Chromium browser checks. Screenshots and automated checks are engineering evidence, not claims of real-user adoption or production integrations.
+The homepage and runnable detail pages use real browser captures for screenshot-backed kits. FORMA Modular Desk Configurator and Tracepath use live interactive embeds of their actual package routes in homepage cards, the quick-detail modal and the dedicated detail-page hero, so visitors can test meaningful controls directly rather than seeing CSS-simulated preview art. Static capture provenance is recorded under `assets/previews/`; the live embeds are covered by Chromium browser checks. Screenshots and automated checks are engineering evidence, not claims of real-user adoption or production integrations.
 
 
 Preview files are tested in the isolated Chromium fixture with embedded WebP data, so the browser checks validate actual image decoding rather than merely checking that a path exists.

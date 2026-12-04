@@ -33,7 +33,7 @@ Desktop captures use 1440px width (Commerce 960px height; others 1000px); mobile
 
 ## Live interactive previews — FORMA and Tracepath
 
-FORMA Modular Desk Configurator and Tracepath — API Request Lifecycle Explorer use the actual runnable package inside the homepage product card and the dedicated detail-page hero. This is deliberately an interactive iframe rather than a simulated CSS preview or a raster screenshot: the configurator's option rules, live SVG product model and export actions remain usable, while Tracepath's scenario selection, route highlighting, trace navigation and exports remain live.
+FORMA Modular Desk Configurator and Tracepath — API Request Lifecycle Explorer use the actual runnable package inside the homepage product card, quick-detail modal and dedicated detail-page hero. This is deliberately an interactive iframe rather than a simulated CSS preview or a raster screenshot: the configurator's option rules, live SVG product model and export actions remain usable, while Tracepath's scenario selection, route highlighting, trace navigation and exports remain live.
 
 The exact package source was covered by CI Run #320 (`47234214805`), source commit `8f09ca3ae9ab27c26aef93e4f028388d4d8de8f7`, with Playwright 1.56.0 and Chromium 141.0.7390.37. The run artifact `15787806575` contains real desktop/mobile browser captures and the tested package ZIPs. The public pages embed the package routes themselves; they do not hotlink or depend on the temporary Actions artifact.
 

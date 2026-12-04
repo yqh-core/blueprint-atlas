@@ -17,7 +17,7 @@ Scope: Blueprint Atlas only.
 ## Active development branch
 
 - Branch: `feat/complete-interactive-kit-previews`.
-- Objective: remove the last two CSS-style runnable preview treatments. FORMA Modular Desk Configurator and Tracepath use live embeds of their actual package routes in homepage cards and the detail-page hero. Screenshot-backed kits keep their real browser captures.
+- Objective: remove the last two CSS-style runnable preview treatments. FORMA Modular Desk Configurator and Tracepath use live embeds of their actual package routes in homepage cards, the quick-detail modal and the detail-page hero. Screenshot-backed kits keep their real browser captures.
 - Engineering scope: canonical `previewMode` catalogue field; same-origin sandboxed iframes; lazy loading and desktop/mobile responsive presentation; browser tests that inspect actual package headings; Tracepath local HTTP smoke; catalogue quality gate requiring real screenshots or live interactive previews; update preview and delivery-method documentation.
 - This branch is not yet merged or deployed. Require full exact-head CI, then merge, verify Cloudflare deployment and wait for the self-triggered production online acceptance run.
 

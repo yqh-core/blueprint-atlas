@@ -20,10 +20,10 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
 })[char]);
 const routes = [
   {path:"/",contentType:"text/html",validate:body=>body.includes("<title>Blueprint Atlas")},
-  {path:"/methodology.html",contentType:"text/html",validate:body=>body.includes("Build methodology")},
+  {path:"/methodology",contentType:"text/html",validate:body=>body.includes("Build methodology")},
   {path:"/compare/",contentType:"text/html",validate:body=>body.includes("BUYER DECISION WORKSPACE")&&body.includes("Side-by-side comparison")&&body.includes("/compare/comparison.js")},
   {path:"/compare/comparison.js",contentType:"text/javascript",validate:body=>body.includes("comparisonDataPath")&&body.includes("addEventListener")},
-  {path:"/compare/comparison.json",contentType:"application/json",validate:body=>{const data=JSON.parse(body);return data.packages.length===10&&data.matrix.length===9;}},
+  {path:"/compare/comparison.json",contentType:"application/json",validate:body=>{const data=JSON.parse(body);return data.packages.length===10&&data.matrix.length===16;}},
   ...packages.flatMap(item=>[
     {path:`/blueprints/${item.id}/`,contentType:"text/html",validate:body=>body.includes(`<title>${item.demoTitle}`)},
     {path:`/blueprints/${item.id}/manifest.json`,contentType:"application/json",validate:body=>{const m=JSON.parse(body);return m.id===item.id&&m.evidence?.level==="automated-verified";}},
@@ -90,7 +90,15 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch){
    checked.push(route.path);
   }catch(error){failures.push(`${route.path}: ${error.message}`);}
  }
- const canonicalPaths=["/","/methodology.html","/compare/",...packages.map(item=>`/blueprint/${item.detailId||item.id}/`)];
+ try{
+  const legacyResponse=await fetchImpl(new URL("/methodology.html",base),{signal:AbortSignal.timeout(10000),redirect:"manual"});
+  const location=(legacyResponse.headers.get("location")||"").trim();
+  const targetPath=location?new URL(location,base).pathname:"";
+  if((legacyResponse.status!==307&&legacyResponse.status!==308)||targetPath!=="/methodology"){
+   failures.push(`/methodology.html: expected 307/308 redirect to /methodology (received HTTP ${legacyResponse.status}, location: ${location||"missing"})`);
+  }
+ }catch(error){failures.push(`/methodology.html redirect check: ${error.message}`);}
+ const canonicalPaths=["/","/methodology","/compare/",...packages.map(item=>`/blueprint/${item.detailId||item.id}/`)];
  for(const route of canonicalPaths){
   try{
    const response=await fetchImpl(new URL(route,base),{signal:AbortSignal.timeout(10000)});

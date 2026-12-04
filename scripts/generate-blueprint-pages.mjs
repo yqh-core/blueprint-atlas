@@ -120,7 +120,7 @@ function renderPage(item) {
   <a class="skip-link" href="#detail-main">Skip to blueprint details</a>
   <header class="site-header detail-site-header"><div class="header-inner shell">
     <a class="brand" href="/" aria-label="Blueprint Atlas home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>blueprint<span class="brand-light">atlas</span></span></a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="/#library">Blueprint library</a><a href="/compare/">Compare kits</a><a href="/#agents">For agents</a><a href="/methodology.html">Methodology</a></nav>
+    <nav class="main-nav" aria-label="Main navigation"><a href="/#library">Blueprint library</a><a href="/compare/">Compare kits</a><a href="/#agents">For agents</a><a href="/methodology">Methodology</a></nav>
     <a class="header-cta" href="/#library">Explore all blueprints <span aria-hidden="true">↗</span></a>
   </div></header>
   <main id="detail-main">
@@ -178,7 +178,7 @@ function renderPage(item) {
     </section>
     ${relatedHtml}
   </main>
-  <footer class="site-footer"><div class="shell footer-main"><div><a class="brand brand-footer" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>blueprint<span class="brand-light">atlas</span></span></a><p>Original concepts. Clear build briefs. Evidence before claims.</p></div><div class="footer-links"><div><b>EXPLORE</b><a href="/#library">Blueprint library</a><a href="/#agents">Agent workflow</a></div><div><b>PROJECT</b><a href="/methodology.html">Build methodology</a><a href="https://github.com/yqh-core/blueprint-atlas" target="_blank" rel="noopener">GitHub repository ↗</a></div></div></div><div class="shell footer-bottom"><span>© 2026 Blueprint Atlas · Independent project</span><span>Original concepts · Evidence before claims</span></div></footer>
+  <footer class="site-footer"><div class="shell footer-main"><div><a class="brand brand-footer" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>blueprint<span class="brand-light">atlas</span></span></a><p>Original concepts. Clear build briefs. Evidence before claims.</p></div><div class="footer-links"><div><b>EXPLORE</b><a href="/#library">Blueprint library</a><a href="/#agents">Agent workflow</a></div><div><b>PROJECT</b><a href="/methodology">Build methodology</a><a href="https://github.com/yqh-core/blueprint-atlas" target="_blank" rel="noopener">GitHub repository ↗</a></div></div></div><div class="shell footer-bottom"><span>© 2026 Blueprint Atlas · Independent project</span><span>Original concepts · Evidence before claims</span></div></footer>
   <script>
     const prompt = document.querySelector("#implementation-prompt").textContent;
     const feedback = document.querySelector(".detail-feedback");
@@ -249,7 +249,7 @@ const llmsIndex = [
   "Use these files as the machine-readable entry point. Concept briefs are not runnable products; automated verification is not human review, production deployment or real-user validation.", "",
   "## Start here", "",
   "- [Homepage](" + (siteUrl || "") + "/)",
-  "- [Build methodology](" + (siteUrl || "") + "/methodology.html)",
+  "- [Build methodology](" + (siteUrl || "") + "/methodology)",
   "- [Full catalogue context](" + (siteUrl || "") + "/llms-full.txt)",
   "- [Agent Skill source](https://github.com/yqh-core/blueprint-atlas/tree/main/skills/blueprint-atlas/SKILL.md)",
   "- [Package manifest schema](https://github.com/yqh-core/blueprint-atlas/blob/main/schemas/package-manifest.schema.v1.json)", "",
@@ -274,7 +274,7 @@ await writeFile(path.join(root, "dist", "llms-full.txt"), llmsFull, "utf8");
 if (siteUrl) {
   const canonicalPages = [
     { file: "index.html", url: `${siteUrl}/` },
-    { file: "methodology.html", url: `${siteUrl}/methodology.html` }
+    { file: "methodology.html", url: `${siteUrl}/methodology` }
   ];
   for (const page of canonicalPages) {
     const target = path.join(root, "dist", page.file);
@@ -287,7 +287,7 @@ if (siteUrl) {
   }
 
   const publicPaths = [
-    "/", "/methodology.html", "/compare/",
+    "/", "/methodology", "/compare/",
     ...blueprints.filter(item => item.evidenceLevel === "automated-verified").map(item => `/blueprint/${item.id}/`)
   ];
   const urls = publicPaths.map(route => `  <url><loc>${siteUrl}${route}</loc></url>`).join("\n");

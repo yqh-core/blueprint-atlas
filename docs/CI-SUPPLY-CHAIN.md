@@ -16,7 +16,7 @@ All workflow action references are pinned to full 40-character commit SHAs, reso
 | actions/setup-python | v7 | \`6d4fd22b20465ccc0f7354476588e8df7c9ca0e0\` | https://github.com/actions/setup-python/blob/6d4fd22b20465ccc0f7354476588e8df7c9ca0e0/LICENSE |
 | actions/upload-artifact | v6 | \`b7c566a772e6b6bfb58ed0dc250532a479d7789f\` | https://github.com/actions/upload-artifact/blob/b7c566a772e6b6bfb58ed0dc250532a479d7789f/LICENSE |
 
-The workflow audit fails if an action is added with a movable tag or branch.
+The workflow audit fails if an action is added with a movable tag or branch, or if an npx tool differs from the reviewed allowlist (skills 1.10.0, Wrangler 4.160.0, shadcn 4.23.1). The Python install audit requires exact versions. Version-specific package manifests and upstream licence files are linked above. These references establish the declared project licence, not a legal review of every transitive dependency.
 
 ## CI-only package tools and licence references
 

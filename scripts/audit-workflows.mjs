@@ -4,7 +4,7 @@ const root = path.resolve(".github/workflows");
 const files = (await readdir(root)).filter(name => /\.ya?ml$/i.test(name)).sort();
 const failures = [];
 let actionCount = 0;
-let npxCount = 0;
+let npxCount = 0;\nconst expectedNpx = new Map([["skills", "skills@1.10.0"], ["wrangler", "wrangler@4.160.0"], ["shadcn", "shadcn@4.23.1"]]);\nconst observedNpx = new Set();
 for (const name of files) {
   const content = await readFile(path.join(root, name), "utf8");
   for (const match of content.matchAll(/^\s*uses:\s*([^\s#]+)/gm)) {
@@ -24,9 +24,9 @@ for (const name of files) {
     for (const pkg of packages) if (!/==\d/.test(pkg)) failures.push(name + ": Python package install must use an exact version: " + pkg);
   }
 }
-if (failures.length) {
+for (const [name, version] of expectedNpx) if (!observedNpx.has(version)) failures.push("Expected CI tool is not referenced at its reviewed version: " + version);\nif (failures.length) {
   console.error("Workflow supply-chain pin audit failed:");
   failures.forEach(item => console.error("- " + item));
   process.exit(1);
 }
-console.log("Workflow supply-chain pin audit OK: " + files.length + " workflows, " + actionCount + " immutable action references, " + npxCount + " exact-version npx invocations. Transitive npx dependency graphs remain a documented residual risk.");
+console.log("Workflow supply-chain pin audit OK: " + files.length + " workflows, " + actionCount + " immutable action references, " + npxCount + " exact-version npx invocations (" + [...observedNpx].sort().join(", ") + "). Transitive npx dependency graphs remain a documented residual risk.");

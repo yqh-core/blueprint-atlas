@@ -117,7 +117,7 @@ jobs:
           name: blueprint-atlas-browser-evidence
           path: |
             /tmp/blueprint-atlas-browser-evidence/*.png
-            /tmp/blueprint-atlas-browser-evidence/*.jpg
+            /tmp/blueprint-atlas-browser-evidence/*.jpg\n            /tmp/blueprint-detail-layout-evidence/*.png
             /tmp/forma-configurator-evidence/*.png
             /tmp/tracepath-evidence/*.png
             /tmp/json-workbench-evidence/*.png

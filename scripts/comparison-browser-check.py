@@ -44,7 +44,7 @@ def main() -> None:
             assert page.locator(".compare-delivery-profile").count() == 3
             assert page.locator(".compare-delivery-profile dt").count() == 12
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Production handoff").count() == 3
-            assert page.locator(".compare-delivery-profile dt").filter(has_text="Data handling").count() == 3
+            assert page.locator(".compare-delivery-profile dt").filter(has_text="Data handling").count() == 3\n            assert page.locator(".compare-delivery-profile dt").filter(has_text="Evidence status").count() == 3\n            assert page.locator(".compare-delivery-profile dt").filter(has_text="Usage rights").count() == 3\n            assert page.locator(".compare-summary-handoff").count() == 3\n            page.locator(".compare-summary-handoff summary").first.click()\n            assert page.locator(".compare-summary-handoff[open] li").count() > 0
             assert page.locator(".compare-kit-option label a").count() == 0
             assert page.locator("a.compare-kit-demo").count() == 10
             assert page.locator("#compare-table tbody td[data-product]").count() == 48

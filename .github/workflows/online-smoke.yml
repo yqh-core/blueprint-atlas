@@ -1,10 +1,15 @@
 name: Online deployment acceptance
 
 on:
+  workflow_dispatch:
+    inputs:
+      expected_commit:
+        description: Exact 40-character main commit SHA deployed to production
+        required: true
+        type: string
   push:
     branches: [main]
     paths:
-      - ".github/workflows/online-smoke.yml"
       - "scripts/deploy-smoke.mjs"
       - "test/deploy-smoke.test.js"
       - "index.html"
@@ -52,7 +57,40 @@ jobs:
         id: deployment
         env:
           BEFORE_SHA: ${{ github.event.before }}
+          EXPECTED_COMMIT_INPUT: ${{ inputs.expected_commit || '' }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            if ! printf '%s' "$EXPECTED_COMMIT_INPUT" | grep -Eq '^[0-9a-f]{40}
+            echo "expected_commit=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "$BEFORE_SHA"
+          changed_files="$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA")"
+          printf 'Changed files in this push:\n%s\n' "$changed_files"
+          if printf '%s\n' "$changed_files" | grep -Eq '^(index.html|methodology.html|styles.css|_headers|robots.txt|registry.json|src/|assets/|blueprints/|scripts/build.mjs|scripts/generate-blueprint-pages.mjs|wrangler.jsonc|worker.js|package.json|package-lock.json)'; then
+            echo "expected_commit=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+            echo "This push changes production build inputs; wait for the exact deployed commit."
+          else
+            echo "expected_commit=" >> "$GITHUB_OUTPUT"
+            echo "This push changes acceptance tooling only; test the currently deployed build."
+          fi
+      - name: Print tested source revision
+        run: |
+          echo "Testing repository: $GITHUB_REPOSITORY"
+          echo "Testing branch: $GITHUB_REF_NAME"
+          echo "Testing commit: $GITHUB_SHA"
+          echo "Expected deployed commit: ${{ steps.deployment.outputs.expected_commit || 'current deployed revision' }}"
+      - name: Verify deployed Blueprint Atlas routes and SEO policy
+        env:
+          EXPECTED_DEPLOY_COMMIT: ${{ steps.deployment.outputs.expected_commit }}
+        run: npm run smoke:deployed -- https://blueprint-atlas.yqhgry.workers.dev
+; then
+              echo "Manual acceptance requires an exact 40-character commit SHA."
+              exit 1
+            fi
+            echo "expected_commit=$EXPECTED_COMMIT_INPUT" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
             echo "expected_commit=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
             exit 0

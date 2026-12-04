@@ -6,15 +6,15 @@ Scope: Blueprint Atlas only.
 
 ## Current source and production deployment
 
-- Latest product/acceptance-tooling baseline: PR #66 merge `5216abe9fe05a848ff89e44928a4e6220f3689a8` (subsequent commits only sync documentation).
-- Latest product release and deployed source: PR #65 merge `03961259bc674dbba07d264f4f75d1ba9e18f890`.
+- Latest main and deployed product source: PR #67 merge `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
 - Production: https://blueprint-atlas.yqhgry.workers.dev.
-- PR #65 exact-head CI Run #324 (`47302530064`) passed the complete Node, build, package, Chromium and comparison checks.
-- Production online acceptance Run #34 (`47303800935`) passed 70 routes plus canonical URLs, sitemap, robots and frame policy. Its build metadata confirmed product source `03961259bc674dbba07d264f4f75d1ba9e18f890`.
-- PR #64 repaired the online smoke workflow (merge `c584ad6ed8b161e50954d2f7717f098d466005a1`, CI Run #321). PR #66 aligned comparison smoke markers with the generated page and added deployed checks for `/src/app.js` and `/src/catalog.mjs` (merge `0a985c6f4f06840835826ba04e804822c7543ea6`, CI Run #327). PR #66 changed acceptance tooling only; it did not change product assets.
-- Catalogue: 14 entries — 10 runnable packages, 4 concept briefs. All ten runnable packages have dedicated buyer-facing detail journeys, real demos, package manifests, ZIP/SHA-256 and Registry validation. Comparison workspace: 16 grounded dimensions across five groups. Package Schema v1.0.0 and Agent Skill are shipped.
-- FORMA Modular Desk Configurator and Tracepath now use their actual package routes as live interactive previews in homepage cards, quick-detail modal and detail-page hero. Other screenshot-backed kits retain real browser captures.
-- Rights: all ten packages remain All Rights Reserved; `commercialLicense: not granted`. No commercial reuse, client delivery, public paid downloads or checkout are authorised. Publisher authorship attestation remains a separate rights-owner gate.
+- PR #67 exact-head CI Run #47325297482 passed all syntax, Node, build, package ZIP/SHA, Registry, schema, catalogue, provenance, Worker dry-run and Chromium acceptance checks.
+- Production online acceptance Run #47325603095 passed 70 routes plus canonical URLs, sitemap, robots and frame policy; tested deployed source SHA exactly matches `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
+- PR #64 repaired online smoke workflow (merge `c584ad6ed8b161e50954d2f7717f098d466005a1`, CI Run #321). PR #66 aligned comparison smoke assertions and added deployed client-bundle checks (merge `5216abe9fe05a848ff89e44928a4e6220f3689a8`, CI Run #327); production Run #34 (`47303800935`) passed 70 routes.
+- Catalogue: 14 entries — 10 runnable packages, 4 concept briefs. All ten runnable packages have dedicated buyer journeys, real demos, package manifests, ZIP/SHA-256 and Registry validation. Comparison workspace retains 16 grounded dimensions across five groups.
+- PR #67 adds ten distinct product-level detail art directions, delivery profiles in comparison summaries, and continuous package-manifest-to-provenance-ledger consistency checks.
+- Package Schema v1.0.0 and Agent Skill are shipped. MCP/CLI remain deferred.
+- Rights: all ten packages remain All Rights Reserved; `commercialLicense: not granted`. Publisher authorship attestation remains pending. No commercial reuse, client delivery, paid downloads or checkout are authorised.
 
 ## Product and competitive strategy
 
@@ -25,12 +25,22 @@ Scope: Blueprint Atlas only.
 - External interviews are not an active development or release prerequisite. Automated tests are the engineering gate; they are not proof of user adoption, purchase intent or revenue.
 - No traffic, user, conversion or revenue claims without measured evidence.
 
-## Active second-pass batch\n\n- Branch: `feat/second-pass-product-art-direction`.\n- Scope: product-specific art direction on ten runnable detail pages; delivery profiles in comparison summaries; manifest-to-ledger provenance consistency checks.\n- Validation required: full `npm run check`, package ZIP/SHA and Registry validation, all ten product Chromium checks, homepage/detail browser checks, comparison browser checks and deployed online acceptance after merge.\n- Rights remain All Rights Reserved; publisher attestation remains pending; commercial entitlement and checkout remain disabled.\n\n## Next development batch
+## Completed second-pass batch
 
-1. Buyer-first refinement across all ten product detail pages: first-screen hierarchy, clear outcomes, real demo visibility, concise task-led tutorials, technically precise terminology and explicit capability boundaries.
-2. Comparison workspace visual refinement: preserve all 16 evidence-backed dimensions while improving scanability, selected-kit summaries, mobile table use and production handoff clarity.
-3. Continue code/asset provenance and rights-chain audit. Do not unlock source rights or checkout before explicit rights-owner approval.
-4. Research additional product gaps only after overlap analysis against the current ten runnable packages; no duplicate Configurator or Explainer.
+- PR #67: `feat/second-pass-product-art-direction`, merged as `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
+- Ten runnable detail pages use product-specific visual systems; buyer demos, content, boundaries and rights remain intact.
+- Comparison summaries surface runtime, dependencies, production handoff count and data handling; full 16-dimension matrix is preserved.
+- Provenance CI cross-checks manifest source origin, attestation, dependencies and third-party asset inventory against the central ledger.
+- Exact-head CI Run #47325297482 passed; production acceptance Run #47325603095 passed 70 routes against the exact deployed SHA.
+- No rights or checkout activation. All Rights Reserved remains active; publisher attestation is pending.
+
+## Next development batch
+
+1. Refine product-specific first-screen compositions and actual demo framing using the new art-direction themes; check contrast and responsive reading order across all ten pages.
+2. Improve comparison matrix scanability and mobile ergonomics, especially long handoff and limitations cells; keep all 16 grounded dimensions.
+3. Continue rights-chain review and CI supply-chain hardening (including pinned GitHub Action SHAs and transitive CI tool inventories).
+4. Keep Package Schema v1.0.0 and Agent Skill stable; consider MCP only after a repeated workflow demonstrates value beyond the website and Skill.
+5. Do not add duplicate Configurator/Explainer products, grant commercial rights, or enable checkout before explicit owner approval.
 
 ## Delivery discipline
 

@@ -1495,3 +1495,39 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .compare-summary-handoff ul{display:grid;gap:7px;margin:10px 0 0;padding-left:18px}
 .compare-summary-handoff li{color:var(--muted);font-size:11px;line-height:1.55}
 .compare-delivery-profile dd{overflow-wrap:anywhere}
+
+/* Detail-page masthead remains readable even when the product hero uses a dark palette. */
+.detail-page .site-header .brand{color:#1c2d43}
+.detail-page .site-header .brand-light{color:#66758a}
+
+/* Light editorial product themes must not inherit pale-on-pale controls from the dark theme. */
+.detail-theme-commerce-store .detail-eyebrow,
+.detail-theme-creator-portfolio .detail-eyebrow,
+.detail-theme-local-booking .detail-eyebrow,
+.detail-theme-service-agency-leadgen-kit .detail-eyebrow,
+.detail-theme-forma-modular-desk-configurator .detail-eyebrow,
+.detail-theme-micro-saas-marketing-kit .detail-eyebrow{color:#766b5d}
+.detail-theme-commerce-store .detail-status.is-verified,
+.detail-theme-creator-portfolio .detail-status.is-verified,
+.detail-theme-local-booking .detail-status.is-verified,
+.detail-theme-service-agency-leadgen-kit .detail-status.is-verified,
+.detail-theme-forma-modular-desk-configurator .detail-status.is-verified,
+.detail-theme-micro-saas-marketing-kit .detail-status.is-verified{color:#355c43;border-color:#adc5af;background:#e7eee4}
+.detail-theme-commerce-store .detail-button-secondary,
+.detail-theme-creator-portfolio .detail-button-secondary,
+.detail-theme-local-booking .detail-button-secondary,
+.detail-theme-service-agency-leadgen-kit .detail-button-secondary,
+.detail-theme-forma-modular-desk-configurator .detail-button-secondary,
+.detail-theme-micro-saas-marketing-kit .detail-button-secondary{color:#263b35;background:rgba(255,255,255,.76);border-color:#b8c1b6}
+.detail-theme-commerce-store .detail-button-secondary:hover,
+.detail-theme-creator-portfolio .detail-button-secondary:hover,
+.detail-theme-local-booking .detail-button-secondary:hover,
+.detail-theme-service-agency-leadgen-kit .detail-button-secondary:hover,
+.detail-theme-forma-modular-desk-configurator .detail-button-secondary:hover,
+.detail-theme-micro-saas-marketing-kit .detail-button-secondary:hover{color:#172a25;background:#e5ece3;border-color:#8ea99a}
+.detail-theme-commerce-store .detail-button-text,
+.detail-theme-creator-portfolio .detail-button-text,
+.detail-theme-local-booking .detail-button-text,
+.detail-theme-service-agency-leadgen-kit .detail-button-text,
+.detail-theme-forma-modular-desk-configurator .detail-button-text,
+.detail-theme-micro-saas-marketing-kit .detail-button-text{color:#236f67}

@@ -47,6 +47,14 @@ def main() -> None:
                 assert "detail-theme-" + package_id in body_class, package_id + ": wrong art-direction identity"
                 grid = desktop.locator(".detail-hero-grid")
                 assert grid.count() == 1, package_id + ": hero grid missing"
+                brand = desktop.locator(".site-header .brand")
+                brand_color = brand.evaluate("el => getComputedStyle(el).color")
+                assert brand_color != "rgb(255, 255, 255)", package_id + ": brand wordmark must contrast with the light masthead"
+                if package_id in ("commerce-store", "creator-portfolio", "local-booking", "service-agency-leadgen-kit", "forma-modular-desk-configurator", "micro-saas-marketing-kit"):
+                    secondary_color = desktop.locator(".detail-actions .detail-button-secondary").first.evaluate("el => getComputedStyle(el).color")
+                    status_color = desktop.locator(".detail-status.is-verified").evaluate("el => getComputedStyle(el).color")
+                    assert secondary_color != "rgb(231, 239, 255)", package_id + ": secondary action must remain readable on light surfaces"
+                    assert status_color != "rgb(123, 225, 212)", package_id + ": verification badge must remain readable on light surfaces"
                 metrics = grid.evaluate("""el => {
                   const style = getComputedStyle(el);
                   const copy = el.querySelector('.detail-hero-copy');

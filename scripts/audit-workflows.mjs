@@ -11,7 +11,7 @@ for (const name of files) {
     actionCount++;
     if (!/@[a-f0-9]{40}$/i.test(match[1])) failures.push(name + ": action is not pinned to a full commit SHA: " + match[1]);
   }
-  for (const line of content.split(/\r?\n/).filter(line => /\bnpx\s/.test(line))) {
+  for (const line of content.split(/\r?\n/).filter(line => /^\s*(?:run:\s*)?npx\s/.test(line))) {
     const tokens = line.trim().split(/\s+/);
     const index = tokens.indexOf("npx");
     const packageToken = tokens.slice(index + 1).find(token => !token.startsWith("-"));

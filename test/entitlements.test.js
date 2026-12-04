@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { evaluateEntitlement } from "../src/entitlements.mjs";
+import { evaluateEntitlement } from "../lib/entitlements.mjs";
 const now = new Date("2026-12-04T12:00:00Z");
 const base = { id: "sample-kit", version: "1.2.3", commercial: { commercialLicense: "not granted" }, provenance: { source: { publisherAttestation: "pending" }, rights: { externalUse: "not granted" } } };
 const grant = { grantId: "grant-001", status: "active", packageId: "sample-kit", packageVersion: "1.2.3", licenseVersion: "1.0.0", issuedAt: "2026-12-01T00:00:00Z", expiresAt: "2027-12-01T00:00:00Z", permissions: { personalUse: true, commercialUse: false }, maxProjects: 1, projectIds: ["project-001"] };

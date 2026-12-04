@@ -66,7 +66,7 @@ const script = [
 '      addProfile("Production handoff", item.productionHandoff.length + " documented integration tasks");',
 '      addProfile("Data handling", item.dataHandling);',
 '      card.append(delivery);',
-'      const caveat = document.createElement("p"); caveat.className = "compare-summary-caveat";',',
+'      const caveat = document.createElement("p"); caveat.className = "compare-summary-caveat";',
 '      addCell(caveat, "strong", "Not a fit when"); caveat.append(document.createTextNode(" " + (item.notFor || "No non-fit statement is documented."))); card.append(caveat);',
 '      const link = addCell(card, "a", "Open full product details ↗"); link.href = "/blueprint/" + item.id + "/"; summary.append(card);',
 '    });',

@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-const ids = ["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio","forma-modular-desk-configurator","tracepath-api-lifecycle-explainer"];
+const ids = ["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-store","analytics-dashboard","local-booking","creator-portfolio","forma-modular-desk-configurator","tracepath-api-lifecycle-explainer"];
 const css = await readFile(path.resolve("styles.css"), "utf8");
 const failures = [];
 for (const id of ids) {

@@ -43,8 +43,8 @@ def main() -> None:
             assert page.locator("#compare-summary-grid .compare-summary-card").count() == 3
             assert page.locator(".compare-delivery-profile").count() == 3
             assert page.locator(".compare-delivery-profile dt").count() == 12
-            assert "Production handoff" in page.locator("#compare-summary-grid").inner_text()
-            assert "Data handling" in page.locator("#compare-summary-grid").inner_text()
+            assert page.locator(".compare-delivery-profile dt").filter(has_text="Production handoff").count() == 3
+            assert page.locator(".compare-delivery-profile dt").filter(has_text="Data handling").count() == 3
             assert page.locator(".compare-kit-option label a").count() == 0
             assert page.locator("a.compare-kit-demo").count() == 10
             diff = page.locator("#compare-differences-only")

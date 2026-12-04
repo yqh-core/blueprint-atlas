@@ -13,7 +13,11 @@ const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
 const list = items => (items || []).map(item => `<li>${escapeHtml(item)}</li>`).join("");
 const sourceDocs = ["README.md", "PROMPT.md", "DESIGN.md", "manifest.json", "LICENSE.md", "TESTING.md", "CHANGELOG.md"];
 const manifestById = Object.fromEntries(await Promise.all(blueprints.filter(item => item.evidenceLevel === "automated-verified").map(async item => {
-  const manifest = JSON.parse(await readFile(path.join(root, "blueprints", item.id, "manifest.json"), "utf8"));
+  // Catalogue route IDs are presentation URLs; package directories are resolved from the canonical source link.
+  const packageDirectory = item.sourceUrl ? new URL(item.sourceUrl).pathname.split("/").filter(Boolean).at(-1) : item.id;
+  if (!packageDirectory) throw new Error(`Runnable catalogue entry ${item.id} has no package source directory.`);
+  const manifestPath = path.join(root, "blueprints", packageDirectory, "manifest.json");
+  const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
   return [item.id, manifest];
 })));
 

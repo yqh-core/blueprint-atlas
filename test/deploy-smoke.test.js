@@ -6,14 +6,17 @@ import { verifyDeployment } from "../scripts/deploy-smoke.mjs";
 
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const html=(title,body="")=>`<!doctype html><html><head><title>${title}</title>${body}</head><body></body></html>`;
-const ids=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio","forma-modular-desk-configurator"];
-const detailIds=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-store","analytics-dashboard","local-booking","creator-portfolio","forma-modular-desk-configurator"];
-const titles=["JSON Workbench","Developer Tool Launch Kit","Micro-SaaS Marketing Kit","Service & Agency Lead Generation Kit","FORMA Objects Commerce Storefront","Northstar Operations Dashboard","Stillpoint Studio Appointment Booking","Aster Studio Creative Portfolio","FORMA Modular Desk Configurator"];
-const demoTitles=["JSON Workbench","Hookscope","SignalDesk","Northline Studio","FORMA","Northstar Ops","Stillpoint Studio","Aster Studio","FORMA Modular Desk Configurator"];
+const ids=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio","forma-modular-desk-configurator","tracepath-api-lifecycle-explainer"];
+const detailIds=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-store","analytics-dashboard","local-booking","creator-portfolio","forma-modular-desk-configurator","tracepath-api-lifecycle-explainer"];
+const titles=["JSON Workbench","Developer Tool Launch Kit","Micro-SaaS Marketing Kit","Service & Agency Lead Generation Kit","FORMA Objects Commerce Storefront","Northstar Operations Dashboard","Stillpoint Studio Appointment Booking","Aster Studio Creative Portfolio","FORMA Modular Desk Configurator","Tracepath — API Request Lifecycle Explorer"];
+const demoTitles=["JSON Workbench","Hookscope","SignalDesk","Northline Studio","FORMA","Northstar Ops","Stillpoint Studio","Aster Studio","FORMA Modular Desk Configurator","Tracepath — API Request Lifecycle Explorer"];
 const configuratorAssetRoutes = {
   "/blueprints/forma-modular-desk-configurator/core.js": ["text/javascript; charset=utf-8", "export function calculatePrice(){} export function validateConfiguration(){}"],
   "/blueprints/forma-modular-desk-configurator/app.js": ["text/javascript; charset=utf-8", "document.getElementById('save-config'); document.getElementById('export-json');"],
-  "/blueprints/forma-modular-desk-configurator/styles.css": ["text/css; charset=utf-8", "@media(max-width:700px){} @media(prefers-reduced-motion:reduce){}"]
+  "/blueprints/forma-modular-desk-configurator/styles.css": ["text/css; charset=utf-8", "@media(max-width:700px){} @media(prefers-reduced-motion:reduce){}"],
+  "/blueprints/tracepath-api-lifecycle-explainer/core.js": ["text/javascript; charset=utf-8", "export const SCENARIOS={} export function buildExport(){}"],
+  "/blueprints/tracepath-api-lifecycle-explainer/app.js": ["text/javascript; charset=utf-8", "data-scenario waterfall"],
+  "/blueprints/tracepath-api-lifecycle-explainer/styles.css": ["text/css; charset=utf-8", "@media(max-width:600px){} @media(prefers-reduced-motion:reduce){}"]
 };
 
 const previewAssetRoutes = Object.fromEntries(

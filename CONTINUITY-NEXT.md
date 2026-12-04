@@ -6,7 +6,7 @@ Scope: Blueprint Atlas only.
 
 ## Current source and production deployment
 
-- Main HEAD: `0a985c6f4f06840835826ba04e804822c7543ea6` (PR #66 acceptance-tooling correction).
+- Latest product/acceptance-tooling baseline: PR #66 merge `5216abe9fe05a848ff89e44928a4e6220f3689a8` (subsequent commits only sync documentation).
 - Latest product release and deployed source: PR #65 merge `03961259bc674dbba07d264f4f75d1ba9e18f890`.
 - Production: https://blueprint-atlas.yqhgry.workers.dev.
 - PR #65 exact-head CI Run #324 (`47302530064`) passed the complete Node, build, package, Chromium and comparison checks.

@@ -388,7 +388,7 @@ def main() -> None:
             assert detail_page.locator(".detail-taxonomy span").count() >= 2
             assert detail_page.locator(".detail-prompt summary").count() == 1
             toc_links = detail_page.locator(".detail-toc a")
-            assert toc_links.count() == 14
+            assert toc_links.count() == 13
             assert toc_links.filter(has_text="Live demo").get_attribute("href") == "#live-demo"
             assert toc_links.filter(has_text="Quick start").get_attribute("href") == "#quick-start"
             toc_links.filter(has_text="Package contents").click()

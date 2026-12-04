@@ -74,6 +74,12 @@ function previewMarkup(type) {
 }
 
 function renderCardPreview(item) {
+  if (item.previewMode === "live-embed" && item.demoUrl) {
+    return `<div class="preview preview-live preview-interactive">
+      <div class="preview-topline"><span>INTERACTIVE DEMO / LIVE PACKAGE</span><a class="preview-demo-open" href="${escapeHTML(item.demoUrl)}" target="_blank" rel="noopener">OPEN ↗</a></div>
+      <iframe class="preview-demo-frame" src="${escapeHTML(item.demoUrl)}" title="Interactive preview: ${escapeHTML(item.title)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads" allow="clipboard-read; clipboard-write" referrerpolicy="no-referrer"></iframe>
+    </div>`;
+  }
   if (item.previewAsset) {
     return `<div class="preview preview-live">
       <div class="preview-topline"><span>LIVE DEMO / BROWSER CAPTURE</span><span>↗</span></div>

@@ -10,6 +10,7 @@ on:
   push:
     branches: [main]
     paths:
+      - ".github/workflows/online-smoke.yml"
       - "scripts/deploy-smoke.mjs"
       - "test/deploy-smoke.test.js"
       - "index.html"

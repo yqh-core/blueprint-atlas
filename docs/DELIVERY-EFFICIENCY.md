@@ -218,3 +218,15 @@ The detail-page mobile action bar was implemented on a frozen feature branch bef
 - Existing artifact upload globs already collect all PNGs from each package output directory; no workflow/job changes were required.
 - The PR was merged with `[skip ci]` after exact-head validation because only browser-test capture code changed and no deployed assets or routes changed.
 - Reuse this rule: screenshot capture must happen before tests mutate state; keep post-interaction screenshots separately named as behavioural evidence.
+
+## Workflow repair lesson — 2026-12-04
+
+PR #64 repaired a corrupted `.github/workflows/online-smoke.yml` shell block. The failure was not runner saturation: a truncated regular expression and displaced YAML/Shell lines had broken manual SHA validation and the push decision. The first repair also contained double-escaped newline sequences; the final workflow uses literal Shell format escapes (`printf '%s\\n'`) and an exact 40-character lowercase SHA check.
+
+- Final PR head: `2f23b216bff29e385a721dbd060c9b639c1de460`.
+- Exact-head CI: Run #321 (`47298038267`) passed.
+- Merge: `c584ad6ed8b161e50954d2f7717f098d466005a1`.
+- The workflow includes its own path in the main push filter. A workflow-only change therefore runs online acceptance against the currently deployed build; product/build-input changes still wait for the exact deployed SHA.
+- Do not manually dispatch a duplicate online smoke when the push-triggered run exists. Do not treat a PR's Cloudflare preview status as production acceptance.
+
+This is a measured trigger improvement: the full PR CI remains one job; the separate production smoke runs only when deployment inputs or acceptance tooling change.

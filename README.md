@@ -4,7 +4,7 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> **Current production release:** 14 catalogue entries (10 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. Latest merged release: `850c656ad6b04b0ca2c6c25d4431d3f2ee50a310` (PR #57, Tracepath — API Request Lifecycle Explorer). Exact-head full CI Run `47234214805` passed; production online acceptance Run `47234463346` verified the exact deployed SHA across 68 routes, canonical URLs, sitemap, robots and same-origin demo framing. All ten runnable kits have dedicated product detail journeys and comparison entries. Source and third-party asset provenance is documented in [ASSET-PROVENANCE.md](docs/ASSET-PROVENANCE.md). Root and package rights remain All Rights Reserved; no external-use or commercial licence is granted. See [continuity](docs/CONTINUITY-NEXT.md).
+> **Current production release:** 14 catalogue entries (10 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. Latest product release and currently deployed source: PR #57 merge `850c656ad6b04b0ca2c6c25d4431d3f2ee50a310`. Workflow-only PR #64 repaired online acceptance and merged as `c584ad6ed8b161e50954d2f7717f098d466005a1` after exact-head CI Run #321 (`47298038267`) passed; it did not change product code or trigger a new product deployment. Last verified production acceptance Run #24 checked 68 routes. All ten runnable kits have dedicated product detail journeys and comparison entries. Source and third-party asset provenance is documented in [ASSET-PROVENANCE.md](docs/ASSET-PROVENANCE.md). Root and package rights remain All Rights Reserved; no external-use or commercial licence is granted. See [continuity](CONTINUITY-NEXT.md).
 
 ## Current product
 
@@ -118,7 +118,7 @@ The root `registry.json` is generated from the ten runnable packages and uses th
 
 ## Real product previews
 
-The homepage task cards and runnable blueprint detail pages use optimized browser captures of the actual Commerce, Operations, Booking and Portfolio demos. Desktop and mobile captures are versioned under `assets/previews/`, with source run, dimensions, byte sizes and accessible alt text recorded in `browser-captures-manifest.json`. These screenshots are visual evidence of the tested interface, not claims of real-user adoption or production integrations.
+The homepage and runnable detail pages use real browser captures for screenshot-backed kits. FORMA Modular Desk Configurator and Tracepath use live interactive embeds of their actual package routes, so visitors can test meaningful controls directly rather than seeing CSS-simulated preview art. Static capture provenance is recorded under `assets/previews/`; the live embeds are covered by Chromium browser checks. Screenshots and automated checks are engineering evidence, not claims of real-user adoption or production integrations.
 
 
 Preview files are tested in the isolated Chromium fixture with embedded WebP data, so the browser checks validate actual image decoding rather than merely checking that a path exists.

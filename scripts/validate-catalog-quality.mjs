@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { blueprints } from "../src/catalog.mjs";
 
+const ROOT = resolve(fileURLToPath(new URL("../", import.meta.url)));
 const runnable = blueprints.filter(item => item.evidenceLevel === "automated-verified");
 const concepts = blueprints.filter(item => item.evidenceLevel !== "automated-verified");
 
@@ -39,6 +43,14 @@ for (const item of runnable) {
   for (const file of requiredPackageFiles) {
     assert.ok(item.packageFiles.includes(file), `${item.id}: package inventory must include ${file}`);
   }
+  const hasRealPreview = Boolean(item.previewAsset || item.previewImage || item.previewMode === "live-embed");
+  assert.ok(hasRealPreview, `${item.id}: runnable packages need a real browser capture or live interactive preview; CSS-only preview art is not product evidence`);
+  if (item.previewAsset) assert.ok(existsSync(resolve(ROOT, item.previewAsset.replace(/^\//, ""))), `${item.id}: preview asset must exist in the repository`);
+  if (item.previewImage) {
+    assert.ok(item.previewPosition, `${item.id}: screenshot sprite requires a position`);
+    assert.ok(existsSync(resolve(ROOT, "assets/previews/runnable-kits.svg")), `${item.id}: screenshot sprite asset must exist`);
+  }
+  if (item.previewMode === "live-embed") assert.ok(item.demoUrl?.startsWith("/blueprints/"), `${item.id}: live preview must point to its runnable package route`);
   assert.ok(item.quickStartSteps.length >= 3, `${item.id}: add at least three task-oriented quick-start steps`);
   assert.ok(item.demoWalkthrough.length >= 3, `${item.id}: add a guided demo walkthrough`);
   assert.ok(item.technicalBoundaries.length >= 2, `${item.id}: explain what is and is not implemented`);

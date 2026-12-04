@@ -1408,3 +1408,16 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 }
 
 .compare-summary-grid[hidden] { display: none; }
+
+/* Live interactive previews: the iframe is the actual runnable package, not simulated artwork. */
+.preview-interactive { overflow: hidden; padding: 0; isolation: isolate; background: #f5f7f8; }
+.preview-interactive::after { pointer-events: none; }
+.preview-interactive .preview-topline { pointer-events: none; }
+.preview-interactive .preview-demo-open { pointer-events: auto; color: #244e64; text-decoration: none; font-weight: 700; }
+.preview-demo-frame { display: block; width: 400%; height: 400%; border: 0; transform: scale(.25); transform-origin: top left; background: #fff; }
+.detail-preview-live { overflow: hidden; padding: 0; background: #fff; }
+.detail-preview-live-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; color: #607487; background: #f3f6f7; font: 9px var(--mono); letter-spacing: .1em; }
+.detail-preview-live-heading a { color: #245c78; font: 700 10px var(--sans); letter-spacing: 0; text-decoration: none; }
+.detail-preview-live-frame { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; border: 0; background: #fff; }
+.detail-preview-live figcaption { padding: 10px 14px; color: #72808c; background: #f8f9f9; font-size: 11px; }
+@media (max-width: 700px) { .preview-demo-frame { width: 100%; height: 100%; transform: none; } .detail-preview-live-frame { aspect-ratio: 4 / 5; } }

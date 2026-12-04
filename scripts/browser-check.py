@@ -9,20 +9,44 @@ scripts/smoke.mjs. Install Python Playwright and a Chromium browser separately.
 from __future__ import annotations
 
 import argparse
+from mimetypes import guess_type
 import base64
 import os
 import re
 import shutil
 from pathlib import Path
+from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "evidence" / "mvp-preview"
 
+def serve_live_preview_package(route) -> None:
+    parsed = urlparse(route.request.url)
+    for slug in ("forma-modular-desk-configurator", "tracepath-api-lifecycle-explainer"):
+        prefix = f"/blueprints/{slug}/"
+        if not parsed.path.startswith(prefix):
+            continue
+        relative = parsed.path[len(prefix):] or "index.html"
+        package_root = (ROOT / "blueprints" / slug).resolve()
+        target = (package_root / relative).resolve()
+        if target != package_root and package_root not in target.parents:
+            route.fulfill(status=403, body="forbidden")
+            return
+        if target.is_dir():
+            target = target / "index.html"
+        if not target.is_file():
+            route.fulfill(status=404, body="not found")
+            return
+        route.fulfill(status=200, content_type=guess_type(str(target))[0] or "application/octet-stream", body=target.read_bytes())
+        return
+    route.continue_()
+
 
 def source_bundle() -> tuple[str, str, str, str]:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
+    html = html.replace("<head>", '<head><base href="https://atlas-test.example/">', 1)
     methodology = (ROOT / "methodology.html").read_text(encoding="utf-8")
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
     preview_svg = base64.b64encode((ROOT / "assets" / "previews" / "runnable-kits.svg").read_bytes()).decode("ascii")
@@ -109,6 +133,7 @@ def main() -> None:
             page.set_default_timeout(6000)
             page_errors: list[str] = []
             page.on("pageerror", lambda error: page_errors.append(str(error)))
+            page.route("https://atlas-test.example/blueprints/**", serve_live_preview_package)
             page.set_content(html, wait_until="domcontentloaded", timeout=10000)
             page.add_style_tag(content=css)
             page.add_script_tag(content=script)
@@ -163,6 +188,21 @@ def main() -> None:
                 preview = page.locator(f".preview-sprite.sprite-{position}")
                 assert preview.count() == 1
                 assert "data:image/svg+xml;base64," in preview.evaluate("element => getComputedStyle(element).backgroundImage")
+
+            for slug, heading in [
+                ("forma-modular-desk-configurator", "Make room for"),
+                ("tracepath-api-lifecycle-explainer", "Follow every request"),
+            ]:
+                card = page.locator(f'.blueprint-card[data-blueprint-card="{slug}"]')
+                card.scroll_into_view_if_needed()
+                frame = card.locator("iframe.preview-demo-frame")
+                assert frame.count() == 1, f"{slug} must use a live package preview, not simulated artwork"
+                assert frame.get_attribute("src") == f"/blueprints/{slug}/"
+                assert "allow-scripts" in frame.get_attribute("sandbox")
+                assert frame.get_attribute("loading") == "lazy"
+                live_frame = page.frame_locator(f'.blueprint-card[data-blueprint-card="{slug}"] iframe.preview-demo-frame')
+                live_frame.locator("h1").wait_for()
+                assert heading in live_frame.locator("h1").inner_text(), f"{slug} homepage preview must load the real package"
             image_size = page.evaluate("""async () => {
                 const source = getComputedStyle(document.querySelector(".preview-sprite")).backgroundImage.slice(5, -2);
                 const image = new Image();
@@ -501,8 +541,12 @@ def main() -> None:
                 assert "Declared runtime dependencies" in implementation_facts
                 assert "Data handling" in implementation_facts
                 assert "None declared in package manifest" in implementation_facts
-                assert_accessible_semantics(buyer_page, f"{blueprint_id} buyer detail")
-                buyer_page.set_viewport_size({"width": 390, "height": 844})
+                if blueprint_id in ("forma-modular-desk-configurator", "tracepath-api-lifecycle-explainer"):
+                    live_preview = buyer_page.locator("#live-demo iframe")
+                    assert live_preview.count() == 1, f"{blueprint_id} detail hero must expose its real interactive demo"
+                    assert live_preview.get_attribute("src") == f"/blueprints/{blueprint_id}/"
+                    assert "allow-scripts" in live_preview.get_attribute("sandbox")
+                assert_accessible_semantics(buyer_page, f"{blueprint_id} buyer detail")                buyer_page.set_viewport_size({"width": 390, "height": 844})
                 assert buyer_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"{blueprint_id} buyer detail overflows on mobile"
                 buyer_page.close()
 

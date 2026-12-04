@@ -691,7 +691,7 @@
       "description": "Five interactive API request branches with SVG routing, inspectable trace steps, illustrative timing and versioned exports.",
       "meta": {
         "version": "0.1.0",
-        "runtime": "Static HTML, CSS, inline SVG and native JavaScript modules; serve over HTTP, no install or backend.",
+        "runtime": "Static HTML, CSS, SVG and native JavaScript modules; serve over HTTP, no install or backend.",
         "evidenceLevel": "automated-verified",
         "commercialLicense": "not granted"
       },

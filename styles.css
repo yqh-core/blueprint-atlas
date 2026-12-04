@@ -1490,3 +1490,8 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .detail-layout-service-agency-leadgen-kit .detail-hero-media,.detail-layout-creator-portfolio .detail-hero-media,.detail-layout-creator-portfolio .detail-hero-copy{order:initial;transform:none}.detail-layout-devtool-launch-kit .detail-hero-media{transform:none}
 .detail-layout-local-booking .detail-hero-media,.detail-layout-forma-modular-desk-configurator .detail-hero-media{padding:.5rem}
 }
+.compare-summary-handoff{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.compare-summary-handoff summary{cursor:pointer;color:var(--ink);font-size:11px;font-weight:750;line-height:1.5}
+.compare-summary-handoff ul{display:grid;gap:7px;margin:10px 0 0;padding-left:18px}
+.compare-summary-handoff li{color:var(--muted);font-size:11px;line-height:1.55}
+.compare-delivery-profile dd{overflow-wrap:anywhere}

@@ -6,14 +6,17 @@ import { verifyDeployment } from "../scripts/deploy-smoke.mjs";
 
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const html=(title,body="")=>`<!doctype html><html><head><title>${title}</title>${body}</head><body></body></html>`;
-const ids=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio","forma-modular-desk-configurator"];
-const detailIds=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-store","analytics-dashboard","local-booking","creator-portfolio","forma-modular-desk-configurator"];
-const titles=["JSON Workbench","Developer Tool Launch Kit","Micro-SaaS Marketing Kit","Service & Agency Lead Generation Kit","FORMA Objects Commerce Storefront","Northstar Operations Dashboard","Stillpoint Studio Appointment Booking","Aster Studio Creative Portfolio","FORMA Modular Desk Configurator"];
-const demoTitles=["JSON Workbench","Hookscope","SignalDesk","Northline Studio","FORMA","Northstar Ops","Stillpoint Studio","Aster Studio","FORMA Modular Desk Configurator"];
+const ids=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio","forma-modular-desk-configurator","tracepath-api-lifecycle-explainer"];
+const detailIds=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-store","analytics-dashboard","local-booking","creator-portfolio","forma-modular-desk-configurator","tracepath-api-lifecycle-explainer"];
+const titles=["JSON Workbench","Developer Tool Launch Kit","Micro-SaaS Marketing Kit","Service & Agency Lead Generation Kit","FORMA Objects Commerce Storefront","Northstar Operations Dashboard","Stillpoint Studio Appointment Booking","Aster Studio Creative Portfolio","FORMA Modular Desk Configurator","Tracepath — API Request Lifecycle Explorer"];
+const demoTitles=["JSON Workbench","Hookscope","SignalDesk","Northline Studio","FORMA","Northstar Ops","Stillpoint Studio","Aster Studio","FORMA Modular Desk Configurator","Tracepath — API Request Lifecycle Explorer"];
 const configuratorAssetRoutes = {
   "/blueprints/forma-modular-desk-configurator/core.js": ["text/javascript; charset=utf-8", "export function calculatePrice(){} export function validateConfiguration(){}"],
   "/blueprints/forma-modular-desk-configurator/app.js": ["text/javascript; charset=utf-8", "document.getElementById('save-config'); document.getElementById('export-json');"],
-  "/blueprints/forma-modular-desk-configurator/styles.css": ["text/css; charset=utf-8", "@media(max-width:700px){} @media(prefers-reduced-motion:reduce){}"]
+  "/blueprints/forma-modular-desk-configurator/styles.css": ["text/css; charset=utf-8", "@media(max-width:700px){} @media(prefers-reduced-motion:reduce){}"],
+  "/blueprints/tracepath-api-lifecycle-explainer/core.js": ["text/javascript; charset=utf-8", "export const SCENARIOS={} export function buildExport(){}"],
+  "/blueprints/tracepath-api-lifecycle-explainer/app.js": ["text/javascript; charset=utf-8", "data-scenario waterfall"],
+  "/blueprints/tracepath-api-lifecycle-explainer/styles.css": ["text/css; charset=utf-8", "@media(max-width:600px){} @media(prefers-reduced-motion:reduce){}"]
 };
 
 const previewAssetRoutes = Object.fromEntries(
@@ -28,7 +31,7 @@ async function withServer(handler,callback){
  const address=server.address();try{await callback(`http://127.0.0.1:${address.port}/`);}finally{await new Promise((resolve,reject)=>server.close(error=>error?reject(error):resolve()));}
 }
 
-test("deployment smoke verifies all nine kits, canonical URLs, sitemap and frame policy",async()=>{
+test("deployment smoke verifies all ten kits, canonical URLs, sitemap and frame policy",async()=>{
  await withServer((request,response)=>{
   const origin=`http://${request.headers.host}`,canonical=path=>`<link rel="canonical" href="${origin}${path}">`;
   const publicPaths=["/","/methodology.html","/compare/",...detailIds.map(id=>`/blueprint/${id}/`)];
@@ -38,7 +41,7 @@ test("deployment smoke verifies all nine kits, canonical URLs, sitemap and frame
    "/methodology.html":["text/html; charset=utf-8",html("Build methodology",canonical("/methodology.html"))],
    "/compare/":["text/html; charset=utf-8",html("Compare kits",canonical("/compare/")+"BUYER DECISION WORKSPACE Side-by-side comparison <script src=\"/compare/comparison.js\"></script>")],
    "/compare/comparison.js":["text/javascript; charset=utf-8","window.comparisonDataPath=true;window.addEventListener(String.fromCharCode(108,111,97,100),function(){window.comparisonReady=true;});"],
-   "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:9},(_,i)=>({id:String(i)})),matrix:Array.from({length:9},(_,i)=>({id:String(i)}))})],
+   "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:10},(_,i)=>({id:String(i)})),matrix:Array.from({length:9},(_,i)=>({id:String(i)}))})],
    "/sitemap.xml":["application/xml; charset=utf-8",sitemap],
    "/BUILD-INFO.txt":["text/plain; charset=utf-8","Blueprint Atlas static build\nSource commit: test-commit\nBuild branch: main"],
    "/robots.txt":["text/plain; charset=utf-8",`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`],
@@ -55,7 +58,7 @@ test("deployment smoke verifies all nine kits, canonical URLs, sitemap and frame
   });
   const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
   response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);
- },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,61);});
+ },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,68);});
 });
 
 test("deployment smoke rejects an unverified package manifest",async()=>{

@@ -4,7 +4,7 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> **Current production release:** 13 catalogue entries (9 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. Latest merged release: `8c7ad594770b0f304701c275b8d68d4f022b8ce6` (PR #54, FORMA Modular Desk Configurator). Exact-head full CI Run `47158422903` passed; production online acceptance Run `47226486300` verified the exact deployed SHA across 61 routes, canonical URLs, sitemap, robots and same-origin demo framing. All nine runnable kits have dedicated product detail journeys and comparison entries. Source and third-party asset provenance is documented in [ASSET-PROVENANCE.md](docs/ASSET-PROVENANCE.md). Root and package rights remain All Rights Reserved; no external-use or commercial licence is granted. See [continuity](docs/CONTINUITY-NEXT.md).
+> **Current production release:** 14 catalogue entries (10 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. Latest merged release: `8c7ad594770b0f304701c275b8d68d4f022b8ce6` (PR #54, FORMA Modular Desk Configurator). Exact-head full CI Run `47158422903` passed; production online acceptance Run `47226486300` verified the exact deployed SHA across 61 routes, canonical URLs, sitemap, robots and same-origin demo framing. All ten runnable kits have dedicated product detail journeys and comparison entries. Source and third-party asset provenance is documented in [ASSET-PROVENANCE.md](docs/ASSET-PROVENANCE.md). Root and package rights remain All Rights Reserved; no external-use or commercial licence is granted. See [continuity](docs/CONTINUITY-NEXT.md).
 
 ## Current product
 
@@ -111,7 +111,7 @@ The Pages setup note is historical and is not the current deployment description
 
 ## Source distribution (prototype)
 
-The root `registry.json` is generated from the nine runnable packages and uses the shadcn GitHub registry format. CI validates the registry, builds it with a pinned shadcn CLI, installs a package into a clean temporary project, and packages every kit as a ZIP with a SHA-256 checksum before running browser tests against the extracted archives. Public GitHub Release assets are not published yet; do not treat the temporary CI artifacts as permanent downloads.
+The root `registry.json` is generated from the ten runnable packages and uses the shadcn GitHub registry format. CI validates the registry, builds it with a pinned shadcn CLI, installs a package into a clean temporary project, and packages every kit as a ZIP with a SHA-256 checksum before running browser tests against the extracted archives. Public GitHub Release assets are not published yet; do not treat the temporary CI artifacts as permanent downloads.
 
 
 ## Real product previews

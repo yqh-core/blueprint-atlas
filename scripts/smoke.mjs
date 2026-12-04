@@ -84,7 +84,7 @@ try {
   const comparisonPage = await (await fetch(base + '/compare/')).text();
   assert.match(comparisonPage, /BUYER DECISION WORKSPACE/);
   assert.match(comparisonPage, /About integration effort/);
-  assert.equal((comparisonPage.match(/data-kit=/g) || []).length, 9, 'comparison must expose all nine runnable packages');
+  assert.equal((comparisonPage.match(/data-kit=/g) || []).length, 10, 'comparison must expose all ten runnable packages');
   const comparisonData = await (await fetch(base + '/compare/comparison.json')).json();
   const comparisonLabels = comparisonData.matrix.map(row => row.label);
   assert.ok(comparisonLabels.includes('Customisation and integration scope'));
@@ -144,7 +144,7 @@ try {
   const configuratorDetail = await (await fetch(base + '/blueprint/forma-modular-desk-configurator/')).text(); assert.match(configuratorDetail, /Production handoff/);
   const registry = await (await fetch(base + '/registry.json')).json();
   assert.equal(registry.name, 'blueprint-atlas');
-  assert.equal(registry.items.length, 9)
+  assert.equal(registry.items.length, 10)
   const internalDoc = await fetch(base + '/docs/CONTINUITY.md');
   assert.equal(internalDoc.status, 404, 'internal project continuity docs must not be published');
 
@@ -186,7 +186,7 @@ try {
 
   if (process.env.SITE_URL) {
     const sitemap = await (await fetch(base + '/sitemap.xml')).text();
-    assert.equal((sitemap.match(/<url>/g) || []).length, 12, 'sitemap should contain the homepage, methodology, comparison workspace and nine verified detail pages');
+    assert.equal((sitemap.match(/<url>/g) || []).length, 13, 'sitemap should contain the homepage, methodology, comparison workspace and ten verified detail pages');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/`), 'sitemap should include the homepage');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/methodology.html`), 'sitemap should include the public methodology page');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/compare/`), 'sitemap should include the public buyer comparison page');

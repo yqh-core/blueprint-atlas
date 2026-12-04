@@ -12,7 +12,8 @@ const packages = [
   {id:"operations-dashboard",detailId:"analytics-dashboard",title:"Northstar Operations Dashboard",demoTitle:"Northstar Ops"},
   {id:"appointment-booking",detailId:"local-booking",title:"Stillpoint Studio Appointment Booking",demoTitle:"Stillpoint Studio"},
   {id:"creative-portfolio",detailId:"creator-portfolio",title:"Aster Studio Creative Portfolio",demoTitle:"Aster Studio"},
-  {id:"forma-modular-desk-configurator",detailId:"forma-modular-desk-configurator",title:"FORMA Modular Desk Configurator",demoTitle:"FORMA Modular Desk Configurator"}
+  {id:"forma-modular-desk-configurator",detailId:"forma-modular-desk-configurator",title:"FORMA Modular Desk Configurator",demoTitle:"FORMA Modular Desk Configurator"},
+  {id:"tracepath-api-lifecycle-explainer",detailId:"tracepath-api-lifecycle-explainer",title:"Tracepath — API Request Lifecycle Explorer",demoTitle:"Tracepath — API Request Lifecycle Explorer"}
 ];
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -22,7 +23,7 @@ const routes = [
   {path:"/methodology.html",contentType:"text/html",validate:body=>body.includes("Build methodology")},
   {path:"/compare/",contentType:"text/html",validate:body=>body.includes("BUYER DECISION WORKSPACE")&&body.includes("Side-by-side comparison")&&body.includes("/compare/comparison.js")},
   {path:"/compare/comparison.js",contentType:"text/javascript",validate:body=>body.includes("comparisonDataPath")&&body.includes("addEventListener")},
-  {path:"/compare/comparison.json",contentType:"application/json",validate:body=>{const data=JSON.parse(body);return data.packages.length===9&&data.matrix.length===9;}},
+  {path:"/compare/comparison.json",contentType:"application/json",validate:body=>{const data=JSON.parse(body);return data.packages.length===10&&data.matrix.length===9;}},
   ...packages.flatMap(item=>[
     {path:`/blueprints/${item.id}/`,contentType:"text/html",validate:body=>body.includes(`<title>${item.demoTitle}`)},
     {path:`/blueprints/${item.id}/manifest.json`,contentType:"application/json",validate:body=>{const m=JSON.parse(body);return m.id===item.id&&m.evidence?.level==="automated-verified";}},
@@ -31,6 +32,9 @@ const routes = [
     {path:"/blueprints/forma-modular-desk-configurator/core.js",contentType:"text/javascript",validate:body=>body.includes("calculatePrice")&&body.includes("validateConfiguration")},
   {path:"/blueprints/forma-modular-desk-configurator/app.js",contentType:"text/javascript",validate:body=>body.includes("save-config")&&body.includes("export-json")},
   {path:"/blueprints/forma-modular-desk-configurator/styles.css",contentType:"text/css",validate:body=>body.includes("@media(max-width:700px)")&&body.includes("prefers-reduced-motion")},
+  {path:"/blueprints/tracepath-api-lifecycle-explainer/core.js",contentType:"text/javascript",validate:body=>body.includes("SCENARIOS")&&body.includes("buildExport")},
+  {path:"/blueprints/tracepath-api-lifecycle-explainer/app.js",contentType:"text/javascript",validate:body=>body.includes("data-scenario")&&body.includes("waterfall")},
+  {path:"/blueprints/tracepath-api-lifecycle-explainer/styles.css",contentType:"text/css",validate:body=>body.includes("prefers-reduced-motion")&&body.includes("@media")},
   {path:"/llms.txt",contentType:"text/plain",validate:body=>body.includes("Runnable packages — automated-verified")&&body.includes("Concept briefs — not runnable")},
   {path:"/llms-full.txt",contentType:"text/plain",validate:body=>body.includes("Full machine-readable catalogue")&&body.includes("## Rights")},
   ...blueprints.map(item=>({path:`/blueprint/${item.id}.md`,contentType:"text/markdown",validate:body=>body.startsWith(`# ${item.title}`)&&body.includes("## Evidence")&&body.includes("## Rights")})),

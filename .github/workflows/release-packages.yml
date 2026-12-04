@@ -1,0 +1,72 @@
+name: Release versioned blueprint packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Atlas release tag, e.g. atlas-2026.12.04
+        required: true
+        type: string
+      license_version:
+        description: Exact approved licence version, e.g. 1.0.0
+        required: true
+        type: string
+      rights_approval_reference:
+        description: Reference to signed publisher/legal approval
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blueprint-atlas-release-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact source commit
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install from lockfile
+        run: npm ci
+      - name: Fail closed unless all package rights are approved
+        env:
+          BLUEPRINT_RELEASE_TAG: ${{ inputs.release_tag }}
+          BLUEPRINT_LICENSE_VERSION: ${{ inputs.license_version }}
+          BLUEPRINT_RIGHTS_APPROVAL_REFERENCE: ${{ inputs.rights_approval_reference }}
+        run: node scripts/validate-release-authorization.mjs
+      - name: Run complete package and site checks
+        run: npm run check
+      - name: Build and verify versioned source archives
+        env:
+          BLUEPRINT_RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          npm run package:blueprints
+          node scripts/write-release-manifest.mjs
+      - name: Create GitHub Release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLUEPRINT_RELEASE_TAG: ${{ inputs.release_tag }}
+          BLUEPRINT_LICENSE_VERSION: ${{ inputs.license_version }}
+          BLUEPRINT_RIGHTS_APPROVAL_REFERENCE: ${{ inputs.rights_approval_reference }}
+        run: |
+          cat > /tmp/release-notes.md <<EOF
+          Blueprint Atlas package release: $BLUEPRINT_RELEASE_TAG
+
+          Source commit: $GITHUB_SHA
+          Approved licence version: $BLUEPRINT_LICENSE_VERSION
+          Rights approval reference: $BLUEPRINT_RIGHTS_APPROVAL_REFERENCE
+
+          Ten versioned package archives, SHA-256 sidecars, SHA256SUMS.txt and release-manifest.json are attached. The bundled package licence controls permitted use; no additional permission is implied.
+          EOF
+          gh release create "$BLUEPRINT_RELEASE_TAG" /tmp/blueprint-atlas-packages/*.zip /tmp/blueprint-atlas-packages/*.sha256 /tmp/blueprint-atlas-packages/SHA256SUMS.txt /tmp/blueprint-atlas-packages/release-manifest.json --target "$GITHUB_SHA" --title "$BLUEPRINT_RELEASE_TAG" --notes-file /tmp/release-notes.md

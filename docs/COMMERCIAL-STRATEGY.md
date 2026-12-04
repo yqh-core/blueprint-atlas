@@ -25,10 +25,13 @@ Free: search, category discovery, real previews, honest descriptions, public evi
 Paid candidates: full source for premium kits, commercial/client-use grants, version updates, agency workflow, private collections and premium exports.
 Do not hide basic information, fake scarcity or make unbuilt features appear purchasable.
 
-## Price discovery
-Earlier planning hypotheses were around US$9/month individual and US$24/month studio. These are not live prices. Test willingness to pay with 8–12 structured interviews, a concrete package demonstration and a small paid pilot or one-off kit. Record actual purchases, objections, refund reasons and support time. Estimate margin after payment fees, storage, bandwidth, support and content production.
+## Offer architecture (internal design, not a live offer)
 
-Delay lifetime access: it creates indefinite update/support obligations and can cannibalise recurring revenue before retention is understood.
+Do not publish prices or promise rights until the seller, rights chain, support obligations and package economics are approved. Planned entitlement shapes are personal project, commercial project, client delivery, studio/agency and separately negotiated SaaS or redistribution. Each requires explicit package/version scope and permissions. See docs/ENTITLEMENT-MODEL.md.
+
+External interviews and live-user testing are not prerequisites in the current execution plan. Use public competitor evidence, reproducible package acceptance and clear buyer-facing product information. Automated tests establish engineering behaviour, not demand or willingness to pay.
+
+Delay lifetime access until long-term update, support and compatibility obligations can be costed.
 
 ## Payment readiness
 Before checkout:
@@ -53,13 +56,12 @@ Track qualified landing visits, search/filter, detail views, preview interaction
 Define event names and deduplication before analytics. Never count internal QA as customer activity. Publish no metric without source, date range, denominator and collection method.
 
 ## Launch sequence
-1. Ship a useful free package with a working browser workflow and evidence.
-2. Add source ZIP download and reliable versioning.
-3. Publish a clear license matrix and test commercial interest.
-4. Sell one paid kit or run a small paid pilot.
-5. Add subscription when customers value ongoing updates and library breadth.
-6. Add studio and marketplace only when repeated demand and support economics justify them.
-
+1. Ship useful product demos, complete product dossiers and reproducible package verification.
+2. Build stable, versioned release assets and traceable SHA-256 manifests; keep publication blocked until rights approval.
+3. Finalise personal, commercial, client-delivery and studio rights with explicit package/version limits.
+4. Publish seller identity, support scope, update policy, refund/cancellation rules and privacy/terms before payment.
+5. Select hosted payment only after seller jurisdiction, payout eligibility and tax obligations are confirmed.
+6. Enable one tightly scoped offer only after rights, legal and operational release gates pass.
 
 ## Rights gate — current state (2026-12-02)
 
@@ -86,3 +88,12 @@ Next commercial work is product and operational readiness, not interviews or pay
 External interviews, recruitment and user testing are not part of the active execution plan and are not release prerequisites. Use public competitor evidence, package-level acceptance, transparent capability boundaries and operational readiness to advance the product. Do not describe automated checks as demand or purchase validation.
 
 **Publisher gate:** authorship attestation is still pending. The root and all ten package licences remain All Rights Reserved, with `commercialLicense: not granted`. Do not copy source into customer projects, accept payment, or promise client/commercial use until the publisher confirms ownership and approves the exact written licence. The buyer plan can be used for problem discovery before that gate, but any paid offer test must wait.
+
+
+## Stable delivery and entitlement implementation — 2026-12-04
+
+The release pipeline is manual-only and fail-closed. It requires confirmed publisher attestation, external-use rights granted, a non-placeholder licence class, exact versioned licence text bundled in all ten packages and a rights-owner approval reference. It emits per-package ZIPs, SHA-256 sidecars, SHA256SUMS.txt and release-manifest.json. Until these conditions are true, the workflow must not publish a release.
+
+The entitlement evaluator is separate from payment. It checks an explicit grant against package ID, exact package version, licence version, requested permission, validity period and project/seat limits. It denies by default and does not issue grants or authenticate buyers.
+
+Payment remains unimplemented. Seller legal entity and jurisdiction, payout eligibility, tax treatment, merchant-of-record availability, refunds/chargebacks and customer-support capacity must be settled before choosing a provider.

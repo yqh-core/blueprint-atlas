@@ -42,6 +42,11 @@ def main() -> None:
                 url = base + "/blueprint/" + package_id + "/"
                 response = desktop.goto(url, wait_until="networkidle")
                 assert response and response.status == 200, package_id
+                decision = desktop.locator("#buyer-fit")
+                assert decision.count() == 1, package_id + ": buyer decision snapshot missing"
+                assert decision.locator(".detail-buyer-card").count() == 2, package_id + ": fit/non-fit decision pair incomplete"
+                assert decision.locator("h2").inner_text() == "Is this the right starting point?", package_id + ": buyer decision heading missing"
+                assert decision.evaluate("(el) => el.nextElementSibling !== null"), package_id + ": buyer decision snapshot must be rendered in the page flow"
                 body_class = desktop.locator("body").get_attribute("class") or ""
                 assert "detail-layout-" + package_id in body_class, package_id + ": wrong layout identity"
                 assert "detail-theme-" + package_id in body_class, package_id + ": wrong art-direction identity"

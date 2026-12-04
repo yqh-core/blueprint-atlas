@@ -1373,6 +1373,11 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 
 
 /* Buyer-first detail-page decision and production handoff */
+.detail-buyer-decision-wrap{padding-top:1.15rem;padding-bottom:1.7rem;border-bottom:1px solid #d7d0c4}
+.detail-buyer-decision-heading{max-width:54rem;margin:0 0 1rem}
+.detail-buyer-decision-heading>span{font:650 .62rem/1.4 var(--font-mono,monospace);letter-spacing:.12em;color:#9a543f}
+.detail-buyer-decision-heading h2{margin:.45rem 0;font:500 clamp(1.65rem,3vw,2.25rem)/1.12 var(--font-display,Georgia,serif);letter-spacing:-.045em;color:#302e29}
+.detail-buyer-decision-heading p{margin:0;color:#6b6459;font-size:.8rem;line-height:1.65}
 .detail-buyer-decision{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1.5rem 0 0}
 .detail-buyer-card{min-width:0;padding:1.1rem 1.2rem;border:1px solid #ded6c9;background:#f0ece3}
 .detail-buyer-card.is-fit{border-top:3px solid #64836b}

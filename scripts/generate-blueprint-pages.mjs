@@ -93,7 +93,7 @@ function renderPage(item) {
     ? `<section class="detail-section" id="technical-boundaries"><div class="detail-section-heading"><span>05 / TECHNICAL BOUNDARIES</span><h2>What is—and is not—included</h2></div><ul class="detail-feature-list">${list(item.technicalBoundaries)}</ul></section>`
     : "";
   const buyerDecisionHtml = item.buyerFit && item.notFor
-    ? `<section class="detail-buyer-decision" id="buyer-fit" aria-label="Buyer fit"><article class="detail-buyer-card is-fit"><span>GOOD FIT</span><p>${escapeHtml(item.buyerFit)}</p></article><article class="detail-buyer-card is-not-fit"><span>NOT THE RIGHT FIT WHEN</span><p>${escapeHtml(item.notFor)}</p></article></section>`
+    ? `<section class="detail-buyer-decision-wrap shell" id="buyer-fit" aria-labelledby="buyer-decision-title"><div class="detail-buyer-decision-heading"><span>BUYER DECISION / FIT CHECK</span><h2 id="buyer-decision-title">Is this the right starting point?</h2><p>Check the intended buyer and the production boundary before investing time in the implementation.</p></div><div class="detail-buyer-decision"><article class="detail-buyer-card is-fit"><span>GOOD FIT</span><p>${escapeHtml(item.buyerFit)}</p></article><article class="detail-buyer-card is-not-fit"><span>NOT THE RIGHT FIT WHEN</span><p>${escapeHtml(item.notFor)}</p></article></div></section>`
     : "";
   const productionHandoffHtml = item.productionHandoff?.length
     ? `<section class="detail-section" id="production-handoff"><div class="detail-section-heading"><span>PRODUCTION HANDOFF / INTEGRATION CHECKLIST</span><h2>What needs to happen before launch</h2><p>These are production integration requirements, not features included in this browser demo.</p></div><ol class="detail-handoff-list">${item.productionHandoff.map((step, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><p>${escapeHtml(step)}</p></li>`).join("")}</ol></section>`
@@ -146,11 +146,11 @@ function renderPage(item) {
       </div>
       <div class="detail-facts"><div><span>AUDIENCE</span><strong>${escapeHtml(item.audience)}</strong></div><div><span>TARGET REVENUE MODEL</span><strong>${escapeHtml(item.revenue)}</strong></div><div><span>TECHNICAL FOUNDATION</span><strong>${escapeHtml(item.stack)}</strong></div><div><span>EVIDENCE</span><strong>${escapeHtml(item.evidenceLabel || "Concept specification")}</strong></div></div>
     </section>
+    ${buyerDecisionHtml}
     ${liveDemoHtml}
     <section class="detail-content shell">
       <div class="detail-main-column">
         <section class="detail-section" id="brief"><div class="detail-section-heading"><span>01 / THE BRIEF</span><h2>The job this blueprint solves</h2></div><p>${escapeHtml(item.description)}</p><div class="detail-callout"><span>CONVERSION PATH</span><p>${escapeHtml(item.conversionPath)}</p></div></section>
-        ${buyerDecisionHtml}
         <section class="detail-section" id="capabilities"><div class="detail-section-heading"><span>02 / CAPABILITIES</span><h2>${runnable ? "What works in this demo" : "What you will build"}</h2></div><ul class="detail-feature-list">${list(item.features)}</ul></section>
         <section class="detail-section" id="structure"><div class="detail-section-heading"><span>03 / STRUCTURE</span><h2>Page and workflow map</h2></div><ol class="detail-page-map">${(item.sections || []).map((section, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><strong>${escapeHtml(section)}</strong></li>`).join("")}</ol></section>
         ${walkthroughHtml}

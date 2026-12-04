@@ -135,3 +135,15 @@ The next work remains: eight detail pages' buyer-first copy pass, then Product C
 ## Active development handoff — Tracepath
 
 Branch `feat/tracepath-interactive-explainer` adds the tenth runnable package and fourteenth catalogue entry. The package has five deterministic branches, SVG route highlighting, trace navigation, illustrative waterfall and versioned exports. Package docs, manifest, provenance, Node and Chromium tests are integrated. Complete CI validation and fix every failure before merge; then verify the exact deployed Worker SHA and new routes. All Rights Reserved remains active.
+
+
+## Authoritative production baseline — 2026-12-04 (post-Tracepath)
+
+- Repository: `yqh-core/blueprint-atlas`; scope remains Blueprint Atlas only.
+- Latest production release: PR #57, merge/deploy SHA `850c656ad6b04b0ca2c6c25d4431d3f2ee50a310`.
+- Exact-head full CI Run `47234214805`: success. Production online acceptance Run `47234463346`: success, exact SHA verified across 68 routes, canonical URLs, sitemap, robots and same-origin frame policy.
+- Catalogue: 14 entries — 10 runnable packages and 4 concept briefs. Tracepath is the tenth runnable package.
+- Tracepath has five deterministic API request branches, scenario-driven SVG routing, inspectable trace navigation, illustrative waterfall and versioned JSON/text export. All scenario data is local and explicitly illustrative.
+- Package source and asset inventory is recorded in `docs/ASSET-PROVENANCE.md` and `assets/provenance.json`. Publisher authorship attestation remains pending; this is not a legal opinion.
+- Root and package rights remain All Rights Reserved. No external-use, commercial, client-delivery, redistribution or resale permission is granted.
+- Next: finish buyer-first copy and tutorial refinement across the ten runnable product detail journeys; improve comparison decision evidence; then evaluate next high-value product category against real buyer evidence before implementation. Do not build payment or grant licences before rights and buyer demand are validated.

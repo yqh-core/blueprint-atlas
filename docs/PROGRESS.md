@@ -610,3 +610,12 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Implemented five deterministic request branches, scenario-driven SVG routing, inspectable trace navigation, illustrative latency waterfall and versioned JSON/text exports.
 - Added buyer-facing package documentation, manifest, rights notice, provenance, Node tests and dedicated Chromium acceptance; integrated the catalogue, detail route, Registry, ZIP/SHA-256, build, smoke and CI.
 - All Rights Reserved remains active. Full exact-head CI, human visual review, buyer validation and production deployment acceptance remain separate gates.
+
+
+## 2026-12-04 — Tracepath production release completed
+
+- PR #57 merged: `850c656ad6b04b0ca2c6c25d4431d3f2ee50a310`.
+- Exact-head full CI Run `47234214805`: success. All ten package Chromium checks, site browser regression, comparison CSP, Node tests, build/smoke, package archives and Registry clean-consumer install passed.
+- Production online acceptance Run `47234463346`: success; exact deployed SHA verified across 68 routes, canonical URLs, sitemap, robots and same-origin frame policy.
+- Production catalogue: 14 entries (10 runnable packages, 4 concepts). Tracepath is live.
+- No third-party runtime dependencies or external assets added. All Rights Reserved remains in force; publisher authorship attestation remains pending.

@@ -83,11 +83,11 @@ try {
   }
   const comparisonPage = await (await fetch(base + '/compare/')).text();
   assert.match(comparisonPage, /BUYER DECISION WORKSPACE/);
-  assert.match(comparisonPage, /About integration effort/);
+  assert.match(comparisonPage, /Integration effort:/);
   assert.equal((comparisonPage.match(/data-kit=/g) || []).length, 10, 'comparison must expose all ten runnable packages');
   const comparisonData = await (await fetch(base + '/compare/comparison.json')).json();
   const comparisonLabels = comparisonData.matrix.map(row => row.label);
-  assert.ok(comparisonLabels.includes('Customisation and integration scope'));
+  assert.ok(comparisonLabels.includes('Production handoff work'));
   assert.ok(comparisonLabels.includes('Usage rights'));
 
   const llmsIndex = await (await fetch(base + '/llms.txt')).text();

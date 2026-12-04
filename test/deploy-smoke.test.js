@@ -55,7 +55,7 @@ test("deployment smoke verifies all ten kits, canonical URLs, sitemap and frame 
   });
   const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
   response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);
- },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,62);});
+ },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,68);});
 });
 
 test("deployment smoke rejects an unverified package manifest",async()=>{

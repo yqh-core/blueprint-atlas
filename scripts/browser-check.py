@@ -537,6 +537,8 @@ def main() -> None:
                 buyer_page.set_content(buyer_html, wait_until="domcontentloaded", timeout=10000)
                 buyer_page.add_style_tag(content=css)
                 assert buyer_page.locator("#buyer-fit").count() == 1, f"{blueprint_id} must explain buyer fit and non-fit"
+                assert buyer_page.locator(".detail-art-direction strong").count() == 1, f"{blueprint_id} must expose its product-specific visual direction"
+                assert f"detail-theme-{blueprint_id}" in buyer_page.locator("body").get_attribute("class"), f"{blueprint_id} must have its own art-direction theme"
                 assert buyer_page.locator(".detail-buyer-card.is-fit").count() == 1
                 assert buyer_page.locator(".detail-buyer-card.is-not-fit").count() == 1
                 assert buyer_page.locator("#production-handoff").count() == 1, f"{blueprint_id} must document production handoff"

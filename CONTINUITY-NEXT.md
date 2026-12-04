@@ -6,12 +6,12 @@ Scope: Blueprint Atlas only.
 
 ## Current source and production deployment
 
-- Main HEAD: `5216abe9fe05a848ff89e44928a4e6220f3689a8` (PR #66 acceptance-tooling correction).
+- Main HEAD: `0a985c6f4f06840835826ba04e804822c7543ea6` (PR #66 acceptance-tooling correction).
 - Latest product release and deployed source: PR #65 merge `03961259bc674dbba07d264f4f75d1ba9e18f890`.
 - Production: https://blueprint-atlas.yqhgry.workers.dev.
 - PR #65 exact-head CI Run #324 (`47302530064`) passed the complete Node, build, package, Chromium and comparison checks.
 - Production online acceptance Run #34 (`47303800935`) passed 70 routes plus canonical URLs, sitemap, robots and frame policy. Its build metadata confirmed product source `03961259bc674dbba07d264f4f75d1ba9e18f890`.
-- PR #64 repaired the online smoke workflow (merge `c584ad6ed8b161e50954d2f7717f098d466005a1`, CI Run #321). PR #66 aligned comparison smoke markers with the generated page and added deployed checks for `/src/app.js` and `/src/catalog.mjs` (merge `5216abe9fe05a848ff89e44928a4e6220f3689a8`, CI Run #327). PR #66 changed acceptance tooling only; it did not change product assets.
+- PR #64 repaired the online smoke workflow (merge `c584ad6ed8b161e50954d2f7717f098d466005a1`, CI Run #321). PR #66 aligned comparison smoke markers with the generated page and added deployed checks for `/src/app.js` and `/src/catalog.mjs` (merge `0a985c6f4f06840835826ba04e804822c7543ea6`, CI Run #327). PR #66 changed acceptance tooling only; it did not change product assets.
 - Catalogue: 14 entries — 10 runnable packages, 4 concept briefs. All ten runnable packages have dedicated buyer-facing detail journeys, real demos, package manifests, ZIP/SHA-256 and Registry validation. Comparison workspace: 16 grounded dimensions across five groups. Package Schema v1.0.0 and Agent Skill are shipped.
 - FORMA Modular Desk Configurator and Tracepath now use their actual package routes as live interactive previews in homepage cards, quick-detail modal and detail-page hero. Other screenshot-backed kits retain real browser captures.
 - Rights: all ten packages remain All Rights Reserved; `commercialLicense: not granted`. No commercial reuse, client delivery, public paid downloads or checkout are authorised. Publisher authorship attestation remains a separate rights-owner gate.

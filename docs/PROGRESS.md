@@ -673,3 +673,15 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Continuous provenance checks now detect drift between package manifests and the central ledger for source origin, publisher attestation, runtime dependencies and third-party asset inventory. Central source-origin entries were normalized to the package manifests.
 - Production online acceptance Run #47325603095 passed 70 routes plus canonical URLs, sitemap, robots and frame policy. The deployed source SHA is `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
 - No new products were added. Package Schema v1.0.0 and Agent Skill remain stable; MCP/CLI remain deferred. All ten packages remain All Rights Reserved, publisher attestation remains pending, and commercial use, checkout and paid source distribution remain disabled.
+
+
+
+## 2026-12-04 — Structural detail and supply-chain hardening (active branch)
+
+- Branch `feat/structural-detail-and-comparison-ux` is based on main `5663b9dfada0e62646c991adc0f1761d053eb6e8`.
+- Added ten distinct detail-page hero compositions: different copy/demo proportions, demo placement, preview framing and product-family hierarchy. Desktop art direction varies by product; mobile breakpoints restore a consistent readable order and preserve actual live demos.
+- Improved comparison table ergonomics: sticky decision-factor labels and header, long-content wrapping, alternating row scan lines, stronger difference highlighting, contained horizontal scrolling and mobile scroll snapping. All 16 dimensions and source facts remain intact.
+- Replaced movable GitHub Actions tags in all five workflows with full commit SHAs. Added a workflow-pin audit script, npm command and CI gate; recorded exact revisions in `assets/provenance.json`.
+- Transitive CI dependency closure remains incomplete: the root project has no npm dependencies, but fixed top-level `npx` tools still resolve transitive packages and do not yet have a complete SBOM/licence ledger. This is explicitly recorded as outstanding rather than overstated as audited.
+- This is an active PR branch. Exact-head CI, merge and production acceptance are pending; do not treat the work as released until those gates pass.
+- Package Schema v1.0.0 and Agent Skill remain unchanged; MCP/CLI remain deferred. All ten package licences remain All Rights Reserved; publisher attestation pending; no external commercial use, client delivery, checkout or paid distribution enabled.

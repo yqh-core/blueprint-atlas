@@ -58,15 +58,15 @@ const script = [
 '    chosen.forEach(item => {',
 '      const card = document.createElement("article"); card.className = "compare-summary-card";',
 '      addCell(card, "span", item.category, "compare-column-category"); addCell(card, "h3", item.title);',
-'      addCell(card, "p", item.buyerFit || "Buyer fit is not separately documented.");
-      const delivery = document.createElement("dl"); delivery.className = "compare-delivery-profile";
-      const addProfile = (label, value) => { const row = document.createElement("div"); addCell(row, "dt", label); addCell(row, "dd", value); delivery.append(row); };
-      addProfile("Runtime", item.runtime || "Not documented");
-      addProfile("Dependencies", item.dependencies.length ? item.dependencies.join(", ") : "None declared in package manifest");
-      addProfile("Production handoff", item.productionHandoff.length + " documented integration tasks");
-      addProfile("Data handling", item.dataHandling);
-      card.append(delivery);',
-'      const caveat = document.createElement("p"); caveat.className = "compare-summary-caveat";',
+''      addCell(card, "p", item.buyerFit || "Buyer fit is not separately documented.");',
+'      const delivery = document.createElement("dl"); delivery.className = "compare-delivery-profile";',
+'      const addProfile = (label, value) => { const row = document.createElement("div"); addCell(row, "dt", label); addCell(row, "dd", value); delivery.append(row); };',
+'      addProfile("Runtime", item.runtime || "Not documented");',
+'      addProfile("Dependencies", item.dependencies.length ? item.dependencies.join(", ") : "None declared in package manifest");',
+'      addProfile("Production handoff", item.productionHandoff.length + " documented integration tasks");',
+'      addProfile("Data handling", item.dataHandling);',
+'      card.append(delivery);',
+      const caveat = document.createElement("p"); caveat.className = "compare-summary-caveat";',
 '      addCell(caveat, "strong", "Not a fit when"); caveat.append(document.createTextNode(" " + (item.notFor || "No non-fit statement is documented."))); card.append(caveat);',
 '      const link = addCell(card, "a", "Open full product details ↗"); link.href = "/blueprint/" + item.id + "/"; summary.append(card);',
 '    });',

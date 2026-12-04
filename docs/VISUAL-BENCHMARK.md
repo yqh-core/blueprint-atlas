@@ -252,3 +252,75 @@ This starter intentionally stops at a local request preview. It does not mimic C
 Adopted patterns: a strong first-screen point of view, filterable work grid, structured case studies, services/process, a concise profile, contact CTA, reduced-motion support, semantic landmarks and automated keyboard checks. The sample project data is explicitly fictional; only verified client work and outcomes may be published in a real portfolio.
 
 Do not copy reference code, brand identity, imagery or protected layouts. Use the references for information architecture, content hierarchy and accessibility practices.
+
+
+## 2026-12-04 — Full VibeFather product and business parity benchmark
+
+Reference checked on 2026-12-04:
+- Homepage and live catalogue: https://vibefather.ai/
+- Template discovery: https://vibefather.ai/templates
+- Pricing and rights: https://vibefather.ai/pricing
+- Agent integrations: https://vibefather.ai/ai
+- Public integration source: https://github.com/liyupi/vibefather
+- Terms: https://vibefather.ai/terms
+
+The public site is a complete template-to-delivery business, not a gallery. Its product loop is: discover a relevant template → inspect a real demo → reuse the exact prompt and design system → build with a coding agent or download source → ship personal/client work under an explicit licence. The catalogue also communicates model/tool provenance and makes the agent workflow available through Skill, MCP and CLI. Pricing separates free personal/non-commercial use from paid commercial/source access and a lifetime option. Counts and prices are volatile snapshots; never hard-code competitor counters or assume their offer is our correct price.
+
+### Capability parity matrix
+
+| Capability | VibeFather reference pattern | Blueprint Atlas current baseline | Required Atlas direction |
+|---|---|---|---|
+| Discovery | Search, Featured/Popular/Latest, multi-facet taxonomy | Search, grouped filters, tags, evidence, sort | Complete Type / Use case / Role / Style / Effect facets, counts, AND semantics, clearable filters and URL/shareable states |
+| Catalogue scale | Hundreds of live demos and source projects | 14 entries: 10 runnable, 4 concepts | Expand by coherent buyer jobs and category coverage; never pad with concepts presented as runnable |
+| Cards | Large previews, outcome copy, tags, model/tool and access labels | Real captures for four featured runnable products; other entries have direct-entry cards | Real desktop/mobile capture for all ten runnable products; consistent card metadata, honest evidence/access labels |
+| Detail pages | Demo, exact prompt, DESIGN.md, variables, stack, model/tool, page/FAQ and source | Ten generated detail routes, prompt/design/source/evidence/rights | Standard complete product dossier; exact build recipe, variables, page map, integrations, screenshots, compatibility and changelog |
+| Reproducibility | Demo claimed to be built from its published prompt | Package tests and build artifacts; reproducibility needs per-release evidence | Clean-room build from the exact published prompt, compare output to demo, record commit/model/tool/versions and deviations |
+| Model comparison | Same prompt tested across multiple models, side-by-side results | No complete model comparison matrix | Versioned prompt benchmark runs, side-by-side real outputs, criteria and run metadata; never invent model rankings |
+| Agent Skill | Search, shortlist, ask variables once, build and compare | First Skill shipped and clean-consumer validated | Preserve workflow, support all ten packages, improve discovery and build handoff; test supported agent installation targets |
+| CLI | Search and add package files to a project | Not shipped | Implement lightweight package search/inspect/add/verify commands over the canonical catalogue and manifests |
+| MCP | Remote tools for search and retrieving package content | Not shipped | Implement read-only search/list/get/fetch/export tools over the same versioned catalogue; no separate business logic or auth claims |
+| LLM discoverability | Skill, llms.txt, llms-full.txt and Markdown detail endpoints | Machine-readable manifests and package files | Publish stable llms.txt, full index, per-package Markdown and versioned machine-readable API endpoints |
+| Source delivery | ZIP source downloads, prompts and design files | ZIP/SHA-256 and Registry install are CI prototypes; no public release asset | Stable versioned public release assets and checksums after rights approval; reproducible package manifests |
+| Commercial access | Free / Pro / Lifetime with explicit usage scope | All Rights Reserved; no external reuse rights granted | Design Free / Pro / Lifetime entitlement architecture; publish/activate only after rights owner approval and exact licence text |
+| Account/payment | Account, Stripe checkout, downloads, cancellation/refunds | No account, checkout or paid entitlement | Defer complex account backend until release mechanics; then implement entitlement-aware download, billing, cancellation and refund policy |
+| Trust and proof | Build method, demo, stated review process, model provenance, rights and refund policy | Automated tests and asset provenance; no external-user proof | Publish evidence reports, build methodology, limits, provenance and clear rights; do not fabricate reviews, usage, revenue or human QA |
+| Content operations | Frequent new templates and model variants | Ten runnable packages and four concept briefs | Establish a repeatable package production pipeline: brief → prompt/design → build → clean-room test → captures → manifest → release → catalogue |
+
+### Atlas execution priorities — revised
+
+**P0 — finish the current release batch**
+- Pass exact-head CI for PR #60, merge only after all required checks pass, deploy, then verify the exact production SHA and all ten product routes.
+- Finish all-ten detail pages and the 16-dimension comparison workspace.
+- Ensure product metadata, filters and detail facts come from the canonical package manifest rather than duplicated hard-coded strings.
+
+**P1 — make the library visually and operationally complete**
+- Capture real desktop and mobile screenshots for every runnable package; include viewport, date, source commit and test-run metadata.
+- Add model/tool provenance, prompt variables, page map, feature list, dependencies, integration requirements, limitations and package changelog to every product dossier.
+- Build the five taxonomy facets with real counts, robust AND filtering, useful sort modes and SEO-friendly category/detail routes.
+- Add prompt copy, Markdown exports, stable LLM indexes and direct demo/source actions.
+
+**P2 — close agent distribution parity**
+- Expand the existing Agent Skill to a polished, package-complete workflow.
+- Ship a small dependency-light CLI: search, inspect, add, verify and list.
+- Ship a read-only remote MCP surface using the same canonical catalogue and package contract.
+- Add agent compatibility setup guides and automated consumer-project smoke tests. Do not duplicate package metadata across integrations.
+
+**P3 — make package quality reproducible**
+- Establish a repeatable build pipeline for every new package and every published version.
+- Test each published prompt from a clean workspace and compare its output with the corresponding demo.
+- Build a model comparison system only when there are multiple actual builds of the same prompt; expose exact model/tool/version and evaluation criteria.
+- Keep automated checks, internal visual QA and external-user evidence as separate evidence classes. External interviews are not a prerequisite for product implementation and are not part of the current execution plan.
+
+**P4 — prepare and activate commercial delivery**
+- Design Free / Pro / Lifetime product tiers and entitlement rules based on the observed competitor model, but do not copy its prices or terms blindly.
+- Complete the rights chain and obtain the publisher's explicit approval of the exact versioned licence before granting any reuse rights.
+- After rights approval, publish stable source downloads, account entitlements, checkout, cancellation/refund controls and licence-aware download enforcement.
+- No purchase, revenue, customer count or conversion claim without actual records.
+
+### Strategic guardrails
+
+- Match the competitor's customer journey and capability breadth; do not copy its code, prompts, assets, wording, brand or protected expression.
+- Do not compete on fabricated catalogue size. Ten working packages are stronger than hundreds of empty concept cards.
+- Do not publish fake Popular, Trending, model leaderboards, user reviews, build counts or revenue metrics. Use editorial Featured and date-based Latest until actual usage telemetry exists.
+- Commercial parity is a product and delivery target, not proof of equal traffic, conversion, trust or revenue. Those outcomes cannot be guaranteed by feature implementation alone.
+- User interviews are explicitly out of the current development plan. Engineering can proceed with competitor analysis, package evidence, automated checks and owner-approved release gates.

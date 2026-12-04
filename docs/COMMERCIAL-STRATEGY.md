@@ -78,4 +78,11 @@ The licence matrix is documented in `docs/LICENSING-MATRIX.md`. Obtain legal rev
 
 The production catalogue has ten runnable packages and four concept briefs. The Agent Skill, ZIP packaging and shadcn Registry are technical distribution paths only; no MCP server or standalone CLI is shipped. All ten package manifests set `commercial.commercialLicense` to `not granted`. There is no live checkout, paid offer, external-use licence, verified customer purchase or revenue evidence.
 
-Next commercial work is evidence collection, not payment implementation: prepare a small set of buyer interviews around one concrete package, test willingness to pay for a clearly scoped licence only after rights are approved, record objections and support cost, and report actual purchase evidence separately from stated intent. Do not collect payments, publish sample prices as live offers, or advertise commercial-use rights before legal approval.
+Next commercial work is product and operational readiness, not interviews or payment collection: complete buyer-facing product information, comparison, reproducible package delivery, versioned entitlement design and a transparent rights matrix. Do not make interviews, recruitment or live-user testing prerequisites. Do not collect payments, publish sample prices as live offers, or advertise commercial-use rights before legal approval.
+
+
+## Buyer validation execution protocol — 2026-12-04
+
+External interviews, recruitment and user testing are not part of the active execution plan and are not release prerequisites. Use public competitor evidence, package-level acceptance, transparent capability boundaries and operational readiness to advance the product. Do not describe automated checks as demand or purchase validation.
+
+**Publisher gate:** authorship attestation is still pending. The root and all ten package licences remain All Rights Reserved, with `commercialLicense: not granted`. Do not copy source into customer projects, accept payment, or promise client/commercial use until the publisher confirms ownership and approves the exact written licence. The buyer plan can be used for problem discovery before that gate, but any paid offer test must wait.

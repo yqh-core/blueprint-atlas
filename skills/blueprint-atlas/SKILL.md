@@ -1,69 +1,87 @@
 ---
 name: blueprint-atlas
-description: Discover, evaluate, install, adapt and verify Blueprint Atlas website blueprint packages. Use when an agent needs to select a kit, inspect its source and rights, produce a tailored implementation plan, or verify a generated website against the package's manifest and acceptance criteria.
+description: Discover and evaluate Blueprint Atlas website blueprint packages, compare buyer fit and engineering requirements, inspect evidence and rights, and prepare a traceable implementation handoff. Use when an agent needs to select or assess a Blueprint Atlas kit.
 ---
 
-# Blueprint Atlas
+# Blueprint Atlas — agent handoff
 
-Use this skill to turn a Blueprint Atlas package into a reproducible implementation task. The package manifest is the source of truth; do not infer capabilities from screenshots or marketing copy.
+The canonical package manifest is the source of truth for package identity, version, runtime, dependencies, evidence, data handling, limitations, provenance and rights. Catalogue copy helps buyers discover a package; it must not override the manifest.
 
-## 1. Discover the package
+## 1. Establish the current package set
 
-1. Read the repository README and the selected package's `manifest.json`.
-2. Read its `README.md`, `PROMPT.md`, `DESIGN.md`, `TESTING.md`, `CHANGELOG.md` and `LICENSE.md`.
-3. Confirm the package ID, semantic version, runtime, dependencies, page map, data handling, evidence level and limitations.
-4. Validate the manifest against `schemas/package-manifest.schema.v1.json` (schema version 1.0.0). If a package declares an unknown schema version, stop and explain the compatibility issue.
+Repository: https://github.com/yqh-core/blueprint-atlas  
+Catalogue: `src/catalog.mjs`  
+Manifest contract: `schemas/package-manifest.schema.v1.json`  
+Runnable package source: `blueprints/<package-id>/`  
+Skill and distribution policy: `docs/AGENT-SKILL.md`
 
-## 2. Check rights before copying or adapting
+1. Read the current repository README and `CONTINUITY-NEXT.md` for the active release baseline.
+2. Treat concept briefs and runnable packages as different states. A concept has no runnable source package.
+3. For each candidate, inspect `manifest.json` first, then README, PROMPT, DESIGN, TESTING, CHANGELOG and LICENSE.
+4. Confirm ID, semantic version, schema version, evidence level, runtime, dependencies, data handling, limitations, provenance and commercial rights.
+5. Validate the manifest against schema v1.0.0. If the schema version is unknown or required fields conflict, stop and report the incompatibility.
 
-The repository's current default is All Rights Reserved. A public repository, demo, ZIP, registry entry or this Skill does not itself grant permission to copy, modify, deploy, deliver to clients, redistribute or resell package source.
+## 2. Select by buyer task — never by invented ranking
 
-- If the manifest says `commercial.commercialLicense: not granted`, do not copy package source into a new project or generate a derivative implementation. You may inspect the package metadata and explain the rights restriction.
-- If the user supplies a separate written licence or entitlement, verify its scope, package ID, version, permitted project count, client-delivery rights, redistribution rules and expiry before proceeding.
-- Never interpret a paid receipt, public URL or successful registry installation as a licence unless the entitlement explicitly identifies the applicable licence.
-- Do not provide legal advice or invent rights absent from the supplied licence.
+Before selecting a package, identify:
+- The buyer and the person who will operate the result.
+- The job to complete and the measurable business outcome.
+- Required routes, workflows and integrations.
+- Runtime constraints and the buyer's existing stack.
+- Data sensitivity, authentication and operational requirements.
+- The source-use rights needed for the intended deployment.
 
-## 3. Prepare an implementation brief
+Compare two or three plausible packages using buyer fit, non-fit, working capabilities, prerequisites, dependencies, production handoff, evidence and rights. Explain trade-offs in plain language. Do not invent ratings, popularity, implementation hours, cost estimates, customer results or a universal "best" package.
 
-When rights permit implementation, ask only for missing project-specific inputs. Produce a concise brief covering:
+A runnable demo proves only the behaviours exercised by its current implementation and tests. Read the limitations and production handoff before recommending it.
 
-- Business outcome and primary conversion action.
-- Target audience and positioning.
-- Required routes and page-level content.
-- Visual direction, design tokens, typography and responsive behaviour.
-- Functional requirements and interaction states.
-- Runtime, dependencies, integrations and data flows.
-- Content/assets the user must supply.
-- Acceptance criteria and known limitations.
+## 3. Rights gate — fail closed
 
-Reuse the package's existing design system and interaction patterns where appropriate. Do not copy unrelated brand identities, customer claims, testimonials, metrics or proprietary assets.
+The current repository and all ten runnable packages are All Rights Reserved. Their manifests declare `commercial.commercialLicense: not granted`.
 
-## 4. Implement in a controlled sequence
+- Public visibility, a demo, ZIP checksum, Registry item or Skill installation is not a licence.
+- You may describe package metadata and explain the published rights boundary.
+- Do not copy, adapt, redistribute, deploy or deliver package source for a new project unless the user provides a separate written licence that explicitly covers the package ID, version and intended use.
+- If a licence is supplied, check personal/commercial use, project count, client delivery, agency seats, SaaS embedding, redistribution, resale, attribution, third-party assets, updates, expiry and termination.
+- If any permission is unclear, stop before source reuse. Do not infer consent from repository ownership, public access or a payment receipt.
+- Do not give legal advice or claim that the repository owner has completed authorship attestation. That attestation is pending.
 
-1. Inspect the full package before editing.
-2. Preserve its declared runtime and avoid adding dependencies without a concrete need.
-3. Build the smallest complete user journey first.
-4. Implement semantic HTML, keyboard-operable controls, visible focus states and responsive layouts.
-5. Keep sample/local-only behaviour clearly distinct from real backend, email, analytics, authentication, payment or AI integrations.
-6. Never invent credentials, customer evidence, legal claims, prices or production integrations.
+## 4. Prepare a buyer-ready implementation brief
 
-## 5. Verify the result
+Only after the rights gate is satisfied, prepare:
+1. Buyer, audience, business outcome and primary conversion action.
+2. Required pages and end-to-end user workflow.
+3. Visual direction, design tokens, typography and responsive behaviour.
+4. Functional requirements and empty, invalid, loading, success and error states.
+5. Runtime, dependencies, integrations, data flows and secrets boundary.
+6. Assets/content the buyer must supply and their usage rights.
+7. Production handoff tasks, acceptance criteria and explicit exclusions.
+8. Package ID/version, manifest schema version and applicable licence reference.
 
-Run the package's documented checks and the host project's complete test suite. At minimum verify:
+Do not assume a sample form sends email, a local cart creates orders, a sample dashboard reads telemetry, or a checkout handoff processes payment.
 
-- Clean install and reproducible build.
-- Every declared route and primary interaction.
-- Empty, invalid, loading and success states where relevant.
-- Keyboard navigation and visible focus.
-- Narrow mobile viewport without horizontal overflow.
-- No unexpected console errors or external network calls.
-- Links, forms and downloads behave as documented.
-- Actual screenshots are captured from the running implementation, not CSS-only mock previews.
+## 5. Implement and verify only within granted scope
 
-Report automated results separately from human review and real-user evidence. A green test suite does not prove visual quality, production deployment, legal compliance or market demand.
+When source use is authorised:
+- Preserve package provenance and required notices.
+- Keep the implementation dependency-light; justify each new dependency.
+- Use semantic, keyboard-operable controls, visible focus and reduced-motion support.
+- Verify responsive layouts at narrow mobile, tablet and desktop widths.
+- Test primary workflows plus empty/error states, links, forms and exports.
+- Check console errors, unexpected network calls, secrets and data leakage.
+- Run the package checks and the host project's complete test suite.
+- Capture screenshots from the running implementation; never substitute CSS-only mockups for real product evidence.
+
+Do not label automated verification as human review, production readiness or user validation.
 
 ## 6. Return a traceable handoff
 
-Include the package ID/version, manifest schema version, source commit or release, licence/entitlement reference, files changed, commands run, test results, screenshots, known limitations and deployment URL (only if actually verified).
+Report:
+- Package ID and version; source commit or release.
+- Manifest schema version and evidence level.
+- Licence/entitlement reference and exact scope.
+- Files changed, commands run and test results.
+- Screenshots, known limitations and production integration tasks.
+- Deployment URL only when the exact deployed revision has been checked.
 
-Do not claim production deployment or commercial rights without direct evidence.
+Separate facts, assumptions and unresolved questions. Never claim sales, adoption, performance or rights without direct evidence.

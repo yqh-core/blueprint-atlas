@@ -70,3 +70,8 @@ Before publishing any paid or external-use package:
 ## Distribution clarification — 2026-12-03
 
 All 10 runnable packages are included in this matrix. The ZIP, checksum, Registry and Agent Skill paths are technical delivery mechanisms only; none grants external-use rights. The Agent Skill is shipped, but it must continue to respect each package's current All Rights Reserved status. There is still no public release asset or download CTA.
+
+
+## Publisher approval gate — 2026-12-04
+
+The technical provenance inventory is complete, but the publisher's authorship/rights attestation is still pending. Inventory results are not a legal opinion and do not independently prove ownership. No external-use permission is granted by this repository. Before a licence or paid pilot is published, the publisher must confirm the rights chain for original code and artwork, review all third-party notices, obtain qualified legal review where appropriate, approve exact licence text/version and attach it to each eligible package release. Until then, retain All Rights Reserved and `commercialLicense: not granted` for all ten packages.

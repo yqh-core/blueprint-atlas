@@ -1,46 +1,43 @@
 # Blueprint Atlas — Buyer comparison experience
 
-Updated: 2026-12-03
+Updated: 2026-12-04
 
 ## Purpose
 
-The comparison route (/compare/) helps a buyer choose between runnable packages before committing to an implementation. It is not a popularity ranking, product recommendation model or cost calculator.
+\`/compare/\` is a decision workspace for buyers choosing between runnable packages. It is not a popularity ranking, recommendation engine, price calculator or implementation estimate.
 
-## Compared dimensions
+## Selection and decision model
 
-1. **Buyer fit:** intended audience and primary outcome.
-2. **Technology stack:** documented frameworks and implementation technologies.
-3. **Runtime and setup:** actual local prerequisites and run instructions.
-4. **Included deliverables:** the package documentation files and manifest.
-5. **Working capabilities:** behaviours implemented in the runnable demo.
-6. **Customisation and integration scope:** systems and variables that must be connected or replaced.
-7. **Current functional boundaries:** simulations, missing backends and non-production behaviours.
-8. **Verification evidence:** exact scope of automated checks and remaining evidence gaps.
-9. **Usage rights:** current licence boundary, not an inferred permission.
+- All ten automated-verified packages with both a live demo and source reference are eligible.
+- Select two or three packages; concept briefs are excluded.
+- Selection summaries show each package's best-fit buyer and explicit non-fit.
+- A side-by-side matrix groups 16 decision dimensions into buyer decision, build requirements, included package, production integration, and evidence/rights.
+- A "differences only" control hides rows whose documented values are identical across the current selection.
+- The table remains keyboard-scrollable and usable on mobile.
 
-Users can select two or three packages. The page uses canonical catalogue records and a shared comparison matrix helper; it does not duplicate product facts in a second data store.
+## Canonical data and field precedence
+
+The comparison is generated from \`src/catalog.mjs\` and each selected package's \`manifest.json\`. Catalogue records supply buyer-facing descriptions, buyer fit, capabilities, walkthrough and production handoff. Package manifests supply declared dependencies, data handling, limitations and commercial permission.
+
+If a manifest field is absent, the interface says it is not documented. An empty dependency list is rendered as "None declared in package manifest"; it is not described as proof that the complete deployment environment has no dependencies.
 
 ## Cost and evidence policy
 
-Do not invent implementation hours, integration prices, user demand, ratings or product rankings. Integration scope is shown as documented work to plan. Actual cost depends on the buyer's existing stack, provider choices, data model, security requirements and delivery scope.
+Do not invent implementation hours, integration prices, user demand, ratings or product rankings. Show concrete production handoff tasks instead. Actual cost depends on the buyer's existing stack, providers, data model, security requirements and delivery scope.
 
-The comparison only includes entries marked automated-verified that have both a runnable demo and source reference. Automated evidence is not human review, production deployment or real-user validation.
+Automated verification means the named CI and browser checks passed. It does not establish human visual review, production integrations, legal ownership, user adoption or revenue.
 
-## Quality gates
+## Rights policy
 
-- All eight runnable products appear once; concepts never appear as runnable choices.
-- At least two and no more than three products can be compared.
-- Every matrix column is generated from the canonical catalogue.
-- Every row has a stable decision dimension and grounded source fields.
-- Rights remain explicit; comparison does not grant source reuse.
-- Keyboard operation, accessible labels, responsive overflow and empty-selection states are tested.
-- /compare/ is included in the production sitemap and online route acceptance.
+All ten current package manifests declare \`commercialLicense: not granted\`. The comparison explains that public demos, source visibility, ZIP packaging and Registry installation do not grant source-reuse rights. No download or purchase CTA may imply otherwise.
 
+## Acceptance gates
 
-## CSP and accessibility hardening — 2026-12-03
-
-The comparison page must not depend on inline executable JavaScript because the production Content Security Policy is intentionally strict (script-src 'self'). Its interaction code is emitted as /compare/comparison.js and loaded from the same origin. The comparison data is served from a same-origin JSON endpoint; no inline executable script or event handler is used.
-
-Each product choice uses a label containing only its checkbox and descriptive text. The demo link is a sibling anchor, never nested inside the label. The integration row is named "Customisation and integration scope" because catalogue variables are not all production integrations and must not be misrepresented as priced engineering effort.
-
-The Chromium acceptance serves the built site over localhost with a same-origin CSP header and checks that the page loads, the script runs, all eight choices render, selection limits work, links remain separate and mobile layout has no page-level overflow.
+- Ten runnable products appear once; four concepts are excluded.
+- Two or three selections render; a fourth selection is rejected.
+- Every matrix row is generated from canonical catalogue/manifest data.
+- Difference-only mode hides identical rows and restores them when disabled.
+- Empty selection, one-selection and comparison states are clear.
+- Rights and missing data are explicit.
+- Keyboard operation, labels, CSP, mobile overflow and browser errors are tested.
+- \`/compare/\` remains in sitemap and production online acceptance.

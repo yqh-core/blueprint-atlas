@@ -1,49 +1,50 @@
-# Agent Skill — Blueprint Atlas
+# Agent distribution — Blueprint Atlas
 
 Updated: 2026-12-04
 
-## First adapter
+## Current shipped interface
 
-The first agent integration is the lightweight `blueprint-atlas` Agent Skill at `skills/blueprint-atlas/SKILL.md`. It follows the open Agent Skills convention: a directory containing a `SKILL.md` with YAML frontmatter (`name`, `description`) and concise, progressive instructions.
+The repository ships one lightweight Agent Skill at `skills/blueprint-atlas/SKILL.md`. CI installs it into a clean Claude Code consumer project from the exact checkout. The Skill uses the canonical package manifest v1.0.0 and is designed for discovery, buyer-fit evaluation, evidence review and traceable handoff.
 
-The Skill is intentionally an instruction adapter, not a second package catalogue or a remote execution service. It reads package metadata and documentation already shipped in the repository.
+The Skill is not an API, MCP server, CLI, package licence or source-use entitlement.
 
-## Shared package contract
+## Canonical contract
 
-- Canonical contract: `schemas/package-manifest.schema.v1.json`.
-- Current schema version: `1.0.0`.
-- Canonical package identity: `id` + semantic `version`.
-- Canonical quality evidence: `evidence.level`; never upgrade a claim without new evidence.
-- Canonical rights field: `commercial.commercialLicense`; `not granted` is a hard stop for source reuse.
-- ZIP, shadcn Registry and Agent Skill must consume the same package manifest and must not maintain parallel entitlement rules.
+All distribution adapters must consume:
+- `schemas/package-manifest.schema.v1.json`
+- `blueprints/<id>/manifest.json`
+- the package's README, PROMPT, DESIGN, TESTING, CHANGELOG and LICENSE files.
 
-## Adapter responsibilities
+Catalogue data may enrich buyer-facing copy, but may not override manifest identity, version, runtime, dependencies, evidence, provenance or rights. Unknown schema versions and missing rights must fail closed.
 
-1. Discover package and inspect all required documentation.
-2. Validate schema compatibility and package version.
-3. Enforce rights before source reuse.
-4. Produce a tailored implementation brief.
-5. Run the documented acceptance checks.
-6. Return a traceable evidence and limitations report.
+## Agent workflow
 
-## Scope boundaries
+1. Discover current repository baseline and package inventory.
+2. Compare likely candidates by buyer fit, prerequisites, capabilities, integration work, evidence and limitations.
+3. Read manifest and package documentation before describing a kit as runnable.
+4. Check rights before copying or adapting source. Current rights are All Rights Reserved; commercial permission is not granted.
+5. Prepare an implementation brief only after a valid licence is supplied.
+6. Verify the resulting project and return a traceable handoff.
 
-- No network API, account, payment, telemetry or background execution is required.
-- No MCP server or CLI is introduced in this phase.
-- The Skill does not bypass the repository licence or create external-use permission.
-- MCP/CLI should be considered only after observable user demand demonstrates a repeated workflow that the Skill and ZIP cannot serve.
+See `skills/blueprint-atlas/SKILL.md` for operational instructions.
 
-## Acceptance
+## Why MCP and CLI remain deferred
 
-- [x] Agent Skills frontmatter and folder convention are valid.
-- [x] The Skill references the versioned manifest schema.
-- [x] The Skill blocks source reuse when external rights are not granted.
-- [x] It distinguishes automated verification, human review and real-user evidence.
-- [x] It does not claim MCP, CLI, payment or production deployment.
+Do not add interfaces to satisfy a competitor feature checklist. A new networked interface adds versioning, compatibility, security, abuse, uptime, support and rights-enforcement work.
 
-Validated in the main CI run 47067084744, which installs the Skill from the exact checked-out workspace into a clean consumer project. The Skill is shipped; MCP and standalone CLI remain deferred.
+MCP becomes justified only when repeated, evidenced agent workflows require live package discovery or structured retrieval that the current website, repository and Skill cannot handle reliably. CLI becomes justified only when users repeatedly need scripted local package operations beyond the existing ZIP/Registry flow.
 
+Before either is approved, collect:
+- Repeated task examples and user roles.
+- Required operations and least-privilege permissions.
+- Expected request volume and latency.
+- Authentication, rate-limit, logging and privacy model.
+- Compatibility/versioning and deprecation policy.
+- Rights enforcement and source-delivery threat model.
+- Maintenance owner and measurable support benefit.
 
-## Current distribution baseline — 2026-12-04
+Both adapters must consume the same versioned manifest and never invent or broaden licence rights.
 
-The same v1.0.0 package manifest contract is used by all ten runnable packages, the ZIP exporter and shadcn Registry. The first Agent Skill is shipped and its clean-consumer installation is CI-verified. All ten packages currently withhold external-use rights. MCP and standalone CLI remain deferred until real repeated user workflows justify another adapter; if introduced, they must consume the existing manifest and fail closed on `commercialLicense: not granted`.
+## Commercial boundary
+
+The ten runnable packages currently declare `commercial.commercialLicense: not granted` in their package manifests. Skill installation, GitHub visibility, Registry installation, ZIP creation and checksums do not grant reuse permission. No purchase CTA, checkout or paid download is live.

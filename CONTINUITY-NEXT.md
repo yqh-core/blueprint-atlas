@@ -33,7 +33,7 @@ Work in this batch:
 3. Improve buyer comparison selection summaries, production handoff matrix and differences-only mode while keeping scripts/data same-origin for strict CSP.
 4. Expand comparison unit/browser tests.
 5. Upgrade Agent Skill selection, rights and traceable handoff instructions.
-6. Add the buyer interview and paid-pilot validation protocol; do not claim interviews or sales have happened.
+6. Keep buyer interviews and live-user testing out of the active plan; focus on product capability, release reproducibility and commercial operations.
 7. Synchronize README, ROADMAP, PROGRESS and this continuity handoff.
 
 After merge, record exact PR head CI, merge SHA and production online acceptance. Do not equate PR CI with deployed-site acceptance.
@@ -72,7 +72,7 @@ After merge, record exact PR head CI, merge SHA and production online acceptance
 
 1. Run full PR CI, fix any actual failures, and merge the exact tested head.
 2. Verify production deployment and exact deployed SHA.
-3. Use the buyer validation protocol with real participants; record only observed evidence and voluntary next steps.
+3. Complete reproducible source release, versioned entitlements and a buyer-facing commercial readiness review; do not enable external-use rights until publisher/legal approval.
 4. Obtain publisher authorship attestation and approve licence text before any external source reuse.
 5. Only after repeated need is observed, decide whether a read-only MCP adapter adds value beyond the website and Agent Skill. Keep CLI deferred.
 6. Reassess the next product based on repeated buyer jobs, not catalogue count.

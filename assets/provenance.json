@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "reviewedAt": "2026-12-04",
-  "reviewScope": "Static inventory of all ten runnable package folders, root runtime assets, manifests, lockfile and CI-only tools.",
+  "reviewScope": "Static inventory of all ten runnable package folders, root runtime assets, manifests, lockfile and CI-only tools. GitHub Actions workflow references are pinned to full commit SHAs and checked by scripts/audit-workflow-pins.mjs.",
   "reviewMethod": "Repository tree and source inspection plus a repeatable CI audit for local asset references, remote asset/network calls, bundled fonts, runtime dependencies, manifest rights and asset provenance.",
   "publisherAttestation": "pending",
   "captureEvidence": {
@@ -270,35 +270,40 @@
       "version": "v7",
       "license": "MIT",
       "scope": "GitHub Actions CI only",
-      "source": "https://github.com/actions/checkout"
+      "source": "https://github.com/actions/checkout",
+      "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1"
     },
     {
       "name": "actions/setup-node",
       "version": "v7",
       "license": "MIT",
       "scope": "GitHub Actions CI only",
-      "source": "https://github.com/actions/setup-node"
+      "source": "https://github.com/actions/setup-node",
+      "commit": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
     },
     {
       "name": "actions/cache",
       "version": "v6",
       "license": "MIT",
       "scope": "GitHub Actions CI only",
-      "source": "https://github.com/actions/cache"
+      "source": "https://github.com/actions/cache",
+      "commit": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9"
     },
     {
       "name": "actions/setup-python",
       "version": "v7",
       "license": "MIT",
       "scope": "GitHub Actions CI only",
-      "source": "https://github.com/actions/setup-python"
+      "source": "https://github.com/actions/setup-python",
+      "commit": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
     },
     {
       "name": "actions/upload-artifact",
       "version": "v6",
       "license": "MIT",
       "scope": "GitHub Actions CI only",
-      "source": "https://github.com/actions/upload-artifact"
+      "source": "https://github.com/actions/upload-artifact",
+      "commit": "b7c566a772e6b6bfb58ed0dc250532a479d7789f"
     },
     {
       "name": "wrangler",

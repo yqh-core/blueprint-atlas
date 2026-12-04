@@ -42,12 +42,15 @@ def main() -> None:
             assert page.locator("#compare-table tbody tr[data-dimension]").count() == 16
             assert page.locator("#compare-summary-grid .compare-summary-card").count() == 3
             assert page.locator(".compare-delivery-profile").count() == 3
-            assert page.locator(".compare-delivery-profile dt").count() == 18
-            assert page.locator(".compare-delivery-profile dt").filter(has_text="Production handoff").count() == 3
+            assert page.locator(".compare-delivery-profile dt").count() == 21
+            assert page.locator(".compare-delivery-profile dt").filter(has_text="Package dependencies").count() == 3
+            assert page.locator(".compare-delivery-profile dt").filter(has_text="Buyer prerequisites").count() == 3
+            assert page.locator(".compare-delivery-profile dt").filter(has_text="Production integration").count() == 3
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Data handling").count() == 3
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Evidence status").count() == 3
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Usage rights").count() == 3
             assert page.locator(".compare-summary-handoff").count() == 3
+            assert page.locator(".compare-summary-handoff summary").first.inner_text().endswith("production integration tasks")
             page.locator(".compare-summary-handoff summary").first.click()
             assert page.locator(".compare-summary-handoff[open] li").count() > 0
             assert page.locator(".compare-kit-option label a").count() == 0

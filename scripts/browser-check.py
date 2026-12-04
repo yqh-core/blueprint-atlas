@@ -554,7 +554,8 @@ def main() -> None:
                     assert live_preview.count() == 1, f"{blueprint_id} detail hero must expose its real interactive demo"
                     assert live_preview.get_attribute("src") == f"/blueprints/{blueprint_id}/"
                     assert "allow-scripts" in live_preview.get_attribute("sandbox")
-                assert_accessible_semantics(buyer_page, f"{blueprint_id} buyer detail")                buyer_page.set_viewport_size({"width": 390, "height": 844})
+                assert_accessible_semantics(buyer_page, f"{blueprint_id} buyer detail")
+                buyer_page.set_viewport_size({"width": 390, "height": 844})
                 assert buyer_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"{blueprint_id} buyer detail overflows on mobile"
                 buyer_page.close()
 

@@ -73,8 +73,8 @@ jobs:
           fi
           git fetch --no-tags --depth=1 origin "$BEFORE_SHA"
           changed_files="$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA")"
-          printf 'Changed files in this push:\\n%s\\n' "$changed_files"
-          if printf '%s\\n' "$changed_files" | grep -Eq '^(index.html|methodology.html|styles.css|_headers|robots.txt|registry.json|src/|assets/|blueprints/|scripts/build.mjs|scripts/generate-blueprint-pages.mjs|wrangler.jsonc|worker.js|package.json|package-lock.json)'; then
+          printf 'Changed files in this push:\n%s\n' "$changed_files"
+          if printf '%s\n' "$changed_files" | grep -Eq '^(index.html|methodology.html|styles.css|_headers|robots.txt|registry.json|src/|assets/|blueprints/|scripts/build.mjs|scripts/generate-blueprint-pages.mjs|wrangler.jsonc|worker.js|package.json|package-lock.json)'; then
             echo "expected_commit=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
             echo "This push changes production build inputs; wait for the exact deployed commit."
           else

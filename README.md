@@ -73,6 +73,7 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [Commercial site benchmark and product gap plan](docs/COMMERCIAL-SITE-BENCHMARK.md)
 - [Dedicated detail page system](docs/DETAIL-PAGE-SYSTEM.md)
 - [Buyer comparison experience](docs/COMPARISON-EXPERIENCE.md)
+- [Execution direction override](docs/EXECUTION-DIRECTION-OVERRIDE.md)
 - [Source and third-party asset audit](docs/SOURCE-PROVENANCE-AUDIT.md)
 - [Next product research](docs/NEXT-PRODUCT-RESEARCH.md)
 - [Versioned package manifest schema](schemas/package-manifest.schema.v1.json)

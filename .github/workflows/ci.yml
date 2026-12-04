@@ -47,6 +47,8 @@ jobs:
         run: npx --yes wrangler@4.160.0 deploy --dry-run --outdir /tmp/blueprint-atlas-wrangler-dry-run
       - name: Package and verify every blueprint archive
         run: npm run package:blueprints
+      - name: Generate source release manifest and consolidated checksums
+        run: node scripts/write-release-manifest.mjs
       - name: Build shadcn registry and install into a clean project
         run: |
           npx --yes shadcn@4.23.1 build --output /tmp/blueprint-atlas-registry
@@ -126,5 +128,7 @@ jobs:
             /tmp/creative-portfolio-evidence/*.png
             /tmp/blueprint-atlas-packages/*.zip
             /tmp/blueprint-atlas-packages/*.sha256
+            /tmp/blueprint-atlas-packages/release-manifest.json
+            /tmp/blueprint-atlas-packages/SHA256SUMS.txt
           if-no-files-found: warn
           retention-days: 14

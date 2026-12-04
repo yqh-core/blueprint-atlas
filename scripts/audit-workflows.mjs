@@ -19,7 +19,8 @@ for (const name of files) {
     if (!packageToken || !/@\d+\.\d+\.\d+/.test(packageToken)) failures.push(name + ": npx package must use an exact semantic version: " + line.trim());
   }
   for (const line of content.split(/\r?\n/).filter(line => /pip install/.test(line))) {
-    const installArgs = line.slice(line.indexOf("pip install") + "pip install".length).trim();\n    const packages = installArgs.split(/\s+/).filter(token => token && !token.startsWith("-"));
+    const installArgs = line.slice(line.indexOf("pip install") + "pip install".length).trim();
+    const packages = installArgs.split(/\s+/).filter(token => token && !token.startsWith("-"));
     for (const pkg of packages) if (!/==\d/.test(pkg)) failures.push(name + ": Python package install must use an exact version: " + pkg);
   }
 }

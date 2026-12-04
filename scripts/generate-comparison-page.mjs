@@ -89,16 +89,16 @@ const script = [
 '      if (row.group !== activeGroup) { flushGroup(); activeGroup = row.group; }',
 '      const tr = document.createElement("tr"); tr.dataset.dimension = row.id; tr.dataset.different = String(different);',
 '      const heading = addCell(tr, "th", row.label); heading.scope = "row";',
-'      values.forEach((value, index) => {
-        const td = document.createElement("td"); td.dataset.product = chosen[index].title;
-        const lines = value.split("\\n").filter(Boolean);
-        if (value.length > 260 || lines.length > 4) {
-          const details = document.createElement("details"); details.className = "compare-cell-details";
-          const summary = document.createElement("summary"); summary.textContent = lines.slice(0, 2).join(" ").slice(0, 150) + "… Read full detail"; details.append(summary);
-          lines.forEach(line => addCell(details, "p", line)); td.append(details);
-        } else lines.forEach(line => addCell(td, "p", line));
-        tr.append(td);
-      });',
+'      values.forEach((value, index) => {',
+'        const td = document.createElement("td"); td.dataset.product = chosen[index].title;',
+'        const lines = value.split("\\n").filter(Boolean);',
+'        if (value.length > 260 || lines.length > 4) {',
+'          const details = document.createElement("details"); details.className = "compare-cell-details";',
+'          const summary = document.createElement("summary"); summary.textContent = lines.slice(0, 2).join(" ").slice(0, 150) + "… Read full detail"; details.append(summary);',
+'          lines.forEach(line => addCell(details, "p", line)); td.append(details);',
+'        } else lines.forEach(line => addCell(td, "p", line));',
+'        tr.append(td);',
+'      });',
 '      groupRows.push(tr);',
 '    });',
 '    flushGroup(); table.querySelector("tbody").replaceChildren(body);',

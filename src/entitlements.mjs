@@ -15,6 +15,7 @@ export function evaluateEntitlement({ grant, packageManifest, useCase, projectId
   const starts = new Date(grant.validFrom || grant.issuedAt).getTime();
   const ends = grant.expiresAt ? new Date(grant.expiresAt).getTime() : Number.POSITIVE_INFINITY;
   if (!Number.isFinite(current) || !Number.isFinite(starts) || current < starts) return deny("grant_not_yet_valid");
+  if (grant.expiresAt && !Number.isFinite(ends)) return deny("invalid_expiry");
   if (current >= ends) return deny("grant_expired");
   if (grant.maxProjects !== undefined && (!Number.isInteger(grant.maxProjects) || grant.maxProjects < 1 || !projectId || !Array.isArray(grant.projectIds) || !grant.projectIds.includes(projectId) || grant.projectIds.length > grant.maxProjects)) return deny("project_scope_exceeded");
   if (grant.maxSeats !== undefined && (!Number.isInteger(grant.maxSeats) || grant.maxSeats < 1 || !seatId || !Array.isArray(grant.seatIds) || !grant.seatIds.includes(seatId) || grant.seatIds.length > grant.maxSeats)) return deny("seat_scope_exceeded");

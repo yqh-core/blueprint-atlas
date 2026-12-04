@@ -108,6 +108,8 @@ jobs:
         run: python /tmp/blueprint-atlas-packages/extracted/tracepath-api-lifecycle-explainer/browser-check.py --output /tmp/tracepath-evidence
       - name: Verify Blueprint Atlas site in Chromium
         run: python scripts/browser-check.py --output /tmp/blueprint-atlas-browser-evidence
+      - name: Verify ten detail-page compositions at desktop and mobile in Chromium
+        run: python scripts/detail-layout-browser-check.py
       - name: Verify buyer comparison interactions in Chromium
         run: python scripts/comparison-browser-check.py
       - name: Upload desktop and mobile browser evidence

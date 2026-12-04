@@ -19,14 +19,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
       - name: Cache pinned npx tools
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.npm/_npx
           key: npx-${{ runner.os }}-skills-1.10.0-shadcn-4.23.1
@@ -68,14 +68,14 @@ jobs:
       - name: Verify public pages and internal-document boundary
         run: test -s dist/methodology.html && test ! -e dist/docs/CONTINUITY.md
       - name: Set up Python for browser acceptance tests
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       # GitHub-hosted runners are fresh. Cache both pip wheels and the exact
       # Playwright browser build; only download Chromium on a cache miss.
       - name: Cache Playwright Python and Chromium
         id: playwright-cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
             ~/.cache/pip
@@ -112,7 +112,7 @@ jobs:
         run: python scripts/comparison-browser-check.py
       - name: Upload desktop and mobile browser evidence
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: blueprint-atlas-browser-evidence
           path: |

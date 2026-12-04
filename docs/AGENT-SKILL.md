@@ -47,4 +47,4 @@ Both adapters must consume the same versioned manifest and never invent or broad
 
 ## Commercial boundary
 
-The ten runnable packages currently declare \`commercialLicense: not granted\`. Skill installation, GitHub visibility, Registry installation, ZIP creation and checksums do not grant reuse permission. No purchase CTA, checkout or paid download is live.
+The ten runnable packages currently declare \`commercial.commercialLicense: not granted\` in their package manifests. Skill installation, GitHub visibility, Registry installation, ZIP creation and checksums do not grant reuse permission. No purchase CTA, checkout or paid download is live.

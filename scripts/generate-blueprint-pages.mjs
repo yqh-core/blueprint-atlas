@@ -120,7 +120,7 @@ function renderPage(item) {
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">${jsonLd}</script>
 </head>
-<body class="detail-page ${runnable ? "is-runnable" : "is-concept"} ${themeClass ? " " + escapeHtml(themeClass) : ""}" data-art-direction="${escapeHtml(artDirection)}">
+<body class="detail-page ${runnable ? "is-runnable" : "is-concept"}${themeClass ? " " + escapeHtml(themeClass) : ""}" data-art-direction="${escapeHtml(artDirection)}">
   <a class="skip-link" href="#detail-main">Skip to blueprint details</a>
   <header class="site-header detail-site-header"><div class="header-inner shell">
     <a class="brand" href="/" aria-label="Blueprint Atlas home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>blueprint<span class="brand-light">atlas</span></span></a>

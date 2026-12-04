@@ -621,3 +621,10 @@ The source/asset provenance audit is complete and production-verified on the PR 
 
 - PR #67 merge: `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`; exact-head CI Run `47325297482` passed.
 - Production online acceptance Run `47325603095` passed 70 routes and confirmed the deployed source SHA.
+
+
+## Current execution checkpoint — 2026-12-04
+
+PR #69 is the active consolidated batch after PR #67. Its exact head passed full CI Run #350, including all ten package browser suites, ten desktop/mobile detail-page checks, buyer-comparison Chromium acceptance, ZIP/SHA-256 packaging, clean Registry consumer installation and evidence upload. The comparison decision summary is being tightened to expose package-declared dependencies, buyer prerequisites and production integration work as three separate decisions. Do not infer production deployment from CI. A prior Cloudflare preview build failed on an intermediate commit; require a successful preview for the final PR head and verify the deployed source SHA and public routes after merge.
+
+**Release boundary:** Package Schema v1.0.0 and Agent Skill remain unchanged. MCP/CLI distribution stays deferred. All ten package rights remain All Rights Reserved; no commercial/external-use/client-delivery permission, checkout or paid download is enabled. Do not dispatch source-release workflows without verified signed publisher/rightsholder approval.

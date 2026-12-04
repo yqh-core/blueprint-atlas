@@ -619,3 +619,12 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Production online acceptance Run `47234463346`: success; exact deployed SHA verified across 68 routes, canonical URLs, sitemap, robots and same-origin frame policy.
 - Production catalogue: 14 entries (10 runnable packages, 4 concepts). Tracepath is live.
 - No third-party runtime dependencies or external assets added. All Rights Reserved remains in force; publisher authorship attestation remains pending.
+
+
+## 2026-12-04 — Package Schema and rights alignment
+
+- Replaced the stale conceptual schema note with the actual canonical `schemas/package-manifest.schema.v1.json` v1.0.0 contract. Clarified catalogue projection versus portable package manifest, evidence vocabulary, provenance fields, rights semantics, ZIP/Registry/Agent Skill adapters and migration rules.
+- Updated the rights matrix from eight to ten runnable packages, adding FORMA Modular Desk Configurator and Tracepath. All ten remain All Rights Reserved with `commercialLicense: not granted`.
+- Updated Agent Skill and commercial strategy documentation: the Skill is shipped and CI-verified; MCP/CLI remain deferred until repeated real workflows justify them; payment remains blocked on approved rights and buyer evidence.
+- Marked FORMA's ninth-package brief as released and production-verified.
+- Next development focus: inspect and refine all ten buyer journeys and the comparison workspace against the now-complete package catalogue. Do not add another product or payment system until real buyer feedback and rights clearance justify it.

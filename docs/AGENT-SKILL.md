@@ -1,6 +1,6 @@
 # Agent Skill — Blueprint Atlas
 
-Updated: 2026-12-03
+Updated: 2026-12-04
 
 ## First adapter
 
@@ -42,3 +42,8 @@ The Skill is intentionally an instruction adapter, not a second package catalogu
 - [x] It does not claim MCP, CLI, payment or production deployment.
 
 Validated in the main CI run 47067084744, which installs the Skill from the exact checked-out workspace into a clean consumer project. The Skill is shipped; MCP and standalone CLI remain deferred.
+
+
+## Current distribution baseline — 2026-12-04
+
+The same v1.0.0 package manifest contract is used by all ten runnable packages, the ZIP exporter and shadcn Registry. The first Agent Skill is shipped and its clean-consumer installation is CI-verified. All ten packages currently withhold external-use rights. MCP and standalone CLI remain deferred until real repeated user workflows justify another adapter; if introduced, they must consume the existing manifest and fail closed on `commercialLicense: not granted`.

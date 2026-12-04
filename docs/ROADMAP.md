@@ -581,3 +581,12 @@ The source/asset provenance audit is complete and production-verified on the PR 
 - Production online acceptance Run `47234463346` passed against the exact deployed SHA and verified 68 routes, canonical URLs, sitemap, robots and same-origin frame policy.
 - Catalogue baseline is 14 entries: 10 runnable packages and 4 concept briefs. Tracepath is the tenth runnable package.
 - Next development should continue with buyer-first detail-page refinement and comparison evidence quality, then validate the next product demand before expanding the package count.
+
+
+## 2026-12-04 — Package Schema and rights alignment
+
+- Replaced the stale conceptual schema note with the actual canonical `schemas/package-manifest.schema.v1.json` v1.0.0 contract. Clarified catalogue projection versus portable package manifest, evidence vocabulary, provenance fields, rights semantics, ZIP/Registry/Agent Skill adapters and migration rules.
+- Updated the rights matrix from eight to ten runnable packages, adding FORMA Modular Desk Configurator and Tracepath. All ten remain All Rights Reserved with `commercialLicense: not granted`.
+- Updated Agent Skill and commercial strategy documentation: the Skill is shipped and CI-verified; MCP/CLI remain deferred until repeated real workflows justify them; payment remains blocked on approved rights and buyer evidence.
+- Marked FORMA's ninth-package brief as released and production-verified.
+- Next development focus: inspect and refine all ten buyer journeys and the comparison workspace against the now-complete package catalogue. Do not add another product or payment system until real buyer feedback and rights clearance justify it.

@@ -1,7 +1,7 @@
 # Product Brief — Interactive Product Configurator
 
 Updated: 2026-12-04  
-Status: implementation in progress; acceptance baseline remains authoritative  
+Status: released and production-verified (2026-12-04); acceptance baseline remains authoritative  
 Product family: Commerce / Product Configurator  
 Proposed package: **FORMA Modular Desk Configurator**  
 Scope: Blueprint Atlas only
@@ -161,3 +161,8 @@ Still required before release:
 - verify the exact deployed merge SHA and all new public routes.
 
 No stock, supplier quote, order, payment, manufacturing or commercial-use claim is made.
+
+
+## Release record — 2026-12-04
+
+FORMA Modular Desk Configurator shipped as the ninth runnable package in PR #54 (merge SHA `8c7ad594770b0f304701c275b8d68d4f022b8ce6`). Exact-head CI Run `47158422903` and production online acceptance Run `47226486300` passed; the deployed source SHA was verified across 61 routes. The product remains a local reference: compatibility rules, price and availability are illustrative, with no supplier inventory, order or payment backend. All Rights Reserved; no external-use or commercial licence is granted.

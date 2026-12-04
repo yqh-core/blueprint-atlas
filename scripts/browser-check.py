@@ -452,7 +452,7 @@ def main() -> None:
             assert not detail_errors, f"Detail page JavaScript errors: {detail_errors}"
             if not args.no_screenshots:
                 detail_page.screenshot(path=args.output / "json-workbench-detail-desktop.png", full_page=True)
-            assert detail_page.locator("body").get_attribute("class") == "detail-page is-runnable"
+            assert "detail-page" in detail_page.locator("body").get_attribute("class") and "is-runnable" in detail_page.locator("body").get_attribute("class") and "detail-theme-json-workbench" in detail_page.locator("body").get_attribute("class")
             assert not detail_page.locator(".detail-mobile-actions").is_visible()
             detail_page.set_viewport_size({"width": 390, "height": 844})
             assert detail_page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")

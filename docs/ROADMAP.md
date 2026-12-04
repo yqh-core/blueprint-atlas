@@ -611,9 +611,13 @@ The source/asset provenance audit is complete and production-verified on the PR 
 - Next development focus: inspect and refine all ten buyer journeys and the comparison workspace against the now-complete package catalogue. Do not add another product or payment system until real buyer feedback and rights clearance justify it.
 
 
-## Second-pass product experience — 2026-12-04
+## Second-pass product experience — 2026-12-04 (completed in PR #67)
 
 - Give each runnable detail page a product-specific art direction derived from its catalogue visual brief; preserve the actual runnable demo, product facts and rights disclosures.
 - Elevate runtime, declared dependencies, production handoff task count and manifest data handling into the selected-product comparison summaries, before the long engineering matrix.
 - Extend the asset audit so package-manifest provenance and the central ledger cannot silently drift; continue to fail closed on unreviewed assets, dependencies and rights.
 - Keep Package Schema v1.0.0 and Agent Skill stable. MCP/CLI remain deferred; no checkout, commercial licence or paid distribution is enabled.
+
+
+- PR #67 merge: `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`; exact-head CI Run `47325297482` passed.
+- Production online acceptance Run `47325603095` passed 70 routes and confirmed the deployed source SHA.

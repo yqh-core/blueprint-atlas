@@ -4,15 +4,15 @@ Updated: 2026-12-04
 
 ## Current shipped interface
 
-The repository ships one lightweight Agent Skill at \`skills/blueprint-atlas/SKILL.md\`. CI installs it into a clean Claude Code consumer project from the exact checkout. The Skill uses the canonical package manifest v1.0.0 and is designed for discovery, buyer-fit evaluation, evidence review and traceable handoff.
+The repository ships one lightweight Agent Skill at `skills/blueprint-atlas/SKILL.md`. CI installs it into a clean Claude Code consumer project from the exact checkout. The Skill uses the canonical package manifest v1.0.0 and is designed for discovery, buyer-fit evaluation, evidence review and traceable handoff.
 
 The Skill is not an API, MCP server, CLI, package licence or source-use entitlement.
 
 ## Canonical contract
 
 All distribution adapters must consume:
-- \`schemas/package-manifest.schema.v1.json\`
-- \`blueprints/<id>/manifest.json\`
+- `schemas/package-manifest.schema.v1.json`
+- `blueprints/<id>/manifest.json`
 - the package's README, PROMPT, DESIGN, TESTING, CHANGELOG and LICENSE files.
 
 Catalogue data may enrich buyer-facing copy, but may not override manifest identity, version, runtime, dependencies, evidence, provenance or rights. Unknown schema versions and missing rights must fail closed.
@@ -26,7 +26,7 @@ Catalogue data may enrich buyer-facing copy, but may not override manifest ident
 5. Prepare an implementation brief only after a valid licence is supplied.
 6. Verify the resulting project and return a traceable handoff.
 
-See \`skills/blueprint-atlas/SKILL.md\` for operational instructions.
+See `skills/blueprint-atlas/SKILL.md` for operational instructions.
 
 ## Why MCP and CLI remain deferred
 
@@ -47,4 +47,4 @@ Both adapters must consume the same versioned manifest and never invent or broad
 
 ## Commercial boundary
 
-The ten runnable packages currently declare \`commercial.commercialLicense: not granted\` in their package manifests. Skill installation, GitHub visibility, Registry installation, ZIP creation and checksums do not grant reuse permission. No purchase CTA, checkout or paid download is live.
+The ten runnable packages currently declare `commercial.commercialLicense: not granted` in their package manifests. Skill installation, GitHub visibility, Registry installation, ZIP creation and checksums do not grant reuse permission. No purchase CTA, checkout or paid download is live.

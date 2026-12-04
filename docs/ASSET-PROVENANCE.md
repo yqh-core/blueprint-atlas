@@ -118,3 +118,16 @@ The audit is intentionally conservative. A future dependency or third-party asse
 ### Tracepath package addition — 2026-12-04
 
 Tracepath adds no third-party runtime package, bundled font, remote font, icon dependency, raster image or remote runtime request. Its architecture graphic is original inline SVG; request scenarios and waterfall values are deterministic local fixtures. The package's automated Chromium and Node evidence is recorded in its manifest and PR #57. Publisher authorship attestation remains pending, and package rights remain All Rights Reserved.
+
+
+## 7. Continuous change review
+
+The asset audit is part of every full CI run, not a one-time checklist. Any package source, manifest, shared media, font, icon, dependency or remote asset change is reviewed against both the package manifest and this central ledger before merge.
+
+The audit now cross-checks, for every runnable package:
+- source origin and publisher-attestation state between the package manifest and central ledger;
+- declared runtime dependencies between both records;
+- third-party font, icon and image counts against the ledger;
+- the complete shared-media file inventory and screenshot hashes/byte sizes.
+
+A new or changed third-party asset remains fail-closed until its exact creator, canonical source, licence identifier/text, attribution, permitted use and file hash are recorded. The automated inventory does not approve legal rights. Publisher attestation remains a separate owner action.

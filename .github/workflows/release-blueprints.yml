@@ -17,7 +17,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: blueprint-atlas-source-release-\${{ inputs.release_tag }}
+  group: blueprint-atlas-source-release-${{ inputs.release_tag }}
   cancel-in-progress: false
 jobs:
   release:
@@ -38,24 +38,24 @@ jobs:
         run: npm ci
       - name: Verify publisher attestation, external-use rights and licence approval
         env:
-          BLUEPRINT_RELEASE_TAG: \${{ inputs.release_tag }}
-          BLUEPRINT_LICENSE_VERSION: \${{ inputs.license_version }}
-          BLUEPRINT_RIGHTS_APPROVAL_REFERENCE: \${{ inputs.rights_approval_reference }}
+          BLUEPRINT_RELEASE_TAG: ${{ inputs.release_tag }}
+          BLUEPRINT_LICENSE_VERSION: ${{ inputs.license_version }}
+          BLUEPRINT_RIGHTS_APPROVAL_REFERENCE: ${{ inputs.rights_approval_reference }}
         run: node scripts/validate-release-authorization.mjs
       - name: Run full verification before packaging
         run: npm run check
       - name: Build versioned source bundles
         env:
-          BLUEPRINT_RELEASE_TAG: \${{ inputs.release_tag }}
+          BLUEPRINT_RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           npm run package:blueprints
           node scripts/write-release-manifest.mjs
       - name: Publish ZIPs and checksums
         env:
-          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
-          BLUEPRINT_RELEASE_TAG: \${{ inputs.release_tag }}
-          BLUEPRINT_LICENSE_VERSION: \${{ inputs.license_version }}
-          BLUEPRINT_RIGHTS_APPROVAL_REFERENCE: \${{ inputs.rights_approval_reference }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BLUEPRINT_RELEASE_TAG: ${{ inputs.release_tag }}
+          BLUEPRINT_LICENSE_VERSION: ${{ inputs.license_version }}
+          BLUEPRINT_RIGHTS_APPROVAL_REFERENCE: ${{ inputs.rights_approval_reference }}
         run: |
           NOTES="$(mktemp)"
           cat > "$NOTES" <<EOF

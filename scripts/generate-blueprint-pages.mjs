@@ -99,7 +99,8 @@ function renderPage(item) {
     ? `<section class="detail-section" id="production-handoff"><div class="detail-section-heading"><span>PRODUCTION HANDOFF / INTEGRATION CHECKLIST</span><h2>What needs to happen before launch</h2><p>These are production integration requirements, not features included in this browser demo.</p></div><ol class="detail-handoff-list">${item.productionHandoff.map((step, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><p>${escapeHtml(step)}</p></li>`).join("")}</ol></section>`
     : "";
   const troubleshootingHtml = (item.troubleshooting || []).map((entry, index) => `<details><summary>${escapeHtml(["Why is this happening?", "What should I check next?", "What is required before production?"][index] || "Troubleshooting note")}</summary><p>${escapeHtml(entry)}</p></details>`).join("");
-  const themeClass = runnable ? `detail-theme-${item.id}` : "";\n  const layoutClass = runnable ? `detail-layout-${item.id}` : "";
+  const themeClass = runnable ? `detail-theme-${item.id}` : "";
+  const layoutClass = runnable ? `detail-layout-${item.id}` : "";
   const artDirection = item.visual || `${item.category} product system`;
   return `<!doctype html>
 <html lang="en">

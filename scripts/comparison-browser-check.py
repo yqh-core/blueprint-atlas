@@ -46,7 +46,8 @@ def main() -> None:
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Production handoff").count() == 3
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Data handling").count() == 3
             assert page.locator(".compare-kit-option label a").count() == 0
-            assert page.locator("a.compare-kit-demo").count() == 10\n            assert page.locator("#compare-table tbody td[data-product]").count() == 48
+            assert page.locator("a.compare-kit-demo").count() == 10
+            assert page.locator("#compare-table tbody td[data-product]").count() == 48
             diff = page.locator("#compare-differences-only")
             all_rows = page.locator("#compare-table tbody tr[data-dimension]").count()
             diff.check()
@@ -70,7 +71,9 @@ def main() -> None:
             assert page.locator("#compare-summary-grid").is_hidden()
             page.set_viewport_size({"width": 390, "height": 844})
             choices.nth(0).check()
-            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")\n            assert page.locator("#compare-table tbody td").first.evaluate("(el) => getComputedStyle(el).display") == "grid"\n            assert page.locator("#compare-table tbody td").first.get_attribute("data-product")
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            assert page.locator("#compare-table tbody td").first.evaluate("(el) => getComputedStyle(el).display") == "grid"
+            assert page.locator("#compare-table tbody td").first.get_attribute("data-product")
             assert all(url.startswith(base) for url in requests)
             assert not errors, "; ".join(errors)
         finally:

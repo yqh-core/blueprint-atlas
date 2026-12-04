@@ -621,3 +621,13 @@ The source/asset provenance audit is complete and production-verified on the PR 
 
 - PR #67 merge: `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`; exact-head CI Run `47325297482` passed.
 - Production online acceptance Run `47325603095` passed 70 routes and confirmed the deployed source SHA.
+
+
+
+## Next UX and supply-chain batch — 2026-12-04 (active PR)
+
+- Structural product art direction: replace shared hero rhythm with ten product-specific first-screen compositions and real-demo framing; verify mobile reading order and responsive demo sizing.
+- Comparison workspace: retain all 16 dimensions while improving sticky labels, long-text wrapping, differences scanability and mobile horizontal navigation.
+- CI supply chain: pin every external GitHub Action to a full commit SHA and enforce it with a CI audit. Keep the provenance ledger aligned with the actual workflow references.
+- Remaining work after this batch: produce a reproducible inventory/SBOM for transitive dependencies used by CI-only tools (including exact resolved versions and licence evidence). Top-level `npx` versions alone do not establish a complete transitive dependency audit.
+- Agent distribution remains Package Schema v1.0.0 + Skill; no MCP/CLI feature-count work. Rights owner attestation and explicit external-use licence remain hard release gates.

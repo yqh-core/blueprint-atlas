@@ -17,7 +17,7 @@ async function walk(directory) {
 }
 for (const file of await walk(workflowRoot)) {
   const source = await readFile(file, "utf8");
-  for (const match of source.matchAll(/^\\s*uses:\\s*([^\\s#]+)\\s*$/gm)) {
+  for (const match of source.matchAll(/^\\s*uses:\\s*([^\\s#]+)(?:\\s+#.*)?\\s*$/gm)) {
     const reference = match[1];
     if (reference.startsWith("./") || reference.startsWith("docker://")) continue;
     const separator = reference.lastIndexOf("@");

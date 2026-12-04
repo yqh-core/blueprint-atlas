@@ -2,13 +2,13 @@
 
 **Review date:** 2026-12-04  
 **Repository:** https://github.com/yqh-core/blueprint-atlas  
-**Scope:** nine runnable packages, shared site assets, package/runtime dependencies, CI-only tools and rights notices.
+**Scope:** ten runnable packages, shared site assets, package/runtime dependencies, CI-only tools and rights notices.
 
 ## Executive result
 
 The repeatable inventory found:
 
-- **9 runnable packages; 0 declared runtime dependencies** in package manifests.
+- **10 runnable packages; 0 declared runtime dependencies** in package manifests.
 - Root package.json has no dependencies or devDependencies; package-lock.json contains only the root project record.
 - No bundled font files or remote web-font service references.
 - No third-party icon package; interfaces use inline SVG, CSS shapes and Unicode glyphs.
@@ -33,6 +33,7 @@ The machine-readable inventory is assets/provenance.json. CI enforces package ma
 | Stillpoint Studio Appointment Booking | In-repository HTML/CSS/JS | 0 | System stack | Unicode/CSS | None |
 | Aster Studio Creative Portfolio | In-repository HTML/CSS/JS | 0 | System/Georgia | Unicode/CSS | None |
 | FORMA Modular Desk Configurator | In-repository HTML/CSS/JS modules | 0 | System/Inter fallback | Inline SVG/CSS | None |
+| Tracepath API Request Lifecycle Explorer | In-repository HTML/CSS/JS modules | 0 | System stack | Original inline SVG/CSS | None |
 
 "Inter" is a preferred local font-family name, not a downloaded asset. If it is unavailable on a device, the declared system fallback is used. No @font-face, Google Fonts import, remote font preconnect or font binary is shipped.
 
@@ -55,7 +56,7 @@ The four PNGs under evidence/mvp-preview/ are historical, non-runtime MVP captur
 
 ### Product/runtime dependencies
 
-- Each of the nine package manifests declares dependencies: [].
+- Each of the ten package manifests declares dependencies: [].
 - No package folder contains a package manager manifest or vendored runtime library.
 - The root package.json declares no runtime or development dependencies.
 - The root lockfile contains only the root project entry.
@@ -112,3 +113,8 @@ The audit is intentionally conservative. A future dependency or third-party asse
 - Review CI-only tools and their transitive dependencies when changing pinned versions.
 - Pin GitHub Actions to verified full commit SHAs as a separate supply-chain hardening task.
 - Define an explicit package licence before any external downloads, commercial use or client delivery is offered.
+
+
+### Tracepath package addition — 2026-12-04
+
+Tracepath adds no third-party runtime package, bundled font, remote font, icon dependency, raster image or remote runtime request. Its architecture graphic is original inline SVG; request scenarios and waterfall values are deterministic local fixtures. The package's automated Chromium and Node evidence is recorded in its manifest and PR #57. Publisher authorship attestation remains pending, and package rights remain All Rights Reserved.

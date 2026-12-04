@@ -572,3 +572,12 @@ The source/asset provenance audit is complete and production-verified on the PR 
 - The product is a complete static vertical slice: five scenario branches, shared deterministic state, SVG route highlighting, guided/direct trace inspection, illustrative latency waterfall, versioned JSON/text export and explicit engineering boundaries.
 - Added package docs, manifest, rights notice, provenance, Node tests and a dedicated Chromium acceptance suite; integrated the detail route, Registry, ZIP/SHA-256, build, smoke and CI checks.
 - All Rights Reserved remains active. Human visual review, buyer validation and production deployment acceptance are still separate gates.
+
+
+## 2026-12-04 — Tracepath released and production-verified
+
+- PR #57 merged as `850c656ad6b04b0ca2c6c25d4431d3f2ee50a310`.
+- Exact-head full CI Run `47234214805` passed, including all ten package Chromium suites, full-site browser regression, comparison CSP acceptance, Node tests, Registry clean-consumer install, ZIP/SHA-256 and Worker dry-run.
+- Production online acceptance Run `47234463346` passed against the exact deployed SHA and verified 68 routes, canonical URLs, sitemap, robots and same-origin frame policy.
+- Catalogue baseline is 14 entries: 10 runnable packages and 4 concept briefs. Tracepath is the tenth runnable package.
+- Next development should continue with buyer-first detail-page refinement and comparison evidence quality, then validate the next product demand before expanding the package count.

@@ -39,9 +39,11 @@ test("deployment smoke verifies all ten kits, canonical URLs, sitemap and frame 
   const routes={
    "/":["text/html; charset=utf-8",html("Blueprint Atlas",canonical("/"))],
    "/methodology":["text/html; charset=utf-8",html("Build methodology",canonical("/methodology"))],
-   "/compare/":["text/html; charset=utf-8",html("Compare kits",canonical("/compare/")+"BUYER DECISION WORKSPACE Side-by-side comparison <script src=\"/compare/comparison.js\"></script>")],
-   "/compare/comparison.js":["text/javascript; charset=utf-8","window.comparisonDataPath=true;window.addEventListener(String.fromCharCode(108,111,97,100),function(){window.comparisonReady=true;});"],
+   "/compare/":["text/html; charset=utf-8",html("Compare kits",canonical("/compare/")+"BUYER DECISION WORKSPACE Check fit before features <script src=\"/compare/comparison.js\"></script>")],
+   "/compare/comparison.js":["text/javascript; charset=utf-8","fetch(\"/compare/comparison.json\");window.addEventListener(String.fromCharCode(108,111,97,100),function(){window.comparisonReady=true;});"],
    "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:10},(_,i)=>({id:String(i)})),matrix:Array.from({length:16},(_,i)=>({id:String(i)}))})],
+   "/src/app.js":["text/javascript; charset=utf-8","preview-demo-frame dialog-live-preview-frame"],
+   "/src/catalog.mjs":["text/javascript; charset=utf-8","previewMode live-embed forma-modular-desk-configurator tracepath-api-lifecycle-explainer"],
    "/sitemap.xml":["application/xml; charset=utf-8",sitemap],
    "/BUILD-INFO.txt":["text/plain; charset=utf-8","Blueprint Atlas static build\nSource commit: test-commit\nBuild branch: main"],
    "/robots.txt":["text/plain; charset=utf-8",`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`],
@@ -59,7 +61,7 @@ test("deployment smoke verifies all ten kits, canonical URLs, sitemap and frame 
    if(request.url==="/methodology.html"){response.writeHead(307,{"location":"/methodology"});response.end();return;}
    const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
    response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);
- },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,68);});
+ },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,70);});
 });
 
 test("deployment smoke rejects an unverified package manifest",async()=>{
@@ -68,9 +70,11 @@ test("deployment smoke rejects an unverified package manifest",async()=>{
    ...previewAssetRoutes,
    "/":["text/html; charset=utf-8",html("Blueprint Atlas")],
    "/methodology":["text/html; charset=utf-8",html("Build methodology")],
-   "/compare/":["text/html; charset=utf-8",html("Compare kits",`<link rel="canonical" href="http://127.0.0.1:${request.headers.host}/compare/">BUYER DECISION WORKSPACE Side-by-side comparison <script src="/compare/comparison.js"></script>`)],
-   "/compare/comparison.js":["text/javascript; charset=utf-8","window.comparisonDataPath=true;window.addEventListener(String.fromCharCode(108,111,97,100),function(){window.comparisonReady=true;});"],
+   "/compare/":["text/html; charset=utf-8",html("Compare kits",`<link rel="canonical" href="http://127.0.0.1:${request.headers.host}/compare/">BUYER DECISION WORKSPACE Check fit before features <script src="/compare/comparison.js"></script>`)],
+   "/compare/comparison.js":["text/javascript; charset=utf-8","fetch(\"/compare/comparison.json\");window.addEventListener(String.fromCharCode(108,111,97,100),function(){window.comparisonReady=true;});"],
    "/compare/comparison.json":["application/json; charset=utf-8",JSON.stringify({packages:Array.from({length:9},(_,i)=>({id:String(i)})),matrix:Array.from({length:16},(_,i)=>({id:String(i)}))})],
+   "/src/app.js":["text/javascript; charset=utf-8","preview-demo-frame dialog-live-preview-frame"],
+   "/src/catalog.mjs":["text/javascript; charset=utf-8","previewMode live-embed forma-modular-desk-configurator tracepath-api-lifecycle-explainer"],
    "/blueprints/json-workbench/":["text/html; charset=utf-8",html("JSON Workbench"),{"x-frame-options":"SAMEORIGIN","content-security-policy":"frame-ancestors 'self'"}],
    "/blueprints/json-workbench/manifest.json":["application/json; charset=utf-8",JSON.stringify({id:"json-workbench",evidence:{level:"built"}})]
   };

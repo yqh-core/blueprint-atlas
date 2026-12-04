@@ -145,7 +145,7 @@
   "packages": [
     {
       "id": "json-workbench",
-      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "source": "Blueprint Atlas in-repository implementation",
       "publisherAttestation": "pending",
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
@@ -154,7 +154,7 @@
     },
     {
       "id": "devtool-launch-kit",
-      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "source": "Blueprint Atlas in-repository implementation",
       "publisherAttestation": "pending",
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
@@ -163,7 +163,7 @@
     },
     {
       "id": "micro-saas-marketing-kit",
-      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "source": "Blueprint Atlas in-repository implementation",
       "publisherAttestation": "pending",
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
@@ -172,7 +172,7 @@
     },
     {
       "id": "service-agency-leadgen-kit",
-      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "source": "Blueprint Atlas in-repository implementation",
       "publisherAttestation": "pending",
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
@@ -181,7 +181,7 @@
     },
     {
       "id": "commerce-storefront",
-      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "source": "Blueprint Atlas in-repository implementation",
       "publisherAttestation": "pending",
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
@@ -190,7 +190,7 @@
     },
     {
       "id": "operations-dashboard",
-      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "source": "Blueprint Atlas in-repository implementation",
       "publisherAttestation": "pending",
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
@@ -199,7 +199,7 @@
     },
     {
       "id": "appointment-booking",
-      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "source": "Blueprint Atlas in-repository implementation",
       "publisherAttestation": "pending",
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
@@ -208,7 +208,7 @@
     },
     {
       "id": "creative-portfolio",
-      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "source": "Blueprint Atlas in-repository implementation",
       "publisherAttestation": "pending",
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
@@ -217,7 +217,7 @@
     },
     {
       "id": "forma-modular-desk-configurator",
-      "source": "In-repository Blueprint Atlas implementation; no third-party source files identified by static inventory.",
+      "source": "Blueprint Atlas in-repository implementation",
       "publisherAttestation": "pending",
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
@@ -226,7 +226,7 @@
     },
     {
       "id": "tracepath-api-lifecycle-explainer",
-      "source": "Original in-repository Blueprint Atlas implementation; no third-party source files or runtime dependencies.",
+      "source": "Original in-repository Blueprint Atlas implementation",
       "publisherAttestation": "pending",
       "thirdPartyAssets": [],
       "runtimeDependencies": [],

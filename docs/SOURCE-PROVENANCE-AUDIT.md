@@ -4,7 +4,7 @@ Updated: 2026-12-03
 
 ## Scope and method
 
-The audit covers the eight runnable package directories under blueprints/, their manifests and package-specific LICENSE.md files, plus the root package manifest/lockfile and the versioned preview asset provenance manifest. Runtime source inspected: package HTML, CSS and browser JavaScript.
+The audit covers the ten runnable package directories under blueprints/, their manifests and package-specific LICENSE.md files, plus the root package manifest/lockfile and the versioned preview asset provenance manifest. Runtime source inspected: package HTML, CSS and browser JavaScript.
 
 The reproducible check is scripts/audit-third-party-assets.mjs, invoked by npm run check. It verifies that every runnable package declares its dependency list, has automated-verification metadata and retains the explicit rights boundary; it scans runtime files for remote font imports, external scripts/stylesheets/images, CSS remote assets, direct remote fetches and WebSockets.
 
@@ -13,19 +13,19 @@ The reproducible check is scripts/audit-third-party-assets.mjs, invoked by npm r
 ### Runtime dependencies
 
 - The root package is a zero-runtime-dependency static site; package-lock.json contains no installed application dependencies.
-- All eight runnable package manifests declare an empty dependencies array.
+- All ten runnable package manifests declare an empty dependencies array.
 - The package demos use browser-native JavaScript, HTML and CSS. No external icon package or icon font is loaded.
-- No remote image or illustration is loaded by the eight runnable packages. Visual artwork is authored in CSS or inline SVG.
+- No remote image or illustration is loaded by the ten runnable packages. Visual artwork is authored in CSS or inline SVG.
 - Commerce Storefront previously imported DM Sans and Playfair Display from Google Fonts. That remote import was removed because the production Content Security Policy permits fonts only from the same origin. The package now uses local system sans-serif and Georgia fallbacks; it makes no third-party font request.
 - Developer Tool Launch Kit displays example webhook snippets only. The sample host is api.example.test, a reserved testing domain; the demo does not call a real endpoint or send network traffic.
 
 ### Preview assets
 
-The eight desktop/mobile WebP previews are browser captures of the actual runnable package interfaces. assets/previews/browser-captures-manifest.json records source workflow run 47110585272, dimensions, byte sizes and accessible descriptions. The images are first-party test evidence, not external stock imagery or third-party product screenshots.
+The eight desktop/mobile WebP preview files are browser captures for four screenshot-backed runnable packages. FORMA Modular Desk Configurator and Tracepath use their actual runnable package routes as live embedded previews rather than static preview images. assets/previews/browser-captures-manifest.json records the static capture source workflow run 47110585272, dimensions, byte sizes and accessible descriptions. The images are first-party test evidence, not external stock imagery or third-party product screenshots.
 
 ### Rights
 
-All eight package-specific rights notices preserve the repository-wide All Rights Reserved boundary. Each runnable manifest records commercialLicense as not granted. Public browsing, demo access, automated verification and the ability to inspect a repository do not grant permission to copy, modify, redistribute, deploy for a client or resell the source.
+All ten package-specific rights notices preserve the repository-wide All Rights Reserved boundary. Each runnable manifest records commercialLicense as not granted. Public browsing, demo access, automated verification and the ability to inspect a repository do not grant permission to copy, modify, redistribute, deploy for a client or resell the source.
 
 The sample fonts that were previously requested from Google Fonts are no longer shipped or requested, so no third-party font binary or OFL notice is required by the current runtime packages.
 
@@ -39,3 +39,20 @@ The sample fonts that were previously requested from Google Fonts are no longer 
 ## Re-audit trigger
 
 Run the audit whenever a package adds a dependency, remote asset, third-party code, new media, a new package directory or a licence change. CI must fail closed on an undeclared dependency or remote runtime asset.
+
+
+## Package-level source trace and approval boundary — 2026-12-04
+
+The current inventory covers ten runnable packages: JSON Workbench, Developer Tool Launch Kit, Micro-SaaS Marketing Kit, Service & Agency Lead Generation Kit, Commerce Storefront, Operations Dashboard, Appointment Booking, Creative Portfolio, FORMA Modular Desk Configurator and Tracepath API Request Lifecycle Explorer.
+
+For all ten packages, the manifest and central ledger currently identify an in-repository source origin, no identified vendored third-party source files, and `publisherAttestation: pending`. This is a repository inspection result, not a verified author-by-author or file-by-file chain of title. Commit authorship, repository ownership and absence of detected vendored files do not independently prove copyright ownership.
+
+Before any external-use release, the publisher must explicitly confirm:
+- authorship or permission for every original source file and visual asset;
+- any copied/adapted snippets, generated code, templates or third-party contributions not detected by the static inventory;
+- trademark, product-name and brand-use rights where relevant;
+- the exact licence version and permitted commercial/client-delivery scope.
+
+The CI-only GitHub Actions in the current workflow are pinned to full commit SHAs and checked by `npm run audit:workflows`. Top-level transient npx tools have exact versions, but their complete transitive dependency graph is not locked by the root package lockfile. Treat that as a remaining CI reproducibility risk, not as a runtime dependency or a completed SBOM.
+
+The Agent Skill and Package Schema v1.0.0 remain unchanged. Skill installation, Registry validation and ZIP/checksum generation are technical workflows only; none grants source reuse. Public release assets, commercial downloads and checkout remain disabled until the publisher and licence gates are satisfied.

@@ -628,3 +628,17 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Updated Agent Skill and commercial strategy documentation: the Skill is shipped and CI-verified; MCP/CLI remain deferred until repeated real workflows justify them; payment remains blocked on approved rights and buyer evidence.
 - Marked FORMA's ninth-package brief as released and production-verified.
 - Next development focus: inspect and refine all ten buyer journeys and the comparison workspace against the now-complete package catalogue. Do not add another product or payment system until real buyer feedback and rights clearance justify it.
+
+
+## 2026-12-04 — Buyer journey, comparison and Agent handoff hardening
+
+- Reviewed the current production baseline and all ten runnable package manifests. The existing catalogue-quality gate already requires buyer fit/non-fit, prerequisites, guided demo steps, technical boundaries, troubleshooting and production handoff for each runnable kit.
+- Updated generated product details to read declared runtime dependencies, data handling and manifest schema version from each package's own \`manifest.json\`; generated Markdown product exports carry the same facts. This removes the previous hardcoded dependency statement and keeps buyer-facing engineering facts aligned with the portable package contract.
+- Extended full-site Chromium buyer-detail coverage to all ten runnable kits, including Tracepath, and asserted that dependency and data-handling facts appear on every runnable detail page at mobile and desktop widths.
+- Rebuilt the comparison model around five buyer decision groups and 16 grounded dimensions. It now consumes package manifest dependencies, data handling, limitations and commercial permission alongside canonical catalogue buyer-fit, demo, capability and production-handoff facts.
+- Upgraded \`/compare/\` with per-package fit/non-fit summaries, grouped engineering matrix, "Show differences only", explicit integration-cost caveats and rights disclosure. Kept all executable JavaScript and JSON same-origin for strict CSP compatibility.
+- Expanded comparison unit and Chromium coverage for ten selectable packages, 16 matrix dimensions, manifest-backed facts, differences-only mode, selection caps, empty states, CSP, keyboard labels and mobile overflow.
+- Reworked the Agent Skill into a complete buyer-task selection and traceable implementation handoff. It fails closed on ungranted rights and explicitly separates package discovery from source reuse.
+- Added \`docs/BUYER-VALIDATION-PLAN.md\`: 8–12 interview protocol, task-based demo observation, evidence levels E0–E4 and paid-pilot decision rules. This is a research protocol only; no buyer interview, purchase or revenue is claimed.
+- Updated the comparison and Agent distribution guides. Publisher authorship attestation remains pending; all ten package rights remain All Rights Reserved and \`commercialLicense: not granted\`.
+- CI policy remains one full PR validation per current head with superseded runs cancelled. No extra manual workflow dispatch, test sharding or quality-gate bypass is introduced.

@@ -12,9 +12,16 @@ const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
 })[char]);
 const list = items => (items || []).map(item => `<li>${escapeHtml(item)}</li>`).join("");
 const sourceDocs = ["README.md", "PROMPT.md", "DESIGN.md", "manifest.json", "LICENSE.md", "TESTING.md", "CHANGELOG.md"];
+const manifestById = Object.fromEntries(await Promise.all(blueprints.filter(item => item.evidenceLevel === "automated-verified").map(async item => {
+  const manifest = JSON.parse(await readFile(path.join(root, "blueprints", item.id, "manifest.json"), "utf8"));
+  return [item.id, manifest];
+})));
 
 function renderPage(item) {
   const runnable = item.evidenceLevel === "automated-verified";
+  const manifest = manifestById[item.id] || null;
+  const declaredDependencies = manifest?.dependencies?.length ? manifest.dependencies.join(", ") : "None declared in package manifest";
+  const dataHandling = manifest?.dataHandling || "Not separately documented in the package manifest.";
   const status = runnable ? "CI verified" : "Concept brief";
   const description = (item.description || item.goal || item.title).slice(0, 155);
   const canonical = siteUrl ? `<link rel="canonical" href="${siteUrl}/blueprint/${item.id}/">` : "";
@@ -139,7 +146,7 @@ function renderPage(item) {
         ${walkthroughHtml}
         ${boundariesHtml}
         ${productionHandoffHtml}
-        <section class="detail-section" id="implementation"><div class="detail-section-heading"><span>IMPLEMENTATION / BUILD REQUIREMENTS</span><h2>Build requirements</h2></div><div class="detail-requirements"><div><span>Suggested stack</span><p>${escapeHtml(item.stack)}</p></div><div><span>Runtime</span><p>${escapeHtml(item.runtime || "Select a maintainable runtime based on the project requirements.")}</p></div><div><span>Visual direction</span><p>${escapeHtml(item.visual)}</p></div><div><span>Prerequisites</span><p>${escapeHtml((item.prerequisites || ["Review the package README and verify the target environment before implementation."]).join(" "))}</p></div><div><span>Runtime dependencies</span><p>${runnable ? "None declared — the package manifest lists zero third-party runtime dependencies." : "Confirm dependencies when implementing this concept."}</p></div></div></section>
+        <section class="detail-section" id="implementation"><div class="detail-section-heading"><span>IMPLEMENTATION / BUILD REQUIREMENTS</span><h2>Build requirements</h2></div><div class="detail-requirements"><div><span>Suggested stack</span><p>${escapeHtml(item.stack)}</p></div><div><span>Runtime</span><p>${escapeHtml(item.runtime || "Select a maintainable runtime based on the project requirements.")}</p></div><div><span>Visual direction</span><p>${escapeHtml(item.visual)}</p></div><div><span>Prerequisites</span><p>${escapeHtml((item.prerequisites || ["Review the package README and verify the target environment before implementation."]).join(" "))}</p></div><div><span>Declared runtime dependencies</span><p>${runnable ? escapeHtml(declaredDependencies) : "Confirm dependencies when implementing this concept."}</p></div>${runnable ? `<div><span>Data handling</span><p>${escapeHtml(dataHandling)}</p></div><div><span>Manifest schema</span><p>${escapeHtml(manifest?.schemaVersion || "Legacy manifest without explicit schemaVersion")}</p></div>` : ""}</div></section>
         <section class="detail-section" id="quick-start"><div class="detail-section-heading"><span>GET STARTED / QUICK START</span><h2>Quick start</h2></div>${quickStart}</section>
         <section class="detail-section" id="build-prompt"><div class="detail-section-heading"><span>BUILD PROMPT / REUSABLE SPECIFICATION</span><h2>Implementation prompt</h2></div><p>The prompt below describes the intended outcome, design direction, required capabilities and release checks. Adapt the variables to your own product before implementation.</p><details class="detail-prompt"><summary>View full implementation prompt <span>＋</span></summary><pre id="implementation-prompt">${escapeHtml(prompt)}</pre><button class="detail-button detail-button-secondary" type="button" data-copy-prompt>Copy full prompt <span>⧉</span></button></details></section>
         <section class="detail-section" id="package-contents"><div class="detail-section-heading"><span>SOURCE FILES / PACKAGE INVENTORY</span><h2>Package contents</h2></div>${docsHtml}</section>
@@ -208,6 +215,10 @@ function renderMarkdown(item) {
   markdown += "## Buyer and outcome\n\n- **Audience:** " + item.audience + "\n- **Primary outcome:** " + item.goal + "\n- **Revenue model:** " + item.revenue + "\n- **Category:** " + item.category + "\n- **Complexity:** " + item.complexity + "\n\n";
   markdown += "## Implementation profile\n\n- **Suggested stack:** " + item.stack + "\n- **Runtime:** " + (item.runtime || "Confirm the runtime during implementation.") + "\n- **Visual direction:** " + item.visual + "\n\n";
   markdown += "## Conversion path\n\n" + item.conversionPath + "\n\n";
+  if (runnable) {
+    const manifest = manifestById[item.id] || {};
+    markdown += "## Runtime and data handling\n\n- **Declared dependencies:** " + (manifest.dependencies?.length ? manifest.dependencies.join(", ") : "None declared in package manifest") + "\n- **Data handling:** " + (manifest.dataHandling || "Not separately documented in the package manifest.") + "\n- **Manifest schema:** " + (manifest.schemaVersion || "Legacy manifest without explicit schemaVersion") + "\n\n";
+  }
   markdown += markdownList("Capabilities", item.features);
   markdown += markdownList("Page and workflow map", item.sections);
   markdown += markdownList("Quick start", item.quickStartSteps || (runnable ? ["Open the live demo and test the primary workflow.", "Read the package README and DESIGN.md.", "Replace documented variables with real project data.", "Run package checks and review integration boundaries."] : ["Confirm the audience, outcome and conversion path.", "Adapt the brief and implementation prompt.", "Build an original implementation; no runnable package is included.", "Verify desktop, mobile and integration boundaries."]));

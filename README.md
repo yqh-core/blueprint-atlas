@@ -10,7 +10,7 @@ Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-ass
 
 - Search with best-match ranking, live category counts, grouped Type / Use case / Audience / Style / Interaction facets, contextual counts, AND-combined filters, evidence-level filtering, sorting and clear-all controls.
 - Crawlable product detail pages with embedded runnable demos, package/evidence/rights disclosure, related-kit discovery, copyable implementation prompts and a local Markdown brief composer.
-- The buyer comparison workspace at `/compare/` lets buyers compare two or three runnable kits by audience, stack, runtime, deliverables, working capabilities, customisation/integration scope, evidence and rights.
+- The buyer comparison workspace at `/compare/` compares two or three runnable kits with buyer-fit and non-fit summaries, manifest-backed runtime/dependency/data-handling facts, production handoff tasks, verification evidence and rights. A differences-only control helps buyers focus on meaningful trade-offs.
 - The source and third-party asset audit is recorded in [ASSET-PROVENANCE.md](docs/ASSET-PROVENANCE.md) and assets/provenance.json; CI checks manifests, dependencies, fonts, icons, images, local references, remote runtime calls, rights notices and screenshot evidence.
 - JSON Workbench is published at the static route /blueprints/json-workbench/ with source, manifest, documentation and browser acceptance test.
 - Research, commercial strategy, quality gates and long-term operating method stored in this repository.
@@ -69,9 +69,11 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [Licensing and rights matrix](docs/LICENSING-MATRIX.md)
 - [Proposed licence tiers](docs/LICENCE-TIERS-PROPOSAL.md)
 - [Agent Skill and shared package contract](docs/AGENT-SKILL.md)
+- [Agent Skill operational instructions](skills/blueprint-atlas/SKILL.md)
 - [Commercial site benchmark and product gap plan](docs/COMMERCIAL-SITE-BENCHMARK.md)
 - [Dedicated detail page system](docs/DETAIL-PAGE-SYSTEM.md)
 - [Buyer comparison experience](docs/COMPARISON-EXPERIENCE.md)
+- [Buyer validation plan](docs/BUYER-VALIDATION-PLAN.md)
 - [Source and third-party asset audit](docs/SOURCE-PROVENANCE-AUDIT.md)
 - [Next product research](docs/NEXT-PRODUCT-RESEARCH.md)
 - [Versioned package manifest schema](schemas/package-manifest.schema.v1.json)

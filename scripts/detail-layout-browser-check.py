@@ -53,8 +53,10 @@ def main() -> None:
                 if package_id in ("commerce-store", "creator-portfolio", "local-booking", "service-agency-leadgen-kit", "forma-modular-desk-configurator", "micro-saas-marketing-kit"):
                     secondary_color = desktop.locator(".detail-actions .detail-button-secondary").first.evaluate("el => getComputedStyle(el).color")
                     status_color = desktop.locator(".detail-status.is-verified").evaluate("el => getComputedStyle(el).color")
+                    outcome_label_color = desktop.locator(".detail-primary-goal span").evaluate("el => getComputedStyle(el).color")
                     assert secondary_color != "rgb(231, 239, 255)", package_id + ": secondary action must remain readable on light surfaces"
                     assert status_color != "rgb(123, 225, 212)", package_id + ": verification badge must remain readable on light surfaces"
+                    assert outcome_label_color != "rgb(143, 168, 208)", package_id + ": outcome label must remain readable on light surfaces"
                 metrics = grid.evaluate("""el => {
                   const style = getComputedStyle(el);
                   const copy = el.querySelector('.detail-hero-copy');

@@ -1531,3 +1531,17 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .detail-theme-service-agency-leadgen-kit .detail-button-text,
 .detail-theme-forma-modular-desk-configurator .detail-button-text,
 .detail-theme-micro-saas-marketing-kit .detail-button-text{color:#236f67}
+
+/* Editorial metadata labels need the same readable contrast as the primary actions. */
+.detail-theme-commerce-store .detail-primary-goal span,
+.detail-theme-creator-portfolio .detail-primary-goal span,
+.detail-theme-local-booking .detail-primary-goal span,
+.detail-theme-service-agency-leadgen-kit .detail-primary-goal span,
+.detail-theme-forma-modular-desk-configurator .detail-primary-goal span,
+.detail-theme-micro-saas-marketing-kit .detail-primary-goal span,
+.detail-theme-commerce-store .detail-facts span,
+.detail-theme-creator-portfolio .detail-facts span,
+.detail-theme-local-booking .detail-facts span,
+.detail-theme-service-agency-leadgen-kit .detail-facts span,
+.detail-theme-forma-modular-desk-configurator .detail-facts span,
+.detail-theme-micro-saas-marketing-kit .detail-facts span{color:#766b5d}

@@ -10,14 +10,14 @@ The canonical package manifest is the source of truth for package identity, vers
 ## 1. Establish the current package set
 
 Repository: https://github.com/yqh-core/blueprint-atlas  
-Catalogue: \`src/catalog.mjs\`  
-Manifest contract: \`schemas/package-manifest.schema.v1.json\`  
-Runnable package source: \`blueprints/<package-id>/\`  
-Skill and distribution policy: \`docs/AGENT-SKILL.md\`
+Catalogue: `src/catalog.mjs`  
+Manifest contract: `schemas/package-manifest.schema.v1.json`  
+Runnable package source: `blueprints/<package-id>/`  
+Skill and distribution policy: `docs/AGENT-SKILL.md`
 
-1. Read the current repository README and \`CONTINUITY-NEXT.md\` for the active release baseline.
+1. Read the current repository README and `CONTINUITY-NEXT.md` for the active release baseline.
 2. Treat concept briefs and runnable packages as different states. A concept has no runnable source package.
-3. For each candidate, inspect \`manifest.json\` first, then README, PROMPT, DESIGN, TESTING, CHANGELOG and LICENSE.
+3. For each candidate, inspect `manifest.json` first, then README, PROMPT, DESIGN, TESTING, CHANGELOG and LICENSE.
 4. Confirm ID, semantic version, schema version, evidence level, runtime, dependencies, data handling, limitations, provenance and commercial rights.
 5. Validate the manifest against schema v1.0.0. If the schema version is unknown or required fields conflict, stop and report the incompatibility.
 
@@ -37,7 +37,7 @@ A runnable demo proves only the behaviours exercised by its current implementati
 
 ## 3. Rights gate — fail closed
 
-The current repository and all ten runnable packages are All Rights Reserved. Their manifests declare \`commercial.commercialLicense: "not granted"\`.
+The current repository and all ten runnable packages are All Rights Reserved. Their manifests declare `commercial.commercialLicense: not granted`.
 
 - Public visibility, a demo, ZIP checksum, Registry item or Skill installation is not a licence.
 - You may describe package metadata and explain the published rights boundary.

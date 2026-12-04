@@ -25,6 +25,32 @@ This document supersedes older roadmap language that makes interviews, external 
 - **Batch E — commercial readiness:** complete provenance/rights-owner confirmation and exact versioned licence design; prepare disabled entitlement architecture. Activate paid flows only after explicit rights approval.
 - **Release discipline:** one coherent batch, one PR, one exact-head CI run, then production deployment and exact-SHA online acceptance. Do not poll repeatedly or dispatch duplicate workflows.
 
+
+## Public VibeFather benchmark snapshot — 2026-12-04
+
+The official template directory and pricing page were rechecked on 2026-12-04. Treat these as dated competitor observations, not targets or verified third-party market data.
+
+### Discovery and content structure
+
+- Primary taxonomy: Type, Use case, Role, Style and Effect.
+- Separate discovery routes: AI models, model comparisons/visual benchmarks, AI coding tools, CLI/MCP setup, and LLM-readable catalogue endpoints.
+- The directory exposes search, AND-combined tags and counts per tag. The product detail journey connects the live demo, exact prompt, design document, model/tool attribution and agent handoff.
+- Public pricing page snapshot showed 374 templates, 770 source projects, 14 AI models and 120 Pro prompts. Other routes may expose different counters; do not mix templates, live demos, source projects and Pro prompts into one count.
+
+### Commercial packaging snapshot
+
+- **Free:** $0; live demos, DESIGN.md, full prompts for free templates, Agent Skill/CLI/MCP access to free content and personal/non-commercial use.
+- **Pro:** $9/month on the displayed monthly option; full Pro prompts, source for live demos, commercial/client-work licence, Pro API token and new templates while subscribed.
+- **Lifetime:** $199 founding offer on the displayed page (shown against a future $299 price); Pro entitlements forever, future templates and no renewal.
+- The page also displayed a 36% yearly discount, regional Alipay/WeChat Pay options and a seven-day unused refund guarantee. These are competitor terms and must not be copied without our own pricing, jurisdiction, payment, support and legal analysis.
+
+### Atlas implications
+
+1. Make the existing five facets complete and useful before introducing more filters; add Effect only when each package has accurate effect tags.
+2. Add model/tool comparisons only from real, reproducible same-task builds with source revision, model/tool version, environment, run count and review criteria. Do not create model rankings from names or generated marketing copy.
+3. Keep the free discovery layer useful. A future paid layer can package source, commercial rights, updates and agent convenience, but it must remain disabled until rights are approved.
+4. Subscription requires recurring value (new packages, maintained updates, compatibility work or service). Lifetime requires a sustainable update/support boundary. The competitor's displayed prices are reference observations, not our price recommendation.
+
 ## Current hard boundaries
 
 - Production catalogue: 14 entries, comprising 10 runnable kits and 4 concept briefs.

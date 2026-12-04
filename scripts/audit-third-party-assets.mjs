@@ -96,7 +96,15 @@ for (const id of packageDirs) {
   if (!p || !["pending", "confirmed"].includes(p.source?.publisherAttestation) || !Array.isArray(p.runtimeDependencies) || p.runtimeDependencies.length) failures.push(id + ": missing or inconsistent package provenance");
   if (p && (p.fonts?.bundled?.length || p.fonts?.remote?.length || p.icons?.thirdPartyPackages?.length || p.images?.bundled?.length || p.images?.remote?.length)) failures.push(id + ": unreviewed third-party font/icon/image asset declared");
   const declared = provenance.packages.find(item => item.id === id);
-  if (!declared || declared.runtimeDependencies.length || declared.thirdPartyAssets.length) failures.push(id + ": central provenance record is incomplete or declares unreviewed dependencies/assets");
+  if (!declared || !Array.isArray(declared.runtimeDependencies) || declared.runtimeDependencies.length || !Array.isArray(declared.thirdPartyAssets) || declared.thirdPartyAssets.length) failures.push(id + ": central provenance record is incomplete or declares unreviewed dependencies/assets");
+  if (declared && p) {
+    if (declared.publisherAttestation !== p.source.publisherAttestation) failures.push(id + ": publisher attestation differs between package manifest and central provenance ledger");
+    if (!declared.source.includes(p.source.origin)) failures.push(id + ": source origin differs between package manifest and central provenance ledger");
+    const manifestAssetCount = (p.fonts?.bundled?.length || 0) + (p.fonts?.remote?.length || 0)
+      + (p.icons?.thirdPartyPackages?.length || 0) + (p.images?.bundled?.length || 0) + (p.images?.remote?.length || 0);
+    if (manifestAssetCount !== declared.thirdPartyAssets.length) failures.push(id + ": third-party asset count differs between package manifest and central provenance ledger");
+    if (JSON.stringify(p.runtimeDependencies) !== JSON.stringify(declared.runtimeDependencies)) failures.push(id + ": runtime dependency list differs between package manifest and central provenance ledger");
+  }
 }
 const packageJson = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
 const packageLock = JSON.parse(await readFile(path.join(root, "package-lock.json"), "utf8"));

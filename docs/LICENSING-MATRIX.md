@@ -1,6 +1,6 @@
 # Blueprint Atlas — Licensing and Rights Matrix
 
-Updated: 2026-12-02
+Updated: 2026-12-04
 
 ## Current legal/permission status
 
@@ -18,6 +18,8 @@ A public demo, public GitHub repository, generated ZIP, SHA-256 checksum or succ
 | Northstar Ops / Operations Dashboard | Demonstration operations dashboard and sample data. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
 | Stillpoint Studio / Appointment Booking | Demonstration booking flow; no real booking, payment or notification service is implied. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
 | Aster Studio / Creative Portfolio | Demonstration portfolio; sample projects and client context are not endorsements. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
+| FORMA Modular Desk Configurator | Local rule-driven product configuration, SVG preview and illustrative pricing; no inventory or checkout. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
+| Tracepath API Request Lifecycle Explorer | Local deterministic request fixtures and illustrative timings; no live telemetry or backend. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
 
 Each package's LICENSE.md now includes the exact root [LICENSE](../LICENSE) text so the restriction travels with standalone ZIPs and registry installs. A package-specific note does not override the repository licence.
 
@@ -67,4 +69,4 @@ Before publishing any paid or external-use package:
 
 ## Distribution clarification — 2026-12-03
 
-All 8 runnable packages are included in this matrix. The ZIP, checksum, Registry and Agent Skill paths are technical delivery mechanisms only; none grants external-use rights. The Agent Skill is shipped, but it must continue to respect each package's current All Rights Reserved status. There is still no public release asset or download CTA.
+All 10 runnable packages are included in this matrix. The ZIP, checksum, Registry and Agent Skill paths are technical delivery mechanisms only; none grants external-use rights. The Agent Skill is shipped, but it must continue to respect each package's current All Rights Reserved status. There is still no public release asset or download CTA.

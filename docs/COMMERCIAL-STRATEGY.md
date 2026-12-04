@@ -1,6 +1,6 @@
 # Commercial Strategy — Blueprint Atlas
 
-Updated: 2026-12-02. All prices and revenue streams below are hypotheses; no checkout or paid offer is live.
+Updated: 2026-12-04. All prices and revenue streams below are hypotheses; no checkout or paid offer is live.
 
 ## What customers pay for
 Do not charge merely for prompt text. Paid value should save meaningful time and reduce delivery risk:
@@ -72,3 +72,10 @@ Until a separate licence is approved and attached to each release:
 - Keep the root licence and package-specific rights notes visible in every product detail.
 
 The licence matrix is documented in `docs/LICENSING-MATRIX.md`. Obtain legal review before introducing any external-use grant.
+
+
+## Current validation gate — 2026-12-04
+
+The production catalogue has ten runnable packages and four concept briefs. The Agent Skill, ZIP packaging and shadcn Registry are technical distribution paths only; no MCP server or standalone CLI is shipped. All ten package manifests set `commercial.commercialLicense` to `not granted`. There is no live checkout, paid offer, external-use licence, verified customer purchase or revenue evidence.
+
+Next commercial work is evidence collection, not payment implementation: prepare a small set of buyer interviews around one concrete package, test willingness to pay for a clearly scoped licence only after rights are approved, record objections and support cost, and report actual purchase evidence separately from stated intent. Do not collect payments, publish sample prices as live offers, or advertise commercial-use rights before legal approval.

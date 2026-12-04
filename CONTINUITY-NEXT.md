@@ -147,3 +147,12 @@ Branch `feat/tracepath-interactive-explainer` adds the tenth runnable package an
 - Package source and asset inventory is recorded in `docs/ASSET-PROVENANCE.md` and `assets/provenance.json`. Publisher authorship attestation remains pending; this is not a legal opinion.
 - Root and package rights remain All Rights Reserved. No external-use, commercial, client-delivery, redistribution or resale permission is granted.
 - Next: finish buyer-first copy and tutorial refinement across the ten runnable product detail journeys; improve comparison decision evidence; then evaluate next high-value product category against real buyer evidence before implementation. Do not build payment or grant licences before rights and buyer demand are validated.
+
+
+## 2026-12-04 — Package Schema and rights alignment
+
+- Replaced the stale conceptual schema note with the actual canonical `schemas/package-manifest.schema.v1.json` v1.0.0 contract. Clarified catalogue projection versus portable package manifest, evidence vocabulary, provenance fields, rights semantics, ZIP/Registry/Agent Skill adapters and migration rules.
+- Updated the rights matrix from eight to ten runnable packages, adding FORMA Modular Desk Configurator and Tracepath. All ten remain All Rights Reserved with `commercialLicense: not granted`.
+- Updated Agent Skill and commercial strategy documentation: the Skill is shipped and CI-verified; MCP/CLI remain deferred until repeated real workflows justify them; payment remains blocked on approved rights and buyer evidence.
+- Marked FORMA's ninth-package brief as released and production-verified.
+- Next development focus: inspect and refine all ten buyer journeys and the comparison workspace against the now-complete package catalogue. Do not add another product or payment system until real buyer feedback and rights clearance justify it.

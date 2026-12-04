@@ -54,7 +54,10 @@ def main() -> None:
             choices.nth(3).check()
             assert page.locator("input[data-kit]:checked").count() == 3
             assert page.locator("#compare-table thead th").count() == 4
-            choices.nth(4).check()
+            rejected = choices.nth(4)
+            assert not rejected.is_checked()
+            rejected.click()
+            assert not rejected.is_checked()
             assert page.locator("input[data-kit]:checked").count() == 3
             page.locator("input[data-kit]:checked").nth(0).uncheck()
             page.locator("input[data-kit]:checked").nth(0).uncheck()

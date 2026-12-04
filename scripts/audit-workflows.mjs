@@ -1,0 +1,31 @@
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+const root = path.resolve(".github/workflows");
+const files = (await readdir(root)).filter(name => /\.ya?ml$/i.test(name)).sort();
+const failures = [];
+let actionCount = 0;
+let npxCount = 0;
+for (const name of files) {
+  const content = await readFile(path.join(root, name), "utf8");
+  for (const match of content.matchAll(/^\s*uses:\s*([^\s#]+)/gm)) {
+    actionCount++;
+    if (!/@[a-f0-9]{40}$/i.test(match[1])) failures.push(name + ": action is not pinned to a full commit SHA: " + match[1]);
+  }
+  for (const line of content.split(/\r?\n/).filter(line => /\bnpx\s/.test(line))) {
+    const tokens = line.trim().split(/\s+/);
+    const index = tokens.indexOf("npx");
+    const packageToken = tokens.slice(index + 1).find(token => !token.startsWith("-"));
+    npxCount++;
+    if (!packageToken || !/@\d+\.\d+\.\d+/.test(packageToken)) failures.push(name + ": npx package must use an exact semantic version: " + line.trim());
+  }
+  for (const line of content.split(/\r?\n/).filter(line => /pip install/.test(line))) {
+    const packages = line.trim().split(/\s+/).filter(token => /^[A-Za-z0-9_.-]+(?:\[[^\]]+\])?/.test(token) && !["python","-m","pip","install"].includes(token) && !token.startsWith("-"));
+    for (const pkg of packages) if (!/==\d/.test(pkg)) failures.push(name + ": Python package install must use an exact version: " + pkg);
+  }
+}
+if (failures.length) {
+  console.error("Workflow supply-chain pin audit failed:");
+  failures.forEach(item => console.error("- " + item));
+  process.exit(1);
+}
+console.log("Workflow supply-chain pin audit OK: " + files.length + " workflows, " + actionCount + " immutable action references, " + npxCount + " exact-version npx invocations. Transitive npx dependency graphs remain a documented residual risk.");

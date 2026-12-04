@@ -99,7 +99,7 @@ function renderPage(item) {
     ? `<section class="detail-section" id="production-handoff"><div class="detail-section-heading"><span>PRODUCTION HANDOFF / INTEGRATION CHECKLIST</span><h2>What needs to happen before launch</h2><p>These are production integration requirements, not features included in this browser demo.</p></div><ol class="detail-handoff-list">${item.productionHandoff.map((step, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><p>${escapeHtml(step)}</p></li>`).join("")}</ol></section>`
     : "";
   const troubleshootingHtml = (item.troubleshooting || []).map((entry, index) => `<details><summary>${escapeHtml(["Why is this happening?", "What should I check next?", "What is required before production?"][index] || "Troubleshooting note")}</summary><p>${escapeHtml(entry)}</p></details>`).join("");
-  const themeClass = runnable ? `detail-theme-${item.id}` : "";
+  const themeClass = runnable ? `detail-theme-${item.id}` : "";\n  const layoutClass = runnable ? `detail-layout-${item.id}` : "";
   const artDirection = item.visual || `${item.category} product system`;
   return `<!doctype html>
 <html lang="en">
@@ -120,7 +120,7 @@ function renderPage(item) {
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">${jsonLd}</script>
 </head>
-<body class="detail-page ${runnable ? "is-runnable" : "is-concept"}${themeClass ? " " + escapeHtml(themeClass) : ""}" data-art-direction="${escapeHtml(artDirection)}">
+<body class="detail-page ${runnable ? "is-runnable" : "is-concept"}${themeClass ? " " + escapeHtml(themeClass) : ""}${layoutClass ? " " + escapeHtml(layoutClass) : ""}" data-art-direction="${escapeHtml(artDirection)}">
   <a class="skip-link" href="#detail-main">Skip to blueprint details</a>
   <header class="site-header detail-site-header"><div class="header-inner shell">
     <a class="brand" href="/" aria-label="Blueprint Atlas home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>blueprint<span class="brand-light">atlas</span></span></a>

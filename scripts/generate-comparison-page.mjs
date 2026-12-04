@@ -63,6 +63,7 @@ const script = [
 '      const addProfile = (label, value) => { const row = document.createElement("div"); addCell(row, "dt", label); addCell(row, "dd", value); delivery.append(row); };',
 '      addProfile("Runtime", item.runtime || "Not documented");',
 '      addProfile("Dependencies", item.dependencies.length ? item.dependencies.join(", ") : "None declared in package manifest");',
+'      addProfile("Production handoff", (Array.isArray(item.productionHandoff) ? item.productionHandoff.length : 0) + " documented integration tasks");',
 '      addProfile("Evidence status", item.evidenceLabel || "Not documented");',
 '      addProfile("Usage rights", item.licenseStatus || "Not documented");',
 '      addProfile("Data handling", item.dataHandling);',

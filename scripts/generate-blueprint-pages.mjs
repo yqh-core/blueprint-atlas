@@ -99,6 +99,8 @@ function renderPage(item) {
     ? `<section class="detail-section" id="production-handoff"><div class="detail-section-heading"><span>PRODUCTION HANDOFF / INTEGRATION CHECKLIST</span><h2>What needs to happen before launch</h2><p>These are production integration requirements, not features included in this browser demo.</p></div><ol class="detail-handoff-list">${item.productionHandoff.map((step, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><p>${escapeHtml(step)}</p></li>`).join("")}</ol></section>`
     : "";
   const troubleshootingHtml = (item.troubleshooting || []).map((entry, index) => `<details><summary>${escapeHtml(["Why is this happening?", "What should I check next?", "What is required before production?"][index] || "Troubleshooting note")}</summary><p>${escapeHtml(entry)}</p></details>`).join("");
+  const themeClass = `detail-theme-${item.id}`;
+  const artDirection = item.visual || `${item.category} product system`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -118,7 +120,7 @@ function renderPage(item) {
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">${jsonLd}</script>
 </head>
-<body class="detail-page ${runnable ? "is-runnable" : "is-concept"}">
+<body class="detail-page ${runnable ? "is-runnable" : "is-concept"} ${escapeHtml(themeClass)}" data-art-direction="${escapeHtml(artDirection)}">
   <a class="skip-link" href="#detail-main">Skip to blueprint details</a>
   <header class="site-header detail-site-header"><div class="header-inner shell">
     <a class="brand" href="/" aria-label="Blueprint Atlas home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>blueprint<span class="brand-light">atlas</span></span></a>
@@ -133,6 +135,7 @@ function renderPage(item) {
           <div class="detail-eyebrow"><span class="detail-status ${runnable ? "is-verified" : "is-concept"}">${escapeHtml(status)}</span><span>BA–${String(blueprints.indexOf(item) + 1).padStart(3, "0")}</span><span>${escapeHtml(item.category)}</span></div>
           <h1>${escapeHtml(item.title)}</h1>
           <p class="detail-lede">${escapeHtml(item.description)}</p>
+          <div class="detail-art-direction"><span>VISUAL SYSTEM</span><strong>${escapeHtml(artDirection)}</strong></div>
           <div class="detail-taxonomy">${item.tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
           <div class="detail-primary-goal"><span>PRIMARY OUTCOME</span><strong>${escapeHtml(item.goal)}</strong></div>
           <div class="detail-actions">${demoAction}${sourceAction}<button class="detail-button detail-button-secondary" type="button" data-copy-prompt>Copy build prompt <span>⧉</span></button><button class="detail-button detail-button-text" type="button" data-copy-link>Share page <span>↗</span></button></div>

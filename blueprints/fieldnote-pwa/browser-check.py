@@ -85,7 +85,7 @@ def main():
    page.reload(wait_until="domcontentloaded")
    page.wait_for_selector("#task-list")
    assert "Offline now" in page.locator("#network-status").inner_text()
-   assert page.locator('[data-task-id]').count()==3
+   assert page.locator('[data-task-id]').count()==4
    assert page.locator("#export-data").is_visible()
    assert not [url for url in requests if not url.startswith(base)],requests
    assert not errors,errors

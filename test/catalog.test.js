@@ -5,7 +5,7 @@ import { blueprints, categories, quickTags, taxonomyGroups, filterBlueprints, bu
 test("catalog has unique, complete blueprint records", () => {
   const ids = blueprints.map(item => item.id);
   assert.equal(new Set(ids).size, ids.length, "blueprint ids must be unique");
-  assert.ok(blueprints.length >= 14, "catalog should contain four concept briefs and ten runnable packages");
+  assert.ok(blueprints.length >= 15, "catalog should contain four concept briefs and eleven runnable packages");
   for (const item of blueprints) {
     for (const field of ["title", "category", "description", "audience", "goal", "revenue", "stack", "visual", "preview"]) {
       assert.ok(typeof item[field] === "string" && item[field].trim(), `${item.id} is missing ${field}`);
@@ -61,7 +61,7 @@ test("quick tags are grounded in package metadata and combine with AND semantics
 });
 
 test("evidence filter separates concept specifications from verified packages", () => {
-  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 10);
+  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 11);
   assert.equal(filterBlueprints(blueprints, { evidence: "concept" }).length, 4);
   assert.equal(filterBlueprints(blueprints, { evidence: "built" }).length, 0);
   assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).some(item => item.id === "devtool-launch-kit"), true);
@@ -71,7 +71,7 @@ test("evidence filter separates concept specifications from verified packages", 
 test("sort modes are deterministic", () => {
   assert.equal(filterBlueprints(blueprints, { sort: "featured" })[0].id, "json-workbench");
   assert.equal(filterBlueprints(blueprints, { sort: "alpha" })[0].title, "AI product launch page");
-  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "tracepath-api-lifecycle-explainer");
+  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "fieldnote-pwa");
   assert.equal(filterBlueprints(blueprints, { query: "JSON", sort: "relevance" })[0].id, "json-workbench");
   assert.equal(filterBlueprints(blueprints, { query: "developer tool", sort: "relevance" })[0].id, "devtool-launch-kit");
 });
@@ -141,4 +141,19 @@ test("industry and implementation-stack facets are grounded and compose with AND
     filterBlueprints(blueprints, { tags: ["Commerce & retail", "Static HTML & CSS"] }).map(item => item.id).sort(),
     ["commerce-store", "forma-modular-desk-configurator"]
   );
+});
+
+test("Fieldnote is an installable offline-first PWA package with a local-only data boundary",()=>{
+ const item=blueprints.find(entry=>entry.id==="fieldnote-pwa");
+ assert.ok(item);
+ assert.equal(item.category,"Mobile App");
+ assert.equal(item.evidenceLevel,"automated-verified");
+ assert.equal(item.demoUrl,"/blueprints/fieldnote-pwa/");
+ assert.equal(item.previewMode,"live-embed");
+ assert.ok(item.tags.includes("Installable PWA"));
+ assert.ok(item.tags.includes("Work offline"));
+ assert.ok(item.features.some(feature=>feature.includes("IndexedDB")));
+ assert.ok(item.technicalBoundaries.some(boundary=>boundary.includes("no server API")));
+ assert.ok(item.productionHandoff.some(step=>step.includes("conflict handling")));
+ assert.match(item.licenseStatus,/All rights reserved/i);
 });

@@ -8,7 +8,7 @@ const port = Number(process.argv[3] || 4173);
 const mime = new Map([
   ['.html', 'text/html; charset=utf-8'], ['.css', 'text/css; charset=utf-8'],
   ['.js', 'text/javascript; charset=utf-8'], ['.mjs', 'text/javascript; charset=utf-8'],
-  ['.svg', 'image/svg+xml'], ['.webp', 'image/webp'], ['.txt', 'text/plain; charset=utf-8'], ['.md', 'text/markdown; charset=utf-8'], ['.json', 'application/json; charset=utf-8']
+  ['.svg', 'image/svg+xml'], ['.webp', 'image/webp'], ['.txt', 'text/plain; charset=utf-8'], ['.md', 'text/markdown; charset=utf-8'], ['.json', 'application/json; charset=utf-8'], ['.webmanifest', 'application/manifest+json; charset=utf-8']
 ]);
 
 const server = createServer(async (request, response) => {

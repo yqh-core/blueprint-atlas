@@ -13,7 +13,8 @@ const packages = [
   {id:"appointment-booking",detailId:"local-booking",title:"Stillpoint Studio Appointment Booking",demoTitle:"Stillpoint Studio"},
   {id:"creative-portfolio",detailId:"creator-portfolio",title:"Aster Studio Creative Portfolio",demoTitle:"Aster Studio"},
   {id:"forma-modular-desk-configurator",detailId:"forma-modular-desk-configurator",title:"FORMA Modular Desk Configurator",demoTitle:"FORMA Modular Desk Configurator"},
-  {id:"tracepath-api-lifecycle-explainer",detailId:"tracepath-api-lifecycle-explainer",title:"Tracepath — API Request Lifecycle Explorer",demoTitle:"Tracepath — API Request Lifecycle Explorer"}
+  {id:"tracepath-api-lifecycle-explainer",detailId:"tracepath-api-lifecycle-explainer",title:"Tracepath — API Request Lifecycle Explorer",demoTitle:"Tracepath — API Request Lifecycle Explorer"},
+  {id:"fieldnote-pwa",detailId:"fieldnote-pwa",title:"Fieldnote — Offline Worklog",demoTitle:"Fieldnote — Offline Worklog"}
 ];
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -23,7 +24,7 @@ const routes = [
   {path:"/methodology",contentType:"text/html",validate:body=>body.includes("Build methodology")},
   {path:"/compare/",contentType:"text/html",validate:body=>body.includes("BUYER DECISION WORKSPACE")&&body.includes("Check fit before features")&&body.includes("/compare/comparison.js")},
   {path:"/compare/comparison.js",contentType:"text/javascript",validate:body=>body.includes('fetch("/compare/comparison.json")')&&body.includes("addEventListener")},
-  {path:"/compare/comparison.json",contentType:"application/json",validate:body=>{const data=JSON.parse(body);return data.packages.length===10&&data.matrix.length===18;}},
+  {path:"/compare/comparison.json",contentType:"application/json",validate:body=>{const data=JSON.parse(body);return data.packages.length===11&&data.matrix.length===18;}},
   {path:"/src/app.js",contentType:"text/javascript",validate:body=>body.includes("preview-demo-frame")&&body.includes("dialog-live-preview-frame")},
   {path:"/src/catalog.mjs",contentType:"text/javascript",validate:body=>body.includes("previewMode")&&body.includes("live-embed")&&body.includes("forma-modular-desk-configurator")&&body.includes("tracepath-api-lifecycle-explainer")},
   ...packages.flatMap(item=>[
@@ -37,6 +38,10 @@ const routes = [
   {path:"/blueprints/tracepath-api-lifecycle-explainer/core.js",contentType:"text/javascript",validate:body=>body.includes("SCENARIOS")&&body.includes("buildExport")},
   {path:"/blueprints/tracepath-api-lifecycle-explainer/app.js",contentType:"text/javascript",validate:body=>body.includes("data-scenario")&&body.includes("waterfall")},
   {path:"/blueprints/tracepath-api-lifecycle-explainer/styles.css",contentType:"text/css",validate:body=>body.includes("prefers-reduced-motion")&&body.includes("@media")},
+  {path:"/blueprints/fieldnote-pwa/manifest.webmanifest",contentType:"application/manifest+json",validate:body=>{const manifest=JSON.parse(body);return manifest.display==="standalone"&&manifest.icons.some(icon=>icon.sizes==="192x192")&&manifest.icons.some(icon=>icon.sizes==="512x512");}},
+  {path:"/blueprints/fieldnote-pwa/sw.js",contentType:"text/javascript",validate:body=>body.includes("CACHE_NAME")&&body.includes("caches.addAll")&&body.includes("SKIP_WAITING")},
+  {path:"/blueprints/fieldnote-pwa/app.js",contentType:"text/javascript",validate:body=>body.includes("indexedDB.open")&&body.includes("beforeinstallprompt")&&body.includes("exportData")},
+  {path:"/blueprints/fieldnote-pwa/styles.css",contentType:"text/css",validate:body=>body.includes("prefers-reduced-motion")&&body.includes("@media(max-width:700px)")},
   {path:"/llms.txt",contentType:"text/plain",validate:body=>body.includes("Runnable packages — automated-verified")&&body.includes("Concept briefs — not runnable")},
   {path:"/llms-full.txt",contentType:"text/plain",validate:body=>body.includes("Full machine-readable catalogue")&&body.includes("## Rights")},
   ...blueprints.map(item=>({path:`/blueprint/${item.id}.md`,contentType:"text/markdown",validate:body=>body.startsWith(`# ${item.title}`)&&body.includes("## Evidence")&&body.includes("## Rights")})),

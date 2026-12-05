@@ -108,9 +108,11 @@ jobs:
         run: python /tmp/blueprint-atlas-packages/extracted/forma-modular-desk-configurator/browser-check.py --output /tmp/forma-configurator-evidence
       - name: Verify Tracepath in Chromium
         run: python /tmp/blueprint-atlas-packages/extracted/tracepath-api-lifecycle-explainer/browser-check.py --output /tmp/tracepath-evidence
+      - name: Verify Fieldnote PWA in Chromium
+        run: python /tmp/blueprint-atlas-packages/extracted/fieldnote-pwa/browser-check.py --output /tmp/fieldnote-pwa-evidence
       - name: Verify Blueprint Atlas site in Chromium
         run: python scripts/browser-check.py --output /tmp/blueprint-atlas-browser-evidence
-      - name: Verify ten detail-page compositions at desktop and mobile in Chromium
+      - name: Verify eleven detail-page compositions at desktop and mobile in Chromium
         run: python scripts/detail-layout-browser-check.py
       - name: Verify buyer comparison interactions in Chromium
         run: python scripts/comparison-browser-check.py
@@ -125,6 +127,7 @@ jobs:
             /tmp/blueprint-detail-layout-evidence/*.png
             /tmp/forma-configurator-evidence/*.png
             /tmp/tracepath-evidence/*.png
+            /tmp/fieldnote-pwa-evidence/*.png
             /tmp/json-workbench-evidence/*.png
             /tmp/micro-saas-marketing-kit-evidence/*.png
             /tmp/devtool-launch-kit-evidence/*.png

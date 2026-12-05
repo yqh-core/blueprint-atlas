@@ -137,7 +137,7 @@ for (const dir of dirs) {
   packaged++;
 }
 
-if (packaged !== 10) throw new Error("Expected ten packages, got " + packaged);
+if (packaged !== 11) throw new Error("Expected eleven packages, got " + packaged);
 if (verifiedSourceFiles !== sourceInventory.fileCount) {
   throw new Error("Verified package source-file count mismatch: " + verifiedSourceFiles + " / " + sourceInventory.fileCount);
 }

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://github.com/yqh-core/blueprint-atlas/blob/main/schemas/package-manifest.schema.v1.json",
+  "schemaVersion": "1.0.0",
+  "id": "fieldnote-pwa",
+  "version": "0.1.0",
+  "title": "Fieldnote — Offline Worklog",
+  "summary": "An installable, offline-first field task worklog with IndexedDB persistence, Service Worker caching and local JSON backup export.",
+  "status": "automated-verified",
+  "evidence": {
+    "level": "automated-verified",
+    "automatedTests": "Dedicated Playwright Chromium acceptance verifies manifest/icon resources, Service Worker scope and control, install prompt handling, task CRUD, IndexedDB reload persistence, offline reload, data export, no remote requests and responsive layouts.",
+    "browser": "Playwright Chromium",
+    "humanReview": "Pending",
+    "userObserved": false
+  },
+  "runtime": "Static HTML, CSS, native JavaScript, IndexedDB, Web App Manifest and Service Worker. Serve over HTTPS or localhost. No build step or backend.",
+  "dependencies": [],
+  "pages": [
+    "index.html"
+  ],
+  "dataHandling": "Task records remain in IndexedDB in the current browser profile. Nothing is uploaded or synchronised. A local JSON export is user-initiated.",
+  "commercial": {
+    "commercialLicense": "not granted",
+    "samplePricing": false,
+    "checkout": false,
+    "formBackend": false
+  },
+  "limitations": [
+    "Data is local to one browser profile and does not sync across devices or team members.",
+    "The task model is an offline starter; authentication, roles, conflict resolution and server-side retention are not included.",
+    "Install prompts vary by browser, operating system, engagement criteria and prior installation state.",
+    "Service Worker offline support applies after the first successful online visit and app-shell cache installation.",
+    "The sample workspace and task records are illustrative, not customer data or a validated operational workflow.",
+    "Native device APIs, geolocation, camera capture, push notifications and app-store distribution are not included."
+  ],
+  "provenance": {
+    "source": {
+      "origin": "Original in-repository Blueprint Atlas implementation",
+      "externalSourceCode": "No third-party source files, media assets, fonts, icon sets or runtime libraries included.",
+      "publisherAttestation": "pending"
+    },
+    "fonts": {
+      "bundled": [],
+      "remote": [],
+      "strategy": "System font stacks only."
+    },
+    "icons": {
+      "thirdPartyPackages": [],
+      "strategy": "Original SVG icons included in this package."
+    },
+    "images": {
+      "bundled": [],
+      "remote": [],
+      "strategy": "No raster or remote images; app illustrations are CSS and SVG."
+    },
+    "runtimeDependencies": [],
+    "rights": {
+      "repositoryLicense": "All Rights Reserved",
+      "externalUse": "not granted"
+    }
+  }
+}

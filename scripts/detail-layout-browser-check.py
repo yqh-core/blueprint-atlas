@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Responsive browser audit for all ten generated product detail-page compositions."""
+"""Responsive browser audit for all eleven generated product detail-page compositions."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -12,7 +12,7 @@ IDS = [
     "json-workbench", "devtool-launch-kit", "micro-saas-marketing-kit",
     "service-agency-leadgen-kit", "commerce-store", "analytics-dashboard",
     "local-booking", "creator-portfolio", "forma-modular-desk-configurator",
-    "tracepath-api-lifecycle-explainer",
+    "tracepath-api-lifecycle-explainer", "fieldnote-pwa",
 ]
 
 class StaticHandler(SimpleHTTPRequestHandler):

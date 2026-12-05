@@ -8,8 +8,8 @@ const ROOT = resolve(fileURLToPath(new URL("../", import.meta.url)));
 const runnable = blueprints.filter(item => item.evidenceLevel === "automated-verified");
 const concepts = blueprints.filter(item => item.evidenceLevel !== "automated-verified");
 
-assert.equal(blueprints.length, 14, "Catalogue count changed: update the public count and its browser assertions in the same batch.");
-assert.equal(runnable.length, 10, "Expected ten runnable packages with automated verification evidence.");
+assert.equal(blueprints.length, 15, "Catalogue count changed: update the public count and its browser assertions in the same batch.");
+assert.equal(runnable.length, 11, "Expected ten runnable packages with automated verification evidence.");
 assert.equal(concepts.length, 4, "Concept entries must remain distinct from runnable packages.");
 
 const requiredStrings = [

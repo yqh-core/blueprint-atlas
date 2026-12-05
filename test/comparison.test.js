@@ -12,7 +12,7 @@ const sampleManifests = Object.fromEntries(blueprints.filter(item => item.eviden
 
 test("comparison includes only runnable packages with a demo and source", () => {
   const packages = comparablePackages(blueprints);
-  assert.equal(packages.length, 10);
+  assert.equal(packages.length, 11);
   assert.ok(packages.every(item => item.demoUrl && item.sourceUrl && item.evidenceLevel === "automated-verified"));
 });
 
@@ -30,10 +30,10 @@ test("comparison matrix groups buyer, setup, deliverables, integration, evidence
   assert.ok(matrix.find(row => row.id === "operational-ownership").values.every(cell => cell.value.length >= 120));
 });
 
-test("comparison matrix can represent all ten packages while the UI caps selection at three", () => {
+test("comparison matrix can represent all eleven packages while the UI caps selection at three", () => {
   const packages = comparablePackages(blueprints);
   const matrix = buildComparisonMatrix(packages, packages.map(item => item.id), sampleManifests);
-  assert.ok(matrix.every(row => row.values.length === 10));
+  assert.ok(matrix.every(row => row.values.length === 11));
   assert.equal(MAX_COMPARISON_ITEMS, 3);
 });
 

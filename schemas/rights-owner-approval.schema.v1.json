@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yqh-core/blueprint-atlas/blob/main/schemas/rights-owner-approval.schema.v1.json",
+  "title": "Blueprint Atlas Rights Owner Approval Record",
+  "description": "Auditable human approval record binding a rights-owner decision to one exact source inventory, package set, licence version and asset/licence fingerprints. It is not a digital signature.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "approvalId",
+    "status",
+    "approvedAt",
+    "rightsOwner",
+    "licenseVersion",
+    "approvedPackageIds",
+    "sourceInventory",
+    "repositoryLicenseGitBlobSha1",
+    "packageLicenseGitBlobSha1",
+    "packageEntitlements",
+    "sharedAssetGitBlobSha1"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "approvalId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{2,79}$"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "approved",
+        "revoked"
+      ]
+    },
+    "approvedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rightsOwner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "legalName",
+        "authorityBasis",
+        "evidenceReference"
+      ],
+      "properties": {
+        "legalName": {
+          "type": "string",
+          "minLength": 4
+        },
+        "authorityBasis": {
+          "type": "string",
+          "minLength": 8
+        },
+        "evidenceReference": {
+          "type": "string",
+          "minLength": 8
+        }
+      }
+    },
+    "licenseVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "approvedPackageIds": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "json-workbench",
+          "devtool-launch-kit",
+          "micro-saas-marketing-kit",
+          "service-agency-leadgen-kit",
+          "commerce-storefront",
+          "operations-dashboard",
+          "appointment-booking",
+          "creative-portfolio",
+          "forma-modular-desk-configurator",
+          "tracepath-api-lifecycle-explainer"
+        ]
+      }
+    },
+    "sourceInventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sourceCommit",
+        "sourceTreeSha",
+        "filesSha256"
+      ],
+      "properties": {
+        "path": {
+          "const": "assets/package-source-manifest.json"
+        },
+        "sourceCommit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "sourceTreeSha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "filesSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "repositoryLicenseGitBlobSha1": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "packageLicenseGitBlobSha1": {
+      "type": "object",
+      "minProperties": 10,
+      "maxProperties": 10,
+      "propertyNames": {
+        "enum": [
+          "json-workbench",
+          "devtool-launch-kit",
+          "micro-saas-marketing-kit",
+          "service-agency-leadgen-kit",
+          "commerce-storefront",
+          "operations-dashboard",
+          "appointment-booking",
+          "creative-portfolio",
+          "forma-modular-desk-configurator",
+          "tracepath-api-lifecycle-explainer"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{40}$"
+      }
+    },
+    "packageEntitlements": {
+      "type": "object",
+      "minProperties": 10,
+      "maxProperties": 10,
+      "propertyNames": {
+        "enum": [
+          "json-workbench",
+          "devtool-launch-kit",
+          "micro-saas-marketing-kit",
+          "service-agency-leadgen-kit",
+          "commerce-storefront",
+          "operations-dashboard",
+          "appointment-booking",
+          "creative-portfolio",
+          "forma-modular-desk-configurator",
+          "tracepath-api-lifecycle-explainer"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "externalUse",
+          "commercialLicense"
+        ],
+        "properties": {
+          "externalUse": {
+            "const": "granted"
+          },
+          "commercialLicense": {
+            "enum": [
+              "personal",
+              "commercial",
+              "client",
+              "agency",
+              "custom"
+            ]
+          }
+        }
+      }
+    },
+    "sharedAssetGitBlobSha1": {
+      "type": "object",
+      "minProperties": 11,
+      "propertyNames": {
+        "pattern": "^assets/"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{40}$"
+      }
+    }
+  }
+}

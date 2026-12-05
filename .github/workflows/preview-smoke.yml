@@ -11,7 +11,7 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: blueprint-atlas-preview-smoke-\${{ github.event.pull_request.number }}
+  group: blueprint-atlas-preview-smoke-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
@@ -23,7 +23,7 @@ jobs:
       - name: Checkout exact PR source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: \${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
@@ -34,14 +34,14 @@ jobs:
       - name: Resolve Cloudflare Preview for exact PR SHA
         id: preview
         env:
-          GITHUB_TOKEN: \${{ github.token }}
-          GITHUB_REPOSITORY: \${{ github.repository }}
-          PR_NUMBER: \${{ github.event.pull_request.number }}
-          EXPECTED_COMMIT: \${{ github.event.pull_request.head.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_COMMIT: ${{ github.event.pull_request.head.sha }}
         run: node scripts/resolve-cloudflare-preview.mjs
       - name: Run remote Preview route, build, CSP and SEO-isolation smoke
         env:
           DEPLOY_SMOKE_MODE: preview
-          EXPECTED_DEPLOY_COMMIT: \${{ github.event.pull_request.head.sha }}
+          EXPECTED_DEPLOY_COMMIT: ${{ github.event.pull_request.head.sha }}
           PRODUCTION_ORIGIN: https://blueprint-atlas.yqhgry.workers.dev
-        run: npm run smoke:deployed -- "\${{ steps.preview.outputs.preview_url }}"
+        run: npm run smoke:deployed -- "${{ steps.preview.outputs.preview_url }}"

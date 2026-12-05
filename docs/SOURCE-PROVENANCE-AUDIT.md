@@ -107,3 +107,8 @@ The JSON is an auditable human approval reference. The CI script does **not** cr
 ## Release manifest approval binding — 2026-12-05
 
 Formal release workflows pass the already-validated rights approval reference into `scripts/write-release-manifest.mjs`. The generated manifest records the approval ID, reference path, approved timestamp, licence version, SHA-256 and Git blob SHA-1 of the exact approval JSON, and the source inventory binding. The writer rejects pending/malformed approval records and source-inventory mismatches. Routine CI without an approval reference emits `rightsApproval: null` and is not presented as an authorized distribution event.
+
+
+## Release manifest approval-binding test correction — 2026-12-05
+
+Run #378 identified a temporal-dead-zone error in the optional approved-manifest path: the expected package ID list was declared after the approval branch used it. The inventory-derived package list is now initialized immediately after reading the source manifest and reused by the archive-count and approval-scope checks. The ordinary CI/no-approval manifest path was already passing; this fixes the approved-record fixture path without weakening any checks.

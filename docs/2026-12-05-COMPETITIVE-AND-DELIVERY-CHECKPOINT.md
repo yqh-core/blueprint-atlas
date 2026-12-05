@@ -171,3 +171,9 @@ Sources: https://vibefather.ai/ · https://vibefather.ai/templates · https://vi
 - Authorized release manifests record approval ID/path/date/version, the approval JSON SHA-256/Git blob SHA-1 and the source snapshot binding; ordinary CI emits `rightsApproval: null`.
 - Both manual release workflows guide maintainers to supply a repository-local `rights/approvals/*.json` path and publish the same release-manifest/checksum assets while refusing existing tags.
 - Added fixture tests for routine CI, exact approved metadata and pending/mismatched approval rejection. No real approval record exists; no workflow was dispatched.
+
+
+## 16. Release manifest approval-path correction — 2026-12-05
+
+- Run #378 failed only in the valid approved-record fixture because `expectedPackageIds` was declared after its first use in the optional approval branch; ordinary CI `rightsApproval: null` path passed.
+- The inventory-derived list is now initialized immediately after parsing the source manifest and reused in later archive-count validation. Approval scope/fingerprint requirements are unchanged.

@@ -1,5 +1,12 @@
 # Progress Log
 
+## 2026-12-05 — Release manifest approved-path initialization fix
+
+- Run #378 found that the optional rightsApproval writer branch referenced expectedPackageIds before its later declaration; routine CI/null approval path passed, approved-record fixture failed.
+- Moved inventory-derived package IDs immediately after source-inventory parsing and reused the same list for archive counts and approval scope. All approval/fingerprint conditions remain unchanged.
+- Next exact-head CI must verify the full valid approval fixture and all previous build/browser gates.
+
+
 ## 2026-12-05 — Rights approval recorded in formal release manifest
 
 - Formal manual release workflows now pass the validated approval JSON path and licence version into release-manifest generation.

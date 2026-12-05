@@ -85,3 +85,9 @@ npm run smoke:deployed -- https://<current-pr-preview-host>
 - The manifest captures approval ID/path/date/version, approval JSON SHA-256 and Git blob SHA-1 plus source commit/tree/inventory binding.
 - Routine CI without approval input writes `rightsApproval: null`; it is not a paid/approved release.
 - Node tests verify no-approval CI, exact approved metadata, and rejection of pending/mismatched approval records. No actual approval file exists and no release workflow has been dispatched.
+
+
+## Current release manifest test correction
+
+- Run #378 (`47483419420`) found a JavaScript temporal-dead-zone issue in the approved-record branch of `write-release-manifest.mjs`: `expectedPackageIds` was referenced before declaration. Routine no-approval CI manifest test passed; approved-record fixture caught it.
+- Fixed by defining package IDs immediately after loading the source inventory and reusing them. Next exact head must pass the approved-record test and full CI.

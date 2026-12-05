@@ -15,6 +15,7 @@ if (sourceInventory.schemaVersion !== "1.0.0"
   throw new Error("Package source inventory is missing or inconsistent.");
 }
 const inventoryFilesSha256 = createHash("sha256").update(JSON.stringify(sourceInventory.files)).digest("hex");
+const expectedPackageIds = Object.keys(sourceInventory.packageSummaries || {}).sort();
 const rightsApprovalReference = process.env.BLUEPRINT_RIGHTS_APPROVAL_REFERENCE || null;
 const licenseVersion = process.env.BLUEPRINT_LICENSE_VERSION || null;
 let rightsApproval = null;
@@ -68,7 +69,6 @@ if (rightsApprovalReference) {
 }
 
 const names = (await readdir(output)).filter(name => name.endsWith(".zip")).sort();
-const expectedPackageIds = Object.keys(sourceInventory.packageSummaries || {}).sort();
 if (names.length !== expectedPackageIds.length) throw new Error("Expected " + expectedPackageIds.length + " versioned archives, found " + names.length);
 
 const packages = [], sums = [];

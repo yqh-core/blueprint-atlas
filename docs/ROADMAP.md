@@ -697,3 +697,8 @@ PR #69 is the active consolidated batch after PR #67. Its exact head passed full
 - Preserve the distinction between ordinary CI artifacts and authorized distribution. Routine CI must carry no approval claim; formal workflows must pass the validated rights-owner record into the release manifest.
 - Store the approval record's ID, path, timestamp, licence version, SHA-256/Git blob identities and exact source inventory binding in the release manifest.
 - Keep manual releases gated on the evidence-backed validator; do not dispatch the workflow until a genuine approval record and owner attestation exist.
+
+
+## 2026-12-05 — Release manifest fixture correction
+
+Run #378 found and localized a declaration-order bug in the approved-rights manifest branch. The source-inventory package ID list is now initialized before either the approval or archive-count logic uses it. No release gate has been relaxed; verify on the next exact head.

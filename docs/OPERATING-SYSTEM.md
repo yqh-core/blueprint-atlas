@@ -130,3 +130,12 @@ Every runnable blueprint must have a crawlable static detail route generated fro
 - Keep one verify job while measured full CI is about 1–2 minutes; avoid matrix/sharding overhead without evidence.
 - Concurrency must unify PR synchronize and manual dispatch by the same branch/ref and cancel obsolete heads.
 - CI must install the Agent Skill from the checked-out workspace so the tested content is the PR revision, not main.
+
+
+## 2026-12-05 — PWA architecture and acceptance discipline
+
+A PWA must prove more than a valid manifest. Require a secure-origin/localhost test, app name/short name, start URL/scope, standalone display, 192/512 icon resources, Service Worker registration/control, successful app-shell caching and offline navigation after an initial online visit. Test the install-event path where supported, but keep manual browser-menu instructions because install heuristics vary.
+
+Prefer native browser APIs when they satisfy the product. Fieldnote uses native Service Worker and IndexedDB; no PWA plugin/runtime dependency was added. Its declared scope is local-only: no account, cross-device sync, remote API, location or push. Do not imply synchronisation because an app is installable. Sync requires a separately designed identity, authorisation, conflict resolution, backups, retention and privacy model.
+
+Chromium acceptance covers task CRUD, filters, IndexedDB persistence after reload, JSON backup, offline reload, update UX, keyboard/focus, reduced motion, 390px overflow and no remote requests. Source, Registry, ZIP hashes, detail/comparison routes and continuity must move in the same batch.

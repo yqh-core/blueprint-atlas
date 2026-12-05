@@ -125,3 +125,8 @@ Preview files are tested in the isolated Chromium fixture with embedded WebP dat
 
 
 > **Active PR #69 checkpoint (2026-12-04):** Exact-head GitHub Actions CI Run #352 (`47346701068`) passed all ten package browser suites, ten desktop/mobile detail layout checks, buyer-comparison Chromium acceptance, package ZIP/SHA and Registry consumer checks. The Cloudflare Workers Builds check for head `743b200c66d2cff5395e0506cac1b02720b45e0b` failed without exposing diagnostic text or a preview URL; PR #69 is intentionally not merged. Current production remains PR #67 source `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`, previously verified by online acceptance Run `47325603095`. See [continuity handoff](CONTINUITY-NEXT.md) and [progress log](docs/PROGRESS.md).
+
+
+## Mobile App / PWA
+
+The runnable `fieldnote-pwa` package demonstrates an installable offline-first worklog using native Web App Manifest, Service Worker and IndexedDB APIs. See [the template intake and PWA research playbook](docs/OPEN-SOURCE-TEMPLATE-REFERENCE-PLAYBOOK.md) for pinned upstream references, installability checks and rights controls.

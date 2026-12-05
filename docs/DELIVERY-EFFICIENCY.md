@@ -249,3 +249,12 @@ Preflight rule: run `node --check` for changed JavaScript modules, `python -m py
 - These two workflows are intentionally separate gates: one validates source/build/package/browser quality; the other validates the actual remote Preview. Do not collapse them into one check or manually rerun either when the exact head is already green.
 - The latest run sequence also contained superseded failing/cancelled heads before the final green SHA. This reinforces the existing cause analysis: reduce partial commits and branch-head churn, not test coverage or concurrency protection.
 - Keep one full CI verify job, one PR Preview smoke job, SHA-pinned actions, caches and per-branch/per-PR `cancel-in-progress`. Prepare UI, catalogue data, tests, screenshots/evidence and documentation before one consolidated push.
+
+
+## 2026-12-05 — PWA category delivery
+
+- Built Fieldnote as one vertical slice: runnable UI, installable manifest/icons, Service Worker/offline flow, IndexedDB task data, local export, buyer detail metadata, docs, manifest and Chromium checks.
+- No PWA plugin or runtime dependency was added. Vite PWA and Workbox were research references; native browser APIs fit the static Worker delivery model.
+- Updated catalogue, comparison, detail route, homepage proof points, Registry, package archive guards, Git-blob inventory, central provenance, deployment smoke and one targeted step in the existing verify job.
+- An intermediate source snapshot pins exact package blob IDs. The PR ref advances only after the final Registry and documentation commit is ready.
+- Validate only the consolidated exact head. Avoid duplicate manual workflow dispatches.

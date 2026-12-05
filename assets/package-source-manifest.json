@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "inventoryType": "tracked-package-file-content-inventory",
-  "sourceCommit": "0534c71f0c3439dbb9f6d4192cc180a203e5e8ef",
-  "sourceTreeSha": "176ad3816ddbfa93522be0b4259e05f9cb76ee47",
+  "sourceCommit": "b66511c467ff57eb4126bdcaa5d3440f695600d6",
+  "sourceTreeSha": "9d4cbbec315aeddcd254edc4439ed482e625ba3d",
   "capturedAt": "2026-12-05",
   "repository": "https://github.com/yqh-core/blueprint-atlas",
-  "scope": "All tracked regular files under blueprints/ for the ten runnable packages, including source, HTML/CSS, manifests, documentation, tests and package licence files.",
+  "scope": "All tracked regular files under blueprints/ for the eleven runnable packages, including source, HTML/CSS, manifests, documentation, browser tests and package licence files.",
   "identity": "gitBlobSha1 is the Git blob object ID for exact file bytes. It detects byte changes; it is not authorship proof, a signed attestation or a licence grant.",
   "publisherAttestation": "pending",
   "packageSummaries": {
@@ -24,6 +24,10 @@
     "devtool-launch-kit": {
       "fileCount": 14,
       "totalBytes": 70190
+    },
+    "fieldnote-pwa": {
+      "fileCount": 16,
+      "totalBytes": 60225
     },
     "forma-modular-desk-configurator": {
       "fileCount": 12,
@@ -50,8 +54,8 @@
       "totalBytes": 23533
     }
   },
-  "fileCount": 123,
-  "totalBytes": 425775,
+  "fileCount": 139,
+  "totalBytes": 486000,
   "files": [
     {
       "path": "blueprints/appointment-booking/app.js",
@@ -381,6 +385,118 @@
       "mode": "100644",
       "bytes": 793,
       "gitBlobSha1": "72874356578d6a4c8e65d179aec5f437829d368f"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/app.js",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 12287,
+      "gitBlobSha1": "11ce7a97999e9138b6ca23f1116d0bbcf960610b"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/browser-check.py",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 6130,
+      "gitBlobSha1": "3ae05a26938622dfa66cfce1fce6e2ee704b2df0"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/CHANGELOG.md",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 397,
+      "gitBlobSha1": "49e14ade664a65c525a00a54a15488f98d787f05"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/DESIGN.md",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 2136,
+      "gitBlobSha1": "ffd47bb9ed6acb9645454f499109b87d5155008d"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/icons/icon-192.svg",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 494,
+      "gitBlobSha1": "265e646cc9e49b0a3440319da9fc36c2c0c5ec42"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/icons/icon-512.svg",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 505,
+      "gitBlobSha1": "23be815198152e607249b3b6fe7c1978ca12bb01"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/index.html",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 8844,
+      "gitBlobSha1": "9c684b2f00753bf6380ad40af6349b27012624a6"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/LICENSE.md",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 411,
+      "gitBlobSha1": "34536389f43914c16b46df904d631dcaa1c59635"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/manifest.json",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 2858,
+      "gitBlobSha1": "0dafa9fa750daa43fe7a705e0536628ce8418b58"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/manifest.webmanifest",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 1360,
+      "gitBlobSha1": "cbe75530fd6c90bbb9608e4d3c4f589a233206ab"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/offline.html",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 585,
+      "gitBlobSha1": "442ec496906aa892cd48e61859361a3519114e1b"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/PROMPT.md",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 1990,
+      "gitBlobSha1": "b7da990982327a4943b468d13c24d9184584c303"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/README.md",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 1920,
+      "gitBlobSha1": "62ad65c194b3c34deab309df65442e6146db9c40"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/styles.css",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 17923,
+      "gitBlobSha1": "8c78b697a13f94bc33291319854ddcaa3d4329a9"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/sw.js",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 1522,
+      "gitBlobSha1": "255827db6011a1a5d81ac7fffe9a851f93fdcbf3"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/TESTING.md",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 863,
+      "gitBlobSha1": "95b82b6e64987ba282a585c43714a98e3ad84326"
     },
     {
       "path": "blueprints/forma-modular-desk-configurator/app.js",
@@ -914,5 +1030,6 @@
       "bytes": 447,
       "gitBlobSha1": "d26adf0fed29af268721bf5b895ebb7199c7ca33"
     }
-  ]
+  ],
+  "packageCount": 11
 }

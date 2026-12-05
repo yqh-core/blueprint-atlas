@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "reviewedAt": "2026-12-04",
+  "reviewedAt": "2026-12-05",
   "reviewScope": "Static inventory of all ten runnable package folders, root runtime assets, manifests, lockfile and CI-only tools.",
   "reviewMethod": "Repository tree and source inspection plus a repeatable CI audit for local asset references, remote asset/network calls, bundled fonts, runtime dependencies, manifest rights and asset provenance.",
   "publisherAttestation": "pending",
@@ -263,6 +263,17 @@
       "icons": [],
       "licenseFile": "blueprints/tracepath-api-lifecycle-explainer/LICENSE.md",
       "licenseFileGitBlobSha1": "57189ff96d333d64c4de8ee2a7a31625b512490e"
+    },
+    {
+      "id": "fieldnote-pwa",
+      "source": "Original in-repository Blueprint Atlas implementation",
+      "publisherAttestation": "pending",
+      "thirdPartyAssets": [],
+      "runtimeDependencies": [],
+      "fonts": [],
+      "icons": [],
+      "licenseFile": "blueprints/fieldnote-pwa/LICENSE.md",
+      "licenseFileGitBlobSha1": "34536389f43914c16b46df904d631dcaa1c59635"
     }
   ],
   "nonRuntimeEvidence": [
@@ -382,11 +393,11 @@
   "packageSourceInventory": {
     "path": "assets/package-source-manifest.json",
     "schemaVersion": "1.0.0",
-    "sourceCommit": "0534c71f0c3439dbb9f6d4192cc180a203e5e8ef",
-    "sourceTreeSha": "176ad3816ddbfa93522be0b4259e05f9cb76ee47",
-    "fileCount": 123,
-    "totalBytes": 425775,
-    "packageCount": 10,
+    "sourceCommit": "b66511c467ff57eb4126bdcaa5d3440f695600d6",
+    "sourceTreeSha": "9d4cbbec315aeddcd254edc4439ed482e625ba3d",
+    "fileCount": 139,
+    "totalBytes": 486000,
+    "packageCount": 11,
     "publisherAttestation": "pending"
   }
 }

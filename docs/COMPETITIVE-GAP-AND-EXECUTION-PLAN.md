@@ -1,3 +1,13 @@
+## Current baseline — 2026-12-05 (authoritative for this PR)
+
+- Catalogue: **15 entries = 11 runnable packages + 4 concept briefs**. The latest category is Mobile App / PWA through `fieldnote-pwa`.
+- Discovery: seven grounded buyer facets remain intact; PWA tags cover mobile apps, offline work, field teams, installability, local storage and Service Worker foundations.
+- Comparison: 18 catalogue/manifest-backed buyer dimensions; Fieldnote is the 11th comparable package.
+- Distribution: Package Manifest Schema v1.0.0, exact Git-blob source inventory, ZIP + SHA-256, Registry and shared Agent Skill. Fieldnote source contains 16 files.
+- CI: the existing single verify job runs the targeted PWA Chromium suite and a clean Registry consumer installation; independent Preview smoke remains separate. Exact-head validation is pending.
+- Rights: all 11 packages remain All Rights Reserved; publisher attestation is pending; external/commercial/client-use and redistribution rights are not granted.
+- PR #69 remains open and unmerged. Production remains on PR #67. No production merge or public release is authorised by this batch.
+
 # Competitive gap and execution plan — Blueprint Atlas
 
 Updated: 2026-12-03  

@@ -1,3 +1,13 @@
+## 2026-12-05 — Mobile App / PWA category expansion (validation pending)
+
+- Added `fieldnote-pwa`, an installable offline-first field worklog with manifest and icons, Service Worker caching, offline fallback, IndexedDB task queue, local JSON backup, install UX and update UX.
+- Package contains 16 tracked files, including README, PROMPT, DESIGN, manifest, LICENSE, TESTING, CHANGELOG and a dedicated Playwright Chromium suite.
+- No third-party runtime, external font, remote image, analytics or API was added. Vite PWA and Workbox were pinned as architecture references only.
+- Integrated catalogue, homepage counts, discovery taxonomy, comparison, product detail route, static build, HTTP smoke, deployment smoke, ZIP/source inventory, Registry, provenance and CI.
+- Expected totals: 15 catalogue entries, 11 runnable packages and 4 concepts; comparison remains 18 buyer dimensions.
+- Exact-head CI and Cloudflare Preview checks are pending. No production release or customer download is enabled.
+- All 11 packages remain All Rights Reserved; publisher attestation is pending.
+
 # Progress Log
 
 ## 2026-12-05 — Industry and stack discovery facets

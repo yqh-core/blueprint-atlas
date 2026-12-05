@@ -211,3 +211,10 @@ The next product should be a genuinely interactive configurator, not another sta
 8. Merge only after exact-head CI; verify deployed SHA and public routes independently.
 9. Keep licence and commercial claims separate from technical verification.
 10. Record only evidence-backed outcomes, then update the roadmap and continuity handoff.
+
+
+## Mobile/PWA category research — 2026-12-05
+
+The VibeFather template-directory snapshot showed 418 entries, including 21 Mobile App templates and 3 entries carrying the Mobile PWA tag. This proves the category is represented in its public catalogue, not that Atlas will have similar demand or revenue. Its offer connects live demos, design documentation, prompts, source ZIPs and commercial-use rights with Agent/CLI/MCP distribution.
+
+Fieldnote responds with a genuinely installable, offline-tested PWA but deliberately stops at IndexedDB and manual JSON backup. It does not pretend to include cloud sync or team collaboration. Future paid value should come from complete useful workflows and rights buyers can understand, not unsupported feature claims or a larger headline count.

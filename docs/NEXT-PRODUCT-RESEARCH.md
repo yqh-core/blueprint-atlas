@@ -1,3 +1,14 @@
+## 2026-12-05 — Mobile App / PWA category added
+
+- Added runnable package `fieldnote-pwa`: installable manifest, 192/512 vector icons, Service Worker app-shell cache and offline fallback, IndexedDB worklog, local JSON backup, install help and update UX.
+- The package is local-first: no login, cloud sync, remote API, location access or push notifications. An installable PWA does not imply multi-device sync.
+- The 16-file package is integrated into catalogue, homepage, detail, comparison, Registry, ZIP/source inventory, provenance, static build, HTTP smoke, deployment smoke and CI.
+- Exact-head CI and Preview checks are required before calling the batch validated.
+
+## Next category — Browser Game / Interactive Toy
+
+Study Phaser's game lifecycle and a pinned open-source starter, then create original game mechanics and visual/audio assets. Acceptance: keyboard/touch controls, pause/resume/restart, deterministic state tests, reduced motion, responsive mobile performance and no unlicensed remote assets. A decorative screenshot or inert mock does not qualify as a runnable product.
+
 # Next product research — Interactive Explainer vs Product Configurator
 
 Updated: 2026-12-03

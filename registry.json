@@ -295,6 +295,100 @@
       ]
     },
     {
+      "name": "fieldnote-pwa",
+      "type": "registry:item",
+      "title": "Fieldnote — Offline Worklog",
+      "description": "An installable, offline-first field worklog with IndexedDB task storage, Service Worker caching, local JSON backup export and responsive layouts.",
+      "meta": {
+        "version": "0.1.0",
+        "runtime": "Static HTML, CSS, native JavaScript, Web App Manifest, Service Worker and IndexedDB",
+        "evidenceLevel": "automated-verified",
+        "commercialLicense": "not granted"
+      },
+      "files": [
+        {
+          "path": "blueprints/fieldnote-pwa/app.js",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/app.js"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/browser-check.py",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/browser-check.py"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/CHANGELOG.md",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/CHANGELOG.md"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/DESIGN.md",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/DESIGN.md"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/icons/icon-192.svg",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/icons/icon-192.svg"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/icons/icon-512.svg",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/icons/icon-512.svg"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/index.html",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/index.html"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/LICENSE.md",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/LICENSE.md"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/manifest.json",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/manifest.json"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/manifest.webmanifest",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/manifest.webmanifest"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/offline.html",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/offline.html"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/PROMPT.md",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/PROMPT.md"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/README.md",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/README.md"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/styles.css",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/styles.css"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/sw.js",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/sw.js"
+        },
+        {
+          "path": "blueprints/fieldnote-pwa/TESTING.md",
+          "type": "registry:file",
+          "target": "blueprints/fieldnote-pwa/TESTING.md"
+        }
+      ]
+    },
+    {
       "name": "forma-modular-desk-configurator",
       "type": "registry:item",
       "title": "FORMA Modular Desk Configurator",

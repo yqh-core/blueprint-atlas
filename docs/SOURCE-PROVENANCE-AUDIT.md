@@ -65,3 +65,10 @@ The central `assets/provenance.json` ledger now records a `gitBlobSha1` for ever
 This gives each checked-in asset a stable, independently reproducible repository-content identity and detects accidental or unreviewed byte changes. It is a **Git blob SHA-1**, not a SHA-256 artifact checksum, signed provenance attestation, trusted timestamp, upstream source proof or authorship/copyright determination. The SHA-256 checksums generated for distributable package archives remain a separate release-integrity mechanism. Asset hashes identify bytes; they do not confer a licence.
 
 All 11 shared media assets are currently declared first-party and All Rights Reserved. Their source/artifact metadata remains recorded per asset. The eight WebP captures retain their CI run, exact source commit, artifact ID, viewport and byte count. The sprite retains its earlier capture provenance. Publisher authorship attestation remains pending; no third-party rights or commercial permissions are inferred from these hashes.
+
+
+## Rights-text version identity — 2026-12-05
+
+The central provenance ledger now pins the root `LICENSE` and each of the ten package-specific `LICENSE.md` files using `gitBlobSha1`. CI recomputes each Git blob identifier from the exact raw file bytes and requires the expected root/package rights notices to remain present. This makes accidental edits, omissions and silent drift in legal-status text fail the same source audit as shared media drift.
+
+Package licence notes remain package-specific and are not normalised or overwritten: some call out fictional brands, evaluation boundaries, commercial redistribution, client delivery or resale. The ledger records which exact text is present; it does not interpret or expand the legal meaning of the notes. Any future permission model still requires a versioned licence approved by the rights owner and qualified legal review. No proposed Personal, Commercial, Client, Agency or OEM tier is currently active.

@@ -126,3 +126,10 @@ Sources: https://vibefather.ai/ · https://vibefather.ai/templates · https://vi
 - The CI asset audit recomputes each Git blob identifier from raw bytes and checks declared byte counts when supplied.
 - This is reproducible repository object identity/change detection only. It is not a SHA-256 package checksum, signed attestation, ownership proof or commercial licence.
 - All 11 records remain declared first-party and All Rights Reserved. Publisher attestation is pending; no licence or release gate has been relaxed.
+
+
+## 10. Licence-text identity — 2026-12-05
+
+- The central provenance ledger pins the root `LICENSE` and all ten package-specific `LICENSE.md` files by Git blob SHA-1.
+- CI recomputes each blob identifier from raw bytes and validates the root no-permission notice remains present in every package's rights text.
+- Existing package-specific language remains intact. Proposed licence tiers remain non-operative drafts. All packages remain All Rights Reserved / commercial licence not granted.

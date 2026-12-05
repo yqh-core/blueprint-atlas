@@ -1,5 +1,13 @@
 # Progress Log
 
+## 2026-12-05 — Root and package licence text pinned
+
+- Added the root `LICENSE` and all ten package-specific `LICENSE.md` files to central provenance with exact Git blob SHA-1 identifiers.
+- The asset/source audit now checks each pinned licence file against raw bytes and requires the shared All Rights Reserved/no-permission language to remain present.
+- Package-specific rights notes remain unchanged, including fictional-brand warnings and separate commercial/client-delivery/redistribution boundaries.
+- Hashes identify exact text revisions; they do not provide legal interpretation, authorship proof or new rights. The proposed Personal/Commercial/Client/Agency/OEM tiers remain drafts only.
+- No package licence grant, manifest commercial status, checkout, source release, Package Schema or Agent Skill change.
+
 ## 2026-12-05 — Shared asset content identity
 
 - Added a pinned Git blob SHA-1 identity to all 11 shared media records in `assets/provenance.json`: two brand SVGs, the runnable preview sprite and eight browser-captured WebP screenshots.

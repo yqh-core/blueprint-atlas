@@ -161,7 +161,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/json-workbench/LICENSE.md",
+      "licenseFileGitBlobSha1": "5926585509f14428db703bb29b7470a6f3f8e21c"
     },
     {
       "id": "devtool-launch-kit",
@@ -170,7 +172,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/devtool-launch-kit/LICENSE.md",
+      "licenseFileGitBlobSha1": "fa1dd35817988b9480826cbde5f111c028c9e2d8"
     },
     {
       "id": "micro-saas-marketing-kit",
@@ -179,7 +183,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/micro-saas-marketing-kit/LICENSE.md",
+      "licenseFileGitBlobSha1": "4e78789dbe54a4f23a559b6464f43d1b6cb47e3c"
     },
     {
       "id": "service-agency-leadgen-kit",
@@ -188,7 +194,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/service-agency-leadgen-kit/LICENSE.md",
+      "licenseFileGitBlobSha1": "0d165e65e59fedf69357e04a85ecafcf9e4ef563"
     },
     {
       "id": "commerce-storefront",
@@ -197,7 +205,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/commerce-storefront/LICENSE.md",
+      "licenseFileGitBlobSha1": "74ca3fbb230d81d91e68873ebe6b8b25a754e730"
     },
     {
       "id": "operations-dashboard",
@@ -206,7 +216,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/operations-dashboard/LICENSE.md",
+      "licenseFileGitBlobSha1": "74ca3fbb230d81d91e68873ebe6b8b25a754e730"
     },
     {
       "id": "appointment-booking",
@@ -215,7 +227,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/appointment-booking/LICENSE.md",
+      "licenseFileGitBlobSha1": "74ca3fbb230d81d91e68873ebe6b8b25a754e730"
     },
     {
       "id": "creative-portfolio",
@@ -224,7 +238,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/creative-portfolio/LICENSE.md",
+      "licenseFileGitBlobSha1": "097e9b64d774620f196e5efb0aceb95832d602b0"
     },
     {
       "id": "forma-modular-desk-configurator",
@@ -233,7 +249,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/forma-modular-desk-configurator/LICENSE.md",
+      "licenseFileGitBlobSha1": "34536389f43914c16b46df904d631dcaa1c59635"
     },
     {
       "id": "tracepath-api-lifecycle-explainer",
@@ -242,7 +260,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/tracepath-api-lifecycle-explainer/LICENSE.md",
+      "licenseFileGitBlobSha1": "57189ff96d333d64c4de8ee2a7a31625b512490e"
     }
   ],
   "nonRuntimeEvidence": [
@@ -354,5 +374,9 @@
     "clientDelivery": "not granted",
     "redistribution": "not granted",
     "resale": "not granted"
+  },
+  "repositoryLicense": {
+    "path": "LICENSE",
+    "gitBlobSha1": "34536389f43914c16b46df904d631dcaa1c59635"
   }
 }

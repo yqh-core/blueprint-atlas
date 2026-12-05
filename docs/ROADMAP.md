@@ -655,3 +655,10 @@ PR #69 is the active consolidated batch after PR #67. Its exact head passed full
 - Pinned Git blob SHA-1 identifiers for all 11 shared media files in the central provenance ledger.
 - The CI asset audit now recomputes object identifiers from raw bytes and verifies optional byte-length metadata; unexplained content drift fails the gate.
 - This is file identity/change detection only. It does not establish ownership, third-party licence coverage or permission to distribute assets. Publisher attestation remains a separate closed gate.
+
+
+## 2026-12-05 — Licence-text traceability
+
+- Pin the exact root and package-specific licence text in the provenance ledger and verify those bytes in CI.
+- Preserve existing per-package warnings and root All Rights Reserved status. The proposed licence tier matrix remains an internal draft and not a customer-facing entitlement.
+- A hash validates which text was reviewed; it is not legal advice, proof of authority or a grant of permission.

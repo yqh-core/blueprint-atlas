@@ -83,6 +83,18 @@ function scanJavaScript(file, content) {
 }
 
 const provenance = JSON.parse(await readFile(path.join(assetRoot, "provenance.json"), "utf8"));
+const repositoryLicense = provenance.repositoryLicense;
+if (!repositoryLicense || repositoryLicense.path !== "LICENSE" || !/^[a-f0-9]{40}$/.test(repositoryLicense.gitBlobSha1 || "")) {
+  failures.push("Repository root licence is not pinned in the central provenance ledger");
+} else {
+  const rootLicenseContent = await readFile(path.join(root, repositoryLicense.path)).catch(() => null);
+  if (!rootLicenseContent) failures.push("Repository root licence file is missing");
+  else {
+    if (gitBlobSha1(rootLicenseContent) !== repositoryLicense.gitBlobSha1) failures.push("Repository root licence Git blob SHA-1 differs from provenance ledger");
+    const rootLicenseText = rootLicenseContent.toString("utf8");
+    if (!/all rights reserved/i.test(rootLicenseText) || !/no permission is granted to copy/i.test(rootLicenseText)) failures.push("Repository root licence no longer carries the expected All Rights Reserved/no-permission notice");
+  }
+}
 const packageDirs = (await readdir(packageRoot, { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
 const declaredPackages = provenance.packages.map(item => item.id).sort();
 assert.deepEqual(declaredPackages, packageDirs, "Asset provenance package inventory must match runnable package folders");
@@ -94,7 +106,19 @@ for (const id of packageDirs) {
   if (!Array.isArray(manifest.dependencies) || manifest.dependencies.length) failures.push(id + ": runtime dependencies must be declared and empty until individually reviewed");
   if (manifest.evidence?.level !== "automated-verified") failures.push(id + ": package is not marked automated-verified");
   if (manifest.commercial?.commercialLicense !== "not granted") failures.push(id + ": external-use licence must remain not granted");
-  if (!/all rights reserved/i.test(await readFile(path.join(dir, "LICENSE.md"), "utf8").catch(() => ""))) failures.push(id + ": package rights notice must retain All Rights Reserved");
+  const licenseRecord = provenance.packages.find(item => item.id === id);
+  const expectedLicensePath = `blueprints/${id}/LICENSE.md`;
+  if (!licenseRecord || licenseRecord.licenseFile !== expectedLicensePath || !/^[a-f0-9]{40}$/.test(licenseRecord.licenseFileGitBlobSha1 || "")) {
+    failures.push(id + ": package-specific licence path/hash is not pinned in central provenance");
+  } else {
+    const packageLicenseContent = await readFile(path.join(root, licenseRecord.licenseFile)).catch(() => null);
+    if (!packageLicenseContent) failures.push(id + ": package-specific LICENSE.md is missing");
+    else {
+      if (gitBlobSha1(packageLicenseContent) !== licenseRecord.licenseFileGitBlobSha1) failures.push(id + ": package licence Git blob SHA-1 differs from provenance ledger");
+      const licenseText = packageLicenseContent.toString("utf8");
+      if (!/all rights reserved/i.test(licenseText) || !/no permission is granted to copy/i.test(licenseText)) failures.push(id + ": package licence no longer includes the repository no-permission notice");
+    }
+  }
   const p = manifest.provenance;
   if (!p || !["pending", "confirmed"].includes(p.source?.publisherAttestation) || !Array.isArray(p.runtimeDependencies) || p.runtimeDependencies.length) failures.push(id + ": missing or inconsistent package provenance");
   if (p && (p.fonts?.bundled?.length || p.fonts?.remote?.length || p.icons?.thirdPartyPackages?.length || p.images?.bundled?.length || p.images?.remote?.length)) failures.push(id + ": unreviewed third-party font/icon/image asset declared");

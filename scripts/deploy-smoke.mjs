@@ -39,7 +39,7 @@ const routes = [
   {path:"/blueprints/tracepath-api-lifecycle-explainer/app.js",contentType:"text/javascript",validate:body=>body.includes("data-scenario")&&body.includes("waterfall")},
   {path:"/blueprints/tracepath-api-lifecycle-explainer/styles.css",contentType:"text/css",validate:body=>body.includes("prefers-reduced-motion")&&body.includes("@media")},
   {path:"/blueprints/fieldnote-pwa/manifest.webmanifest",contentType:"application/manifest+json",validate:body=>{const manifest=JSON.parse(body);return manifest.display==="standalone"&&manifest.icons.some(icon=>icon.sizes==="192x192")&&manifest.icons.some(icon=>icon.sizes==="512x512");}},
-  {path:"/blueprints/fieldnote-pwa/sw.js",contentType:"text/javascript",validate:body=>body.includes("CACHE_NAME")&&body.includes("caches.addAll")&&body.includes("SKIP_WAITING")},
+  {path:"/blueprints/fieldnote-pwa/sw.js",contentType:"text/javascript",validate:body=>body.includes("CACHE_NAME")&&body.includes("cache.addAll(SHELL_FILES)")&&body.includes("self.clients.claim()")&&body.includes('request.mode==="navigate"')&&body.includes("offline.html")&&body.includes("SKIP_WAITING")},
   {path:"/blueprints/fieldnote-pwa/app.js",contentType:"text/javascript",validate:body=>body.includes("indexedDB.open")&&body.includes("beforeinstallprompt")&&body.includes("exportData")},
   {path:"/blueprints/fieldnote-pwa/styles.css",contentType:"text/css",validate:body=>body.includes("prefers-reduced-motion")&&body.includes("@media(max-width:700px)")},
   {path:"/blueprints/fieldnote-pwa/offline.html",contentType:"text/html",validate:body=>body.includes("No signal.")&&body.includes("Return to Fieldnote")},

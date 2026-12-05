@@ -227,3 +227,30 @@ A commercial architecture should eventually separate **discovery access**, **pro
 ### Interpretation limits
 
 These counters and pricing are observed public marketing pages, not audited traffic, revenue, paid-member counts, retention or sales. Vendor-described prompt-to-demo review and token expenditure remain self-reported. No competitor revenue or conversion rate is inferred.
+
+
+## 2026-12-06 — Commercial models beyond VibeFather
+
+A useful commercial benchmark is not one universal pricing model. Adjacent products prove several distinct ways to monetise reusable website assets:
+
+### Framer Creator Marketplace — direct creator sales plus acquisition loop
+
+Framer's official Creator Program permits free and paid templates, plugins, components and vector sets. Its current help article says creators keep 100% of paid Marketplace product revenue; template remix links can also generate subscription referral commission, with click/lead/sale/earnings reporting. The homepage currently markets up to 50% subscription commission for 12 months. Treat direct sale revenue and platform subscription referral as two separate earning paths, not one combined royalty. This is an attractive later creator ecosystem model, but only after Atlas has creator onboarding, source submission, review, attribution, payout, takedown and licence enforcement. Sources: https://www.framer.com/help/articles/how-the-creator-program-works/ and https://www.framer.com/creators.
+
+### Envato / ThemeForest — per-item purchase with a simple end-product boundary
+
+Envato separates Regular and Extended licences primarily by whether the finished end product is free for its users or paywalled/subscription-access. Both standard licences are limited to one end product; purchasing an item does not permit general template resale or use in a competing stock library. A new end product normally requires a new licence. That decision rule is useful for making Atlas licence language comprehensible before checkout. It is not equivalent to an unrestricted business/agency licence. Sources: https://help.market.envato.com/hc/en-us/articles/115005593363-Do-I-need-a-Regular-License-or-an-Extended-License and https://themeforest.net/licenses/terms/regular.
+
+### Cruip — broad commercial/client usage with clear anti-redistribution clauses
+
+Cruip's current FAQ describes unlimited personal and commercial projects, including projects for clients and SaaS applications whose end users pay, while prohibiting resale/redistribution of templates or derivative marketplace products. Its product catalog is now structured around Classic and Modern bundles rather than an evergreen undifferentiated all-access promise. This is a model for agency friendliness and bundle updates, provided the rights owner can actually grant such broad rights. Source: https://cruip.com/faq/.
+
+### Atlas implication
+
+Keep four independent concepts separate in the product model:
+1. **Discovery access:** browse/search, category filters, product previews, public documentation and limited prompt examples.
+2. **Package delivery:** package-specific downloads, source version, checksum, update channel and release history.
+3. **Usage licence:** personal, one client/one end product, repeated agency/client projects, paid end-user product, redistribution, derivative resale and SaaS/template-builder restrictions.
+4. **Creator/referral programme:** creator attribution, moderation, revenue sharing/referral rules, fraud controls, payout records and takedown process.
+
+A later commercial structure may combine free discovery, one-time package purchase, subscription with ongoing source updates, and a higher agency/multi-project entitlement. A lifetime tier is only sustainable when its included update/support obligations and future content costs are bounded. Do not copy vendor prices or mix entitlements. Atlas currently grants no external/commercial rights and must keep payment disabled until the rights owner explicitly approves exact package versions and licence terms.

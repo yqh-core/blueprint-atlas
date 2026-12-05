@@ -299,3 +299,16 @@ When adding a new catalogue record, review all assertions that encode ordering s
 - Assert the expected ordering semantics from source metadata; do not freeze a previous product as first after catalogue growth.
 - Do not change product sort behaviour solely to satisfy an outdated test.
 - When evidence, catalogue records or products are added, update the buyer journey tests and route/demo smoke in the same batch.
+
+
+## Remote Service Worker acceptance — 2026-12-06
+
+The Fieldnote Worker is an app-shell cache with versioned cache names, install-time `cache.addAll(SHELL_FILES)`, activation cleanup and `clients.claim()`. Navigation requests use network-first, then cached page/offline fallback; static resources use cache-first; updates use an explicit `SKIP_WAITING` message.
+
+Remote smoke must assert the API actually implemented:
+- `caches.open(CACHE_NAME)` and `cache.addAll(SHELL_FILES)` for install-time app-shell caching.
+- `self.clients.claim()` for activation handover.
+- Navigation request handling and `offline.html` fallback.
+- The message-based update contract.
+
+Do not assert a nonexistent shortcut such as `caches.addAll`. The deployed source and unit fixture must use the same expected worker contract. A 404 or missing navigation fallback remains a hard failure.

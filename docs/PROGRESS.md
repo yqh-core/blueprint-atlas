@@ -1,3 +1,11 @@
+## 2026-12-06 — Comparison workspace browser assertions now derive package inventory
+
+- Exact-head CI Run `47542467072` for `7e6674677248c9c8b5b9e11fe37a21f3aa2945a5` passed 73 Node tests, the 99-route HTTP Smoke, Registry (11 packages / 139 files), schema, Worker config, ZIP/hash, clean Registry consumer install, Agent Skill install and individual product Chromium suites; homepage ordering and all 11 detail-page desktop/mobile checks also passed.
+- The remaining failure was `scripts/comparison-browser-check.py`: it hard-coded ten catalogue checkboxes and ten demo links. The generated `dist/compare/comparison.json` already contained all 11 comparable packages, so the site had correctly rendered Fieldnote while the browser test still encoded the old catalogue size.
+- Updated comparison browser acceptance to load the built comparison JSON, require a non-empty unique package-ID list, assert checkbox IDs match that list in order, and assert demo-link count matches the same inventory. The three-item selection limit, 18 dimensions, 54 selected matrix cells, delivery profiles, difference-only filter, empty state, mobile layout, CSP and console-error checks remain strict.
+- The exact-SHA Cloudflare Workers Build for `7e6674677248c9c8b5b9e11fe37a21f3aa2945a5` succeeded; its Preview URL resolver was still waiting for the matching deployment comment. No prior-SHA Preview URL is reused.
+- No product functionality or acceptance gate was removed. This removes the final fixed catalogue-count assumption from the buyer comparison browser check.
+
 ## 2026-12-06 — Match Service Worker unit fixture to deployed navigation contract
 
 - Exact-head CI Run `47542309010` for `a2e32f6b54baf5af7e1c5935f02a9862c8007a7b` passed through build checks until the Node test suite: 72/73 passed. The only failure was the new Fieldnote Service Worker deployment-smoke contract in the unit-test fixture.

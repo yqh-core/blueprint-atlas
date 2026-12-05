@@ -317,3 +317,14 @@ Do not assert a nonexistent shortcut such as `caches.addAll`. The deployed sourc
 ### Unit fixture parity
 
 A strict remote content assertion can be defeated by a mock fixture that diverges from production syntax even when the behaviour is equivalent. The Service Worker unit fixture now mirrors the same quotes and method structure as the shipped worker. Keep mock route responses semantically and textually aligned with the current built asset when route assertions inspect literal implementation tokens; update both together whenever that asset changes.
+
+
+## Catalogue-driven browser assertions — 2026-12-06
+
+The comparison page derives its available products from the canonical verified catalogue and writes that inventory to `dist/compare/comparison.json`. Browser acceptance must read that build artifact rather than hard-code the current package count.
+
+- Assert the comparison ID array is non-empty and unique.
+- Assert rendered checkbox IDs match the generated package ID array in order.
+- Assert the number of runnable demo links matches the same inventory.
+- Keep behavioural limits independent of catalogue scale: no more than three selected items, 18 comparison dimensions, selected matrix cells = dimensions × selected products, plus handoff cards, difference-only, zero-selection state, mobile layout and CSP checks.
+- A new catalogue item should automatically expand selector/demo assertions without weakening comparison constraints or editing a magic count.

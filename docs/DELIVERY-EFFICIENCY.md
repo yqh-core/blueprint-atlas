@@ -1,6 +1,6 @@
 # Delivery efficiency and CI operating policy
 
-Updated: 2026-12-03
+Updated: 2026-12-06
 
 ## Objective
 
@@ -63,13 +63,15 @@ A commercial-quality slice is not complete when the code compiles. It includes b
 - DORA working in small batches: https://dora.dev/capabilities/working-in-small-batches/
 - Vercel Skills CLI local source support: https://github.com/vercel-labs/skills/blob/main/docs/commands.md
 
-## Cloudflare Pages build efficiency
+## Cloudflare Workers build and acceptance efficiency
 
-- GitHub Actions is the full quality gate: clean installs, unit/syntax checks, build/HTTP smoke, package verification, Registry consumer install and Chromium browser acceptance.
-- Cloudflare Pages Git integration should run only `npm run build` and publish `dist`. Do not duplicate the full `npm run check` suite on every PR preview deployment.
-- Git integration creates preview deployments on branch/PR pushes and automatically deploys the production branch. Batch changes into one coherent push.
-- Keep the chosen Git integration mode; Cloudflare does not allow a Git-integrated Pages project to be converted later to Direct Upload.
-- Verify the first production deployment with `npm run smoke:deployed -- https://YOUR-PAGES-URL`.
+- The production host is a Cloudflare Worker with static assets, configured in `wrangler.jsonc`; use Wrangler as the single deploy/configuration path. Do not describe the live project as Cloudflare Pages.
+- GitHub Actions owns the full quality gate: lockfile install, syntax/unit/build/HTTP checks, source ZIP and checksum validation, Registry clean-consumer install, Worker dry-run and Chromium acceptance.
+- Cloudflare Workers Builds is the deployment transport, not a second full test runner. Do not duplicate `npm run check` and all browser suites in the Cloudflare build.
+- `preview-smoke.yml` runs independently on PR opened/synchronize/reopened/ready-for-review events, uses one concurrency group per PR, resolves the Preview belonging to the exact PR head SHA, then checks deployed build metadata, routes, same-origin framing, canonical URLs, robots/noindex and sitemap policy.
+- `online-smoke.yml` runs on main pushes affecting production inputs. For a production-input change it waits for `BUILD-INFO.txt` to report the exact merge SHA before checking the live Worker; acceptance-tooling-only changes test the currently deployed revision without pretending they changed the product.
+- Batch changes into one coherent branch update. A single PR synchronize event intentionally starts one full CI run and one independent remote Preview check; these are complementary checks, not duplicate test matrices.
+- After merge, trust only the online smoke that confirms the exact deployed source SHA. A green PR CI or a successful Worker build by itself does not prove that the production Worker is serving the new commit.
 
 
 ## Measured correction — 2026-12-03 Actions history

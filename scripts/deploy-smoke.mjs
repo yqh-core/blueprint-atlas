@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const packages = [
+export const deploymentPackages = [
   {id:"json-workbench",title:"JSON Workbench",demoTitle:"JSON Workbench"},
   {id:"devtool-launch-kit",title:"Developer Tool Launch Kit",demoTitle:"Hookscope"},
   {id:"micro-saas-marketing-kit",title:"Micro-SaaS Marketing Kit",demoTitle:"SignalDesk"},
@@ -24,10 +24,10 @@ const routes = [
   {path:"/methodology",contentType:"text/html",validate:body=>body.includes("Build methodology")},
   {path:"/compare/",contentType:"text/html",validate:body=>body.includes("BUYER DECISION WORKSPACE")&&body.includes("Check fit before features")&&body.includes("/compare/comparison.js")},
   {path:"/compare/comparison.js",contentType:"text/javascript",validate:body=>body.includes('fetch("/compare/comparison.json")')&&body.includes("addEventListener")},
-  {path:"/compare/comparison.json",contentType:"application/json",validate:body=>{const data=JSON.parse(body);return data.packages.length===11&&data.matrix.length===18;}},
+  {path:"/compare/comparison.json",contentType:"application/json",validate:body=>{const data=JSON.parse(body);return data.packages.length===deploymentPackages.length&&data.matrix.length===18;}},
   {path:"/src/app.js",contentType:"text/javascript",validate:body=>body.includes("preview-demo-frame")&&body.includes("dialog-live-preview-frame")},
   {path:"/src/catalog.mjs",contentType:"text/javascript",validate:body=>body.includes("previewMode")&&body.includes("live-embed")&&body.includes("forma-modular-desk-configurator")&&body.includes("tracepath-api-lifecycle-explainer")},
-  ...packages.flatMap(item=>[
+  ...deploymentPackages.flatMap(item=>[
     {path:`/blueprints/${item.id}/`,contentType:"text/html",validate:body=>body.includes(`<title>${item.demoTitle}`)},
     {path:`/blueprints/${item.id}/manifest.json`,contentType:"application/json",validate:body=>{const m=JSON.parse(body);return m.id===item.id&&m.evidence?.level==="automated-verified";}},
     {path:`/blueprint/${item.detailId||item.id}/`,contentType:"text/html",validate:body=>body.includes(`<title>${escapeHtml(item.title)} — Blueprint Atlas`)&&body.includes('id="buyer-fit"')&&body.includes('id="production-handoff"')}
@@ -42,6 +42,9 @@ const routes = [
   {path:"/blueprints/fieldnote-pwa/sw.js",contentType:"text/javascript",validate:body=>body.includes("CACHE_NAME")&&body.includes("caches.addAll")&&body.includes("SKIP_WAITING")},
   {path:"/blueprints/fieldnote-pwa/app.js",contentType:"text/javascript",validate:body=>body.includes("indexedDB.open")&&body.includes("beforeinstallprompt")&&body.includes("exportData")},
   {path:"/blueprints/fieldnote-pwa/styles.css",contentType:"text/css",validate:body=>body.includes("prefers-reduced-motion")&&body.includes("@media(max-width:700px)")},
+  {path:"/blueprints/fieldnote-pwa/offline.html",contentType:"text/html",validate:body=>body.includes("No signal.")&&body.includes("Return to Fieldnote")},
+  {path:"/blueprints/fieldnote-pwa/icons/icon-192.svg",contentType:"image/svg+xml",validate:body=>body.includes("<svg")&&body.includes('viewBox="0 0 192 192"')},
+  {path:"/blueprints/fieldnote-pwa/icons/icon-512.svg",contentType:"image/svg+xml",validate:body=>body.includes("<svg")&&body.includes('viewBox="0 0 512 512"')},
   {path:"/llms.txt",contentType:"text/plain",validate:body=>body.includes("Runnable packages — automated-verified")&&body.includes("Concept briefs — not runnable")},
   {path:"/llms-full.txt",contentType:"text/plain",validate:body=>body.includes("Full machine-readable catalogue")&&body.includes("## Rights")},
   ...blueprints.map(item=>({path:`/blueprint/${item.id}.md`,contentType:"text/markdown",validate:body=>body.startsWith(`# ${item.title}`)&&body.includes("## Evidence")&&body.includes("## Rights")})),
@@ -50,6 +53,8 @@ const routes = [
   {path:"/robots.txt",contentType:"text/plain",validate:body=>/^User-agent:\s*\*/im.test(body)},
   {path:"/BUILD-INFO.txt",contentType:"text/plain",validate:body=>body.includes("Source commit:")&&body.includes("Build branch:")}
 ];
+
+export const deploymentRoutePaths = Object.freeze(routes.map(route=>route.path));
 
 async function waitForExpectedBuild(base,fetchImpl,expectedCommit){
  if(!expectedCommit)return;
@@ -113,7 +118,7 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch,options={}){
    failures.push(`/methodology.html: expected 307/308 redirect to /methodology (received HTTP ${legacyResponse.status}, location: ${location||"missing"})`);
   }
  }catch(error){failures.push(`/methodology.html redirect check: ${error.message}`);}
- const canonicalPaths=["/","/methodology","/compare/",...packages.map(item=>`/blueprint/${item.detailId||item.id}/`)];
+ const canonicalPaths=["/","/methodology","/compare/",...deploymentPackages.map(item=>`/blueprint/${item.detailId||item.id}/`)];
  for(const route of canonicalPaths){
   try{
    const response=await fetchImpl(new URL(route,base),{signal:AbortSignal.timeout(10000)});

@@ -4,7 +4,7 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> **Last verified production product release:** 14 catalogue entries (10 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. PR #67 product merge `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f` passed exact-head CI Run `47325297482`; production acceptance Run `47325603095` verified 70 routes against that deployed product SHA. Current `main` head `5663b9dfada0e62646c991adc0f1761d053eb6e8` records the follow-up documentation checkpoint. PR #69 remains the active, unmerged product/quality batch; its previous exact head `f358cf5e5eedc61ddc7da738d361f91a503c2a33` passed CI Run #388 and Preview acceptance Run #3 (70 routes). PR #69 remains open and is not part of the production release. All ten runnable kits have dedicated detail journeys, real demos and comparison entries. Source and third-party asset provenance is documented in [SOURCE-PROVENANCE-AUDIT.md](docs/SOURCE-PROVENANCE-AUDIT.md). Root and package rights remain All Rights Reserved; no external-use or commercial licence is granted. See [continuity](CONTINUITY-NEXT.md).
+> **Last verified production product release:** 14 catalogue entries (10 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. PR #67 product merge `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f` passed exact-head CI Run `47325297482`; production acceptance Run `47325603095` verified 70 routes against that deployed product SHA. Current `main` is `5663b9dfada0e62646c991adc0f1761d053eb6e8`. PR #69 remains open and unmerged; its candidate branch now contains 15 catalogue entries (11 runnable packages + 4 concepts), including the Fieldnote offline-first PWA and an 18-dimension buyer comparison. The candidate is not production until exact-head CI, Cloudflare Preview acceptance, merge and deployed-SHA verification all pass. All package rights remain All Rights Reserved; no external-use or commercial licence is granted. See [continuity handoff](CONTINUITY-NEXT.md).
 
 ## Current product
 
@@ -108,12 +108,12 @@ For local production acceptance:
 npm run smoke:deployed -- https://blueprint-atlas.yqhgry.workers.dev
 ```
 
-The Pages setup note is historical and is not the current deployment description.
+Historical Pages deployment notes are retained for reference; the live project is a Cloudflare Worker deployed with Wrangler.
 
 
 ## Source distribution (prototype)
 
-The root `registry.json` is generated from the ten runnable packages and uses the shadcn GitHub registry format. CI validates the registry, builds it with a pinned shadcn CLI, installs a package into a clean temporary project, and packages every kit as a ZIP with a SHA-256 checksum before running browser tests against the extracted archives. Public GitHub Release assets are not published yet; do not treat the temporary CI artifacts as permanent downloads.
+The root `registry.json` is generated from the canonical runnable-package inventory and uses the shadcn GitHub registry format. CI validates the registry, builds it with a pinned shadcn CLI, installs a package into a clean temporary project, and packages every kit as a ZIP with a SHA-256 checksum before running browser tests against the extracted archives. Public GitHub Release assets are not published yet; do not treat the temporary CI artifacts as permanent downloads.
 
 
 ## Real product previews
@@ -124,9 +124,8 @@ The homepage and runnable detail pages use real browser captures for screenshot-
 Preview files are tested in the isolated Chromium fixture with embedded WebP data, so the browser checks validate actual image decoding rather than merely checking that a path exists.
 
 
-> **Active PR #69 checkpoint (2026-12-04):** Exact-head GitHub Actions CI Run #352 (`47346701068`) passed all ten package browser suites, ten desktop/mobile detail layout checks, buyer-comparison Chromium acceptance, package ZIP/SHA and Registry consumer checks. The Cloudflare Workers Builds check for head `743b200c66d2cff5395e0506cac1b02720b45e0b` failed without exposing diagnostic text or a preview URL; PR #69 is intentionally not merged. Current production remains PR #67 source `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`, previously verified by online acceptance Run `47325603095`. See [continuity handoff](CONTINUITY-NEXT.md) and [progress log](docs/PROGRESS.md).
-
+> **Active PR #69 checkpoint (2026-12-06):** The candidate branch includes the eleventh runnable package, `fieldnote-pwa`, plus industry/stack discovery, product-specific detail compositions, the 18-dimension comparison, ZIP/source inventory and Registry integration. The latest pre-fix CI run on head `7a0b65277985bdf7c367062f5fb5150f0faa368d` exposed stale deployment-smoke fixtures and a hard-coded ten-package provenance assertion. The consolidated correction makes route expectations derive from the deployed-smoke route inventory and package counts derive from the source manifest; it also adds offline fallback and both PWA icon resources to deployment smoke. The new exact-head CI and Preview acceptance must complete before merge. Production remains on PR #67 source `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`; no PR #69 production deployment or customer download is claimed. See [continuity handoff](CONTINUITY-NEXT.md) and [progress log](docs/PROGRESS.md).
 
 ## Mobile App / PWA
 
-The runnable `fieldnote-pwa` package demonstrates an installable offline-first worklog using native Web App Manifest, Service Worker and IndexedDB APIs. See [the template intake and PWA research playbook](docs/OPEN-SOURCE-TEMPLATE-REFERENCE-PLAYBOOK.md) for pinned upstream references, installability checks and rights controls.
+The PR #69 candidate's eleventh runnable package, `fieldnote-pwa`, demonstrates an installable offline-first worklog using native Web App Manifest, Service Worker and IndexedDB APIs. See [the template intake and PWA research playbook](docs/OPEN-SOURCE-TEMPLATE-REFERENCE-PLAYBOOK.md) for pinned upstream references, installability checks and rights controls.

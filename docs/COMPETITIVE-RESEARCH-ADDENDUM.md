@@ -1,6 +1,6 @@
 # Competitive Research Addendum
 
-Researched: 2026-12-02. This records observed public information and strategic interpretation separately.
+Researched: 2026-12-06. Historical dated observations below are retained for comparison; the latest public snapshot is recorded at the end. This records observed public information and strategic interpretation separately.
 
 ## VibeFather — product surface
 The current homepage positions VibeFather Pro as a library of prompts, source projects and commercial-use rights. It promotes live demos, model-labelled builds, visual benchmarks, community AI picks and agent workflows. Public counters differ between homepage and pricing snapshots; do not hard-code a catalogue total or repeat one count as a verified inventory.
@@ -192,3 +192,38 @@ Cruip's product positioning makes coded formats and design files explicit, with 
 - The four package browser suites passed and generated the first uniform desktop/mobile evidence set using pinned Playwright 1.56.0.
 - The full-site suite correctly caught stale copy assertions after the evidence label changed. Keep UI copy and test expectations in the same change batch; do not weaken the test.
 - Browser evidence now comes from the same pinned CI environment for all four runnable demos. The SVG sprite is decoded by the site browser test, not merely checked for a CSS URL string.
+
+
+## 2026-12-06 live commercial and catalogue snapshot
+
+### Directory scale and taxonomy
+
+The current public template directory displayed **423 templates**. Its most visible Type counts were Landing Page 177, E-commerce 58, Portfolio 41, Dashboard 29, SaaS 29, Interactive Explainer 28, Interactive Toy 26, Browser Game 25, Mobile App 21 and Slide Deck 20. Additional high-frequency buyer-use tags included Lead Generation 120, Showcasing Work 94, Bookings & Reservations 93, Fun & Play 59, Product Launches 57, Selling Online 57, Teaching & Explaining 50 and Data & Metrics 38.
+
+The taxonomy is deliberately multi-dimensional: Type, Use case, Role, Style, Effect, Stack and Industry. Examples in the current page include Small Businesses 179, Creators 107, Minimal 239, Editorial 226, Micro-interactions 389, Scroll Animation 222, React 376, Tailwind CSS 348, Motion 191, Creative 111, Education 44 and Developer Tools 23. These counts overlap because one template can carry multiple tags; they are useful for facet prioritisation, not an additive catalogue total. The directory advertises AND semantics: every added tag narrows the result set.
+
+### Public business model
+
+The current pricing snapshot presents:
+- **Free:** browse live demos, DESIGN.md, full prompts for free templates and Skill/CLI/MCP discovery, with personal/non-commercial use.
+- **Pro:** US$9/month on the monthly toggle, full prompts and source code for live demos, a commercial/client-work licence, Pro API access for CLI/MCP and new templates while subscribed. The homepage advertises a yearly equivalent from US$5.75/month.
+- **Lifetime:** a displayed US$199 one-time founding price with future templates and no renewal. The page also displays region-specific RMB payment options and a 7-day unused-refund statement.
+
+The pricing page displayed 423 templates, 1,034 source projects, 15 AI models and 161 Pro prompts. The homepage displayed 1,034 live websites. Those labels and page counters are not identical units and may update on different schedules; treat them as page-specific public claims. The refund, regional wallet and licence conditions must be re-read before any future commercial decision.
+
+### Implications for Atlas
+
+Atlas currently has 11 runnable candidate packages and 4 concept briefs, compared with VibeFather's displayed 423 template records. We do **not** have catalogue-scale parity yet. Atlas's near-term competitive advantage must therefore come from high-confidence runnable source, exact setup boundaries, testable interactions, real previews, a useful comparison workspace and traceable provenance—not a claim of equal scale. Category expansion should close the largest portfolio gaps (Browser Game/Interactive Toy, Slide Deck, Restaurant/Hospitality/Event and then Directory/Marketplace) while keeping each package visually distinct and fully verified.
+
+A commercial architecture should eventually separate **discovery access**, **prompt/design material**, **source delivery**, and **licence entitlements**. A free-to-browse plus paid-source/licence subscription and optional lifetime tier is a mature competitor pattern, but Atlas must not activate it until its own rights-holder approval is explicit, package-version-bound and auditable. Current root and package licences remain All Rights Reserved; publisher attestation is pending; external use, commercial use, client delivery and public paid downloads remain ungranted.
+
+### Sources checked 2026-12-06
+
+- VibeFather directory (423 templates and multidimensional tag counts): https://vibefather.ai/templates
+- VibeFather homepage (1,034 live websites; annual price equivalent and Pro positioning): https://vibefather.ai/
+- VibeFather pricing (423 templates, 1,034 source projects, 15 AI models, 161 Pro prompts; Free/Pro/Lifetime rights and price): https://vibefather.ai/pricing
+- VibeFather terms and legal operator: https://vibefather.ai/terms
+
+### Interpretation limits
+
+These counters and pricing are observed public marketing pages, not audited traffic, revenue, paid-member counts, retention or sales. Vendor-described prompt-to-demo review and token expenditure remain self-reported. No competitor revenue or conversion rate is inferred.

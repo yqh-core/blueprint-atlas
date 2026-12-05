@@ -1,3 +1,11 @@
+## 2026-12-06 — PR #69 smoke-test inventory correction (new validation pending)
+
+- Rechecked the exact branch state: production remains on PR #67 source `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f` (14 catalogue entries, 10 runnable kits); PR #69 is still an unmerged candidate with 15 entries (11 runnable packages + 4 concepts) and 18 comparison dimensions.
+- Exact-head CI run `47539148238` on candidate head `7a0b65277985bdf7c367062f5fb5150f0faa368d` failed in `npm run check`, before the packaging/Registry/Chromium steps. The two Node failures were stale deployment-smoke fixtures (10-item fixture versus 11 packages, including missing Fieldnote routes) and a hard-coded ten-package provenance assertion. This was a test-fixture mismatch, not evidence of a production outage or runner queue bottleneck.
+- Corrected the smoke fixture to derive package routes and expected route coverage from the same exported deployment inventory; package IDs are checked against the tracked source manifest. Added checks for Fieldnote's offline fallback and both 192/512 SVG icon resources. Provenance assertions now compare inventory/package-summary/provenance ID sets rather than an integer constant.
+- Added a fresh dated VibeFather benchmark: 423 template records, multidimensional tag counts, separate homepage/pricing counters (1,034 live websites/source projects), and the public Free/Pro/Lifetime entitlement structure. This is a marketing-page snapshot, not verified traffic or revenue.
+- Next exact-head CI and Cloudflare Preview validation must pass before PR #69 can be considered merge-ready. No production deployment, paid download or commercial rights are claimed.
+
 ## 2026-12-05 — Mobile App / PWA category expansion (validation pending)
 
 - Added `fieldnote-pwa`, an installable offline-first field worklog with manifest and icons, Service Worker caching, offline fallback, IndexedDB task queue, local JSON backup, install UX and update UX.

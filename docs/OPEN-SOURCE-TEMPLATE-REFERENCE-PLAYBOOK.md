@@ -1,11 +1,11 @@
 # Open-source template reference and category expansion playbook
 
-**Reviewed:** 2026-12-05  
+**Reviewed:** 2026-12-06  
 **Project scope:** Blueprint Atlas only.
 
 ## 1. Commercial benchmark: VibeFather
 
-The VibeFather template directory snapshot reviewed on 2026-12-05 displayed **418 templates**. Its Type facet included 21 Mobile App templates; its more specific Mobile PWA interaction tag showed 3 entries. The catalogue spans landing pages, ecommerce, portfolios, dashboards, SaaS, explainers, interactive toys, browser games, mobile apps and slide decks. These are dated public-page observations, not evidence of Atlas demand or VibeFather revenue.
+The VibeFather template directory snapshot reviewed on 2026-12-06 displayed **423 templates**. Type counts included 177 Landing Pages, 58 E-commerce, 41 Portfolios, 29 Dashboards, 29 SaaS, 28 Interactive Explainers, 26 Interactive Toys, 25 Browser Games, 21 Mobile Apps and 20 Slide Decks. Other visible facets included 120 Lead Generation, 94 Showcasing Work, 93 Bookings & Reservations, 59 Fun & Play, 179 Small Businesses, 239 Minimal, 226 Editorial, 389 Micro-interactions, 222 Scroll Animation and 53 3D/WebGL tags. Counts are overlapping facets, not mutually exclusive product totals. The pricing page showed 423 templates, 1,034 source projects, 15 AI models and 161 Pro prompts; the homepage separately labelled 1,034 as live websites. These are dated vendor-page counters, not independently audited inventory, demand, revenue or conversion evidence.
 
 Its commercial product is more than a gallery:
 - Visitors can inspect a live demo and the design direction before choosing a template.
@@ -69,6 +69,30 @@ A template URL is a research lead, not permission to import, redistribute or res
 
 All Atlas packages remain All Rights Reserved. Publisher attestation is pending; no commercial or client-delivery entitlement is active.
 
-## 6. Next category
 
-Next: **Browser Game / Interactive Toy**. Study Phaser and mature game-template architecture, but author original mechanics and original visual/audio assets. Acceptance must cover keyboard/touch controls, pause/resume/restart, deterministic game-state tests, reduced motion, mobile performance and no unlicensed remote assets. Do not add a screenshot-only or decorative game shell just to increase catalogue size.
+
+
+## 6. Open-source reference families for category expansion
+
+Use these repositories as architecture and workflow study references; do not assume every file, image, font, icon, sample brand or dependency inherits the repository's root licence.
+
+| Buyer category | Reference | Useful study area | Intake condition |
+|---|---|---|---|
+| SaaS platform / subscription app | [nextjs/saas-starter](https://github.com/nextjs/saas-starter) | Marketing site, authentication, team roles, billing, dashboard and operational wiring | Re-check root and nested licences, Stripe test-mode assumptions, auth defaults and current commit before use |
+| SaaS platform / admin product | [mickasmt/next-saas-stripe-starter](https://github.com/mickasmt/next-saas-stripe-starter) | Organisations, RBAC, admin panel, docs, subscriptions and module boundaries | MIT is declared in the repository; still review every asset, dependency and current revision |
+| SaaS landing / conversion | [themesberg/landwind](https://github.com/themesberg/landwind) | Clear hero, benefit hierarchy, pricing, FAQ, CTA and responsive section composition | Root MIT licence is declared; audit Flowbite and bundled asset notices separately |
+| Full business web presence | [mearashadowfax/ScrewFast](https://github.com/mearashadowfax/ScrewFast) | Astro composition, product pages, blog, docs, i18n, SEO, headers and CI | Root MIT licence is declared; inspect nested assets and version-pinned dependencies |
+| Lightweight landing page | [tailwindtoolbox/Landing-Page](https://github.com/tailwindtoolbox/Landing-Page) | Plain HTML/Tailwind page structure and simple customisation | Code MIT is declared; the README separately attributes the hero vector to Freepik, so asset attribution/terms need their own review |
+
+These are not imported Atlas dependencies and are not blanket permission to repackage upstream code. Before any adoption, pin the exact commit and retrieval date, inspect the complete licence tree, produce an asset/dependency inventory, retain notices and record modified files. Keep Atlas's package source hash and rights grant separate from an upstream project's licence.
+
+## 7. Category portfolio and intake order
+
+The live competitor directory suggests that demand-shaped discovery clusters around both *what the site is* and *what the buyer is trying to achieve*. Atlas already covers developer tools, SaaS launch, agency lead generation, commerce, operations dashboards, appointment booking, creative portfolios, configurators, explainers and an offline-first PWA. The next category order is:
+
+1. **Browser Game / Interactive Toy** — a distinct interactive product category, not another landing page. Require original game mechanics and visual assets, keyboard/touch controls, pause/resume/restart, deterministic state tests, reduced-motion support and mobile performance checks.
+2. **Slide Deck / Investor Presentation** — buyer-facing narrative structure, reusable slide layouts, accessible export and clear source/design instructions; do not present a static screenshot gallery as a working deck.
+3. **Restaurant / Hospitality / Event** — service discovery, menus or programme information, availability/request boundaries, location/contact and mobile-first conversion.
+4. **Directory / Marketplace / Community** — only when search, filtering, item detail and data ownership are genuinely implemented; the UI must not imply accounts, payment, moderation or live inventory when absent.
+
+Every intake decision records buyer, job, route map, visual direction, reusable interaction, stack, implementation scope, evidence and rights. Do not inflate the count with alternate colourways or near-duplicate pages. A new item becomes a runnable package only when its source, README, PROMPT, DESIGN, manifest, licence, test evidence, catalogue entry, Registry entry, detail page and real demo are delivered together.

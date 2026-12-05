@@ -29,7 +29,10 @@ test("package source manifest is complete, unique and internally consistent", ()
     summary[item.packageId].fileCount += 1;
     summary[item.packageId].totalBytes += item.bytes;
   }
-  assert.equal(Object.keys(summary).length, 10);
+  const packageIds = Object.keys(summary).sort();
+  assert.deepEqual(packageIds, Object.keys(sourceManifest.packageSummaries).sort());
+  assert.deepEqual(packageIds, provenance.packages.map(item => item.id).sort());
+  assert.deepEqual(packageIds, [...new Set(sourceManifest.files.map(item => item.packageId))].sort());
   assert.deepEqual(summary, sourceManifest.packageSummaries);
   assert.equal(Object.values(summary).reduce((sum, item) => sum + item.totalBytes, 0), sourceManifest.totalBytes);
 

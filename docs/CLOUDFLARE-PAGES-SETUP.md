@@ -1,6 +1,6 @@
 # Cloudflare Workers Builds — release setup
 
-Updated: 2026-12-03
+Updated: 2026-12-06
 
 ## Hosting decision
 
@@ -70,3 +70,33 @@ The remediation is to make the static asset directory explicit in Wrangler confi
 - https://developers.cloudflare.com/workers/static-assets/
 - https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/
 - https://developers.cloudflare.com/workers/previews/
+
+
+## Pull request Preview acceptance — Workers Builds
+
+The PR acceptance workflow does not deploy production. It resolves the Cloudflare deployment attached to the **exact PR head SHA**, then runs the HTTP/CSP/canonical/sitemap/robots smoke against that immutable `workers.dev` deployment URL.
+
+The resolver is intentionally two-stage:
+
+1. Read GitHub Check Runs for the exact SHA and wait for the latest `Workers Builds: ...` check to become `completed/success`.
+2. Only after that check succeeds, read the PR comments until Cloudflare publishes a `workers.dev` URL whose embedded commit hash exactly matches the expected SHA. Never accept a URL from an earlier branch revision or the production hostname.
+
+This ordering is required because Cloudflare can finish the Worker deployment and update its PR comment after the build check has completed. The previous six-minute comment-only poll expired about 38 seconds before the exact-SHA deployment comment was updated, even though the comment then contained a valid immutable deployment URL.
+
+### Dashboard prerequisites
+
+Verify these settings in Cloudflare Worker → Settings → Build → Branch control:
+
+- Preview Builds are enabled for non-production branches.
+- The Preview command is `npx wrangler preview` (Worker Previews requires Wrangler 4.135.0 or later).
+- At least one Preview host is enabled: `workers.dev` Preview URLs or a custom domain configured for Preview traffic.
+- The Preview host is reachable by the repository's remote smoke runner. Preview URLs are public by default unless Cloudflare Access is configured.
+
+The committed `wrangler.jsonc` contains `"previews": {}`. Cloudflare documents this as valid when there are no Preview-specific variables or bindings. It is not a substitute for enabling a Preview hostname in the dashboard. Do not add undocumented configuration keys or change production `npx wrangler deploy` settings to compensate for a missing Preview host.
+
+Official references (checked 2026-12-06):
+- https://developers.cloudflare.com/workers/previews/
+- https://developers.cloudflare.com/workers/previews/configuration/
+- https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/
+- https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/
+- https://developers.cloudflare.com/workers/previews/examples/

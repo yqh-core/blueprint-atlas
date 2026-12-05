@@ -7,6 +7,10 @@ const port = 4187;
 const server = spawn(process.execPath, ['scripts/serve.mjs', 'dist', String(port)], { stdio: 'ignore' });
 const base = `http://127.0.0.1:${port}`;
 
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+})[char]);
+
 try {
   let ready = false;
   for (let attempt = 0; attempt < 30; attempt += 1) {
@@ -192,10 +196,10 @@ try {
       assert.match(page, /id="technical-boundaries"/, `${item.id} should disclose technical boundaries`);
       assert.match(page, /id="quick-start"/);
       assert.match(page, /id="questions"/);
-      assert.ok(page.includes(item.demoWalkthrough[0]), `${item.id} should render its first demo instruction`);
-      assert.ok(page.includes(item.technicalBoundaries[0]), `${item.id} should render its first technical boundary`);
-      assert.ok(page.includes(item.troubleshooting[0]), `${item.id} should render its first troubleshooting answer`);
-      assert.ok(page.includes(item.quickStartSteps[0]), `${item.id} should render its product-specific quick start`);
+      assert.ok(page.includes(escapeHtml(item.demoWalkthrough[0])), `${item.id} should render its first demo instruction`);
+      assert.ok(page.includes(escapeHtml(item.technicalBoundaries[0])), `${item.id} should render its first technical boundary`);
+      assert.ok(page.includes(escapeHtml(item.troubleshooting[0])), `${item.id} should render its first troubleshooting answer`);
+      assert.ok(page.includes(escapeHtml(item.quickStartSteps[0])), `${item.id} should render its product-specific quick start`);
     }
     const robots = item.evidenceLevel === "automated-verified" ? "index,follow" : "noindex,follow";
     assert.ok(page.includes(`content="${robots}"`), `${item.id} should use ${robots}`);

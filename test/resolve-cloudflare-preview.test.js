@@ -15,10 +15,34 @@ test("rejects production, insecure and non-workers.dev URLs",()=>{
 test("ignores malformed and unrelated comments",()=>{
  assert.equal(selectPreviewUrl([{body:"https://fake.workers.dev"},{body:"[cloudflare-bot-data]: #broken"}],sha),null);
 });
-test("resolves after reading exact PR deployment comment",async()=>{
- const body=comment([{commit_hash:sha,deployment_urls:["https://a1bd60ee-blueprint-atlas.yqhgry.workers.dev"]}]);
- const result=await resolvePreview({repository:"yqh-core/blueprint-atlas",prNumber:69,expectedCommit:sha,token:"test",attempts:1,fetchImpl:async(url,options)=>{assert.match(url,/issues\/69\/comments/);assert.equal(options.headers.authorization,"Bearer test");return{ok:true,json:async()=>[body]};}});
+test("waits for the exact-SHA Workers Builds check before resolving its deployment comment", async () => {
+ const body=comment([{commit_hash:sha,status:"Deployed",deployment_urls:["https://a1bd60ee-blueprint-atlas.yqhgry.workers.dev"]}]);
+ let checkCalls=0,commentCalls=0;
+ const result=await resolvePreview({repository:"yqh-core/blueprint-atlas",prNumber:69,expectedCommit:sha,token:"test",buildAttempts:2,buildIntervalMs:0,commentAttempts:2,commentIntervalMs:0,fetchImpl:async(url,options)=>{
+  assert.equal(options.headers.authorization,"Bearer test");
+  if(url.includes("/check-runs?per_page=100")){
+   checkCalls++;
+   assert.ok(url.includes(sha));
+   return {ok:true,json:async()=>({check_runs:[{name:"Workers Builds: blueprint-atlas",head_sha:sha,status:checkCalls===1?"in_progress":"completed",conclusion:checkCalls===1?null:"success",started_at:"2026-12-05T16:00:00Z"}]})};
+  }
+  if(url.includes("/issues/69/comments?per_page=100")){
+   commentCalls++;
+   return {ok:true,json:async()=>commentCalls===1?[]:[body]};
+  }
+  throw new Error("Unexpected API route: "+url);
+ }});
  assert.equal(result,"https://a1bd60ee-blueprint-atlas.yqhgry.workers.dev");
+ assert.equal(checkCalls,2);
+ assert.equal(commentCalls,2);
+});
+test("fails closed when the exact-SHA Workers Build fails",async()=>{
+ let commentCalls=0;
+ await assert.rejects(resolvePreview({repository:"yqh-core/blueprint-atlas",prNumber:69,expectedCommit:sha,token:"test",buildAttempts:1,commentAttempts:1,fetchImpl:async(url)=>{
+  if(url.includes("/check-runs?per_page=100"))return{ok:true,json:async()=>({check_runs:[{name:"Workers Builds: blueprint-atlas",head_sha:sha,status:"completed",conclusion:"failure"}]})};
+  if(url.includes("/issues/69/comments"))commentCalls++;
+  throw new Error("Unexpected API route after failed build: "+url);
+ }}),/concluded failure/);
+ assert.equal(commentCalls,0);
 });
 test("fails closed for short SHA and missing token",async()=>{
  assert.throws(()=>selectPreviewUrl([],sha.slice(0,7)),/40-character/);

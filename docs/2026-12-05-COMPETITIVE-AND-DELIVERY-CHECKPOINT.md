@@ -155,3 +155,11 @@ Sources: https://vibefather.ai/ · https://vibefather.ai/templates · https://vi
 - The package ZIP builder now checks exact inventoried file paths, bytes and Git blob SHA-1 both before packaging and after extracting each archive.
 - The release manifest binds the global source inventory and each package's file list using SHA-256 digests, while preserving separate ZIP SHA-256 checksums.
 - Rights are unchanged; archive integrity does not grant download, external-use, client-delivery or resale permission.
+
+
+## 14. Rights-owner approval record gate — 2026-12-05
+
+- Release tooling requires an existing `rights/approvals/*.json` record with approved status, owner identity, authority basis, underlying evidence reference, timestamp and licence version.
+- The record is fingerprint-bound to the exact source inventory commit/tree/files digest, root/package licence files, shared assets, ten package IDs and each package entitlement.
+- Added schema, pending template and fail-closed tests. No real approval record exists; pending/revoked/stale records cannot authorize release.
+- The record is not a cryptographic signature. Underlying evidence and legal authority require human/legal validation. Live manifests/licences remain unchanged and no rights are granted.

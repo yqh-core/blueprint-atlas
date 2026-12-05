@@ -1,5 +1,15 @@
 # Progress Log
 
+## 2026-12-05 — Evidence-backed rights-owner approval gate
+
+- Replaced the release gate's arbitrary non-empty approval string with a required regular JSON record under `rights/approvals/`, validated against a restrictive schema.
+- The record binds owner identity/authority/evidence and approval timestamp to the exact source inventory, root/package licence hashes, shared asset hashes, all ten package IDs and per-package entitlement classes.
+- Pending/revoked/expired records, invalid/missing paths, stale fingerprints, mismatched package rights and manifest/licence mismatches fail closed.
+- Added a clearly marked pending template, schema, empty approvals-folder README and fixture tests. No real approval JSON was created.
+- The record is an auditable human reference, not a cryptographically verified signature; legal authority and underlying evidence still require human/legal review.
+- Real package manifests and licences remain unchanged: publisher attestation pending, All Rights Reserved, external/commercial rights not granted.
+
+
 ## 2026-12-05 — ZIP contents bound to package source inventory
 
 - Package archive generation now verifies every source file against the 123-file package source manifest before packaging and verifies the extracted ZIP against the same inventory afterward.

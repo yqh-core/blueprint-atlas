@@ -54,3 +54,8 @@ Until those decisions and legal review are complete, retain All Rights Reserved 
 See Competitor licensing and monetization benchmark. Current observations support a simple first commercial offer: one package/version, one commercial project, explicit no-redistribution terms. Client delivery should be a separate permission. Agency permissions should wait until seat/project limits are supportable. Do not copy VibeFather's $9/month or $199 lifetime pricing: its offer bundles a much larger source library, ongoing new templates and API/CLI/MCP access. Relume sells recurring AI generation and per-site hosting, a different value unit. Framer demonstrates a one-project commercial licence with explicit exclusions.
 
 This is a recommended structure only. It does not change the current root LICENSE or grant any rights. Keep All Rights Reserved until the owner approves the exact permissions and qualified legal review is complete.
+
+
+## Approval record implementation — 2026-12-05
+
+This proposal remains a non-operative draft. The release gate now requires an evidence-backed rights-owner JSON reference under `rights/approvals/`, bound to the exact package source inventory, root/package licence texts, shared assets and per-package entitlement classes. A template and schema exist, but no actual approval record exists. The implementation does not change the root All Rights Reserved licence, package licences or manifest rights. It does not verify an electronic signature or determine legal authority; those remain human/legal review requirements.

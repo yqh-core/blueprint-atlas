@@ -683,3 +683,10 @@ PR #69 is the active consolidated batch after PR #67. Its exact head passed full
 - Verify the exact source inventory before creating each ZIP and again after extracting it; fail on extra/missing files or byte/Git blob drift.
 - Bind release manifest package entries to the exact source inventory with per-package SHA-256 digests and keep the ZIP SHA-256 as a separate archive identity.
 - Keep source access, archive generation, checksums and rights authorization as separate gates. No release rights are implied by integrity metadata.
+
+
+## 2026-12-05 — Evidence-backed release approval
+
+- Release tooling now requires an existing JSON record under `rights/approvals/`, not arbitrary text.
+- CI binds the approval to source inventory commit/tree/files digest, root/package licence files, shared assets, package IDs and per-package rights.
+- No actual approval record exists. The template is pending and cannot unlock release. Human/legal review of underlying evidence remains required; no cryptographic signature verification is claimed.

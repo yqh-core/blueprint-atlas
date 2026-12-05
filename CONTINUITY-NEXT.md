@@ -68,3 +68,12 @@ npm run smoke:deployed -- https://<current-pr-preview-host>
 4. Maintain Smoke preview/production separation and test against the actual current Preview source when remote access is available. Production Smoke only after a future explicitly approved deployment.
 5. Only after author rights and third-party licences are cleared, define precise Free/Paid/Client/Agency/Resale entitlements and consider paid download/payment plumbing. No premature checkout.
 
+
+
+## Rights-owner approval gate — current state
+
+- Release authorization requires `BLUEPRINT_RIGHTS_APPROVAL_REFERENCE=rights/approvals/<id>.json` pointing to an existing approved regular file. Arbitrary text and symlink references are rejected.
+- Schema: `schemas/rights-owner-approval.schema.v1.json`; template: `docs/RIGHTS-OWNER-APPROVAL-TEMPLATE.md`.
+- Approval must match source commit/tree/inventory SHA-256, root licence, all ten package licences, shared media hashes, exact package IDs and each package entitlement.
+- `rights/approvals/README.md` states no real approval record exists; no real record was created. Pending/revoked/stale records fail closed.
+- This is an auditable human reference, not cryptographic signature verification or legal determination. Actual author attestation and rights remain pending/not granted.

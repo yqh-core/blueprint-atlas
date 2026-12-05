@@ -436,7 +436,7 @@ def main() -> None:
             assert detail_page.locator(".detail-taxonomy span").count() >= 2
             assert detail_page.locator(".detail-prompt summary").count() == 1
             toc_links = detail_page.locator(".detail-toc a")
-            assert toc_links.count() == 14
+            assert toc_links.count() == 15
             assert toc_links.filter(has_text="Ongoing ownership").get_attribute("href") == "#operational-ownership"
             assert toc_links.filter(has_text="Integration cost drivers").get_attribute("href") == "#integration-cost-drivers"
             assert detail_page.locator("#integration-cost-drivers").count() == 1

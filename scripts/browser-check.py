@@ -114,12 +114,12 @@ def assert_accessible_semantics(page, surface: str) -> None:
 def assert_catalogue_inventory(page) -> tuple[int, int, int]:
     """Derive inventory expectations from the rendered canonical catalogue."""
     result_text = page.locator("#results-count").inner_text().strip()
-    result_match = re.fullmatch(r"Showing \d+ of (\d+) blueprints", result_text)
+    result_match = re.fullmatch(r"Showing \d+ of (\d+) blueprints", result_text, flags=re.IGNORECASE)
     assert result_match, f"Unexpected catalogue result summary: {result_text!r}"
     total = int(result_match.group(1))
 
     evidence_text = page.locator("#results-status").inner_text().strip()
-    evidence_match = re.fullmatch(r"(\d+) concepts\s*·\s*(\d+) CI-verified", evidence_text)
+    evidence_match = re.fullmatch(r"(\d+) concepts\s*·\s*(\d+) CI-verified", evidence_text, flags=re.IGNORECASE)
     assert evidence_match, f"Unexpected catalogue evidence summary: {evidence_text!r}"
     concepts, runnable = map(int, evidence_match.groups())
 
@@ -279,8 +279,9 @@ def main() -> None:
             assert stack_group.locator("summary").is_visible()
             assert not industry_group.locator('[data-tag="Software & SaaS"]').is_visible()
             industry_group.locator("summary").click()
+            software_saas_count = tag_filter_count(page, "Software & SaaS")
             page.locator('[data-tag="Software & SaaS"]').click()
-            assert page.locator(".blueprint-card").count() == 3
+            assert page.locator(".blueprint-card").count() == software_saas_count
             assert "1 selected" in industry_group.locator("summary").inner_text()
             stack_group.locator("summary").click()
             vite_count = tag_filter_count(page, "Vite")

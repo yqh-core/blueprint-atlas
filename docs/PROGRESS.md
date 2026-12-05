@@ -1,3 +1,9 @@
+## 2026-12-06 — Browser inventory helper handles visual text transformation
+
+- CI Run [47546529928](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546529928) on head `7fac8af9c70d7f258517fba4a26598423d28787c` passed 76 Node tests, build/HTTP smoke, source/registry/skill checks and all 11 individual product browser suites, then failed at the new inventory helper because `inner_text()` correctly returned the CSS-transformed uppercase label `SHOWING 15 OF 15 BLUEPRINTS`. The parser expected title case. This is a test helper parsing defect, not a page or catalogue defect.
+- The parser now uses case-insensitive regular expressions for both result and evidence summaries. The remaining industry filter count is now read from the facet's own count rather than being fixed at three. All inventory and facet checks remain strict and still compare visible cards to the page's reported counts.
+- Preview Run [47546529929](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546529929) confirmed a successful exact-SHA Cloudflare Worker Build, but no exact-SHA PR comment exposed its Preview URL after the bounded 50-second fallback; the Cloudflare API token remains unset, so remote smoke did not run. Do not reuse an older Preview URL. Re-run exact-head validation after this parser correction.
+
 ## 2026-12-06 — Make full-site catalogue browser assertions inventory-driven
 
 - On PR #69 head `8a3e885ff077b883a409c1ab01cb35e796ed0f44`, Preview Run [47546167982](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546167982) passed exact-SHA remote smoke: 81 routes, canonical, sitemap, robots and frame policy on the immutable Preview URL `https://092ed985-blueprint-atlas.yqhgry.workers.dev`.

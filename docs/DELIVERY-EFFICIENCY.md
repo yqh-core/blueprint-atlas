@@ -355,3 +355,8 @@ The 11th runnable package correctly changed the homepage inventory from 10 to 11
 - Retain identity assertions for representative products and key interaction outcomes. Dynamic counts must not turn the browser test into a superficial "whatever appeared is correct" test.
 
 This supports category expansion while still detecting disagreement between the catalogue, page copy and filters.
+
+
+## 2026-12-06 — Browser text-transform and facet-count contracts
+
+CSS text-transform may change the visible text returned by browser automation's `inner_text()`. Browser acceptance that parses visible status summaries must normalize case or use case-insensitive parsing. Do not weaken the assertions: still reconcile total catalogue items against runnable + concept totals, assert hero/stat/quality counts, and compare filtered card counts against the count the facet itself exposes. Avoid hard-coded category counts when the UI already provides an authoritative count.

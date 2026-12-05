@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
   "inventoryType": "tracked-package-file-content-inventory",
-  "sourceCommit": "b66511c467ff57eb4126bdcaa5d3440f695600d6",
-  "sourceTreeSha": "9d4cbbec315aeddcd254edc4439ed482e625ba3d",
-  "capturedAt": "2026-12-05",
+  "sourceCommit": "68536c4c43634dd27574f03454cab54fb59371b4",
+  "sourceTreeSha": "cf1ede3ed0b597440da128d36d9349e9ec6f3e04",
+  "capturedAt": "2026-12-06",
   "repository": "https://github.com/yqh-core/blueprint-atlas",
   "scope": "All tracked regular files under blueprints/ for the eleven runnable packages, including source, HTML/CSS, manifests, documentation, browser tests and package licence files.",
   "identity": "gitBlobSha1 is the Git blob object ID for exact file bytes. It detects byte changes; it is not authorship proof, a signed attestation or a licence grant.",
@@ -27,7 +27,7 @@
     },
     "fieldnote-pwa": {
       "fileCount": 16,
-      "totalBytes": 60225
+      "totalBytes": 60722
     },
     "forma-modular-desk-configurator": {
       "fileCount": 12,
@@ -55,7 +55,7 @@
     }
   },
   "fileCount": 139,
-  "totalBytes": 486000,
+  "totalBytes": 486497,
   "files": [
     {
       "path": "blueprints/appointment-booking/app.js",
@@ -397,8 +397,8 @@
       "path": "blueprints/fieldnote-pwa/browser-check.py",
       "packageId": "fieldnote-pwa",
       "mode": "100644",
-      "bytes": 6130,
-      "gitBlobSha1": "3ae05a26938622dfa66cfce1fce6e2ee704b2df0"
+      "bytes": 6627,
+      "gitBlobSha1": "27f3a0308876ee7ef2e2d917597ccab14fc473d3"
     },
     {
       "path": "blueprints/fieldnote-pwa/CHANGELOG.md",

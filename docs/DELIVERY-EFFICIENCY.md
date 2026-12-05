@@ -279,3 +279,13 @@ The candidate's HTTP Smoke now passes all 99 local build routes. The next gate, 
 - Whenever package metadata or file membership changes, run `npm run registry:generate` in the same development batch, then require `npm run registry:check` to prove byte-for-byte determinism.
 - Do not weaken the registry check to compare only package IDs or omit descriptions/runtime fields. The mismatch was a real delivery inconsistency, not a flaky test.
 - Keep one full CI run after the consolidated change; the existing verify job already orders source smoke before registry validation and should continue to fail fast.
+
+
+## Browser acceptance and asynchronous UI state — 2026-12-06
+
+Fieldnote uses IndexedDB and intentionally updates the visible queue only after its write transaction completes. The browser test previously called `.count()` immediately after clicking submit; that tested event dispatch timing rather than the persisted UI state.
+
+- For asynchronous create/update/delete flows, wait for an observable committed state (target card visible/detached, counters updated, expected filtered row count) with a bounded timeout.
+- After reload, wait for the persisted row to reappear; after offline reload, wait for the app shell and persisted task collection to hydrate.
+- Avoid arbitrary sleeps as a substitute for state assertions. Retain assertions for exact counts, IndexedDB persistence, export contents, offline operation, no remote requests and mobile overflow.
+- When any package source file changes, refresh its Git blob SHA and UTF-8 byte count in the package source inventory; update per-package/global totals and the matching provenance reference as one batch. The inventory `sourceCommit`/tree must point to the snapshot commit whose tree contains the changed files.

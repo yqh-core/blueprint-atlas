@@ -1,3 +1,11 @@
+## 2026-12-06 — Fieldnote IndexedDB acceptance timing and source snapshot refresh (validation pending)
+
+- Candidate head `0453df0001b3d883899b00cc74053468c75f0363` passed 73 Node tests, build/99-route Smoke, Registry validation (11 packages / 139 files), Cloudflare Worker config, ZIP/checksum verification, release-manifest generation, clean-consumer Registry install, Agent Skill install and public/internal page boundary checks.
+- Desktop/mobile Chromium acceptance passed through the first ten products. Fieldnote's test failed immediately after adding a task: the test read the DOM before the async IndexedDB transaction completed and the application re-rendered. The application deliberately awaits the durable save before updating task counters and cards. The test now waits for the new task card, changed counters, reloaded IndexedDB record, delete detachment and offline reload state; it does not weaken the expected behaviour or add fixed sleeps.
+- Updated `blueprints/fieldnote-pwa/browser-check.py` in source snapshot commit `68536c4c43634dd27574f03454cab54fb59371b4` (tree `cf1ede3ed0b597440da128d36d9349e9ec6f3e04`). Refreshed the exact Git blob SHA/byte count in `assets/package-source-manifest.json`, Fieldnote and global byte totals, and matching `assets/provenance.json` commit/tree metadata. File count remains 139; total package bytes are now 486,497.
+- The two-stage Preview run on the superseded head was still awaiting the Cloudflare exact-SHA build/deployment comment. The next branch push will cause a fresh Preview validation for the updated head.
+- Production remains on PR #67 source `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`. PR #69 remains unmerged; package rights remain All Rights Reserved and no external/commercial download is enabled.
+
 ## 2026-12-06 — Registry metadata synchronisation (validation pending)
 
 - Candidate head `b25cbc174a3cb4ac023d69c663d1d75880d7f28a` passed the 72 Node tests and the HTTP Smoke suite (99 routes, 15 detail pages and core landmarks). CI Run `47541191336` then failed at `registry:check`, after those checks had passed.

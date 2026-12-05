@@ -39,13 +39,14 @@ def main() -> None:
             choices = page.locator("input[data-kit]")
             assert choices.count() == 10
             assert page.locator("input[data-kit]:checked").count() == 3
-            assert page.locator("#compare-table tbody tr[data-dimension]").count() == 16
+            assert page.locator("#compare-table tbody tr[data-dimension]").count() == 17
             assert page.locator("#compare-summary-grid .compare-summary-card").count() == 3
             assert page.locator(".compare-delivery-profile").count() == 3
-            assert page.locator(".compare-delivery-profile dt").count() == 21
+            assert page.locator(".compare-delivery-profile dt").count() == 24
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Package dependencies").count() == 3
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Buyer prerequisites").count() == 3
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Production integration").count() == 3
+            assert page.locator(".compare-delivery-profile dt").filter(has_text="Ongoing ownership").count() == 3
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Data handling").count() == 3
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Evidence status").count() == 3
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Usage rights").count() == 3
@@ -55,7 +56,7 @@ def main() -> None:
             assert page.locator(".compare-summary-handoff[open] li").count() > 0
             assert page.locator(".compare-kit-option label a").count() == 0
             assert page.locator("a.compare-kit-demo").count() == 10
-            assert page.locator("#compare-table tbody td[data-product]").count() == 48
+            assert page.locator("#compare-table tbody td[data-product]").count() == 51
             diff = page.locator("#compare-differences-only")
             all_rows = page.locator("#compare-table tbody tr[data-dimension]").count()
             diff.check()

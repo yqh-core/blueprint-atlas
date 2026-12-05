@@ -98,6 +98,9 @@ function renderPage(item) {
   const productionHandoffHtml = item.productionHandoff?.length
     ? `<section class="detail-section" id="production-handoff"><div class="detail-section-heading"><span>PRODUCTION HANDOFF / INTEGRATION CHECKLIST</span><h2>What needs to happen before launch</h2><p>These are production integration requirements, not features included in this browser demo.</p></div><ol class="detail-handoff-list">${item.productionHandoff.map((step, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><p>${escapeHtml(step)}</p></li>`).join("")}</ol></section>`
     : "";
+  const operationalOwnershipHtml = item.operationalOwnership
+    ? `<section class="detail-section" id="operational-ownership"><div class="detail-section-heading"><span>ONGOING OPERATIONS / OWNERSHIP</span><h2>Who owns it after launch?</h2><p>Responsibilities for an implementation based on this blueprint—not managed services included in the demo.</p></div><p>${escapeHtml(item.operationalOwnership)}</p></section>`
+    : "";
   const troubleshootingHtml = (item.troubleshooting || []).map((entry, index) => `<details><summary>${escapeHtml(["Why is this happening?", "What should I check next?", "What is required before production?"][index] || "Troubleshooting note")}</summary><p>${escapeHtml(entry)}</p></details>`).join("");
   const themeClass = runnable ? `detail-theme-${item.id}` : "";
   const layoutClass = runnable ? `detail-layout-${item.id}` : "";
@@ -156,6 +159,7 @@ function renderPage(item) {
         ${walkthroughHtml}
         ${boundariesHtml}
         ${productionHandoffHtml}
+        ${operationalOwnershipHtml}
         <section class="detail-section" id="implementation"><div class="detail-section-heading"><span>IMPLEMENTATION / BUILD REQUIREMENTS</span><h2>Build requirements</h2></div><div class="detail-requirements"><div><span>Suggested stack</span><p>${escapeHtml(item.stack)}</p></div><div><span>Runtime</span><p>${escapeHtml(item.runtime || "Select a maintainable runtime based on the project requirements.")}</p></div><div><span>Visual direction</span><p>${escapeHtml(item.visual)}</p></div><div><span>Prerequisites</span><p>${escapeHtml((item.prerequisites || ["Review the package README and verify the target environment before implementation."]).join(" "))}</p></div><div><span>Declared runtime dependencies</span><p>${runnable ? escapeHtml(declaredDependencies) : "Confirm dependencies when implementing this concept."}</p></div>${runnable ? `<div><span>Data handling</span><p>${escapeHtml(dataHandling)}</p></div><div><span>Manifest schema</span><p>${escapeHtml(manifest?.schemaVersion || "Legacy manifest without explicit schemaVersion")}</p></div>` : ""}</div></section>
         <section class="detail-section" id="quick-start"><div class="detail-section-heading"><span>GET STARTED / QUICK START</span><h2>Quick start</h2></div>${quickStart}</section>
         <section class="detail-section" id="build-prompt"><div class="detail-section-heading"><span>BUILD PROMPT / REUSABLE SPECIFICATION</span><h2>Implementation prompt</h2></div><p>The prompt below describes the intended outcome, design direction, required capabilities and release checks. Adapt the variables to your own product before implementation.</p><details class="detail-prompt"><summary>View full implementation prompt <span>＋</span></summary><pre id="implementation-prompt">${escapeHtml(prompt)}</pre><button class="detail-button detail-button-secondary" type="button" data-copy-prompt>Copy full prompt <span>⧉</span></button></details></section>
@@ -165,7 +169,7 @@ function renderPage(item) {
         <nav class="detail-toc" aria-label="On this page">
           <span class="detail-side-kicker">ON THIS PAGE</span>
           <div class="detail-toc-links">
-            ${item.demoUrl ? '<a href="#live-demo">Live demo</a>' : ""}<a href="#brief">Overview</a>${item.buyerFit && item.notFor ? '<a href="#buyer-fit">Buyer fit</a>' : ""}<a href="#capabilities">What works</a><a href="#structure">Page map</a><a href="#demo-walkthrough">Demo walkthrough</a><a href="#technical-boundaries">Technical boundaries</a>${item.productionHandoff?.length ? '<a href="#production-handoff">Production handoff</a>' : ""}<a href="#implementation">Build requirements</a><a href="#quick-start">Quick start</a><a href="#build-prompt">Build prompt</a><a href="#package-contents">Package contents</a><a href="#questions">Questions</a>
+            ${item.demoUrl ? '<a href="#live-demo">Live demo</a>' : ""}<a href="#brief">Overview</a>${item.buyerFit && item.notFor ? '<a href="#buyer-fit">Buyer fit</a>' : ""}<a href="#capabilities">What works</a><a href="#structure">Page map</a><a href="#demo-walkthrough">Demo walkthrough</a><a href="#technical-boundaries">Technical boundaries</a>${item.productionHandoff?.length ? '<a href="#production-handoff">Production handoff</a>' : ""}${item.operationalOwnership ? '<a href="#operational-ownership">Ongoing ownership</a>' : ""}<a href="#implementation">Build requirements</a><a href="#quick-start">Quick start</a><a href="#build-prompt">Build prompt</a><a href="#package-contents">Package contents</a><a href="#questions">Questions</a>
           </div>
         </nav>
         <section class="detail-side-card"><span class="detail-side-kicker">QUALITY EVIDENCE</span><h2>${escapeHtml(status)}</h2><p>${escapeHtml(item.evidenceNote || "This entry is a concept specification. No completed build, automated verification or real-user outcome is claimed.")}</p><p class="detail-rights-note">Automated checks do not establish human design review, production deployment or market demand.</p></section>
@@ -229,6 +233,7 @@ function renderMarkdown(item) {
     const manifest = manifestById[item.id] || {};
     markdown += "## Runtime and data handling\n\n- **Declared dependencies:** " + (manifest.dependencies?.length ? manifest.dependencies.join(", ") : "None declared in package manifest") + "\n- **Data handling:** " + (manifest.dataHandling || "Not separately documented in the package manifest.") + "\n- **Manifest schema:** " + (manifest.schemaVersion || "Legacy manifest without explicit schemaVersion") + "\n\n";
   }
+  if (runnable && item.operationalOwnership) markdown += "## Ongoing operational ownership\n\n" + item.operationalOwnership + "\n\n";
   markdown += markdownList("Capabilities", item.features);
   markdown += markdownList("Page and workflow map", item.sections);
   markdown += markdownList("Quick start", item.quickStartSteps || (runnable ? ["Open the live demo and test the primary workflow.", "Read the package README and DESIGN.md.", "Replace documented variables with real project data.", "Run package checks and review integration boundaries."] : ["Confirm the audience, outcome and conversion path.", "Adapt the brief and implementation prompt.", "Build an original implementation; no runnable package is included.", "Verify desktop, mobile and integration boundaries."]));

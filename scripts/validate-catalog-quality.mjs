@@ -14,7 +14,7 @@ assert.equal(concepts.length, 4, "Concept entries must remain distinct from runn
 
 const requiredStrings = [
   "title", "description", "audience", "goal", "conversionPath", "stack", "visual",
-  "runtime", "demoUrl", "sourceUrl", "evidenceNote", "licenseStatus", "licenseNote"
+  "runtime", "demoUrl", "sourceUrl", "evidenceNote", "licenseStatus", "licenseNote", "operationalOwnership"
 ];
 const requiredArrays = [
   "features", "sections", "risks", "variables", "packageFiles",
@@ -62,6 +62,7 @@ for (const item of runnable) {
   assert.ok(typeof item.notFor === "string" && item.notFor.length >= 40, `${item.id}: state when the package is not a fit`);
   assert.ok(item.prerequisites.length >= 1, `${item.id}: document prerequisites`);
   assert.ok(item.productionHandoff.length >= 3, `${item.id}: document production integration handoff steps`);
+  assert.ok(item.operationalOwnership.length >= 120, `${item.id}: document specific post-launch operational ownership`);
   assert.ok(item.demoUrl.startsWith("/blueprints/") && item.demoUrl.endsWith("/"), `${item.id}: demoUrl must be a local package route`);
   assert.ok(item.sourceUrl.startsWith("https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/"), `${item.id}: sourceUrl must point to its repository package`);
   assert.match(item.licenseStatus.toLowerCase(), /all rights reserved/, `${item.id}: do not imply external-use rights before approval`);

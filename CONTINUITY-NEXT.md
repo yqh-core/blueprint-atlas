@@ -1,65 +1,62 @@
-# Blueprint Atlas — authoritative continuity handoff
+# Blueprint Atlas — continuity handoff
 
-Updated: 2026-12-04
-Repository: https://github.com/yqh-core/blueprint-atlas
-Scope: Blueprint Atlas only.
+Updated: 2026-12-05
 
-## Current source and production deployment
+## Scope and operating rules
 
-- Latest main and deployed product source: PR #67 merge `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
-- Production: https://blueprint-atlas.yqhgry.workers.dev.
-- PR #67 exact-head CI Run #47325297482 passed all syntax, Node, build, package ZIP/SHA, Registry, schema, catalogue, provenance, Worker dry-run and Chromium acceptance checks.
-- Production online acceptance Run #47325603095 passed 70 routes plus canonical URLs, sitemap, robots and frame policy; tested deployed source SHA exactly matches `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
-- PR #64 repaired online smoke workflow (merge `c584ad6ed8b161e50954d2f7717f098d466005a1`, CI Run #321). PR #66 aligned comparison smoke assertions and added deployed client-bundle checks (merge `5216abe9fe05a848ff89e44928a4e6220f3689a8`, CI Run #327); production Run #34 (`47303800935`) passed 70 routes.
-- Catalogue: 14 entries — 10 runnable packages, 4 concept briefs. All ten runnable packages have dedicated buyer journeys, real demos, package manifests, ZIP/SHA-256 and Registry validation. Comparison workspace retains 16 grounded dimensions across five groups.
-- PR #67 adds ten distinct product-level detail art directions, delivery profiles in comparison summaries, and continuous package-manifest-to-provenance-ledger consistency checks.
-- Package Schema v1.0.0 and Agent Skill are shipped. MCP/CLI remain deferred.
-- Rights: all ten packages remain All Rights Reserved; `commercialLicense: not granted`. Publisher authorship attestation remains pending. No commercial reuse, client delivery, paid downloads or checkout are authorised.
+- Work only in `yqh-core/blueprint-atlas`; do not switch to other projects.
+- Keep PR #69 open and unmerged. The maintainer explicitly instructed: no merge and no production change for now.
+- Do not grant commercial rights, publish downloadable source, enable checkout or imply client-delivery/resale rights. All ten runnable packages remain All Rights Reserved; `commercialLicense: not granted`; publisher attestation remains pending.
+- Keep Package Manifest Schema v1.0.0 and the Blueprint Atlas Agent Skill compatible. MCP/CLI remain deferred.
+- Batch coherent vertical slices, update docs and tests together, push once, inspect one exact-head CI result. Do not run duplicate Actions for an unchanged head or poll continuously.
 
-## Product and competitive strategy
+## Production baseline
 
-- Compete with VibeFather on the complete buyer path: discovery → real demo → prompt/design/source → reproducible verification → agent handoff → explicit rights.
-- Differentiation: Build → Verify → Ship. Explain what works, what is illustrative, how to run, how to integrate, what remains and what rights are not granted.
-- FORMA already covers Product Configurator; Tracepath already covers Interactive Explainer. Do not add near-duplicates or inflate catalogue count. Expand only where a distinct buyer task is not served by the current ten packages.
-- Agent Skill is active. Defer MCP/CLI until repeated workflows demonstrate value beyond the website and Skill.
-- External interviews are not an active development or release prerequisite. Automated tests are the engineering gate; they are not proof of user adoption, purchase intent or revenue.
-- No traffic, user, conversion or revenue claims without measured evidence.
+- Production URL: https://blueprint-atlas.yqhgry.workers.dev
+- Last verified product release: PR #67 merge `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
+- Production online acceptance Run `47325603095` verified 70 routes against the deployed PR #67 product SHA, including canonical, sitemap, robots and frame policy.
+- Current main head at the PR #69 base: `5663b9dfada0e62646c991adc0f1761d053eb6e8` (follow-up documentation checkpoint).
+- Never describe PR #69 as part of production until a later approved merge and a matching production BUILD-INFO/online acceptance.
 
-## Completed second-pass batch
+## PR #69
 
-- PR #67: `feat/second-pass-product-art-direction`, merged as `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
-- Ten runnable detail pages use product-specific visual systems; buyer demos, content, boundaries and rights remain intact.
-- Comparison summaries surface runtime, dependencies, production handoff count and data handling; full 16-dimension matrix is preserved.
-- Provenance CI cross-checks manifest source origin, attestation, dependencies and third-party asset inventory against the central ledger.
-- Exact-head CI Run #47325297482 passed; production acceptance Run #47325603095 passed 70 routes against the exact deployed SHA.
-- No rights or checkout activation. All Rights Reserved remains active; publisher attestation is pending.
+- PR: https://github.com/yqh-core/blueprint-atlas/pull/69
+- Branch: `feat/detail-structure-comparison-supply-chain`.
+- PR base: `5663b9dfada0e62646c991adc0f1761d053eb6e8`.
+- The earlier Preview functional acceptance was run by the maintainer against `6924288ea477e13eb5fde8a0fcd5a15a891951df`: exact BUILD-INFO, 69/70 route/content assertions, Demo/CSP/iframe/methodology route checks passed. The one reported `/robots.txt` mismatch and canonical/sitemap warnings represented correct Preview noindex/disallow isolation, not product defects.
+- The Preview acceptance interpretation is documented in PR discussion. Do not reopen the old Cloudflare Preview failure investigation; `wrangler.jsonc` `previews: {}` resolved it.
+- Previous Smoke-tool-only code head `7c0228e5b14ada6ddae24c0b27a1c8fa05e46656` passed full GitHub Actions CI Run #364 (`47478396823`) and Cloudflare Preview build `cfe82f62-d946-4813-b193-16aa30293489`, preview URL `https://57414ab7-blueprint-atlas.yqhgry.workers.dev`.
+- The current PR head is the commit containing this handoff. Always read PR #69 metadata before assuming its exact SHA or CI result.
 
-## Next development batch
+## Smoke gate semantics
 
-1. Refine product-specific first-screen compositions and actual demo framing using the new art-direction themes; check contrast and responsive reading order across all ten pages.
-2. Improve comparison matrix scanability and mobile ergonomics, especially long handoff and limitations cells; keep all 16 grounded dimensions.
-3. Continue rights-chain review and CI supply-chain hardening (including pinned GitHub Action SHAs and transitive CI tool inventories).
-4. Keep Package Schema v1.0.0 and Agent Skill stable; consider MCP only after a repeated workflow demonstrates value beyond the website and Skill.
-5. Do not add duplicate Configurator/Explainer products, grant commercial rights, or enable checkout before explicit owner approval.
+- `DEPLOY_SMOKE_MODE=preview`: exact deployed SHA, route/content, redirect, same-origin Demo framing/CSP; production-origin canonical/sitemap URLs; `noindex,follow`; `Disallow: /`.
+- `DEPLOY_SMOKE_MODE=production` (default): exact deployed SHA, route/content, redirect, same-origin canonical/sitemap URLs, indexable page metadata and `Allow: /`.
+- Sitemap is tested separately at `/sitemap.xml`; a `Sitemap:` directive inside `robots.txt` is optional.
+- The mode-aware Node fixture tests passed in the PR #69 Run #364 head. The assistant environment cannot resolve the public Preview hostname, so do not claim an assistant-executed remote HTTP Smoke. The maintainer's 6924288 Preview result remains the accepted prior remote functional evidence.
 
-## Delivery discipline
+Example for a current Preview (replace the values with the newest PR check's exact SHA and URL):
+```powershell
+$env:EXPECTED_DEPLOY_COMMIT="<exact-preview-source-sha>"
+$env:DEPLOY_SMOKE_MODE="preview"
+$env:PRODUCTION_ORIGIN="https://blueprint-atlas.yqhgry.workers.dev"
+npm run smoke:deployed -- https://<current-pr-preview-host>
+```
 
-1. Read this handoff, `docs/ROADMAP.md`, `docs/PROGRESS.md`, the current open PR and the exact current workflow before editing.
-2. Ship one coherent buyer-facing vertical slice with UI, responsive behaviour, copy, tests and docs together.
-3. Before opening a PR, preflight changed JavaScript, Python, YAML and shell syntax plus local tests/build where the runtime is available.
-4. Push the finished batch once; let PR synchronization trigger full CI. Do not manually dispatch a duplicate run for the same head.
-5. Inspect one exact-head result. If it fails, inspect the failing step once, fix the root cause in one consolidated update, and validate the new exact head.
-6. Merge only after green exact-head CI. Product changes require Cloudflare deployment and the self-triggered online smoke against the deployed source SHA. Acceptance-tool-only changes trigger smoke against the current deployed source.
-7. Keep the single-job CI topology; avoid matrices, repeated polling and duplicate runs.
-8. Update README, ROADMAP, PROGRESS, continuity and reusable playbooks with verified SHAs and run IDs.
+## Product baseline
 
+- 14 catalogue entries: 10 runnable packages and 4 concept briefs.
+- Ten runnable packages: JSON Workbench, Developer Tool Launch Kit, Micro-SaaS Marketing Kit, Service & Agency Lead Generation Kit, Commerce Storefront, Operations Dashboard, Appointment Booking, Creative Portfolio, FORMA Modular Desk Configurator and Tracepath API Request Lifecycle Explorer.
+- Each runnable package has a real demo, source package, README/PROMPT/DESIGN/manifest/license/testing docs, buyer fit/non-fit, prerequisites, walkthrough, technical boundaries, production handoff and rights disclosure.
+- Comparison workspace selects up to three runnable packages; it now compares 17 grounded dimensions across five decision groups, including ongoing operational ownership. No popularity, price or implementation-hour estimates are invented.
+- Detail pages show ten product-specific hero compositions. PR #69 also refines long values and mobile comparison cards.
+- Provenance ledger covers all ten packages and shared visual assets. It shows no declared runtime dependencies or third-party assets in the current package inventory, but publisher attestation is pending; static inspection is not proof of authorship.
 
-## 2026-12-04 — PR #69 buyer decision batch: exact-head CI passed, Cloudflare build blocked
+## Current development priorities
 
-- Active PR: https://github.com/yqh-core/blueprint-atlas/pull/69; branch `feat/detail-structure-comparison-supply-chain`; exact head `743b200c66d2cff5395e0506cac1b02720b45e0b`.
-- GitHub Actions CI Run #352 (`47346701068`) completed successfully. Its single `verify` job passed syntax/tests/build/HTTP smoke, schema/catalogue/provenance/workflow audits, Worker dry-run, all ten package Chromium suites, the full-site browser suite, ten product detail desktop/mobile layout checks, buyer-comparison CSP/interaction checks, ZIP/SHA-256 packaging, clean Registry consumer installation and evidence upload (78 files).
-- Detail layout audit: ten distinct product identities, eight computed desktop grid compositions and 20 responsive screenshots. The full-site Chromium suite reported ten buyer-fit/production-handoff detail journeys and no horizontal overflow or page errors. The comparison browser suite asserts 10 selectable kits, 16 comparison dimensions, 3 selected-product summaries and separate package dependencies, buyer prerequisites and production integration fields; differences-only, selection limits, empty state and 390px layout are exercised.
-- **Cloudflare gate is not green:** Cloudflare Workers Builds check run `145088523403` for this exact head failed (build ID `6f5b4d74-9e7a-4e42-837e-a0b27ba49cd8`). The check has no annotations or diagnostic text and produced no preview/deployment URL. The earlier Cloudflare PR comment refers to an older commit and is not evidence for this head. Do not merge or claim online acceptance.
-- The CI Wrangler dry-run succeeded but does not test Cloudflare's remote Workers Builds configuration, credentials, Preview command or actual deployment. The current production baseline remains PR #67 merge `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`; production online acceptance Run `47325603095` verified that exact deployed SHA across 70 routes. It does not validate PR #69.
-- Next gate: inspect Cloudflare Workers > blueprint-atlas > Deployments > View Build History for build `6f5b4d74-9e7a-4e42-837e-a0b27ba49cd8`; resolve the actual remote build/preview failure, rerun against the unchanged exact PR head where possible, verify a preview URL and run the deployed smoke against its exact source SHA. If the Cloudflare project is configured for production-branch-only builds, enable and configure Worker Previews / `npx wrangler preview` before treating the PR preview gate as satisfied. This account-level setting cannot be inspected or changed through the connected GitHub repository tools.
-- No production deploy, merge, public release or commercial authorization was performed. Package Schema v1.0.0 and Agent Skill remain unchanged; all ten packages remain All Rights Reserved and `commercialLicense: not granted`.
+1. Continue product-specific buyer onboarding and clarity: runtime prerequisites, real Demo walkthrough, functional boundary, integration tasks and ongoing owner.
+2. Improve source and third-party provenance where factual records exist: exact upstream URL, commit/version, file paths, licence text, notices, modification history, hash and review state. Never invent upstream origins or treat MIT repo licence as covering bundled assets automatically.
+3. Keep workflow/tool supply-chain controls: action full-SHA pins, explicit top-level npx versions, Python/Playwright pinning; document transient npx dependency graph as residual risk.
+4. Maintain Smoke preview/production separation and test against the actual current Preview source when remote access is available. Production Smoke only after a future explicitly approved deployment.
+5. Only after author rights and third-party licences are cleared, define precise Free/Paid/Client/Agency/Resale entitlements and consider paid download/payment plumbing. No premature checkout.
+

@@ -22,11 +22,12 @@ test("comparison matrix groups buyer, setup, deliverables, integration, evidence
   assert.deepEqual([...new Set(matrix.map(row => row.group))], [
     "Buyer decision", "Build requirements", "Included package", "Production integration", "Evidence and rights"
   ]);
-  assert.equal(matrix.length, 16);
+  assert.equal(matrix.length, 17);
   assert.ok(matrix.every(row => row.values.length === 2));
   assert.ok(matrix.find(row => row.id === "rights").values.every(cell => /All rights reserved/i.test(cell.value)));
   assert.ok(matrix.find(row => row.id === "dependencies").values.every(cell => /None declared in package manifest/.test(cell.value)));
   assert.ok(matrix.find(row => row.id === "data-handling").values.every(cell => /Local browser state only/.test(cell.value)));
+  assert.ok(matrix.find(row => row.id === "operational-ownership").values.every(cell => cell.value.length >= 120));
 });
 
 test("comparison matrix can represent all ten packages while the UI caps selection at three", () => {

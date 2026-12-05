@@ -48,12 +48,16 @@ def main():
    page.locator("#task-category").select_option(label="Inspection")
    page.locator("#task-note").fill("Check the access route and record any issue.")
    page.locator("#task-form button[type=submit]").click()
-   assert page.get_by_text("Confirm north entrance access").count()==1
-   assert page.locator("#open-count").inner_text()=="4"
    task=page.locator('[data-task-id]').filter(has_text="Confirm north entrance access")
+   # The submit handler awaits an IndexedDB transaction before it re-renders the queue.
+   # Wait for the committed UI state instead of racing the asynchronous save.
+   task.wait_for(state="visible",timeout=5000)
+   assert task.count()==1
+   page.wait_for_function("document.querySelector('#open-count').textContent==='4'",timeout=5000)
    task.locator('[data-action="toggle"]').click()
-   assert page.locator("#done-count").inner_text()=="2"
+   page.wait_for_function("document.querySelector('#done-count').textContent==='2'",timeout=5000)
    page.locator('[data-filter="done"]').click()
+   page.wait_for_function("document.querySelectorAll('#task-list .task-card').length===2",timeout=5000)
    assert page.locator("#task-list .task-card").count()==2
    page.locator('[data-filter="all"]').click()
    page.locator("#task-search").fill("north entrance")
@@ -67,8 +71,11 @@ def main():
    assert exported["format"]=="fieldnote.local-worklog" and exported["schemaVersion"]=="1.0.0"
    assert any(item["title"]=="Confirm north entrance access" and item["completed"] for item in exported["tasks"])
    page.reload(wait_until="networkidle")
-   assert page.locator('[data-task-id]').filter(has_text="Confirm north entrance access").count()==1
-   page.locator('[data-task-id]').filter(has_text="Confirm north entrance access").locator('[data-action="delete"]').click()
+   task=page.locator('[data-task-id]').filter(has_text="Confirm north entrance access")
+   task.wait_for(state="visible",timeout=5000)
+   assert task.count()==1
+   task.locator('[data-action="delete"]').click()
+   task.wait_for(state="detached",timeout=5000)
    assert page.locator('[data-task-id]').filter(has_text="Confirm north entrance access").count()==0
    page.locator("#install-help").click()
    assert page.locator("#install-dialog").evaluate("el=>el.open")
@@ -84,6 +91,7 @@ def main():
    context.set_offline(True)
    page.reload(wait_until="domcontentloaded")
    page.wait_for_selector("#task-list")
+   page.wait_for_function("document.querySelectorAll('#task-list [data-task-id]').length===4",timeout=5000)
    assert "Offline now" in page.locator("#network-status").inner_text()
    assert page.locator('[data-task-id]').count()==4
    assert page.locator("#export-data").is_visible()

@@ -1,5 +1,23 @@
 # Blueprint Atlas — continuity handoff
 
+
+## Latest verified checkpoint — 2026-12-05
+
+- Scope: this repository only. Production remains on PR #67 merge `8f4005f4016b0c0a85ae6eabbe1d4b38b2dc4e4f`; PR #69 remains open, unmerged and not deployed.
+- PR #69 branch: `feat/detail-structure-comparison-supply-chain`; base `5663b9dfada0e62646c991adc0f1761d053eb6e8`.
+- Previous exact PR head `f358cf5e5eedc61ddc7da738d361f91a503c2a33`: CI Run #388 passed its single verify job; Preview acceptance Run #3 passed and confirmed the exact deployed source SHA plus 70 routes, Preview canonical/sitemap/robots and frame/CSP policy.
+- Product catalogue: 14 entries (10 runnable packages, 4 concepts). Comparison includes 18 manifest/catalogue-backed buyer dimensions. Package Manifest Schema v1.0.0 and the Agent Skill remain unchanged; MCP/CLI are deferred.
+- This batch extends the catalogue's five primary discovery facets with Industry and Stack. The new tags are grounded in existing catalogue metadata, counts remain contextual, AND semantics are preserved, and the two deeper facets are collapsed by default.
+- Before treating this taxonomy batch as complete, require full exact-head CI and the separate Cloudflare Preview smoke. Do not merge, deploy production, dispatch releases or change rights.
+- Rights: all ten packages remain All Rights Reserved; publisher authorship attestation is pending; there is no real signed approval record or trusted key. Do not enable source downloads, commercial/client-use entitlements or checkout.
+
+## Operating rules
+
+- Implement one buyer-facing vertical slice with metadata, UI, responsive layout, unit/Chromium tests and durable project docs in one consolidated change.
+- Keep the existing single verify job. Full CI and Preview smoke are separate necessary gates, not duplicates. Batch branch updates so one final exact head triggers each gate once; do not manually dispatch a duplicate.
+- Do not split jobs/matrices or add broad path filters without new measured evidence. The historical waste came primarily from repeated partial pushes and superseded heads, not demonstrated queue saturation.
+- Record only tested SHA/run IDs and distinguish CI, Preview, Production and legal-rights evidence.
+
 Updated: 2026-12-05
 
 ## Scope and operating rules

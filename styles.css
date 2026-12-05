@@ -1550,3 +1550,18 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .detail-theme-service-agency-leadgen-kit .detail-facts span,
 .detail-theme-forma-modular-desk-configurator .detail-facts span,
 .detail-theme-micro-saas-marketing-kit .detail-facts span{color:#766b5d}
+
+
+/* Progressive disclosure for the additional industry and stack discovery facets. */
+.taxonomy-group-advanced{display:block;min-width:0;padding:0;overflow:hidden;border:1px solid #dce5f2;border-radius:10px;background:#f7f9fd}
+.taxonomy-group-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 14px;cursor:pointer;list-style:none}
+.taxonomy-group-summary::-webkit-details-marker{display:none}
+.taxonomy-group-advanced .taxonomy-group-heading{display:grid;gap:3px;margin:0}
+.taxonomy-group-advanced .taxonomy-group-heading strong{color:#344b6d;font-size:10px}
+.taxonomy-group-advanced .taxonomy-group-heading small{color:#8798ae;font-size:8px;line-height:1.45}
+.taxonomy-group-state{display:inline-flex;align-items:center;gap:12px;color:#71839d;font-size:9px;white-space:nowrap}
+.taxonomy-group-state:after{content:"+";display:grid;place-items:center;width:20px;height:20px;border:1px solid #d5dfed;border-radius:6px;color:#4969df;font-size:14px;line-height:1}
+.taxonomy-group-advanced[open]{background:#f0f4fb;border-color:#cbd8ed}
+.taxonomy-group-advanced[open] .taxonomy-group-state:after{content:"−"}
+.taxonomy-group-advanced .taxonomy-group-options{padding:0 14px 13px}
+@media(max-width:760px){.taxonomy-group-summary{padding:11px 12px}.taxonomy-group-state{gap:8px}}

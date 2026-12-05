@@ -234,9 +234,24 @@ def main() -> None:
             assert "SaaS conversion system" in page.locator("#dialog-content").inner_text()
             page.locator("[data-close-dialog]").click()
 
-            for group in ["Type","Use case","Audience","Style","Interaction"]:
+            for group in ["Type","Use case","Audience","Style","Interaction","Industry","Stack"]:
                 assert page.locator("#tag-filter-row").get_by_text(group, exact=True).is_visible()
             assert page.locator("#tag-filter-row [data-tag='Landing page']").is_visible()
+            industry_group = page.locator('[data-taxonomy-group="industry"]')
+            stack_group = page.locator('[data-taxonomy-group="stack"]')
+            assert industry_group.locator("summary").is_visible()
+            assert stack_group.locator("summary").is_visible()
+            assert not industry_group.locator('[data-tag="Software & SaaS"]').is_visible()
+            industry_group.locator("summary").click()
+            page.locator('[data-tag="Software & SaaS"]').click()
+            assert page.locator(".blueprint-card").count() == 3
+            assert "1 selected" in industry_group.locator("summary").inner_text()
+            stack_group.locator("summary").click()
+            page.locator('[data-tag="Vite"]').click()
+            assert page.locator(".blueprint-card").count() == 2
+            assert set(page.locator(".card-content h3").all_inner_texts()) == {"SaaS conversion system", "AI product launch page"}
+            page.locator("[data-clear-tags]").click()
+            assert page.locator(".blueprint-card").count() == 14
             page.locator("#search-input").fill("calendar")
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator("#clear-search").is_visible()

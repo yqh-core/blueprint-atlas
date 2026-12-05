@@ -95,7 +95,7 @@ test("custom brief applies safe defaults and includes release gates", () => {
 
 
 test("buyer-task taxonomy is grouped, grounded and filterable", () => {
-  assert.deepEqual(taxonomyGroups.map(group => group.label), ["Type","Use case","Audience","Style","Interaction"]);
+  assert.deepEqual(taxonomyGroups.map(group => group.label), ["Type","Use case","Audience","Style","Interaction","Industry","Stack"]);
   for (const group of taxonomyGroups) for (const tag of group.tags) {
     assert.ok(blueprints.some(item => item.tags.includes(tag)), `${group.label} tag ${tag} must be grounded in catalogue metadata`);
   }
@@ -115,3 +115,30 @@ test("FORMA configurator is a runnable product customisation experience",()=>{co
 test("Creative Portfolio is a runnable case-study and enquiry experience",()=>{const item=blueprints.find(x=>x.id==="creator-portfolio");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/creative-portfolio/");assert.ok(item.features.some(x=>x.toLowerCase().includes("case stud")));assert.ok(item.features.some(x=>x.toLowerCase().includes("enquiry")));assert.match(item.licenseNote,/no external/i);});
 
 test("Tracepath is a runnable interactive explainer with explicit technical boundaries",()=>{const x=blueprints.find(p=>p.id==="tracepath-api-lifecycle-explainer");assert.ok(x);assert.equal(x.evidenceLevel,"automated-verified");assert.equal(x.demoUrl,"/blueprints/tracepath-api-lifecycle-explainer/");assert.ok(x.technicalBoundaries.some(t=>t.includes("not live telemetry")));assert.match(x.licenseStatus,/All rights reserved/i)});
+
+
+test("industry and implementation-stack facets are grounded and compose with AND filtering", () => {
+  const industry = taxonomyGroups.find(group => group.id === "industry");
+  const stack = taxonomyGroups.find(group => group.id === "stack");
+  assert.ok(industry && stack);
+  assert.equal(industry.collapsed, true, "specialised buyer facets should use progressive disclosure");
+  assert.equal(stack.collapsed, true, "technical facets should use progressive disclosure");
+  for (const group of [industry, stack]) {
+    for (const tag of group.tags) {
+      assert.ok(blueprints.some(item => item.tags.includes(tag)), `${group.label} facet ${tag} must map to a catalogue record`);
+    }
+  }
+  assert.equal(filterBlueprints(blueprints, { tags: ["Software & SaaS"] }).length, 3);
+  assert.equal(filterBlueprints(blueprints, { tags: ["Developer tools & infrastructure"] }).length, 5);
+  assert.equal(filterBlueprints(blueprints, { tags: ["Vite"] }).length, 4);
+  assert.equal(filterBlueprints(blueprints, { tags: ["SVG"] }).length, 2);
+  assert.equal(filterBlueprints(blueprints, { tags: ["Software & SaaS", "Vite"] }).length, 2);
+  assert.deepEqual(
+    filterBlueprints(blueprints, { tags: ["Software & SaaS", "Vite"] }).map(item => item.id).sort(),
+    ["ai-product-waitlist", "saas-conversion"]
+  );
+  assert.deepEqual(
+    filterBlueprints(blueprints, { tags: ["Commerce & retail", "Static HTML & CSS"] }).map(item => item.id).sort(),
+    ["commerce-store", "forma-modular-desk-configurator"]
+  );
+});

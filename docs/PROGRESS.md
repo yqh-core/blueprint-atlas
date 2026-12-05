@@ -1,5 +1,13 @@
 # Progress Log
 
+## 2026-12-05 — Industry and stack discovery facets
+
+- The active competitor benchmark shows that serious template discovery extends beyond type/use case/role/style/interaction to include industry and stack. Atlas adds five market tags and six implementation-stack tags to the existing canonical catalogue, rather than increasing the product count with filler.
+- The five primary buyer-task facets remain visible; Industry and Stack are progressively disclosed, with contextual counts, selected-count feedback and existing AND-filter semantics.
+- Added catalog unit tests for tag coverage/counts and cross-facet combinations, plus full-site Chromium acceptance for disclosure behaviour and the Software & SaaS + Vite intersection.
+- No AI-model facet was added because package-level model attribution is not currently evidenced. No fabricated usage ranking or popularity count.
+- Pre-change baseline: PR #69 head `f358cf5e5eedc61ddc7da738d361f91a503c2a33`, CI Run #388 passed and Preview acceptance Run #3 verified 70 routes. The new batch is not validated until its own exact-head CI and Preview checks complete.
+
 ## 2026-12-05 — Release manifest approved-path initialization fix
 
 - Run #378 found that the optional rightsApproval writer branch referenced expectedPackageIds before its later declaration; routine CI/null approval path passed, approved-record fixture failed.

@@ -240,3 +240,12 @@ PR #66 updated the smoke expectations from the canonical generator output and ad
 Reusable rule: when a page generator or client bundle changes, update its deployed smoke markers and test fixtures in the same batch. Prefer stable semantic markers and actual data/API wiring over stale marketing copy or implementation identifiers. Include critical client bundles in production smoke so CI evidence covers the deployed user path, not just the HTML shell.
 
 Preflight rule: run `node --check` for changed JavaScript modules, `python -m py_compile` for changed Python checks, YAML/Shell syntax validation for workflow changes, and the relevant unit/smoke suite before pushing whenever a local runtime is available. The PR CI remains the final exact-head gate, not the first syntax parser.
+
+
+## 2026-12-05 — Current PR #69 exact-head workflow evidence
+
+- CI Run #388 (`47500937089`) passed on PR head `f358cf5e5eedc61ddc7da738d361f91a503c2a33` with one `verify` job; all unit, build, package/registry, ten package Chromium, site browser, ten detail-layout and comparison checks passed.
+- Independent Preview acceptance Run #3 (`47500937092`) also passed on the same SHA. It resolved the exact Cloudflare Preview and remotely verified BUILD-INFO, all 70 routes, canonical/sitemap/robots Preview policy and frame/CSP behaviour.
+- These two workflows are intentionally separate gates: one validates source/build/package/browser quality; the other validates the actual remote Preview. Do not collapse them into one check or manually rerun either when the exact head is already green.
+- The latest run sequence also contained superseded failing/cancelled heads before the final green SHA. This reinforces the existing cause analysis: reduce partial commits and branch-head churn, not test coverage or concurrency protection.
+- Keep one full CI verify job, one PR Preview smoke job, SHA-pinned actions, caches and per-branch/per-PR `cancel-in-progress`. Prepare UI, catalogue data, tests, screenshots/evidence and documentation before one consolidated push.

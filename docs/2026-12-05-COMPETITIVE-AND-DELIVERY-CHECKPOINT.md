@@ -17,7 +17,7 @@ Active PR: https://github.com/yqh-core/blueprint-atlas/pull/69
 - 14 catalogue entries: 10 runnable packages and 4 concept briefs.
 - Runnable packages: JSON Workbench, Developer Tool Launch Kit, Micro-SaaS Marketing Kit, Service & Agency Lead Generation Kit, Commerce Storefront, Operations Dashboard, Appointment Booking, Creative Portfolio, FORMA Modular Desk Configurator and Tracepath API Request Lifecycle Explorer.
 - All ten runnable products have dedicated detail routes and real previews (browser captures or live package-route embeds), buyer-fit guidance, technical boundaries and package manifests.
-- Comparison workspace: 10 selectable packages, 17 grounded dimensions across five decision groups, differences-only mode, responsive interaction and restrictive-CSP acceptance.
+- Comparison workspace: 10 selectable packages, 18 grounded dimensions across five decision groups, differences-only mode, responsive interaction and restrictive-CSP acceptance.
 - Package Manifest Schema v1.0.0 and Blueprint Atlas Agent Skill are shipped. MCP/CLI remain deferred.
 - All ten packages remain All Rights Reserved; commercialLicense is not granted. Publisher authorship attestation is pending. No commercial reuse, client delivery, redistribution, paid downloads, checkout or payment entitlements are authorised.
 
@@ -67,7 +67,7 @@ Sources: https://vibefather.ai/ · https://vibefather.ai/templates · https://vi
 
 1. Position Atlas around Build → Verify → Ship: original discovery, real demo, exact prompt/design system, reproducible source, automated evidence, agent handoff and explicit rights.
 2. Do not chase a raw count of 374 or 770. Expand by distinct buyer jobs and original visual directions. The ten runnable packages already cover developer tools, SaaS/marketing, agency lead generation, commerce, operations, booking, portfolio, configuration and API explanation. Keep four concepts visibly non-runnable.
-3. Use five metadata facets: product/site type, buyer use case, audience/role, visual style and interaction pattern. Facet values and counts must come from canonical catalogue metadata; preserve AND filtering and clear empty states.
+3. Use seven metadata facets: product/site type, buyer use case, audience/role, visual style, interaction pattern, industry and implementation stack. Keep the five primary buyer-task facets visible; place Industry and Stack behind progressive disclosure so deeper filtering does not overwhelm the first scan. Facet values and contextual counts come from canonical catalogue metadata; preserve AND filtering and clear empty states. Do not add a Built-with-AI-model facet until each package has verifiable model/build provenance.
 4. Keep one canonical catalogue and one versioned Package Manifest Schema. Generate detail pages, Markdown/LLM endpoints, Registry, ZIPs, Skill and comparison data from that source rather than maintaining duplicate facts.
 5. Every new runnable package must include a real preview, original source, exact prompt, DESIGN.md, README, manifest, tests, limitations, troubleshooting, provenance and rights record.
 6. Never present a reference screenshot, open-source starter or generated concept as an Atlas-authored, runnable product. Record upstream origin, exact version/commit, licence and modifications.
@@ -177,3 +177,15 @@ Sources: https://vibefather.ai/ · https://vibefather.ai/templates · https://vi
 
 - Run #378 failed only in the valid approved-record fixture because `expectedPackageIds` was declared after its first use in the optional approval branch; ordinary CI `rightsApproval: null` path passed.
 - The inventory-derived list is now initialized immediately after parsing the source manifest and reused in later archive-count validation. Approval scope/fingerprint requirements are unchanged.
+
+
+## 15. Buyer discovery taxonomy expansion — 2026-12-05
+
+- The current VibeFather template-directory snapshot exposes eight discovery dimensions: Type, Use case, Role, Style, Effect, Stack, Industry and Built with AI model. This reinforces that discovery needs to cover both the buyer's job and the technology/market context; the page's counters and catalogue totals remain route-specific snapshots, not a reconciled total.
+- Atlas now extends its five buyer-task facets with two curated facets: **Industry** (Software & SaaS; Developer tools & infrastructure; Commerce & retail; Services & agencies; Operations & IT) and **Stack** (Static HTML & CSS; Browser JavaScript; Vite; TypeScript; SVG; Markdown).
+- The five task-oriented groups remain visible. Industry and Stack use native disclosure panels, show the selected count and stay open while a selection is active. This adds depth without turning the discovery section into an eight-row filter wall.
+- All new tags are attached to existing canonical catalogue records; the UI derives contextual counts from current search/category/evidence/other selected facets and preserves AND semantics. No product count was inflated and no package or visual asset was copied from a competitor.
+- A Built-with-AI-model facet is intentionally deferred: current product records do not contain verifiable model attribution. No popularity, model, traffic or quality score will be fabricated to imitate a competitor's filter.
+- Exact-head CI and Preview acceptance for this new taxonomy change must pass before the feature is treated as validated. The previous baseline on `f358cf5e5eedc61ddc7da738d361f91a503c2a33` passed CI Run #388 and remote Preview acceptance Run #3 (70 routes).
+
+Source snapshot: https://vibefather.ai/templates (reviewed 2026-12-05).

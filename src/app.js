@@ -118,7 +118,21 @@ function renderFilters() {
       const count = matches.filter(item => item.tags.includes(tag)).length;
       return `<button class="tag-filter${active ? " active" : ""}" type="button" data-tag="${escapeHTML(tag)}" aria-pressed="${active}" ${count === 0 && !active ? "disabled" : ""}>${escapeHTML(tag)} <small>${count}</small></button>`;
     }).join("");
-    return `<section class="taxonomy-group" aria-labelledby="taxonomy-${group.id}"><div class="taxonomy-group-heading"><strong id="taxonomy-${group.id}">${escapeHTML(group.label)}</strong><span>${escapeHTML(group.hint)}</span></div><div class="taxonomy-group-options">${chips}</div></section>`;
+    const selectedCount = group.tags.filter(tag => activeTags.has(tag)).length;
+    const options = `<div class="taxonomy-group-options" id="taxonomy-${group.id}-options">${chips}</div>`;
+    if (group.collapsed) {
+      return `<details class="taxonomy-group taxonomy-group-advanced" data-taxonomy-group="${group.id}" ${selectedCount ? "open" : ""}>
+        <summary class="taxonomy-group-summary" aria-controls="taxonomy-${group.id}-options">
+          <span class="taxonomy-group-heading"><strong id="taxonomy-${group.id}">${escapeHTML(group.label)}</strong><small>${escapeHTML(group.hint)}</small></span>
+          <span class="taxonomy-group-state">${selectedCount ? `${selectedCount} selected` : `${group.tags.length} filters`}</span>
+        </summary>
+        ${options}
+      </details>`;
+    }
+    return `<section class="taxonomy-group" data-taxonomy-group="${group.id}" aria-labelledby="taxonomy-${group.id}">
+      <div class="taxonomy-group-heading"><strong id="taxonomy-${group.id}">${escapeHTML(group.label)}</strong><span>${escapeHTML(group.hint)}</span></div>
+      ${options}
+    </section>`;
   }).join("") + (activeTags.size ? '<div class="taxonomy-footer"><span>Multiple selections use AND matching.</span><button class="tag-filter-clear" type="button" data-clear-tags>Clear selected tags</button></div>' : '<div class="taxonomy-footer"><span>Combine tags to narrow the library. Each selected tag must match.</span></div>');
 
   const activeFilterCount = Number(activeCategory !== "All") + activeTags.size + Number(evidenceSelect.value !== "All") + Number(Boolean(searchInput.value.trim()));

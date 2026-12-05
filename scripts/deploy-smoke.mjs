@@ -116,7 +116,7 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch,options={}){
    const body=await response.text();
    if(!body.includes(`rel="canonical" href="${canonicalOrigin}${route}"`))failures.push(route+": canonical URL does not match expected "+mode+" canonical origin ("+canonicalOrigin+")");
    if(mode==="preview"&&!/<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["']noindex,follow["'])[^>]*>/i.test(body))failures.push(route+": Preview page must declare meta robots noindex,follow");
-   if(mode==="production"&&/<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["']noindex/i.test(body))failures.push(route+": production page must not be marked noindex");
+   if(mode==="production"&&/<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["']noindex[^>]*>)[^>]*>/i.test(body))failures.push(route+": production page must not be marked noindex");
   }catch(error){failures.push(`${route} canonical check: ${error.message}`);}
  }
  try{

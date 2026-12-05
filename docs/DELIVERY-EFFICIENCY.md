@@ -328,3 +328,9 @@ The comparison page derives its available products from the canonical verified c
 - Assert the number of runnable demo links matches the same inventory.
 - Keep behavioural limits independent of catalogue scale: no more than three selected items, 18 comparison dimensions, selected matrix cells = dimensions × selected products, plus handoff cards, difference-only, zero-selection state, mobile layout and CSP checks.
 - A new catalogue item should automatically expand selector/demo assertions without weakening comparison constraints or editing a magic count.
+
+## Exact-SHA Preview URL source and API-token boundary — 2026-12-06
+
+Workers Builds Check Runs expose a Cloudflare Details URL containing the account ID and unique Build UUID. Prefer Cloudflare's documented Get Build API over parsing bot comments: request the build by UUID, compare its commit hash and UUID with the exact GitHub Check Run, require `build_outcome=success`, and accept only its HTTPS `preview_url` when it is not the production hostname. If the preview artifact is not yet available, poll the same Build API record for a bounded interval. Keep the exact-SHA PR-comment method as fallback, not the primary API.
+
+The Cloudflare Builds API requires a user-scoped token, not the Worker Build Token UUID. Store it as the GitHub Actions repository secret `CLOUDFLARE_API_TOKEN`; never echo it. The documented permissions are Workers Builds Configuration: Edit and Workers Scripts: Read. If the token is absent, exact-SHA PR-comment fallback remains active and must fail closed when there is no matching URL. A green Worker Build check alone is not remote HTTP acceptance.

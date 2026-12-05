@@ -100,3 +100,26 @@ Official references (checked 2026-12-06):
 - https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/
 - https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/
 - https://developers.cloudflare.com/workers/previews/examples/
+
+## Preferred exact-SHA Preview URL resolution through Workers Builds API
+
+The Preview Smoke workflow first waits for the GitHub Check Run named `Workers Builds: blueprint-atlas` for the exact PR head SHA. Its `details_url` includes the Cloudflare Build UUID and account ID. The workflow then calls Cloudflare's documented Get Build endpoint:
+
+`GET /client/v4/accounts/{account_id}/builds/builds/{build_uuid}`
+
+The resolver accepts `preview_url` only when the API response's commit SHA and Build UUID match the expected Check Run, `build_outcome` is `success`, and the URL is HTTPS and not the production Worker hostname. This avoids relying on delayed Cloudflare PR-comment updates. If the API token is unavailable, the resolver falls back to Cloudflare's PR comment but still requires the exact 40-character commit SHA.
+
+### GitHub Actions secret
+
+For deterministic Preview URL lookup, add a repository Actions secret named `CLOUDFLARE_API_TOKEN` containing a **user-scoped** Cloudflare API token. Cloudflare's current Builds API documentation requires these account permissions:
+
+- `Workers Builds Configuration: Edit`
+- `Workers Scripts: Read`
+
+Scope the token's Account Resources to the account that owns the Blueprint Atlas Worker. Do not use the separate Worker Build Token UUID as this API credential; it is only for the build system to deploy the Worker. The Preview job reads the secret without printing or persisting it. The account ID and Build UUID are derived from the authenticated Check Run's Cloudflare details URL.
+
+If this secret is not configured, exact-SHA PR-comment fallback remains active; the workflow fails closed when Cloudflare has not published a matching Preview URL. No guessed host or previous deployment URL is accepted.
+
+Official references (checked 2026-12-06):
+- https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/
+- https://developers.cloudflare.com/api/resources/workers/subresources/builds/methods/get/

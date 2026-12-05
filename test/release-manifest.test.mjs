@@ -39,6 +39,7 @@ async function runFixture({approval=false,status="approved",sourceMatch=true}={}
    await mkdir(path.join(cwd,"rights","trust"),{recursive:true});
    await mkdir(path.join(cwd,"rights","revocations"),{recursive:true});
    const record={
+    schemaVersion:"1.1.0",
     status,approvalId:"fixture-approval",approvedAt:"2026-12-05T00:00:00.000Z",licenseVersion:"1.0.0",
     approvedPackageIds:ids,
     sourceInventory:{path:"assets/package-source-manifest.json",sourceCommit:sourceMatch?sourceCommit:"d".repeat(40),sourceTreeSha,filesSha256:sha256(JSON.stringify(sourceFiles))}

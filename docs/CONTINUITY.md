@@ -1,3 +1,46 @@
+# Blueprint Atlas continuity — current handoff
+
+Updated: 2026-12-06  
+Repository: https://github.com/yqh-core/blueprint-atlas  
+Active candidate: [PR #69](https://github.com/yqh-core/blueprint-atlas/pull/69)  
+Scope: Blueprint Atlas only.
+
+## Latest verified delivery state
+
+- Production URL: https://blueprint-atlas.yqhgry.workers.dev
+- Production remains on PR #67 source `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`; 14 production catalogue entries (10 runnable + 4 concepts).
+- PR #69 is open/unmerged on `feat/detail-structure-comparison-supply-chain`; latest inspected head `9bd228842bd9e3d5a6b0a4f2095935d914595aee`.
+- Exact-head CI Run [47543747388](https://github.com/yqh-core/blueprint-atlas/actions/runs/47543747388) passed its single verify job, including 11 candidate package Chromium suites, 11 desktop/mobile detail-page compositions, comparison interactions, source ZIP/SHA checks and clean Registry/Skill consumer installs.
+- Exact-SHA Preview Run [47543747389](https://github.com/yqh-core/blueprint-atlas/actions/runs/47543747389) is **not a remote acceptance pass**. Cloudflare Workers Build succeeded, but no Preview URL was retrievable because `CLOUDFLARE_API_TOKEN` is absent and the matching PR comment was not published. The remote smoke step was skipped. Do not reuse an older URL or call this a product test failure.
+- PR #69 candidate inventory: 15 catalogue entries (11 runnable packages + 4 concepts), Fieldnote offline-first PWA, 18 comparison dimensions and package-specific responsive detail layouts. Agent Skill and Package Schema v1.0.0 remain the shared distribution contract; MCP/CLI remain deferred.
+- All 11 candidate packages remain All Rights Reserved. Publisher attestation is pending; no external use, commercial/client use, redistribution, paid download or checkout is authorised.
+
+## Required Preview environment closure
+
+The GitHub connection can read and write repository code but cannot set Actions secrets or change Cloudflare account/build settings. The repository owner must either:
+1. Add the account-scoped Cloudflare API token as GitHub Actions secret `CLOUDFLARE_API_TOKEN` with Workers Builds Configuration: Edit and Workers Scripts: Read; or
+2. Correct Cloudflare Worker Preview Builds configuration (Preview host enabled and Preview command set to `npx wrangler preview`, with a Wrangler version supporting Preview builds).
+
+Official docs: [Cloudflare Worker Previews](https://developers.cloudflare.com/workers/configuration/previews/) · [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/build-configuration/).
+
+## Immediate work sequence
+
+1. Complete the consolidated homepage-count and CI regression-gate fix; shorten no-token exact-SHA comment polling without weakening the gate.
+2. Run one exact-head full CI. Inspect the final run, not superseded attempts.
+3. Close remote Preview acceptance only after a real exact-SHA Preview URL is resolved and remote smoke verifies build metadata, routes, CSP/framing and SEO isolation.
+4. Only then merge/publish; afterwards verify production BUILD-INFO SHA and online smoke.
+5. Continue original category expansion in this order: Browser Game / Interactive Toy, Slide Deck / Investor Presentation, Restaurant / Hospitality / Event, then Directory / Marketplace / Community. Each requires original design, genuine interaction, complete package documentation, tests, provenance and rights records.
+
+## Operating discipline
+
+- One coherent vertical slice, one batched branch update and one automatic CI/Preview cycle.
+- One Ubuntu verify job remains appropriate; no matrix or additional workflow is justified by the current measured runtime.
+- Never manually dispatch duplicate runs while the exact PR head has an automatic run.
+- Keep tests inventory-driven; homepage counts, comparison selectors and route assertions must derive from the canonical catalogue or enforce consistency against it.
+- Distinguish source CI, successful Cloudflare build, remote Preview acceptance, production deployment and production smoke. They are different facts.
+
+---
+
 # Blueprint Atlas continuity
 
 Updated: 2026-12-04  

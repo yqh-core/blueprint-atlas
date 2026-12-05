@@ -1,3 +1,14 @@
+## 2026-12-06 — Homepage inventory contract and Preview polling efficiency
+
+- Latest inspected PR #69 head before this batch: `9bd228842bd9e3d5a6b0a4f2095935d914595aee`.
+- Exact-head CI Run [47543747388](https://github.com/yqh-core/blueprint-atlas/actions/runs/47543747388) passed the complete single verify job: all 11 candidate package Chromium checks, 11 detail-page desktop/mobile compositions, comparison browser acceptance, build/HTTP smoke, source ZIP/SHA checks, Registry install and Agent Skill consumer install.
+- Exact-SHA Preview Run [47543747389](https://github.com/yqh-core/blueprint-atlas/actions/runs/47543747389) confirmed a successful Cloudflare Workers Build but did not resolve a Preview URL. `CLOUDFLARE_API_TOKEN` was empty; exact-SHA PR-comment fallback found no matching URL after 18 × 5-second polling. Remote smoke was therefore skipped. This is not a successful Preview acceptance and is not evidence of a product defect.
+- The candidate homepage has 15 entries (11 runnable packages + 4 concepts), but hero/overview proof points still said ten. Corrected the featured-preview accessible label, 11/11 verification marker and runnable-source count.
+- Catalogue quality validation now reads the homepage and checks that the runnable count, proof marker and concept count match the canonical source inventory. Future package growth can no longer silently leave stale homepage counts.
+- Reduced the no-token exact-SHA PR-comment fallback from 18 attempts to 10 at 5 seconds each. This preserves a 50-second window for delayed Cloudflare comments while avoiding another 90-second wait where no comment is emitted. Exact-SHA matching, HTTPS workers.dev validation and fail-closed behaviour remain unchanged.
+- Production remains on PR #67 source `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`; PR #69 is not deployed. The Preview blocker requires a Cloudflare token/Preview configuration change outside the available GitHub repository interface.
+- Validation of the new consolidated commit is pending; use one exact-head Actions cycle and do not manually dispatch duplicates.
+
 ## 2026-12-06 — Comparison workspace inventory-driven; Preview URL resolver now supports Cloudflare Builds API
 
 - Exact-head CI Run `47543015750` for `1c3776c3d52bf0db64ca44379fb82d66f6579807` completed **37/37 steps successfully**. It passed 73 Node tests, 99 local HTTP Smoke routes, Registry (11 packages / 139 files), package schema, Worker config, 11 source ZIP/hash checks, release manifest, clean Registry consumer install, Agent Skill install, all 11 product Chromium checks, homepage sort, 11 desktop/mobile detail-page checks and the comparison workspace browser test.

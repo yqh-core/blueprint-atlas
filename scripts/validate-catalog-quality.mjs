@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blueprints } from "../src/catalog.mjs";
@@ -9,8 +9,21 @@ const runnable = blueprints.filter(item => item.evidenceLevel === "automated-ver
 const concepts = blueprints.filter(item => item.evidenceLevel !== "automated-verified");
 
 assert.equal(blueprints.length, 15, "Catalogue count changed: update the public count and its browser assertions in the same batch.");
-assert.equal(runnable.length, 11, "Expected ten runnable packages with automated verification evidence.");
+assert.equal(runnable.length, 11, "Expected eleven runnable packages with automated verification evidence.");
 assert.equal(concepts.length, 4, "Concept entries must remain distinct from runnable packages.");
+
+const homepage = readFileSync(resolve(ROOT, "index.html"), "utf8");
+const homepageInventorySignals = [
+  `${runnable.length} runnable kits with Chromium checks`,
+  `from ${runnable.length} runnable Blueprint Atlas kits`,
+  `${runnable.length} / ${runnable.length}`,
+  `<strong>${runnable.length}</strong><span>runnable source kits</span>`,
+  `${concepts.length} concept briefs`,
+  `${runnable.length} automated-verified packages`
+];
+for (const signal of homepageInventorySignals) {
+  assert.ok(homepage.includes(signal), `Homepage inventory is stale; expected: ${signal}`);
+}
 
 const requiredStrings = [
   "title", "description", "audience", "goal", "conversionPath", "stack", "visual",

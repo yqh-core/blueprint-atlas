@@ -31,7 +31,8 @@ Updated: 2026-12-05
 - The next asset-integrity batch adds reproducible `gitBlobSha1` values for all 11 shared media files; CI recalculates them from raw bytes. This records Git object identity, not authorship or permission.
 - Run #370 (`47480087301`) passed on `0534c71f0c3439dbb9f6d4192cc180a203e5e8ef`; Run #371 (`47481239204`) passed on `4e2818279810244966197a6213171a6673bf93fb`, including the 123-file package inventory audit and all browser gates. Cloudflare Preview Build `4667c219-6e75-4dff-ad3d-dffafb648654` succeeded.
 - The package source manifest's actual tree identifier is `176ad3816ddbfa93522be0b4259e05f9cb76ee47`, distinct from source commit `0534c71f0c3439dbb9f6d4192cc180a203e5e8ef`.
-- The next commit adds source-manifest structural tests and release-authorization fail-closed fixture tests. Passing an isolated fixture does not grant rights to real packages.
+- The current verified head `8a10e6071528c4161fbc42747855e3bbdf09a0e3` passed Run #372 (`47481517400`) and Cloudflare Preview Build `ed479cc6-e127-4208-b915-44fc01734d1e`. It adds source-manifest structural tests and release-authorization fail-closed fixture tests. Passing an isolated fixture does not grant rights to real packages.
+- The next batch binds package ZIP contents to the 123-file source inventory before packaging and after extraction, and adds global/per-package source inventory digests to release-manifest records; this is technical integrity, not a licence grant.
 - The current PR head is the commit containing this handoff. Always read PR #69 metadata before assuming its exact SHA or CI result.
 
 ## Smoke gate semantics

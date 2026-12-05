@@ -148,3 +148,10 @@ Sources: https://vibefather.ai/ · https://vibefather.ai/templates · https://vi
 - Run #371 (`47481239204`) passed in full on head `4e2818279810244966197a6213171a6673bf93fb`: package source-file inventory audit, build/HTTP smoke, package archives/checksums, registry install, ten package Chromium suites, full-site Chromium, ten detail layouts and comparison interactions; Cloudflare Preview Build `4667c219-6e75-4dff-ad3d-dffafb648654` succeeded.
 - Added dedicated tests for the package source inventory structure and for release authorization's fail-closed paths using disposable ten-package fixtures. The fixtures never alter real package rights.
 - Added explicit syntax checks for the asset audit and release authorization scripts. Production and commercial release gates remain unchanged.
+
+
+## 13. Source-to-archive verification — 2026-12-05
+
+- The package ZIP builder now checks exact inventoried file paths, bytes and Git blob SHA-1 both before packaging and after extracting each archive.
+- The release manifest binds the global source inventory and each package's file list using SHA-256 digests, while preserving separate ZIP SHA-256 checksums.
+- Rights are unchanged; archive integrity does not grant download, external-use, client-delivery or resale permission.

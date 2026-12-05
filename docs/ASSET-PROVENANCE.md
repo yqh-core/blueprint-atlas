@@ -140,3 +140,8 @@ The package source manifest records **123 tracked files across ten runnable pack
 The CI audit verifies the exact package file list and recomputes every Git blob ID from the checked-out bytes. Any unregistered file, missing file, duplicate/unsafe path, byte-size change or content hash mismatch fails the gate. Intentional package edits must include an updated source inventory in the same development batch.
 
 This records which bytes are in the repository. It does not prove authorship, historical originality or legal title. Publisher attestation is still pending for all ten packages; external use and commercial use remain not granted.
+
+
+## Source archive verification — 2026-12-05
+
+Each package ZIP is now checked against the exact per-file source inventory twice: once before packaging and once after extraction. The package builder rejects extra/missing paths, byte-length drift and Git blob SHA-1 mismatches. The release manifest adds a SHA-256 digest for the global and per-package source inventory records alongside the SHA-256 of each ZIP. This links delivery artifacts to a reproducible source snapshot without changing the rights notice or granting external-use permissions.

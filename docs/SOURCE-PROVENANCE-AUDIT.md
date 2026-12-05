@@ -76,7 +76,7 @@ Package licence notes remain package-specific and are not normalised or overwrit
 
 ## Package source-file inventory — 2026-12-05
 
-`assets/package-source-manifest.json` contains the exact repository object identities for all **123 tracked files** across the ten runnable package directories, including application source, HTML/CSS, package manifests, prompts, design notes, testing instructions, changelogs, browser tests and package-specific licence files. Each row records its path, package ID, Git mode, byte size and Git blob SHA-1. The snapshot was enumerated from commit `0534c71f0c3439dbb9f6d4192cc180a203e5e8ef` and Git tree `0534c71f0c3439dbb9f6d4192cc180a203e5e8ef`.
+`assets/package-source-manifest.json` contains the exact repository object identities for all **123 tracked files** across the ten runnable package directories, including application source, HTML/CSS, package manifests, prompts, design notes, testing instructions, changelogs, browser tests and package-specific licence files. Each row records its path, package ID, Git mode, byte size and Git blob SHA-1. The snapshot was enumerated from commit `0534c71f0c3439dbb9f6d4192cc180a203e5e8ef` and actual Git tree `176ad3816ddbfa93522be0b4259e05f9cb76ee47`.
 
 The CI audit compares the inventory with the actual package directory file set, rejects duplicate/unsafe/missing/unregistered paths, recalculates every Git blob SHA-1 from raw bytes and checks per-package/total byte counts. A package file add/remove/rename/edit therefore requires an explicit inventory update in the same development batch; CI fails closed if the file catalogue becomes stale.
 
@@ -88,3 +88,10 @@ This provides file-level change traceability for the current repository snapshot
 A dedicated Node test suite executes `scripts/validate-release-authorization.mjs` inside temporary ten-package fixtures. It verifies rejection when required release metadata or rights-owner approval is missing; publisher authorship is pending; external-use rights are not granted; the licence class is not approved; the manifest and requested licence versions differ; the bundled licence text omits the approved version; or the package set is incomplete. A positive fixture confirms the validator accepts only a complete ten-package set whose publisher, external-use permission, licence class, licence version and bundled licence text all agree.
 
 These positive fixtures test the gate's logic only. They do not modify the actual package manifests or attest that the real Blueprint Atlas packages have received approval. The actual repository remains fail-closed: publisher attestation pending, external use not granted, commercial licence not granted.
+
+
+## ZIP source-to-archive binding — 2026-12-05
+
+The package archive builder now verifies every package against the central source-file inventory before ZIP creation and again after extraction. For each package it requires exact path-set equality (no extra or missing files), checks byte lengths, and recomputes the canonical Git blob SHA-1 for every file. An archive that merely passes `unzip -t` and its ZIP SHA-256 sidecar is not accepted unless all extracted files also match their inventoried source bytes.
+
+The generated release manifest records the source commit and actual source tree SHA, a global SHA-256 over the ordered source inventory, and a per-package SHA-256 over that package's source inventory records. Those values bind an archive record to the exact source-file list and Git blob identities; they do not grant any copyright or commercial permission. The package licence remains authoritative, and release authorization continues to require explicit publisher attestation and owner approval.

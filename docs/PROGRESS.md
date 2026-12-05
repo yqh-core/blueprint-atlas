@@ -1,5 +1,13 @@
 # Progress Log
 
+## 2026-12-05 — ZIP contents bound to package source inventory
+
+- Package archive generation now verifies every source file against the 123-file package source manifest before packaging and verifies the extracted ZIP against the same inventory afterward.
+- Archive acceptance requires exact path-set equality, byte-size equality and per-file Git blob SHA-1 equality; a ZIP checksum alone no longer suffices.
+- The generated release manifest now records the source commit/tree, global inventory SHA-256 and per-package inventory SHA-256 alongside each ZIP SHA-256.
+- This links each distribution artifact to its exact source-file inventory while preserving the distinction between file integrity and licence permission. All rights remain All Rights Reserved; checkout and public source release stay disabled.
+
+
 ## 2026-12-05 — Package source manifest and release gate tests
 
 - Corrected the source snapshot's Git Tree SHA to the actual tree object `176ad3816ddbfa93522be0b4259e05f9cb76ee47`, distinct from the source commit SHA.

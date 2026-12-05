@@ -293,7 +293,9 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 15
 
             page.locator("#sort-select").select_option("newest")
-            assert page.locator(".card-content h3").first.inner_text() == "Tracepath — API Request Lifecycle Explorer"
+            newest_card = page.locator(".blueprint-card").first
+            assert newest_card.get_attribute("data-blueprint-card") == "fieldnote-pwa"
+            assert newest_card.locator(".card-content h3").inner_text() == "Fieldnote — Offline Worklog"
             page.locator("#sort-select").select_option("featured")
             evidence_summary = page.locator("#results-status").inner_text().strip()
             assert "concepts" in evidence_summary.lower() and "ci-verified" in evidence_summary.lower(), f"Unexpected evidence summary: {evidence_summary!r}"

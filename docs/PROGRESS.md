@@ -1,3 +1,11 @@
+## 2026-12-06 — Homepage newest-sort acceptance updated for Fieldnote (validation pending)
+
+- Exact head `5902b9b7063d6bcd766cd6c5dda65e4e1e1302d5` passed 73 Node tests, the 99-route Smoke, Registry (11 packages / 139 files), package schema, Worker config, ZIP/checksum verification, release manifest, Registry consumer install, Agent Skill install, ten package Chromium suites including Fieldnote after its IndexedDB timing correction, and then failed in full-site Chromium at the `newest` sort assertion.
+- The catalogue sort is correct: Fieldnote has `added: 21`, Tracepath has `added: 18`, and `filterBlueprints(..., sort:"newest")` orders `added` descending. The browser test still expected the old newest product (Tracepath), a stale assertion left behind after adding Fieldnote.
+- Updated the acceptance to assert the first card's stable package ID is `fieldnote-pwa` and its title is `Fieldnote — Offline Worklog`. This tests both the actual product identity and user-visible card label without changing catalogue order.
+- CI run `47541787668` and Preview run `47541787703` were for the superseded head; next batch push will cancel the in-flight Preview. Preview resolver had reached the exact-SHA Cloudflare `Workers Builds: blueprint-atlas` check and was waiting for it to complete before it can inspect the PR deployment URL.
+- Production remains on PR #67 source `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`. PR #69 remains unmerged; no paid/customer rights are granted.
+
 ## 2026-12-06 — Fieldnote IndexedDB acceptance timing and source snapshot refresh (validation pending)
 
 - Candidate head `0453df0001b3d883899b00cc74053468c75f0363` passed 73 Node tests, build/99-route Smoke, Registry validation (11 packages / 139 files), Cloudflare Worker config, ZIP/checksum verification, release-manifest generation, clean-consumer Registry install, Agent Skill install and public/internal page boundary checks.

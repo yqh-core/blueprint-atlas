@@ -289,3 +289,13 @@ Fieldnote uses IndexedDB and intentionally updates the visible queue only after 
 - After reload, wait for the persisted row to reappear; after offline reload, wait for the app shell and persisted task collection to hydrate.
 - Avoid arbitrary sleeps as a substitute for state assertions. Retain assertions for exact counts, IndexedDB persistence, export contents, offline operation, no remote requests and mobile overflow.
 - When any package source file changes, refresh its Git blob SHA and UTF-8 byte count in the package source inventory; update per-package/global totals and the matching provenance reference as one batch. The inventory `sourceCommit`/tree must point to the snapshot commit whose tree contains the changed files.
+
+
+## Catalogue evolution and sort-test contracts — 2026-12-06
+
+When adding a new catalogue record, review all assertions that encode ordering semantics. The homepage `newest` sort is intentionally driven by descending `added`, not by insertion order or a hardcoded product name. Fieldnote's catalogue sequence (21) exceeds Tracepath (18), so the expected newest entry must change with the catalogue data.
+
+- Keep tests tied to stable product IDs, not only visible titles.
+- Assert the expected ordering semantics from source metadata; do not freeze a previous product as first after catalogue growth.
+- Do not change product sort behaviour solely to satisfy an outdated test.
+- When evidence, catalogue records or products are added, update the buyer journey tests and route/demo smoke in the same batch.

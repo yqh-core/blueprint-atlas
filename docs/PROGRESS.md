@@ -1,5 +1,15 @@
 # Progress Log
 
+## 2026-12-05 — Post-launch operational ownership added to the buyer journey
+
+- Added tailored `operationalOwnership` records to all ten runnable catalogue entries, covering the real product/business owner and the technical/operational responsibilities after launch.
+- Generated detail pages include a dedicated “Who owns it after launch?” section and navigation anchor; machine-readable Markdown product briefs expose the same section.
+- Buyer comparison now has 17 grounded dimensions across the existing five decision groups. Selected-kit summaries surface ongoing ownership separately from initial production handoff.
+- The comparison Node tests, catalogue quality gate, deployed Smoke fixture and buyer-comparison Chromium assertions were updated for 17 dimensions.
+- Run #366 (`47479039557`) passed syntax, unit tests, build/HTTP smoke, package/schema/catalogue/provenance/workflow audits, Worker dry-run, Registry clean-consumer installation and all ten package Chromium suites. The full-site browser test then caught one stale assertion: the detail-page TOC was still expected to contain 13 links after a new ownership link was added. The assertion is corrected to 14 and now checks the new anchor and section content.
+- The run produced a 52-file evidence artifact (`15915227345`). The overall run is not green until the amended full-site browser regression passes on the next exact head.
+- No new prices, hours, SLAs, managed-service promises, rankings or adoption claims. Package Schema v1.0.0, Agent Skill and all rights states remain unchanged. No merge or production change.
+
 ## 2026-12-02 — Repository and commercial operating system
 - Verified public repository yqh-core/blueprint-atlas and main source import commit 23db3e9acf061e5977a227606f5c8be3fb4db7c2.
 - Researched VibeFather homepage, pricing, agent integrations, terms, template detail and build process; reviewed ThemeForest license scenarios.

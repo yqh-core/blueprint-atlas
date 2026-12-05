@@ -639,3 +639,12 @@ PR #69 is the active consolidated batch after PR #67. Its exact head passed full
 - The CI Wrangler dry-run succeeded but does not test Cloudflare's remote Workers Builds configuration, credentials, Preview command or actual deployment. The current production baseline remains PR #67 merge `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`; production online acceptance Run `47325603095` verified that exact deployed SHA across 70 routes. It does not validate PR #69.
 - Next gate: inspect Cloudflare Workers > blueprint-atlas > Deployments > View Build History for build `6f5b4d74-9e7a-4e42-837e-a0b27ba49cd8`; resolve the actual remote build/preview failure, rerun against the unchanged exact PR head where possible, verify a preview URL and run the deployed smoke against its exact source SHA. If the Cloudflare project is configured for production-branch-only builds, enable and configure Worker Previews / `npx wrangler preview` before treating the PR preview gate as satisfied. This account-level setting cannot be inspected or changed through the connected GitHub repository tools.
 - No production deploy, merge, public release or commercial authorization was performed. Package Schema v1.0.0 and Agent Skill remain unchanged; all ten packages remain All Rights Reserved and `commercialLicense: not granted`.
+
+
+## 2026-12-05 — Ongoing ownership in the buyer path
+
+- The ten runnable product records now distinguish initial production handoff from the ongoing business, product, engineering and operations ownership required after launch.
+- Generated detail pages and Markdown briefs show the same responsibilities; the compare workspace contains 17 grounded dimensions across five groups.
+- Browser acceptance was extended to assert the new navigation anchor and ownership section. A stale 13-link count was corrected to 14 after Run #366 identified it; next exact-head CI must verify the fix.
+- Do not present this responsibility guidance as staffed maintenance, on-call support, service-level commitment or a price estimate.
+- Next: continue provenance/asset integrity traceability and buyer-facing implementation clarity. Keep PR #69 open, no production changes and all commercial rights closed until explicit approval.

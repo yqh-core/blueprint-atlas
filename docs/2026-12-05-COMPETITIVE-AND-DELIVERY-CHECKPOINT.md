@@ -17,7 +17,7 @@ Active PR: https://github.com/yqh-core/blueprint-atlas/pull/69
 - 14 catalogue entries: 10 runnable packages and 4 concept briefs.
 - Runnable packages: JSON Workbench, Developer Tool Launch Kit, Micro-SaaS Marketing Kit, Service & Agency Lead Generation Kit, Commerce Storefront, Operations Dashboard, Appointment Booking, Creative Portfolio, FORMA Modular Desk Configurator and Tracepath API Request Lifecycle Explorer.
 - All ten runnable products have dedicated detail routes and real previews (browser captures or live package-route embeds), buyer-fit guidance, technical boundaries and package manifests.
-- Comparison workspace: 10 selectable packages, 16 grounded dimensions across five decision groups, differences-only mode, responsive interaction and restrictive-CSP acceptance.
+- Comparison workspace: 10 selectable packages, 17 grounded dimensions across five decision groups, differences-only mode, responsive interaction and restrictive-CSP acceptance.
 - Package Manifest Schema v1.0.0 and Blueprint Atlas Agent Skill are shipped. MCP/CLI remain deferred.
 - All ten packages remain All Rights Reserved; commercialLicense is not granted. Publisher authorship attestation is pending. No commercial reuse, client delivery, redistribution, paid downloads, checkout or payment entitlements are authorised.
 
@@ -33,6 +33,8 @@ Active PR: https://github.com/yqh-core/blueprint-atlas/pull/69
 - Accepted Preview functional result: exact deployed SHA; all 69 substantive route/content checks pass, including package/detail routes, comparison assets, manifest routes, demo framing, CSP and methodology redirect. SEO assertions need environment-aware expectations.
 - This PR remains OPEN and unmerged at the maintainer's explicit direction. No production configuration, production deployment or production domain content has been changed by this batch.
 - A follow-up code batch makes `scripts/deploy-smoke.mjs` mode-aware: Preview expects production canonical/sitemap URLs plus `noindex,follow` and `Disallow: /`; Production expects same-origin canonical/sitemap URLs and an indexable robots policy. Automated tests exercise both modes using the same full route fixture.
+- Smoke-only head `7c0228e5b14ada6ddae24c0b27a1c8fa05e46656` passed CI Run #364 (`47478396823`) and Cloudflare Preview build `cfe82f62-d946-4813-b193-16aa30293489`; host `57414ab7-blueprint-atlas.yqhgry.workers.dev`.
+- The follow-up buyer-ownership batch adds ten per-package operating responsibility records, generated detail/Markdown sections and a 17th comparison dimension. On head `56291712059d826d6865bc39e43b40a8ebc2caf6`, CI Run #366 (`47479039557`) passed the whole `npm run check`, Registry, all ten individual package Chromium suites and build stages, then the full-site browser suite failed on the old 13-link TOC expectation. The test baseline is corrected to 14 and asserts the ownership anchor and section; validate the next head before accepting this batch.
 
 ### Overlapping PR control
 - PR #68 was closed without merge as the superseded overlapping implementation. PR #69 remains the only active implementation candidate. Do not revive or merge PR #68.

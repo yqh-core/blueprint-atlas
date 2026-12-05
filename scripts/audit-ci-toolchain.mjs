@@ -13,25 +13,32 @@ const foundTools = new Map();
 
 for (const entry of await readdir(npxRoot, { withFileTypes: true }).catch(() => [])) {
   if (!entry.isDirectory()) continue;
-  const root = path.join(npxRoot, entry.name);
-  let lock, rootPackage;
-  try {
-    [lock, rootPackage] = await Promise.all([
-      readJson(path.join(root, "package-lock.json")),
-      readJson(path.join(root, "package.json"))
-    ]);
-  } catch { continue; }
-  const direct = rootPackage.dependencies || lock.packages?.[""]?.dependencies || {};
-  const relevant = Object.entries(expectedNpm).filter(([name, version]) => direct[name] === version);
-  if (!relevant.length) continue;
+  const cacheRoot = path.join(npxRoot, entry.name);
+  const lockCandidates = [
+    path.join(cacheRoot, "package-lock.json"),
+    path.join(cacheRoot, "node_modules", ".package-lock.json")
+  ];
+  let lockPath = null, lock = null;
+  for (const candidate of lockCandidates) {
+    try {
+      lock = await readJson(candidate);
+      lockPath = candidate;
+      break;
+    } catch {}
+  }
+  if (!lock || !lock.packages || typeof lock.packages !== "object") continue;
 
+  let rootPackage = {};
+  try { rootPackage = await readJson(path.join(cacheRoot, "package.json")); } catch {}
   const packages = [];
-  for (const [lockName, meta] of Object.entries(lock.packages || {})) {
+  const packageMetadata = new Map();
+
+  for (const [lockName, meta] of Object.entries(lock.packages)) {
     if (!lockName.startsWith("node_modules/") || meta.link) continue;
-    const packageJsonPath = path.join(root, lockName, "package.json");
+    const packageJsonPath = path.join(cacheRoot, lockName, "package.json");
     let packageJson = {};
     try { packageJson = await readJson(packageJsonPath); } catch {}
-    const name = packageJson.name || lockName.slice(lockName.lastIndexOf("node_modules/") + "node_modules/".length);
+    const name = packageJson.name || lockName.slice("node_modules/".length);
     const version = packageJson.version || meta.version || null;
     const license = packageJson.license || packageJson.licenses || meta.license || "NOASSERTION";
     const resolved = meta.resolved || null;
@@ -39,26 +46,48 @@ for (const entry of await readdir(npxRoot, { withFileTypes: true }).catch(() => 
     if (resolved && /^https?:/.test(resolved) && !integrity) {
       throw new Error("Missing npm integrity for " + name + "@" + version + " in " + entry.name);
     }
-    packages.push({
+    const record = {
       name, version, license, resolved, integrity,
       repository: packageJson.repository || null,
       homepage: packageJson.homepage || null,
       dependencies: meta.dependencies || {},
       optionalDependencies: meta.optionalDependencies || {}
-    });
+    };
+    packages.push(record);
+    packageMetadata.set(lockName, record);
   }
-  for (const [name, version] of relevant) {
-    if (!packages.some(pkg => pkg.name === name && pkg.version === version)) {
-      throw new Error("npx lock snapshot does not contain " + name + "@" + version);
+
+  // npm exec/npx uses node_modules/.package-lock.json in its cache.
+  // Identify top-level CLI packages from the actual installed package.json files,
+  // then require the selected lock snapshot to contain their exact resolved versions.
+  const relevant = [];
+  for (const [name, version] of Object.entries(expectedNpm)) {
+    let installedPackage = null;
+    try { installedPackage = await readJson(path.join(cacheRoot, "node_modules", name, "package.json")); } catch {}
+    if (!installedPackage || installedPackage.version !== version) continue;
+    const lockKey = "node_modules/" + name;
+    const lockedPackage = packageMetadata.get(lockKey);
+    if (!lockedPackage || lockedPackage.version !== version) {
+      throw new Error(
+        "Installed " + name + "@" + version + " is missing from the npx lock snapshot " +
+        entry.name + " (" + path.relative(cacheRoot, lockPath) + ")."
+      );
     }
+    relevant.push([name, version]);
     foundTools.set(name, version);
   }
-  const lockBytes = await readFile(path.join(root, "package-lock.json"));
+  if (!relevant.length) continue;
+
+  const direct = rootPackage.dependencies || lock.packages?.[""]?.dependencies ||
+    Object.fromEntries(relevant.map(([name, version]) => [name, version]));
+  const lockBytes = await readFile(lockPath);
   snapshots.push({
     cacheId: entry.name,
+    lockPath: path.relative(cacheRoot, lockPath).split(path.sep).join("/"),
     lockfileVersion: lock.lockfileVersion,
     lockSha256: sha256(lockBytes),
     directDependencies: direct,
+    detectedTopLevelTools: Object.fromEntries(relevant),
     packageCount: packages.length,
     licenseUnknownCount: packages.filter(pkg => pkg.license === "NOASSERTION").length,
     packages
@@ -66,10 +95,15 @@ for (const entry of await readdir(npxRoot, { withFileTypes: true }).catch(() => 
 }
 
 for (const [name, version] of Object.entries(expectedNpm)) {
-  if (foundTools.get(name) !== version) throw new Error("No resolved npx lock snapshot was captured for " + name + "@" + version + ".");
+  if (foundTools.get(name) !== version) {
+    const scanned = snapshots.map(snapshot => snapshot.cacheId + ":" + JSON.stringify(snapshot.detectedTopLevelTools));
+    throw new Error(
+      "No resolved npx lock snapshot was captured for " + name + "@" + version +
+      ". Scanned npm cache snapshots: " + (scanned.join("; ") || "none") + "."
+    );
+  }
 }
-if (!snapshots.length) throw new Error("No npx package-lock snapshots were found under ~/.npm/_npx.");
-
+if (!snapshots.length) throw new Error("No npm npx lock snapshots were found under ~/.npm/_npx.");
 const pip = spawnSync("python", ["-m", "pip", "inspect", "--local"], { encoding: "utf8" });
 if (pip.status !== 0) throw new Error("Unable to capture Python dependency metadata: " + (pip.stderr || pip.stdout));
 const inspected = JSON.parse(pip.stdout);

@@ -269,3 +269,13 @@ Preflight rule: run `node --check` for changed JavaScript modules, `python -m py
 - The Preview resolver now uses two sequential gates: (1) poll GitHub Check Runs for the latest `Workers Builds: ...` check whose `head_sha` exactly equals the requested SHA, and require `completed/success`; (2) poll the PR's Cloudflare bot comment for that exact SHA's HTTPS `workers.dev` deployment URL. Failed or missing builds remain fail-closed. The Preview workflow grants only `checks: read` in addition to its existing read permissions and allows 15 minutes for build publication plus remote smoke.
 - Do not start the comment timer before the Cloudflare build completes. Do not accept a stale branch URL or production hostname. Prefer the immutable deployment URL in `deployment_urls` because it identifies the exact tested artifact.
 - Cloudflare's current Workers documentation says Preview Builds must be enabled in Worker → Settings → Build → Branch control, and the Preview command must be `npx wrangler preview` (Wrangler 4.135.0+); at least one Preview host (workers.dev or custom domain) must be enabled. The repository's empty `previews: {}` block is valid when no Preview-specific bindings/settings are needed; hostname enablement is an account/dashboard setting, not a guessed Wrangler key. See `docs/CLOUDFLARE-PAGES-SETUP.md`.
+
+
+## Registry consistency lesson — 2026-12-06
+
+The candidate's HTTP Smoke now passes all 99 local build routes. The next gate, `registry:check`, found that Fieldnote's manifest `summary` and `runtime` had been edited without regenerating the root `registry.json`. The 11 item IDs and each package's file list were already complete; only the generated description/runtime fields were stale.
+
+- Treat `manifest.json` as the package metadata source of truth and `registry.json` as generated output.
+- Whenever package metadata or file membership changes, run `npm run registry:generate` in the same development batch, then require `npm run registry:check` to prove byte-for-byte determinism.
+- Do not weaken the registry check to compare only package IDs or omit descriptions/runtime fields. The mismatch was a real delivery inconsistency, not a flaky test.
+- Keep one full CI run after the consolidated change; the existing verify job already orders source smoke before registry validation and should continue to fail fast.

@@ -298,10 +298,10 @@
       "name": "fieldnote-pwa",
       "type": "registry:item",
       "title": "Fieldnote — Offline Worklog",
-      "description": "An installable, offline-first field worklog with IndexedDB task storage, Service Worker caching, local JSON backup export and responsive layouts.",
+      "description": "An installable, offline-first field task worklog with IndexedDB persistence, Service Worker caching and local JSON backup export.",
       "meta": {
         "version": "0.1.0",
-        "runtime": "Static HTML, CSS, native JavaScript, Web App Manifest, Service Worker and IndexedDB",
+        "runtime": "Static HTML, CSS, native JavaScript, IndexedDB, Web App Manifest and Service Worker. Serve over HTTPS or localhost. No build step or backend.",
         "evidenceLevel": "automated-verified",
         "commercialLicense": "not granted"
       },

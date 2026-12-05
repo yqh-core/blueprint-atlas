@@ -106,43 +106,29 @@ for (const [name, version] of Object.entries(expectedNpm)) {
 if (!snapshots.length) throw new Error("No npm npx lock snapshots were found under ~/.npm/_npx.");
 const pip = spawnSync("python", ["-m", "pip", "inspect", "--local"], { encoding: "utf8" });
 if (pip.status !== 0) throw new Error("Unable to capture Python dependency metadata: " + (pip.stderr || pip.stdout));
-const inspected = JSON.parse(pip.stdout);
-const normalizeName = value => String(value || "").toLowerCase().replace(/[-_.]+/g, "-");
-const installed = new Map((inspected.installed || []).map(item => [normalizeName(item.metadata?.name), item]));
-const queue = ["playwright"];
-const visited = new Set();
-while (queue.length) {
-  const name = normalizeName(queue.shift());
-  if (visited.has(name)) continue;
-  visited.add(name);
-  const item = installed.get(name);
-  if (!item) continue;
-  for (const requirement of item.metadata?.requires_dist || []) {
-    const dependency = requirement.match(/^\s*([A-Za-z0-9_.-]+)/)?.[1];
-    if (dependency) queue.push(dependency);
-  }
-}
-const pythonPackages = [...visited].map(name => {
-  const item = installed.get(name);
-  if (!item) return { name, missing: true, license: "NOASSERTION" };
-  const metadata = item.metadata || {};
-  return {
-    name: metadata.name,
-    version: metadata.version,
-    license: metadata.license_expression || metadata.license || "NOASSERTION",
-    licenseFiles: metadata.license_files || [],
-    projectUrl: metadata.project_url || null,
-    homePage: metadata.home_page || null,
-    classifiers: metadata.classifiers || [],
-    requiresDist: metadata.requires_dist || [],
-    installer: item.installer || null
-  };
+
+// Follow PEP 508 requirements active in this runner's default environment only.
+// Optional development/docs/test extras are not installed runtime dependencies.
+const pythonClosureScript = "\nimport json, sys\nfrom pip._vendor.packaging.requirements import Requirement\nfrom pip._vendor.packaging.markers import default_environment\n\ndata = json.load(sys.stdin)\ndef normalize(value):\n    return str(value or \"\").lower().replace(\"-\", \"\").replace(\"_\", \"\").replace(\".\", \"\")\n\ninstalled = {\n    normalize(item.get(\"metadata\", {}).get(\"name\")): item\n    for item in data.get(\"installed\", [])\n    if item.get(\"metadata\", {}).get(\"name\")\n}\nenvironment = default_environment()\nenvironment[\"extra\"] = \"\"\nqueue = [\"playwright\"]\nvisited = set()\nunresolved = []\n\nwhile queue:\n    name = normalize(queue.pop(0))\n    if name in visited:\n        continue\n    visited.add(name)\n    item = installed.get(name)\n    if item is None:\n        unresolved.append({\"package\": name, \"reason\": \"required default dependency is not installed\"})\n        continue\n    metadata = item.get(\"metadata\", {})\n    for raw in metadata.get(\"requires_dist\") or []:\n        requirement = Requirement(raw)\n        if requirement.marker is not None and not requirement.marker.evaluate(environment=environment):\n            continue\n        dependency = normalize(requirement.name)\n        dependency_item = installed.get(dependency)\n        if dependency_item is None:\n            unresolved.append({\"package\": requirement.name, \"requirement\": raw, \"reason\": \"active default dependency is not installed\"})\n            continue\n        dependency_version = dependency_item.get(\"metadata\", {}).get(\"version\", \"\")\n        if requirement.specifier and not requirement.specifier.contains(dependency_version, prereleases=True):\n            unresolved.append({\"package\": requirement.name, \"requirement\": raw, \"installedVersion\": dependency_version, \"reason\": \"installed version does not satisfy requirement\"})\n            continue\n        queue.append(dependency)\n\npackages = []\nfor normalized_name in sorted(visited):\n    item = installed.get(normalized_name)\n    if item is None:\n        continue\n    metadata = item.get(\"metadata\", {})\n    packages.append({\n        \"name\": metadata.get(\"name\"),\n        \"version\": metadata.get(\"version\"),\n        \"license\": metadata.get(\"license_expression\") or metadata.get(\"license\") or \"NOASSERTION\",\n        \"licenseFiles\": metadata.get(\"license_files\") or [],\n        \"projectUrl\": metadata.get(\"project_url\"),\n        \"homePage\": metadata.get(\"home_page\"),\n        \"classifiers\": metadata.get(\"classifiers\") or [],\n        \"requiresDist\": metadata.get(\"requires_dist\") or [],\n        \"installer\": item.get(\"installer\")\n    })\n\njson.dump({\n    \"packages\": packages,\n    \"unresolvedDefaultDependencies\": unresolved,\n    \"environment\": environment,\n    \"extrasIncluded\": []\n}, sys.stdout)\n";
+const pythonClosure = spawnSync("python", ["-c", pythonClosureScript], {
+  encoding: "utf8",
+  input: pip.stdout
 });
-const playwright = pythonPackages.find(pkg => normalizeName(pkg.name) === "playwright");
+if (pythonClosure.status !== 0) {
+  throw new Error("Unable to resolve active Python dependency closure: " + (pythonClosure.stderr || pythonClosure.stdout));
+}
+const pythonInspection = JSON.parse(pythonClosure.stdout);
+const pythonPackages = pythonInspection.packages;
+if (pythonInspection.unresolvedDefaultDependencies.length) {
+  throw new Error(
+    "Python toolchain has unresolved active dependencies: " +
+    JSON.stringify(pythonInspection.unresolvedDefaultDependencies)
+  );
+}
+const playwright = pythonPackages.find(pkg => String(pkg.name || "").toLowerCase() === "playwright");
 if (!playwright || playwright.version !== "1.56.0") {
   throw new Error("Python Playwright dependency snapshot does not include exact version 1.56.0.");
 }
-
 const workflows = (await readdir(".github/workflows")).filter(name => /\.ya?ml$/i.test(name)).sort();
 const actionReferences = [];
 for (const workflow of workflows) {
@@ -164,8 +150,11 @@ const sbom = {
     packagesWithNoDeclaredLicense: npmUnknown
   },
   python: {
-    source: "pip inspect --local dependency closure rooted at Playwright",
+    source: "pip inspect --local; PEP 508 markers evaluated in the current runner environment with no optional extras requested",
+    environment: pythonInspection.environment,
+    extrasIncluded: pythonInspection.extrasIncluded,
     packages: pythonPackages,
+    unresolvedDefaultDependencies: pythonInspection.unresolvedDefaultDependencies,
     packagesWithNoDeclaredLicense: pythonUnknown
   },
   githubActions: {

@@ -312,3 +312,8 @@ Remote smoke must assert the API actually implemented:
 - The message-based update contract.
 
 Do not assert a nonexistent shortcut such as `caches.addAll`. The deployed source and unit fixture must use the same expected worker contract. A 404 or missing navigation fallback remains a hard failure.
+
+
+### Unit fixture parity
+
+A strict remote content assertion can be defeated by a mock fixture that diverges from production syntax even when the behaviour is equivalent. The Service Worker unit fixture now mirrors the same quotes and method structure as the shipped worker. Keep mock route responses semantically and textually aligned with the current built asset when route assertions inspect literal implementation tokens; update both together whenever that asset changes.

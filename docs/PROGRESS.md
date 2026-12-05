@@ -1,3 +1,10 @@
+## 2026-12-06 — Match Service Worker unit fixture to deployed navigation contract
+
+- Exact-head CI Run `47542309010` for `a2e32f6b54baf5af7e1c5935f02a9862c8007a7b` passed through build checks until the Node test suite: 72/73 passed. The only failure was the new Fieldnote Service Worker deployment-smoke contract in the unit-test fixture.
+- The production Service Worker uses `request.mode==="navigate"`; the mocked `sw.js` string in `test/deploy-smoke.test.js` used single quotes, so the stricter content assertion could not find the exact expression. The fixture now mirrors the real double-quoted expression. Cache install, app-shell resource list, client claim, offline navigation fallback and update-message assertions stay intact.
+- The exact-SHA Preview for `a2e32f6b54baf5af7e1c5935f02a9862c8007a7b` was independently checking its own immutable build; this fixture-only correction requires a new CI/Preview run on the next commit. Do not reuse the prior Preview SHA for merge.
+- Commercial benchmark note: Framer, Envato and Cruip provide different validated licence/sales patterns; the addendum now records them with official source links. Atlas's current package entitlements stay fail-closed pending rights-owner approval.
+
 ## 2026-12-06 — Strengthen Fieldnote Service Worker remote smoke and licensing model benchmark
 
 - Exact-head CI Run `47542101512` for `a7a44343867e7c217b3fad0d89e770691ed8c4b1` was progressing through the full site Chromium stage; its earlier output passed 73 tests, the 99-route local HTTP Smoke, 11-package Registry/schema checks, packaging/hash validation, agent install and per-package browser suites including Fieldnote. The homepage newest-sort assertion was stale (Tracepath 18 vs Fieldnote 21) and has been changed to check Fieldnote's stable ID/title.

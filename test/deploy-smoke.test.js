@@ -31,7 +31,7 @@ const fieldnotePwaRoutes = {
       { src: "icons/icon-512.svg", sizes: "512x512", type: "image/svg+xml" }
     ]
   })],
-  "/blueprints/fieldnote-pwa/sw.js": ["text/javascript; charset=utf-8", "const CACHE_NAME='fieldnote-shell-v1'; const SHELL_FILES=['./','./index.html','./offline.html']; self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(SHELL_FILES)))); self.clients.claim(); self.skipWaiting(); self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting()}); self.addEventListener('fetch',event=>{if(event.request.mode==='navigate')return caches.match(event.request)||caches.match('./offline.html')});"],
+  "/blueprints/fieldnote-pwa/sw.js": ["text/javascript; charset=utf-8", "const CACHE_NAME='fieldnote-shell-v1'; const SHELL_FILES=['./','./index.html','./offline.html']; self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(SHELL_FILES)))); self.clients.claim(); self.skipWaiting(); self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting()}); self.addEventListener('fetch',event=>{if(event.request.mode===\"navigate\")return caches.match(event.request)||caches.match('./offline.html')});"],
   "/blueprints/fieldnote-pwa/app.js": ["text/javascript; charset=utf-8", "indexedDB.open('fieldnote'); addEventListener('beforeinstallprompt',()=>{}); function exportData(){}"],
   "/blueprints/fieldnote-pwa/styles.css": ["text/css; charset=utf-8", "@media(max-width:700px){} @media(prefers-reduced-motion:reduce){}"],
   "/blueprints/fieldnote-pwa/offline.html": ["text/html; charset=utf-8", html("Offline — Fieldnote", "No signal. No problem. Return to Fieldnote")],

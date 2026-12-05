@@ -64,8 +64,8 @@ const script = [
 '      addProfile("Runtime", item.runtime || "Not documented");',
 '      addProfile("Package dependencies", item.dependencies.length ? item.dependencies.join(", ") : "None declared in package manifest");',
 '      addProfile("Buyer prerequisites", Array.isArray(item.prerequisites) && item.prerequisites.length ? item.prerequisites.join(" ") : "Not documented");',
-'      addProfile("Production integration", (Array.isArray(item.productionHandoff) ? item.productionHandoff.length : 0) + " documented handoff tasks");
-      addProfile("Ongoing ownership", item.operationalOwnership || "Not documented");',
+'      addProfile("Production integration", (Array.isArray(item.productionHandoff) ? item.productionHandoff.length : 0) + " documented handoff tasks");',
+'      addProfile("Ongoing ownership", item.operationalOwnership || "Not documented");',
 '      addProfile("Evidence status", item.evidenceLabel || "Not documented");',
 '      addProfile("Usage rights", item.licenseStatus || "Not documented");',
 '      addProfile("Data handling", item.dataHandling);',

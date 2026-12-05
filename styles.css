@@ -1373,6 +1373,11 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 
 
 /* Buyer-first detail-page decision and production handoff */
+.detail-buyer-decision-wrap{padding-top:1.15rem;padding-bottom:1.7rem;border-bottom:1px solid #d7d0c4}
+.detail-buyer-decision-heading{max-width:54rem;margin:0 0 1rem}
+.detail-buyer-decision-heading>span{font:650 .62rem/1.4 var(--font-mono,monospace);letter-spacing:.12em;color:#9a543f}
+.detail-buyer-decision-heading h2{margin:.45rem 0;font:500 clamp(1.65rem,3vw,2.25rem)/1.12 var(--font-display,Georgia,serif);letter-spacing:-.045em;color:#302e29}
+.detail-buyer-decision-heading p{margin:0;color:#6b6459;font-size:.8rem;line-height:1.65}
 .detail-buyer-decision{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1.5rem 0 0}
 .detail-buyer-card{min-width:0;padding:1.1rem 1.2rem;border:1px solid #ded6c9;background:#f0ece3}
 .detail-buyer-card.is-fit{border-top:3px solid #64836b}
@@ -1460,3 +1465,103 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .compare-delivery-profile dd { margin:0; color:var(--ink); font-size:11px; line-height:1.55; overflow-wrap:anywhere; }
 .compare-summary-card { min-width:0; }
 @media(max-width:700px) { .compare-delivery-profile>div { grid-template-columns:1fr; gap:3px; } }
+
+/* Ten product-specific detail hero compositions; all retain the real package preview. */
+.detail-layout-json-workbench .detail-hero-grid{grid-template-columns:minmax(0,.9fr) minmax(360px,1.1fr);align-items:start}.detail-layout-json-workbench .detail-hero-media{margin-top:1.6rem}.detail-layout-json-workbench .detail-preview-wrap{padding:.45rem;background:#e5edf1;border-color:#9bb4c1}
+.detail-layout-devtool-launch-kit .detail-hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:clamp(2.5rem,6vw,6rem)}.detail-layout-devtool-launch-kit .detail-hero-copy{padding-block:1.4rem}.detail-layout-devtool-launch-kit .detail-hero-media{transform:rotate(1deg)}
+.detail-layout-micro-saas-marketing-kit .detail-hero-grid{grid-template-columns:minmax(0,1fr);gap:1.5rem}.detail-layout-micro-saas-marketing-kit .detail-hero-copy{max-width:58rem}.detail-layout-micro-saas-marketing-kit .detail-hero-media{width:min(100%,900px);justify-self:end}
+.detail-layout-service-agency-leadgen-kit .detail-hero-grid{grid-template-columns:minmax(320px,.92fr) minmax(0,1.08fr)}.detail-layout-service-agency-leadgen-kit .detail-hero-media{order:-1}.detail-layout-service-agency-leadgen-kit .detail-preview-wrap{padding:1rem;background:#e9e4f1;border-color:#c5b8dc}
+.detail-layout-commerce-store .detail-hero-grid{grid-template-columns:minmax(0,1.04fr) minmax(340px,.96fr);align-items:stretch}.detail-layout-commerce-store .detail-hero-media{align-self:center}.detail-layout-commerce-store .detail-preview-wrap{padding:.35rem;background:#eee8dd;border-color:#c9b99d}
+.detail-layout-analytics-dashboard .detail-hero-grid{grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr);align-items:start}.detail-layout-analytics-dashboard .detail-hero-copy{padding-top:1.8rem}.detail-layout-analytics-dashboard .detail-hero-media{margin-top:.2rem}.detail-layout-analytics-dashboard .detail-preview-wrap{padding:.35rem;background:#dfe9e7;border-color:#a8c2bc}
+.detail-layout-local-booking .detail-hero-grid{grid-template-columns:minmax(0,1fr) minmax(340px,.94fr);align-items:center;gap:clamp(1.8rem,4vw,4rem)}.detail-layout-local-booking .detail-hero-copy h1{max-width:11ch}.detail-layout-local-booking .detail-hero-media{padding:1rem;background:#f0e9e4;border:1px solid #d9c7bb}
+.detail-layout-creator-portfolio .detail-hero-grid{grid-template-columns:minmax(320px,.92fr) minmax(0,1.08fr)}.detail-layout-creator-portfolio .detail-hero-copy{order:2}.detail-layout-creator-portfolio .detail-hero-media{order:1;transform:translateY(1.2rem)}.detail-layout-creator-portfolio .detail-preview-wrap{padding:0;border:0;background:transparent}
+.detail-layout-forma-modular-desk-configurator .detail-hero-grid{grid-template-columns:minmax(0,.96fr) minmax(360px,1.04fr);align-items:end}.detail-layout-forma-modular-desk-configurator .detail-hero-copy{padding-bottom:1.5rem}.detail-layout-forma-modular-desk-configurator .detail-hero-media{padding:.6rem;background:#e7e5df;border:1px solid #bcb8ae}
+.detail-layout-tracepath-api-lifecycle-explainer .detail-hero-grid{grid-template-columns:minmax(0,1fr);gap:1.2rem}.detail-layout-tracepath-api-lifecycle-explainer .detail-hero-copy{max-width:54rem}.detail-layout-tracepath-api-lifecycle-explainer .detail-hero-media{width:100%;max-width:1040px;justify-self:center}.detail-layout-tracepath-api-lifecycle-explainer .detail-preview-wrap{padding:.35rem;background:#e3eaf0;border-color:#9db2c5}
+
+/* Mobile comparison rows read as labelled cards instead of a clipped desktop table. */
+.compare-table tbody th{position:sticky;left:0;z-index:2}.compare-table thead th:first-child{position:sticky;left:0;z-index:3}
+.compare-cell-details{max-width:100%}.compare-cell-details summary{color:var(--ink);cursor:pointer;font-weight:650;line-height:1.55;overflow-wrap:anywhere}.compare-cell-details p{margin-top:8px!important}
+@media(max-width:720px){
+.compare-table-wrap{overflow:visible;border:0;background:transparent}.compare-table{display:block;width:100%;min-width:0;table-layout:auto}
+.compare-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.compare-table tbody{display:grid;gap:12px}.compare-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--cream)}
+.compare-table tbody tr.compare-group-row{display:block;border:0;border-radius:0;background:transparent}.compare-table tbody tr.compare-group-row th{display:block;padding:10px 4px!important;border:0;background:transparent!important}
+.compare-table tbody tr[data-dimension]>th{display:block;width:auto;padding:13px 14px;border-right:0;border-bottom:1px solid var(--line);background:#f0eee7}
+.compare-table tbody tr[data-dimension]>td{display:grid;grid-template-columns:minmax(104px,.34fr) minmax(0,1fr);gap:12px;width:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}
+.compare-table tbody tr[data-dimension]>td:before{content:attr(data-product);color:var(--ink);font-size:10px;font-weight:750;line-height:1.45;overflow-wrap:anywhere}
+.compare-table tbody tr[data-dimension]>td:last-child{border-bottom:0}.compare-table tbody tr[data-dimension]>th{position:static}.compare-table td p{max-width:none}
+.compare-table .compare-cell-details summary{font-size:11px}.compare-table tbody tr[data-dimension][data-different=true] td{background:rgba(232,115,82,.035)}
+.detail-hero-grid,.detail-layout-json-workbench .detail-hero-grid,.detail-layout-devtool-launch-kit .detail-hero-grid,.detail-layout-micro-saas-marketing-kit .detail-hero-grid,.detail-layout-service-agency-leadgen-kit .detail-hero-grid,.detail-layout-commerce-store .detail-hero-grid,.detail-layout-analytics-dashboard .detail-hero-grid,.detail-layout-local-booking .detail-hero-grid,.detail-layout-creator-portfolio .detail-hero-grid,.detail-layout-forma-modular-desk-configurator .detail-hero-grid,.detail-layout-tracepath-api-lifecycle-explainer .detail-hero-grid{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+.detail-layout-service-agency-leadgen-kit .detail-hero-media,.detail-layout-creator-portfolio .detail-hero-media,.detail-layout-creator-portfolio .detail-hero-copy{order:initial;transform:none}.detail-layout-devtool-launch-kit .detail-hero-media{transform:none}
+.detail-layout-local-booking .detail-hero-media,.detail-layout-forma-modular-desk-configurator .detail-hero-media{padding:.5rem}
+}
+.compare-summary-handoff{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.compare-summary-handoff summary{cursor:pointer;color:var(--ink);font-size:11px;font-weight:750;line-height:1.5}
+.compare-summary-handoff ul{display:grid;gap:7px;margin:10px 0 0;padding-left:18px}
+.compare-summary-handoff li{color:var(--muted);font-size:11px;line-height:1.55}
+.compare-delivery-profile dd{overflow-wrap:anywhere}
+
+/* Detail-page masthead remains readable even when the product hero uses a dark palette. */
+.detail-page .site-header .brand{color:#1c2d43}
+.detail-page .site-header .brand-light{color:#66758a}
+
+/* Light editorial product themes must not inherit pale-on-pale controls from the dark theme. */
+.detail-theme-commerce-store .detail-eyebrow,
+.detail-theme-creator-portfolio .detail-eyebrow,
+.detail-theme-local-booking .detail-eyebrow,
+.detail-theme-service-agency-leadgen-kit .detail-eyebrow,
+.detail-theme-forma-modular-desk-configurator .detail-eyebrow,
+.detail-theme-micro-saas-marketing-kit .detail-eyebrow{color:#766b5d}
+.detail-theme-commerce-store .detail-status.is-verified,
+.detail-theme-creator-portfolio .detail-status.is-verified,
+.detail-theme-local-booking .detail-status.is-verified,
+.detail-theme-service-agency-leadgen-kit .detail-status.is-verified,
+.detail-theme-forma-modular-desk-configurator .detail-status.is-verified,
+.detail-theme-micro-saas-marketing-kit .detail-status.is-verified{color:#355c43;border-color:#adc5af;background:#e7eee4}
+.detail-theme-commerce-store .detail-button-secondary,
+.detail-theme-creator-portfolio .detail-button-secondary,
+.detail-theme-local-booking .detail-button-secondary,
+.detail-theme-service-agency-leadgen-kit .detail-button-secondary,
+.detail-theme-forma-modular-desk-configurator .detail-button-secondary,
+.detail-theme-micro-saas-marketing-kit .detail-button-secondary{color:#263b35;background:rgba(255,255,255,.76);border-color:#b8c1b6}
+.detail-theme-commerce-store .detail-button-secondary:hover,
+.detail-theme-creator-portfolio .detail-button-secondary:hover,
+.detail-theme-local-booking .detail-button-secondary:hover,
+.detail-theme-service-agency-leadgen-kit .detail-button-secondary:hover,
+.detail-theme-forma-modular-desk-configurator .detail-button-secondary:hover,
+.detail-theme-micro-saas-marketing-kit .detail-button-secondary:hover{color:#172a25;background:#e5ece3;border-color:#8ea99a}
+.detail-theme-commerce-store .detail-button-text,
+.detail-theme-creator-portfolio .detail-button-text,
+.detail-theme-local-booking .detail-button-text,
+.detail-theme-service-agency-leadgen-kit .detail-button-text,
+.detail-theme-forma-modular-desk-configurator .detail-button-text,
+.detail-theme-micro-saas-marketing-kit .detail-button-text{color:#236f67}
+
+/* Editorial metadata labels need the same readable contrast as the primary actions. */
+.detail-theme-commerce-store .detail-primary-goal span,
+.detail-theme-creator-portfolio .detail-primary-goal span,
+.detail-theme-local-booking .detail-primary-goal span,
+.detail-theme-service-agency-leadgen-kit .detail-primary-goal span,
+.detail-theme-forma-modular-desk-configurator .detail-primary-goal span,
+.detail-theme-micro-saas-marketing-kit .detail-primary-goal span,
+.detail-theme-commerce-store .detail-facts span,
+.detail-theme-creator-portfolio .detail-facts span,
+.detail-theme-local-booking .detail-facts span,
+.detail-theme-service-agency-leadgen-kit .detail-facts span,
+.detail-theme-forma-modular-desk-configurator .detail-facts span,
+.detail-theme-micro-saas-marketing-kit .detail-facts span{color:#766b5d}
+
+
+/* Progressive disclosure for the additional industry and stack discovery facets. */
+.taxonomy-group-advanced{display:block;min-width:0;padding:0;overflow:hidden;border:1px solid #dce5f2;border-radius:10px;background:#f7f9fd}
+.taxonomy-group-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 14px;cursor:pointer;list-style:none}
+.taxonomy-group-summary::-webkit-details-marker{display:none}
+.taxonomy-group-advanced .taxonomy-group-heading{display:grid;gap:3px;margin:0}
+.taxonomy-group-advanced .taxonomy-group-heading strong{color:#344b6d;font-size:10px}
+.taxonomy-group-advanced .taxonomy-group-heading small{color:#8798ae;font-size:8px;line-height:1.45}
+.taxonomy-group-state{display:inline-flex;align-items:center;gap:12px;color:#71839d;font-size:9px;white-space:nowrap}
+.taxonomy-group-state:after{content:"+";display:grid;place-items:center;width:20px;height:20px;border:1px solid #d5dfed;border-radius:6px;color:#4969df;font-size:14px;line-height:1}
+.taxonomy-group-advanced[open]{background:#f0f4fb;border-color:#cbd8ed}
+.taxonomy-group-advanced[open] .taxonomy-group-state:after{content:"−"}
+.taxonomy-group-advanced .taxonomy-group-options{padding:0 14px 13px}
+@media(max-width:760px){.taxonomy-group-summary{padding:11px 12px}.taxonomy-group-state{gap:8px}}

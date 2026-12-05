@@ -7,6 +7,10 @@ const port = 4187;
 const server = spawn(process.execPath, ['scripts/serve.mjs', 'dist', String(port)], { stdio: 'ignore' });
 const base = `http://127.0.0.1:${port}`;
 
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+})[char]);
+
 try {
   let ready = false;
   for (let attempt = 0; attempt < 30; attempt += 1) {
@@ -75,6 +79,13 @@ try {
     ['/blueprints/forma-modular-desk-configurator/styles.css', 'text/css'],
     ['/blueprints/tracepath-api-lifecycle-explainer/', 'text/html'],
     ['/blueprints/tracepath-api-lifecycle-explainer/manifest.json', 'application/json'],
+    ['/blueprints/fieldnote-pwa/', 'text/html'],
+    ['/blueprints/fieldnote-pwa/manifest.json', 'application/json'],
+    ['/blueprints/fieldnote-pwa/manifest.webmanifest', 'application/manifest+json'],
+    ['/blueprints/fieldnote-pwa/sw.js', 'javascript'],
+    ['/blueprints/fieldnote-pwa/offline.html', 'text/html'],
+    ['/blueprints/fieldnote-pwa/icons/icon-192.svg', 'image/svg+xml'],
+    ['/blueprints/fieldnote-pwa/icons/icon-512.svg', 'image/svg+xml'],
     ['/blueprints/tracepath-api-lifecycle-explainer/core.js', 'javascript'],
     ['/blueprints/tracepath-api-lifecycle-explainer/app.js', 'javascript'],
     ['/blueprints/tracepath-api-lifecycle-explainer/styles.css', 'text/css'],
@@ -89,7 +100,7 @@ try {
   const comparisonPage = await (await fetch(base + '/compare/')).text();
   assert.match(comparisonPage, /BUYER DECISION WORKSPACE/);
   assert.match(comparisonPage, /Integration effort:/);
-  assert.equal((comparisonPage.match(/data-kit=/g) || []).length, 10, 'comparison must expose all ten runnable packages');
+  assert.equal((comparisonPage.match(/data-kit=/g) || []).length, 11, 'comparison must expose all eleven runnable packages');
   const comparisonData = await (await fetch(base + '/compare/comparison.json')).json();
   const comparisonLabels = comparisonData.matrix.map(row => row.label);
   assert.ok(comparisonLabels.includes('Production handoff work'));
@@ -154,7 +165,7 @@ try {
 
   const registry = await (await fetch(base + '/registry.json')).json();
   assert.equal(registry.name, 'blueprint-atlas');
-  assert.equal(registry.items.length, 10)
+  assert.equal(registry.items.length, 11)
   const internalDoc = await fetch(base + '/docs/CONTINUITY.md');
   assert.equal(internalDoc.status, 404, 'internal project continuity docs must not be published');
 
@@ -185,10 +196,10 @@ try {
       assert.match(page, /id="technical-boundaries"/, `${item.id} should disclose technical boundaries`);
       assert.match(page, /id="quick-start"/);
       assert.match(page, /id="questions"/);
-      assert.ok(page.includes(item.demoWalkthrough[0]), `${item.id} should render its first demo instruction`);
-      assert.ok(page.includes(item.technicalBoundaries[0]), `${item.id} should render its first technical boundary`);
-      assert.ok(page.includes(item.troubleshooting[0]), `${item.id} should render its first troubleshooting answer`);
-      assert.ok(page.includes(item.quickStartSteps[0]), `${item.id} should render its product-specific quick start`);
+      assert.ok(page.includes(escapeHtml(item.demoWalkthrough[0])), `${item.id} should render its first demo instruction`);
+      assert.ok(page.includes(escapeHtml(item.technicalBoundaries[0])), `${item.id} should render its first technical boundary`);
+      assert.ok(page.includes(escapeHtml(item.troubleshooting[0])), `${item.id} should render its first troubleshooting answer`);
+      assert.ok(page.includes(escapeHtml(item.quickStartSteps[0])), `${item.id} should render its product-specific quick start`);
     }
     const robots = item.evidenceLevel === "automated-verified" ? "index,follow" : "noindex,follow";
     assert.ok(page.includes(`content="${robots}"`), `${item.id} should use ${robots}`);
@@ -196,7 +207,7 @@ try {
 
   if (process.env.SITE_URL) {
     const sitemap = await (await fetch(base + '/sitemap.xml')).text();
-    assert.equal((sitemap.match(/<url>/g) || []).length, 13, 'sitemap should contain the homepage, methodology, comparison workspace and ten verified detail pages');
+    assert.equal((sitemap.match(/<url>/g) || []).length, 14, 'sitemap should contain the homepage, methodology, comparison workspace and eleven verified detail pages');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/`), 'sitemap should include the homepage');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/methodology`), 'sitemap should include the public methodology page');
     assert.ok(sitemap.includes(`${process.env.SITE_URL}/compare/`), 'sitemap should include the public buyer comparison page');

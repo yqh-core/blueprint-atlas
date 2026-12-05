@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { access, readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +11,8 @@ const failures = [];
 const mediaExtensions = new Set([".svg", ".webp", ".png", ".jpg", ".jpeg", ".avif", ".gif", ".woff", ".woff2", ".ttf", ".otf"]);
 const runtimeExtensions = new Set([".html", ".css", ".js", ".mjs", ".svg"]);
 const ignoredDirectories = new Set([".git", "node_modules", "dist"]);
+
+const gitBlobSha1 = content => createHash("sha1").update("blob " + content.length + String.fromCharCode(0)).update(content).digest("hex");
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true }).catch(() => []);
@@ -80,6 +83,64 @@ function scanJavaScript(file, content) {
 }
 
 const provenance = JSON.parse(await readFile(path.join(assetRoot, "provenance.json"), "utf8"));
+const repositoryLicense = provenance.repositoryLicense;
+if (!repositoryLicense || repositoryLicense.path !== "LICENSE" || !/^[a-f0-9]{40}$/.test(repositoryLicense.gitBlobSha1 || "")) {
+  failures.push("Repository root licence is not pinned in the central provenance ledger");
+} else {
+  const rootLicenseContent = await readFile(path.join(root, repositoryLicense.path)).catch(() => null);
+  if (!rootLicenseContent) failures.push("Repository root licence file is missing");
+  else {
+    if (gitBlobSha1(rootLicenseContent) !== repositoryLicense.gitBlobSha1) failures.push("Repository root licence Git blob SHA-1 differs from provenance ledger");
+    const rootLicenseText = rootLicenseContent.toString("utf8");
+    if (!/all rights reserved/i.test(rootLicenseText) || !/no permission is granted to copy/i.test(rootLicenseText)) failures.push("Repository root licence no longer carries the expected All Rights Reserved/no-permission notice");
+  }
+}
+const packageSourceInventory = provenance.packageSourceInventory;
+const packageSourceManifest = JSON.parse(await readFile(path.join(assetRoot, "package-source-manifest.json"), "utf8"));
+if (packageSourceManifest.schemaVersion !== "1.0.0" || packageSourceInventory?.path !== "assets/package-source-manifest.json") {
+  failures.push("Package source inventory schema/reference is missing or unsupported");
+}
+if (packageSourceInventory && (packageSourceInventory.sourceCommit !== packageSourceManifest.sourceCommit
+  || packageSourceInventory.sourceTreeSha !== packageSourceManifest.sourceTreeSha
+  || packageSourceInventory.fileCount !== packageSourceManifest.fileCount
+  || packageSourceInventory.totalBytes !== packageSourceManifest.totalBytes)) failures.push("Package source inventory metadata differs from central provenance");
+if (!/^[a-f0-9]{40}$/.test(packageSourceManifest.sourceCommit || "") || !/^[a-f0-9]{40}$/.test(packageSourceManifest.sourceTreeSha || "")) failures.push("Package source inventory does not identify a valid Git commit and tree");
+if (!Array.isArray(packageSourceManifest.files) || packageSourceManifest.files.length !== packageSourceManifest.fileCount) {
+  failures.push("Package source inventory file count is inconsistent");
+} else {
+  const expectedPaths = packageSourceManifest.files.map(item => item.path).sort();
+  const actualPackagePaths = (await walk(packageRoot)).map(relative).sort();
+  if (JSON.stringify(expectedPaths) !== JSON.stringify(actualPackagePaths)) {
+    const expectedSet = new Set(expectedPaths), actualSet = new Set(actualPackagePaths);
+    for (const file of expectedPaths.filter(file => !actualSet.has(file))) failures.push("Tracked package source file is missing: " + file);
+    for (const file of actualPackagePaths.filter(file => !expectedSet.has(file))) failures.push("Unregistered package source file: " + file);
+  }
+  const seenPaths = new Set();
+  let actualTotalBytes = 0;
+  for (const item of packageSourceManifest.files) {
+    if (typeof item.path !== "string" || !item.path.startsWith("blueprints/") || item.path.split("/").includes("..") || path.isAbsolute(item.path)) {
+      failures.push("Package source inventory contains an unsafe path: " + String(item.path)); continue;
+    }
+    if (seenPaths.has(item.path)) failures.push("Duplicate package source inventory path: " + item.path);
+    seenPaths.add(item.path);
+    if (item.packageId !== item.path.split("/")[1] || !["100644", "100755"].includes(item.mode)
+      || !Number.isInteger(item.bytes) || item.bytes < 0 || !/^[a-f0-9]{40}$/.test(item.gitBlobSha1 || "")) {
+      failures.push("Package source inventory record is malformed: " + item.path); continue;
+    }
+    const content = await readFile(path.resolve(root, item.path)).catch(() => null);
+    if (!content) { failures.push("Package source inventory file cannot be read: " + item.path); continue; }
+    actualTotalBytes += content.length;
+    if (content.length !== item.bytes) failures.push("Package source inventory byte count differs: " + item.path);
+    if (gitBlobSha1(content) !== item.gitBlobSha1) failures.push("Package source inventory Git blob SHA-1 differs: " + item.path);
+  }
+  if (actualTotalBytes !== packageSourceManifest.totalBytes) failures.push("Package source inventory total byte count differs");
+  const actualSummary = {};
+  for (const item of packageSourceManifest.files) {
+    actualSummary[item.packageId] ??= {fileCount:0,totalBytes:0};
+    actualSummary[item.packageId].fileCount++; actualSummary[item.packageId].totalBytes += item.bytes;
+  }
+  if (JSON.stringify(actualSummary) !== JSON.stringify(packageSourceManifest.packageSummaries)) failures.push("Package source inventory per-package summary differs");
+}
 const packageDirs = (await readdir(packageRoot, { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
 const declaredPackages = provenance.packages.map(item => item.id).sort();
 assert.deepEqual(declaredPackages, packageDirs, "Asset provenance package inventory must match runnable package folders");
@@ -91,7 +152,19 @@ for (const id of packageDirs) {
   if (!Array.isArray(manifest.dependencies) || manifest.dependencies.length) failures.push(id + ": runtime dependencies must be declared and empty until individually reviewed");
   if (manifest.evidence?.level !== "automated-verified") failures.push(id + ": package is not marked automated-verified");
   if (manifest.commercial?.commercialLicense !== "not granted") failures.push(id + ": external-use licence must remain not granted");
-  if (!/all rights reserved/i.test(await readFile(path.join(dir, "LICENSE.md"), "utf8").catch(() => ""))) failures.push(id + ": package rights notice must retain All Rights Reserved");
+  const licenseRecord = provenance.packages.find(item => item.id === id);
+  const expectedLicensePath = `blueprints/${id}/LICENSE.md`;
+  if (!licenseRecord || licenseRecord.licenseFile !== expectedLicensePath || !/^[a-f0-9]{40}$/.test(licenseRecord.licenseFileGitBlobSha1 || "")) {
+    failures.push(id + ": package-specific licence path/hash is not pinned in central provenance");
+  } else {
+    const packageLicenseContent = await readFile(path.join(root, licenseRecord.licenseFile)).catch(() => null);
+    if (!packageLicenseContent) failures.push(id + ": package-specific LICENSE.md is missing");
+    else {
+      if (gitBlobSha1(packageLicenseContent) !== licenseRecord.licenseFileGitBlobSha1) failures.push(id + ": package licence Git blob SHA-1 differs from provenance ledger");
+      const licenseText = packageLicenseContent.toString("utf8");
+      if (!/all rights reserved/i.test(licenseText) || !/no permission is granted to copy/i.test(licenseText)) failures.push(id + ": package licence no longer includes the repository no-permission notice");
+    }
+  }
   const p = manifest.provenance;
   if (!p || !["pending", "confirmed"].includes(p.source?.publisherAttestation) || !Array.isArray(p.runtimeDependencies) || p.runtimeDependencies.length) failures.push(id + ": missing or inconsistent package provenance");
   if (p && (p.fonts?.bundled?.length || p.fonts?.remote?.length || p.icons?.thirdPartyPackages?.length || p.images?.bundled?.length || p.images?.remote?.length)) failures.push(id + ": unreviewed third-party font/icon/image asset declared");
@@ -118,15 +191,27 @@ const declaredAssets = provenance.sharedAssets.map(item => item.path).sort();
 if (JSON.stringify(actualAssets) !== JSON.stringify(declaredAssets)) failures.push("Shared asset inventory differs from assets/provenance.json");
 for (const item of provenance.sharedAssets) {
   const file = path.join(root, item.path);
-  if (!await access(file).then(() => true).catch(() => false)) failures.push("Declared shared asset is missing: " + item.path);
+  if (!await access(file).then(() => true).catch(() => false)) {
+    failures.push("Declared shared asset is missing: " + item.path);
+    continue;
+  }
+  const content = await readFile(file);
+  if (!/^[a-f0-9]{40}$/.test(item.gitBlobSha1 || "")) {
+    failures.push("Shared asset has no valid pinned Git blob SHA-1: " + item.path);
+  } else {
+    const actualGitBlobSha1 = gitBlobSha1(content);
+    if (actualGitBlobSha1 !== item.gitBlobSha1) failures.push("Shared asset Git blob SHA-1 differs from provenance ledger: " + item.path);
+  }
+  if (Number.isInteger(item.bytes) && item.bytes !== content.length) failures.push("Shared asset byte size differs from provenance ledger: " + item.path);
   if (item.thirdParty !== false || item.rights !== "All Rights Reserved") failures.push("Shared asset requires explicit source/licence review: " + item.path);
 }
 for (const item of provenance.nonRuntimeEvidence) if (!await access(path.join(root, item.path)).then(() => true).catch(() => false)) failures.push("Declared evidence asset is missing: " + item.path);
 const fontFiles = (await walk(root)).filter(file => [".woff", ".woff2", ".ttf", ".otf"].includes(path.extname(file).toLowerCase()));
 if (fontFiles.length) failures.push("Bundled font files require individual licence records: " + fontFiles.map(relative).join(", "));
 
+// Scan shipped site code as well as product packages. CI/maintenance scripts are intentionally excluded.
 const runtimeFiles = [
-  ...["index.html", "methodology.html", "styles.css"].map(file => path.join(root, file)),
+  ...["index.html", "methodology.html", "styles.css", "worker.js"].map(file => path.join(root, file)),
   ...(await walk(path.join(root, "src"))).filter(file => runtimeExtensions.has(path.extname(file).toLowerCase())),
   ...(await walk(packageRoot)).filter(file => runtimeExtensions.has(path.extname(file).toLowerCase())),
   ...(await walk(assetRoot)).filter(file => path.extname(file).toLowerCase() === ".svg")
@@ -136,7 +221,7 @@ for (const file of runtimeFiles) {
   const ext = path.extname(file).toLowerCase();
   if (ext === ".html" || ext === ".svg") await scanHtml(file, content);
   if (ext === ".css") await scanCss(file, content);
-  if ([".js", ".mjs"].includes(ext) && file.startsWith(packageRoot + path.sep)) scanJavaScript(file, content);
+  if ([".js", ".mjs"].includes(ext)) scanJavaScript(file, content);
 }
 const captures = JSON.parse(await readFile(path.join(assetRoot, "previews/browser-captures-manifest.json"), "utf8"));
 if (String(captures.source_commit) !== provenance.captureEvidence.sourceCommit || String(captures.source_run_id) !== provenance.captureEvidence.sourceRunId || String(captures.source_artifact_id) !== provenance.captureEvidence.artifactId) failures.push("Browser capture metadata does not match central asset provenance");

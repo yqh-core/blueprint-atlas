@@ -12,7 +12,7 @@ on:
         required: true
         type: string
       rights_approval_reference:
-        description: Reference to signed publisher/legal approval
+        description: Repository path to an approved JSON record under rights/approvals/, e.g. rights/approvals/owner-approval-001.json
         required: true
         type: string
 
@@ -30,11 +30,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout exact source commit
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
           cache: npm
@@ -51,6 +51,8 @@ jobs:
       - name: Build and verify versioned source archives
         env:
           BLUEPRINT_RELEASE_TAG: ${{ inputs.release_tag }}
+          BLUEPRINT_LICENSE_VERSION: ${{ inputs.license_version }}
+          BLUEPRINT_RIGHTS_APPROVAL_REFERENCE: ${{ inputs.rights_approval_reference }}
         run: |
           npm run package:blueprints
           node scripts/write-release-manifest.mjs

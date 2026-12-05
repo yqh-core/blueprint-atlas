@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Chromium acceptance for the CSP-safe buyer comparison workspace."""
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -21,6 +22,10 @@ def main() -> None:
     assert (DIST / "compare" / "index.html").is_file()
     assert (DIST / "compare" / "comparison.js").is_file()
     assert (DIST / "compare" / "comparison.json").is_file()
+    comparison_data = json.loads((DIST / "compare" / "comparison.json").read_text(encoding="utf-8"))
+    expected_package_ids = [str(item["id"]) for item in comparison_data.get("packages", [])]
+    assert expected_package_ids, "Comparison package inventory must not be empty."
+    assert len(expected_package_ids) == len(set(expected_package_ids)), "Comparison package IDs must be unique."
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(CSPStaticHandler, directory=str(DIST)))
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
@@ -37,16 +42,28 @@ def main() -> None:
             assert response and response.status == 200
             assert "script-src 'self'" in response.headers.get("content-security-policy", "")
             choices = page.locator("input[data-kit]")
-            assert choices.count() == 10
+            assert choices.count() == len(expected_package_ids)
+            assert choices.evaluate_all("items => items.map(item => item.dataset.kit)") == expected_package_ids
             assert page.locator("input[data-kit]:checked").count() == 3
-            assert page.locator("#compare-table tbody tr[data-dimension]").count() == 16
+            assert page.locator("#compare-table tbody tr[data-dimension]").count() == 18
+            assert page.locator("#compare-table tbody tr[data-dimension=\"integration-cost-drivers\"] td[data-product]").count() == 3
             assert page.locator("#compare-summary-grid .compare-summary-card").count() == 3
             assert page.locator(".compare-delivery-profile").count() == 3
-            assert page.locator(".compare-delivery-profile dt").count() == 12
-            assert page.locator(".compare-delivery-profile dt").filter(has_text="Production handoff").count() == 3
+            assert page.locator(".compare-delivery-profile dt").count() == 24
+            assert page.locator(".compare-delivery-profile dt").filter(has_text="Package dependencies").count() == 3
+            assert page.locator(".compare-delivery-profile dt").filter(has_text="Buyer prerequisites").count() == 3
+            assert page.locator(".compare-delivery-profile dt").filter(has_text="Production integration").count() == 3
+            assert page.locator(".compare-delivery-profile dt").filter(has_text="Ongoing ownership").count() == 3
             assert page.locator(".compare-delivery-profile dt").filter(has_text="Data handling").count() == 3
+            assert page.locator(".compare-delivery-profile dt").filter(has_text="Evidence status").count() == 3
+            assert page.locator(".compare-delivery-profile dt").filter(has_text="Usage rights").count() == 3
+            assert page.locator(".compare-summary-handoff").count() == 3
+            assert page.locator(".compare-summary-handoff summary").first.inner_text().endswith("production integration tasks")
+            page.locator(".compare-summary-handoff summary").first.click()
+            assert page.locator(".compare-summary-handoff[open] li").count() > 0
             assert page.locator(".compare-kit-option label a").count() == 0
-            assert page.locator("a.compare-kit-demo").count() == 10
+            assert page.locator("a.compare-kit-demo").count() == len(expected_package_ids)
+            assert page.locator("#compare-table tbody td[data-product]").count() == 54
             diff = page.locator("#compare-differences-only")
             all_rows = page.locator("#compare-table tbody tr[data-dimension]").count()
             diff.check()
@@ -71,6 +88,8 @@ def main() -> None:
             page.set_viewport_size({"width": 390, "height": 844})
             choices.nth(0).check()
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            assert page.locator("#compare-table tbody td").first.evaluate("(el) => getComputedStyle(el).display") == "grid"
+            assert page.locator("#compare-table tbody td").first.get_attribute("data-product")
             assert all(url.startswith(base) for url in requests)
             assert not errors, "; ".join(errors)
         finally:

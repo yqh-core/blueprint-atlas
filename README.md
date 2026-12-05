@@ -4,13 +4,13 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> **Current production release:** 14 catalogue entries (10 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. Latest product release and deployed source: PR #65 merge `03961259bc674dbba07d264f4f75d1ba9e18f890`. PR #64 repaired online acceptance (merge `c584ad6ed8b161e50954d2f7717f098d466005a1`); PR #66 corrected comparison smoke assertions (merge `5216abe9fe05a848ff89e44928a4e6220f3689a8`). PR #65 exact-head CI Run #324 (`47302530064`) passed all ten package checks, homepage browser checks and buyer comparison tests. Production online acceptance Run #34 (`47303800935`) verified the deployed product source `03961259bc674dbba07d264f4f75d1ba9e18f890` across 70 routes, canonical URLs, sitemap, robots and frame policy. All ten runnable kits have dedicated product detail journeys and comparison entries. Source and third-party asset provenance is documented in [ASSET-PROVENANCE.md](docs/ASSET-PROVENANCE.md). Root and package rights remain All Rights Reserved; no external-use or commercial licence is granted. See [continuity](CONTINUITY-NEXT.md).
+> **Last verified production product release:** 14 catalogue entries (10 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. PR #67 product merge `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f` passed exact-head CI Run `47325297482`; production acceptance Run `47325603095` verified 70 routes against that deployed product SHA. Current `main` is `5663b9dfada0e62646c991adc0f1761d053eb6e8`. PR #69 remains open and unmerged; its candidate branch now contains 15 catalogue entries (11 runnable packages + 4 concepts), including the Fieldnote offline-first PWA and an 18-dimension buyer comparison. The candidate is not production until exact-head CI, Cloudflare Preview acceptance, merge and deployed-SHA verification all pass. All package rights remain All Rights Reserved; no external-use or commercial licence is granted. See [continuity handoff](CONTINUITY-NEXT.md).
 
 ## Current product
 
-- Search with best-match ranking, live category counts, grouped Type / Use case / Audience / Style / Interaction facets, contextual counts, AND-combined filters, evidence-level filtering, sorting and clear-all controls.
+- Search with best-match ranking, live category counts, grouped Type / Use case / Audience / Style / Interaction facets, plus progressive-disclosure Industry and Stack filters, contextual counts, AND-combined filters, evidence-level filtering, sorting and clear-all controls.
 - Crawlable product detail pages with embedded runnable demos, package/evidence/rights disclosure, related-kit discovery, copyable implementation prompts and a local Markdown brief composer.
-- The buyer comparison workspace at `/compare/` compares two or three runnable kits with buyer-fit and non-fit summaries, manifest-backed runtime/dependency/data-handling facts, production handoff tasks, verification evidence and rights. A differences-only control helps buyers focus on meaningful trade-offs.
+- The buyer comparison workspace at `/compare/` compares two or three runnable kits across 18 grounded dimensions, including buyer fit, setup, deliverables, production handoff and ongoing operational ownership, alongside manifest-backed dependencies, data handling, verification evidence and rights. A differences-only control helps buyers focus on meaningful trade-offs.
 - The source and third-party asset audit is recorded in [ASSET-PROVENANCE.md](docs/ASSET-PROVENANCE.md) and assets/provenance.json; CI checks manifests, dependencies, fonts, icons, images, local references, remote runtime calls, rights notices and screenshot evidence.
 - JSON Workbench is published at the static route /blueprints/json-workbench/ with source, manifest, documentation and browser acceptance test.
 - Research, commercial strategy, quality gates and long-term operating method stored in this repository.
@@ -108,12 +108,12 @@ For local production acceptance:
 npm run smoke:deployed -- https://blueprint-atlas.yqhgry.workers.dev
 ```
 
-The Pages setup note is historical and is not the current deployment description.
+Historical Pages deployment notes are retained for reference; the live project is a Cloudflare Worker deployed with Wrangler.
 
 
 ## Source distribution (prototype)
 
-The root `registry.json` is generated from the ten runnable packages and uses the shadcn GitHub registry format. CI validates the registry, builds it with a pinned shadcn CLI, installs a package into a clean temporary project, and packages every kit as a ZIP with a SHA-256 checksum before running browser tests against the extracted archives. Public GitHub Release assets are not published yet; do not treat the temporary CI artifacts as permanent downloads.
+The root `registry.json` is generated from the canonical runnable-package inventory and uses the shadcn GitHub registry format. CI validates the registry, builds it with a pinned shadcn CLI, installs a package into a clean temporary project, and packages every kit as a ZIP with a SHA-256 checksum before running browser tests against the extracted archives. Public GitHub Release assets are not published yet; do not treat the temporary CI artifacts as permanent downloads.
 
 
 ## Real product previews
@@ -122,3 +122,10 @@ The homepage and runnable detail pages use real browser captures for screenshot-
 
 
 Preview files are tested in the isolated Chromium fixture with embedded WebP data, so the browser checks validate actual image decoding rather than merely checking that a path exists.
+
+
+> **Active PR #69 checkpoint (2026-12-06):** Candidate commit `1c3776c3d52bf0db64ca44379fb82d66f6579807` passed full **37/37 CI steps**, including 73 Node tests, 99 route smoke, Registry 11/139, ZIP/hash, clean Registry consumer, Agent Skill, all 11 package Chromium tests, homepage, 11 desktop/mobile detail pages and inventory-driven comparison browser acceptance. Independent Preview failed closed because Cloudflare's exact-SHA Workers Build succeeded but its PR comment did not publish the matching URL. The resolver now prefers Cloudflare's Get Build API using the Build UUID from the exact Check Run and validates commit SHA, Build UUID, build outcome and returned HTTPS `preview_url`; exact-SHA comment fallback remains. The Preview workflow reads optional GitHub Actions secret `CLOUDFLARE_API_TOKEN` (user-scoped, Workers Builds Configuration: Edit and Workers Scripts: Read). Current exact-head Preview must pass before merge; production remains on PR #67.
+
+## Mobile App / PWA
+
+The PR #69 candidate's eleventh runnable package, `fieldnote-pwa`, demonstrates an installable offline-first worklog using native Web App Manifest, Service Worker and IndexedDB APIs. See [the template intake and PWA research playbook](docs/OPEN-SOURCE-TEMPLATE-REFERENCE-PLAYBOOK.md) for pinned upstream references, installability checks and rights controls.

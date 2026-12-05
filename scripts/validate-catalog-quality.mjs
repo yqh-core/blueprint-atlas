@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blueprints } from "../src/catalog.mjs";
@@ -8,16 +8,29 @@ const ROOT = resolve(fileURLToPath(new URL("../", import.meta.url)));
 const runnable = blueprints.filter(item => item.evidenceLevel === "automated-verified");
 const concepts = blueprints.filter(item => item.evidenceLevel !== "automated-verified");
 
-assert.equal(blueprints.length, 14, "Catalogue count changed: update the public count and its browser assertions in the same batch.");
-assert.equal(runnable.length, 10, "Expected ten runnable packages with automated verification evidence.");
+assert.equal(blueprints.length, 15, "Catalogue count changed: update the public count and its browser assertions in the same batch.");
+assert.equal(runnable.length, 11, "Expected eleven runnable packages with automated verification evidence.");
 assert.equal(concepts.length, 4, "Concept entries must remain distinct from runnable packages.");
+
+const homepage = readFileSync(resolve(ROOT, "index.html"), "utf8");
+const homepageInventorySignals = [
+  `${runnable.length} runnable kits with Chromium checks`,
+  `from ${runnable.length} runnable Blueprint Atlas kits`,
+  `${runnable.length} / ${runnable.length}`,
+  `<strong>${runnable.length}</strong><span>runnable source kits</span>`,
+  `${concepts.length} concept briefs`,
+  `${runnable.length} automated-verified packages`
+];
+for (const signal of homepageInventorySignals) {
+  assert.ok(homepage.includes(signal), `Homepage inventory is stale; expected: ${signal}`);
+}
 
 const requiredStrings = [
   "title", "description", "audience", "goal", "conversionPath", "stack", "visual",
-  "runtime", "demoUrl", "sourceUrl", "evidenceNote", "licenseStatus", "licenseNote"
+  "runtime", "demoUrl", "sourceUrl", "evidenceNote", "licenseStatus", "licenseNote", "operationalOwnership"
 ];
 const requiredArrays = [
-  "features", "sections", "risks", "variables", "packageFiles",
+  "features", "sections", "risks", "variables", "packageFiles", "integrationCostDrivers",
   "quickStartSteps", "demoWalkthrough", "technicalBoundaries", "troubleshooting",
   "prerequisites", "productionHandoff"
 ];
@@ -62,6 +75,8 @@ for (const item of runnable) {
   assert.ok(typeof item.notFor === "string" && item.notFor.length >= 40, `${item.id}: state when the package is not a fit`);
   assert.ok(item.prerequisites.length >= 1, `${item.id}: document prerequisites`);
   assert.ok(item.productionHandoff.length >= 3, `${item.id}: document production integration handoff steps`);
+  assert.ok(item.integrationCostDrivers.length >= 2, `${item.id}: document buyer-facing integration cost drivers without fabricated estimates`);
+  assert.ok(item.operationalOwnership.length >= 120, `${item.id}: document specific post-launch operational ownership`);
   assert.ok(item.demoUrl.startsWith("/blueprints/") && item.demoUrl.endsWith("/"), `${item.id}: demoUrl must be a local package route`);
   assert.ok(item.sourceUrl.startsWith("https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/"), `${item.id}: sourceUrl must point to its repository package`);
   assert.match(item.licenseStatus.toLowerCase(), /all rights reserved/, `${item.id}: do not imply external-use rights before approval`);

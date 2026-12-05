@@ -19,14 +19,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
           cache: npm
       - name: Cache pinned npx tools
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: ~/.npm/_npx
           key: npx-${{ runner.os }}-skills-1.10.0-shadcn-4.23.1
@@ -65,17 +65,22 @@ jobs:
           npx --yes shadcn@4.23.1 add "$REGISTRY_ITEM" --cwd /tmp/blueprint-atlas-registry-consumer --dry-run
           npx --yes shadcn@4.23.1 add "$REGISTRY_ITEM" --cwd /tmp/blueprint-atlas-registry-consumer --yes
           test -s /tmp/blueprint-atlas-registry-consumer/src/blueprints/service-agency-leadgen-kit/manifest.json
+          FIELDNOTE_ITEM=$(find /tmp/blueprint-atlas-registry -type f -name 'fieldnote-pwa.json' -print -quit)
+          test -n "$FIELDNOTE_ITEM"
+          npx --yes shadcn@4.23.1 add "$FIELDNOTE_ITEM" --cwd /tmp/blueprint-atlas-registry-consumer --yes
+          test -s /tmp/blueprint-atlas-registry-consumer/src/blueprints/fieldnote-pwa/sw.js
+          test -s /tmp/blueprint-atlas-registry-consumer/src/blueprints/fieldnote-pwa/manifest.webmanifest
       - name: Verify public pages and internal-document boundary
         run: test -s dist/methodology.html && test ! -e dist/docs/CONTINUITY.md
       - name: Set up Python for browser acceptance tests
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
       # GitHub-hosted runners are fresh. Cache both pip wheels and the exact
       # Playwright browser build; only download Chromium on a cache miss.
       - name: Cache Playwright Python and Chromium
         id: playwright-cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: |
             ~/.cache/pip
@@ -83,6 +88,8 @@ jobs:
           key: playwright-${{ runner.os }}-chromium-1.56.0
       - name: Install Playwright Python package
         run: python -m pip install playwright==1.56.0
+      - name: Capture exact CI tool dependency graph and licence metadata
+        run: node scripts/audit-ci-toolchain.mjs --output /tmp/blueprint-atlas-ci-toolchain-sbom.json
       - name: Install Playwright Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: python -m playwright install chromium
@@ -106,20 +113,26 @@ jobs:
         run: python /tmp/blueprint-atlas-packages/extracted/forma-modular-desk-configurator/browser-check.py --output /tmp/forma-configurator-evidence
       - name: Verify Tracepath in Chromium
         run: python /tmp/blueprint-atlas-packages/extracted/tracepath-api-lifecycle-explainer/browser-check.py --output /tmp/tracepath-evidence
+      - name: Verify Fieldnote PWA in Chromium
+        run: python /tmp/blueprint-atlas-packages/extracted/fieldnote-pwa/browser-check.py --output /tmp/fieldnote-pwa-evidence
       - name: Verify Blueprint Atlas site in Chromium
         run: python scripts/browser-check.py --output /tmp/blueprint-atlas-browser-evidence
+      - name: Verify eleven detail-page compositions at desktop and mobile in Chromium
+        run: python scripts/detail-layout-browser-check.py
       - name: Verify buyer comparison interactions in Chromium
         run: python scripts/comparison-browser-check.py
       - name: Upload desktop and mobile browser evidence
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: blueprint-atlas-browser-evidence
           path: |
             /tmp/blueprint-atlas-browser-evidence/*.png
             /tmp/blueprint-atlas-browser-evidence/*.jpg
+            /tmp/blueprint-detail-layout-evidence/*.png
             /tmp/forma-configurator-evidence/*.png
             /tmp/tracepath-evidence/*.png
+            /tmp/fieldnote-pwa-evidence/*.png
             /tmp/json-workbench-evidence/*.png
             /tmp/micro-saas-marketing-kit-evidence/*.png
             /tmp/devtool-launch-kit-evidence/*.png
@@ -132,5 +145,6 @@ jobs:
             /tmp/blueprint-atlas-packages/*.sha256
             /tmp/blueprint-atlas-packages/release-manifest.json
             /tmp/blueprint-atlas-packages/SHA256SUMS.txt
+            /tmp/blueprint-atlas-ci-toolchain-sbom.json
           if-no-files-found: warn
           retention-days: 14

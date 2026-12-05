@@ -1,3 +1,18 @@
+> **Latest exact-head checkpoint — 2026-12-06:** PR #69 head `7fac8af9c70d7f258517fba4a26598423d28787c`. CI Run [47546529928](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546529928) passed 76 tests, package/build/registry gates and 11 package-specific Chromium suites, then failed in the new browser helper because CSS text-transform caused result text to be uppercase while the parser expected title case. The parser is being corrected to ignore case; one hard-coded industry filter count is also replaced by the filter's reported count. Preview Run [47546529929](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546529929) confirmed exact-SHA Worker Build success but no exact-SHA PR-comment Preview URL appeared within 50 seconds; Cloudflare API token is not configured, and remote smoke did not execute. Do not call this remote acceptance. Production remains on PR #67; no commercial rights are granted.
+>
+
+> **Latest candidate verification — 2026-12-06:** PR #69 head `8a3e885ff077b883a409c1ab01cb35e796ed0f44`. Exact Preview Run [47546167982](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546167982) passed 81 remote routes and Preview SEO/frame policy. Exact CI Run [47546167960](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546167960) passed the 76 Node tests, package and build/Registry gates and all 11 package Chromium checks, then failed at the full-site browser test because the test still expected the old value of 10 runnable packages. The UI correctly reported 11. The follow-up replaces fixed catalogue/filter counts with rendered-inventory and facet-derived assertions; validate the corrected exact SHA before merge. Production is unchanged on PR #67. Preserve All Rights Reserved until rights approval.
+>
+> **Latest execution state — 2026-12-06:** PR #69 remains the only open product candidate. Latest inspected head `9bd228842bd9e3d5a6b0a4f2095935d914595aee` passed full CI Run [47543747388](https://github.com/yqh-core/blueprint-atlas/actions/runs/47543747388), including all 11 runnable package browser suites, 11 responsive detail layouts, comparison UX, package archives/checksums and Registry/Skill consumer checks. Exact-SHA Preview Run [47543747389](https://github.com/yqh-core/blueprint-atlas/actions/runs/47543747389) failed before remote smoke because Cloudflare produced no retrievable Preview URL; the Workers Build itself succeeded, but `CLOUDFLARE_API_TOKEN` is not configured and no exact-SHA PR comment was found. Treat remote Preview as **not verified**, not as a product failure or a pass. The next consolidated update fixes homepage kit counts (15 catalogue entries = 11 runnable + 4 concepts), adds a regression gate tying visible counts to the canonical catalogue, and shortens the no-token comment fallback from 90 to 50 seconds while keeping exact-SHA matching and fail-closed behaviour. Production is still on PR #67 source `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`; do not describe PR #69 as live. The 11 candidate packages have no granted external/commercial licence; checkout remains disabled.
+>
+> **Current development checkpoint — 2026-12-06:** Repository `yqh-core/blueprint-atlas`. Production remains on the PR #67 release and source SHA `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`; production baseline is 14 catalogue entries (10 runnable kits, 4 concepts). PR #69 is an open, unmerged candidate with 15 entries (11 runnable, 4 concepts), 18 comparison dimensions and the Fieldnote offline-first PWA. Its candidate includes the ten product-detail compositions, industry/stack filters, comparison decision UX, package ZIP/Registry delivery, source inventory and rights checks. No PR #69 production deployment or commercial permission is implied.
+
+> **Latest engineering correction — 2026-12-06:** Full CI is green 37/37, including all 11 products, 11 desktop/mobile detail pages and inventory-driven buyer comparison. The independent exact-SHA Cloudflare Preview still blocks because the Workers Build check succeeds but the PR comment does not publish the Preview URL. Prefer Cloudflare's documented Get Build API by extracting Build UUID/account ID from the exact `Workers Builds` Check Run details URL; require matching commit/UUID, successful outcome and non-production HTTPS `preview_url`. Keep exact-SHA PR-comment fallback and fail closed. The workflow reads optional `CLOUDFLARE_API_TOKEN` with Workers Builds Configuration: Edit and Workers Scripts: Read permissions; never reuse stale URLs or bypass remote HTTP smoke.
+
+> **Next portfolio priorities:** (1) Browser Game / Interactive Toy with original mechanics and visual assets; (2) Slide Deck / investor presentation; (3) Restaurant / Hospitality / Event; (4) Directory / Marketplace / Community. Each new category must deliver a usable interaction and complete package, not a count-only mock-up. Preserve the 11 existing package records as the quality baseline and do not introduce near-duplicates.
+
+> **Commercial and rights boundary:** Keep discovery, prompt/design material, source delivery and licence entitlement as distinct layers. A free-to-browse / paid-source-and-commercial-rights / lifetime option is a useful competitor model, but Atlas must not activate it until an explicit rights-owner approval binds the exact package versions and entitlements. All current packages remain All Rights Reserved; publisher attestation is pending; external and commercial rights are not granted.
+
 > **Authoritative current state — 2026-12-04, after PR #66:** Latest product/acceptance-tooling baseline is PR #66 merge `5216abe9fe05a848ff89e44928a4e6220f3689a8` (subsequent commits only sync documentation). Latest product release and deployed source: PR #65 merge `03961259bc674dbba07d264f4f75d1ba9e18f890`. PR #65 exact-head CI Run #324 passed; production online acceptance Run #34 passed 70 routes plus canonical, sitemap, robots and frame policy, with BUILD-INFO confirming the deployed product SHA. PR #64 and PR #66 are workflow/acceptance-tooling improvements, not product releases. Catalogue remains 14 entries (10 runnable, 4 concepts); all ten buyer detail journeys and the 16-dimension comparison are shipped; Package Schema v1.0.0 and Agent Skill are shipped. All package rights remain All Rights Reserved and `commercialLicense: not granted`.
 >
 > **Completed product slice:** FORMA and Tracepath now use their actual package routes as live interactive previews in homepage cards, the quick-detail modal and the detail-page hero. The other screenshot-backed runnable products retain real browser captures. Catalogue quality gates and Chromium tests prevent runnable products from falling back to simulated CSS previews.
@@ -20,7 +35,7 @@
 > **Current-state override (2026-12-04):** PR #54 merged as `8c7ad594770b0f304701c275b8d68d4f022b8ce6`. Exact-head full CI Run `47158422903` passed; production online acceptance Run `47226486300` verified the exact deployed Worker SHA across 61 routes, canonical URLs, sitemap, robots and same-origin demo framing. The catalogue now has 13 entries (9 runnable kits, 4 concepts). FORMA Modular Desk Configurator is live. Source/asset provenance audit is complete; rights remain All Rights Reserved. Next product: Tracepath Interactive API Request Lifecycle Explainer, tracked in Issue #55.
 # Roadmap — Blueprint Atlas
 
-Updated: 2026-12-03. Rolling 12-month horizon; reprioritised by buyer evidence and shipped value.
+Updated: 2026-12-06. Rolling 12-month horizon; reprioritised by buyer evidence and shipped value.
 
 ## Product direction
 Blueprint Atlas is a build-to-ship system: original blueprint discovery, live demos, complete source kits, agent workflow exports, transparent verification and clear commercial rights. It is not a prompt dump or generic AI website generator.
@@ -621,3 +636,84 @@ The source/asset provenance audit is complete and production-verified on the PR 
 
 - PR #67 merge: `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`; exact-head CI Run `47325297482` passed.
 - Production online acceptance Run `47325603095` passed 70 routes and confirmed the deployed source SHA.
+
+
+## Current execution checkpoint — 2026-12-04
+
+PR #69 is the active consolidated batch after PR #67. Its exact head passed full CI Run #350, including all ten package browser suites, ten desktop/mobile detail-page checks, buyer-comparison Chromium acceptance, ZIP/SHA-256 packaging, clean Registry consumer installation and evidence upload. The comparison decision summary is being tightened to expose package-declared dependencies, buyer prerequisites and production integration work as three separate decisions. Do not infer production deployment from CI. A prior Cloudflare preview build failed on an intermediate commit; require a successful preview for the final PR head and verify the deployed source SHA and public routes after merge.
+
+**Release boundary:** Package Schema v1.0.0 and Agent Skill remain unchanged. MCP/CLI distribution stays deferred. All ten package rights remain All Rights Reserved; no commercial/external-use/client-delivery permission, checkout or paid download is enabled. Do not dispatch source-release workflows without verified signed publisher/rightsholder approval.
+
+
+## 2026-12-04 — PR #69 buyer decision batch: exact-head CI passed, Cloudflare build blocked
+
+- Active PR: https://github.com/yqh-core/blueprint-atlas/pull/69; branch `feat/detail-structure-comparison-supply-chain`; exact head `743b200c66d2cff5395e0506cac1b02720b45e0b`.
+- GitHub Actions CI Run #352 (`47346701068`) completed successfully. Its single `verify` job passed syntax/tests/build/HTTP smoke, schema/catalogue/provenance/workflow audits, Worker dry-run, all ten package Chromium suites, the full-site browser suite, ten product detail desktop/mobile layout checks, buyer-comparison CSP/interaction checks, ZIP/SHA-256 packaging, clean Registry consumer installation and evidence upload (78 files).
+- Detail layout audit: ten distinct product identities, eight computed desktop grid compositions and 20 responsive screenshots. The full-site Chromium suite reported ten buyer-fit/production-handoff detail journeys and no horizontal overflow or page errors. The comparison browser suite asserts 10 selectable kits, 16 comparison dimensions, 3 selected-product summaries and separate package dependencies, buyer prerequisites and production integration fields; differences-only, selection limits, empty state and 390px layout are exercised.
+- **Cloudflare gate is not green:** Cloudflare Workers Builds check run `145088523403` for this exact head failed (build ID `6f5b4d74-9e7a-4e42-837e-a0b27ba49cd8`). The check has no annotations or diagnostic text and produced no preview/deployment URL. The earlier Cloudflare PR comment refers to an older commit and is not evidence for this head. Do not merge or claim online acceptance.
+- The CI Wrangler dry-run succeeded but does not test Cloudflare's remote Workers Builds configuration, credentials, Preview command or actual deployment. The current production baseline remains PR #67 merge `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`; production online acceptance Run `47325603095` verified that exact deployed SHA across 70 routes. It does not validate PR #69.
+- Next gate: inspect Cloudflare Workers > blueprint-atlas > Deployments > View Build History for build `6f5b4d74-9e7a-4e42-837e-a0b27ba49cd8`; resolve the actual remote build/preview failure, rerun against the unchanged exact PR head where possible, verify a preview URL and run the deployed smoke against its exact source SHA. If the Cloudflare project is configured for production-branch-only builds, enable and configure Worker Previews / `npx wrangler preview` before treating the PR preview gate as satisfied. This account-level setting cannot be inspected or changed through the connected GitHub repository tools.
+- No production deploy, merge, public release or commercial authorization was performed. Package Schema v1.0.0 and Agent Skill remain unchanged; all ten packages remain All Rights Reserved and `commercialLicense: not granted`.
+
+
+## 2026-12-05 — Ongoing ownership in the buyer path
+
+- The ten runnable product records now distinguish initial production handoff from the ongoing business, product, engineering and operations ownership required after launch.
+- Generated detail pages and Markdown briefs show the same responsibilities; the compare workspace contains 17 grounded dimensions across five groups.
+- Browser acceptance was extended to assert the new navigation anchor and ownership section. A stale 13-link count was corrected to 14 after Run #366 identified it; next exact-head CI must verify the fix.
+- Do not present this responsibility guidance as staffed maintenance, on-call support, service-level commitment or a price estimate.
+- Next: continue provenance/asset integrity traceability and buyer-facing implementation clarity. Keep PR #69 open, no production changes and all commercial rights closed until explicit approval.
+
+
+## 2026-12-05 — Shared media integrity records
+
+- Pinned Git blob SHA-1 identifiers for all 11 shared media files in the central provenance ledger.
+- The CI asset audit now recomputes object identifiers from raw bytes and verifies optional byte-length metadata; unexplained content drift fails the gate.
+- This is file identity/change detection only. It does not establish ownership, third-party licence coverage or permission to distribute assets. Publisher attestation remains a separate closed gate.
+
+
+## 2026-12-05 — Licence-text traceability
+
+- Pin the exact root and package-specific licence text in the provenance ledger and verify those bytes in CI.
+- Preserve existing per-package warnings and root All Rights Reserved status. The proposed licence tier matrix remains an internal draft and not a customer-facing entitlement.
+- A hash validates which text was reviewed; it is not legal advice, proof of authority or a grant of permission.
+
+
+## 2026-12-05 — Package source inventory
+
+- Maintain a file-level Git object inventory for all 123 tracked files under the ten runnable package directories.
+- CI rejects missing, extra, duplicate, unsafe or content-modified package files unless the inventory is intentionally updated with the implementation batch.
+- The file manifest is a repository integrity/provenance aid, not proof of copyright ownership. Publisher attestation and third-party rights review remain separate release gates.
+
+
+## 2026-12-05 — Source manifest and release gate regression tests
+
+- Corrected the recorded Git Tree SHA for the 123-file source snapshot; keep commit and tree identifiers as distinct fields.
+- Added Node regression tests that validate the source manifest's exact ten-package inventory and the release authorisation script's denial cases using disposable fixtures.
+- The authorisation test's positive fixture does not change live rights; production manifests remain not granted. Keep all actual release and payment paths blocked until publisher attestation and owner-approved licence text are present.
+
+
+## 2026-12-05 — Source-to-archive verification
+
+- Verify the exact source inventory before creating each ZIP and again after extracting it; fail on extra/missing files or byte/Git blob drift.
+- Bind release manifest package entries to the exact source inventory with per-package SHA-256 digests and keep the ZIP SHA-256 as a separate archive identity.
+- Keep source access, archive generation, checksums and rights authorization as separate gates. No release rights are implied by integrity metadata.
+
+
+## 2026-12-05 — Evidence-backed release approval
+
+- Release tooling now requires an existing JSON record under `rights/approvals/`, not arbitrary text.
+- CI binds the approval to source inventory commit/tree/files digest, root/package licence files, shared assets, package IDs and per-package rights.
+- No actual approval record exists. The template is pending and cannot unlock release. Human/legal review of underlying evidence remains required; no cryptographic signature verification is claimed.
+
+
+## 2026-12-05 — Approval-to-release-manifest binding
+
+- Preserve the distinction between ordinary CI artifacts and authorized distribution. Routine CI must carry no approval claim; formal workflows must pass the validated rights-owner record into the release manifest.
+- Store the approval record's ID, path, timestamp, licence version, SHA-256/Git blob identities and exact source inventory binding in the release manifest.
+- Keep manual releases gated on the evidence-backed validator; do not dispatch the workflow until a genuine approval record and owner attestation exist.
+
+
+## 2026-12-05 — Release manifest fixture correction
+
+Run #378 found and localized a declaration-order bug in the approved-rights manifest branch. The source-inventory package ID list is now initialized before either the approval or archive-count logic uses it. No release gate has been relaxed; verify on the next exact head.

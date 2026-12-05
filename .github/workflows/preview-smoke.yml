@@ -1,0 +1,49 @@
+name: PR Preview remote acceptance
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+  checks: read
+
+concurrency:
+  group: blueprint-atlas-preview-smoke-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview-smoke:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact PR source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Resolve Cloudflare Preview for exact PR SHA
+        id: preview
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_COMMIT: ${{ github.event.pull_request.head.sha }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node scripts/resolve-cloudflare-preview.mjs
+      - name: Run remote Preview route, build, CSP and SEO-isolation smoke
+        env:
+          DEPLOY_SMOKE_MODE: preview
+          EXPECTED_DEPLOY_COMMIT: ${{ github.event.pull_request.head.sha }}
+          PRODUCTION_ORIGIN: https://blueprint-atlas.yqhgry.workers.dev
+        run: npm run smoke:deployed -- "${{ steps.preview.outputs.preview_url }}"

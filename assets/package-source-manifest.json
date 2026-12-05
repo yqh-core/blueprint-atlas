@@ -1,0 +1,1035 @@
+{
+  "schemaVersion": "1.0.0",
+  "inventoryType": "tracked-package-file-content-inventory",
+  "sourceCommit": "68536c4c43634dd27574f03454cab54fb59371b4",
+  "sourceTreeSha": "cf1ede3ed0b597440da128d36d9349e9ec6f3e04",
+  "capturedAt": "2026-12-06",
+  "repository": "https://github.com/yqh-core/blueprint-atlas",
+  "scope": "All tracked regular files under blueprints/ for the eleven runnable packages, including source, HTML/CSS, manifests, documentation, browser tests and package licence files.",
+  "identity": "gitBlobSha1 is the Git blob object ID for exact file bytes. It detects byte changes; it is not authorship proof, a signed attestation or a licence grant.",
+  "publisherAttestation": "pending",
+  "packageSummaries": {
+    "appointment-booking": {
+      "fileCount": 11,
+      "totalBytes": 32927
+    },
+    "commerce-storefront": {
+      "fileCount": 11,
+      "totalBytes": 23673
+    },
+    "creative-portfolio": {
+      "fileCount": 11,
+      "totalBytes": 38239
+    },
+    "devtool-launch-kit": {
+      "fileCount": 14,
+      "totalBytes": 70190
+    },
+    "fieldnote-pwa": {
+      "fileCount": 16,
+      "totalBytes": 60722
+    },
+    "forma-modular-desk-configurator": {
+      "fileCount": 12,
+      "totalBytes": 61077
+    },
+    "json-workbench": {
+      "fileCount": 9,
+      "totalBytes": 22904
+    },
+    "micro-saas-marketing-kit": {
+      "fileCount": 15,
+      "totalBytes": 41735
+    },
+    "operations-dashboard": {
+      "fileCount": 11,
+      "totalBytes": 56720
+    },
+    "service-agency-leadgen-kit": {
+      "fileCount": 17,
+      "totalBytes": 54777
+    },
+    "tracepath-api-lifecycle-explainer": {
+      "fileCount": 12,
+      "totalBytes": 23533
+    }
+  },
+  "fileCount": 139,
+  "totalBytes": 486497,
+  "files": [
+    {
+      "path": "blueprints/appointment-booking/app.js",
+      "packageId": "appointment-booking",
+      "mode": "100644",
+      "bytes": 5165,
+      "gitBlobSha1": "f95ca266efa2332cd6fa75e13e42656b61f18c9c"
+    },
+    {
+      "path": "blueprints/appointment-booking/browser-check.py",
+      "packageId": "appointment-booking",
+      "mode": "100644",
+      "bytes": 2990,
+      "gitBlobSha1": "99a9d84c1598d0657f1527e6a6ffe444879cf309"
+    },
+    {
+      "path": "blueprints/appointment-booking/CHANGELOG.md",
+      "packageId": "appointment-booking",
+      "mode": "100644",
+      "bytes": 265,
+      "gitBlobSha1": "db4c4196250e049a6db82d3d963dc060d6fdd34e"
+    },
+    {
+      "path": "blueprints/appointment-booking/DESIGN.md",
+      "packageId": "appointment-booking",
+      "mode": "100644",
+      "bytes": 818,
+      "gitBlobSha1": "64a8e3ba2fa01c105a4691f4a7b9d49bb056265b"
+    },
+    {
+      "path": "blueprints/appointment-booking/index.html",
+      "packageId": "appointment-booking",
+      "mode": "100644",
+      "bytes": 7172,
+      "gitBlobSha1": "e81530c7c56bf942c498610adaa3a3e02fbda65d"
+    },
+    {
+      "path": "blueprints/appointment-booking/LICENSE.md",
+      "packageId": "appointment-booking",
+      "mode": "100644",
+      "bytes": 514,
+      "gitBlobSha1": "74ca3fbb230d81d91e68873ebe6b8b25a754e730"
+    },
+    {
+      "path": "blueprints/appointment-booking/manifest.json",
+      "packageId": "appointment-booking",
+      "mode": "100644",
+      "bytes": 2577,
+      "gitBlobSha1": "fddfd50649b914a0491ce0558b3148aad3aa58f5"
+    },
+    {
+      "path": "blueprints/appointment-booking/PROMPT.md",
+      "packageId": "appointment-booking",
+      "mode": "100644",
+      "bytes": 1337,
+      "gitBlobSha1": "970009b9689562198692b6710f520e8f66451b06"
+    },
+    {
+      "path": "blueprints/appointment-booking/README.md",
+      "packageId": "appointment-booking",
+      "mode": "100644",
+      "bytes": 1276,
+      "gitBlobSha1": "4a53738e15e5dcea78672e5f46cb9cfcec3b277b"
+    },
+    {
+      "path": "blueprints/appointment-booking/styles.css",
+      "packageId": "appointment-booking",
+      "mode": "100644",
+      "bytes": 10133,
+      "gitBlobSha1": "6d67af7078f668bc02ff8d2ee4461bbed0665545"
+    },
+    {
+      "path": "blueprints/appointment-booking/TESTING.md",
+      "packageId": "appointment-booking",
+      "mode": "100644",
+      "bytes": 680,
+      "gitBlobSha1": "708388d561b90681dd67d72a412b102a33eab54a"
+    },
+    {
+      "path": "blueprints/commerce-storefront/app.js",
+      "packageId": "commerce-storefront",
+      "mode": "100644",
+      "bytes": 4865,
+      "gitBlobSha1": "532df57511e346ed99627338bcfa8c2203a8874c"
+    },
+    {
+      "path": "blueprints/commerce-storefront/browser-check.py",
+      "packageId": "commerce-storefront",
+      "mode": "100644",
+      "bytes": 1906,
+      "gitBlobSha1": "e8699cd54d129391a596ba18d8b82c332e1be4bd"
+    },
+    {
+      "path": "blueprints/commerce-storefront/CHANGELOG.md",
+      "packageId": "commerce-storefront",
+      "mode": "100644",
+      "bytes": 231,
+      "gitBlobSha1": "329005c0a1287ca309ca0b01373a43ab0579585c"
+    },
+    {
+      "path": "blueprints/commerce-storefront/DESIGN.md",
+      "packageId": "commerce-storefront",
+      "mode": "100644",
+      "bytes": 859,
+      "gitBlobSha1": "f658b16d733cec1c783e8225c0e5e999a4ea0c67"
+    },
+    {
+      "path": "blueprints/commerce-storefront/index.html",
+      "packageId": "commerce-storefront",
+      "mode": "100644",
+      "bytes": 3394,
+      "gitBlobSha1": "9964036b7f69156dca5a4a2b5676ddd7a192a48b"
+    },
+    {
+      "path": "blueprints/commerce-storefront/LICENSE.md",
+      "packageId": "commerce-storefront",
+      "mode": "100644",
+      "bytes": 514,
+      "gitBlobSha1": "74ca3fbb230d81d91e68873ebe6b8b25a754e730"
+    },
+    {
+      "path": "blueprints/commerce-storefront/manifest.json",
+      "packageId": "commerce-storefront",
+      "mode": "100644",
+      "bytes": 2363,
+      "gitBlobSha1": "3a61efbc8e3e0dcfa896adc5e96259ec00acde32"
+    },
+    {
+      "path": "blueprints/commerce-storefront/PROMPT.md",
+      "packageId": "commerce-storefront",
+      "mode": "100644",
+      "bytes": 1073,
+      "gitBlobSha1": "3583849e61e7589eade8214e4672bed9e8aa46d7"
+    },
+    {
+      "path": "blueprints/commerce-storefront/README.md",
+      "packageId": "commerce-storefront",
+      "mode": "100644",
+      "bytes": 980,
+      "gitBlobSha1": "902b4446856c7b26035a6d0748d386a972eef41d"
+    },
+    {
+      "path": "blueprints/commerce-storefront/styles.css",
+      "packageId": "commerce-storefront",
+      "mode": "100644",
+      "bytes": 7022,
+      "gitBlobSha1": "82932679fd4d8525a6530fef5053664a4cc05fb0"
+    },
+    {
+      "path": "blueprints/commerce-storefront/TESTING.md",
+      "packageId": "commerce-storefront",
+      "mode": "100644",
+      "bytes": 466,
+      "gitBlobSha1": "d9ff71843786fae88365f5937a2dff2868863c3f"
+    },
+    {
+      "path": "blueprints/creative-portfolio/app.js",
+      "packageId": "creative-portfolio",
+      "mode": "100644",
+      "bytes": 8098,
+      "gitBlobSha1": "bcab038598c3a09fc8cb272cbaedcff7eabdec48"
+    },
+    {
+      "path": "blueprints/creative-portfolio/browser-check.py",
+      "packageId": "creative-portfolio",
+      "mode": "100644",
+      "bytes": 3303,
+      "gitBlobSha1": "ea4a51465164d690b80f69cb2850f55fbf6f9abd"
+    },
+    {
+      "path": "blueprints/creative-portfolio/CHANGELOG.md",
+      "packageId": "creative-portfolio",
+      "mode": "100644",
+      "bytes": 268,
+      "gitBlobSha1": "0849a0715522b19ea27c9d2a4b9fdfc43e077324"
+    },
+    {
+      "path": "blueprints/creative-portfolio/DESIGN.md",
+      "packageId": "creative-portfolio",
+      "mode": "100644",
+      "bytes": 966,
+      "gitBlobSha1": "af858d7518c86412feaf581a594372eaa133143f"
+    },
+    {
+      "path": "blueprints/creative-portfolio/index.html",
+      "packageId": "creative-portfolio",
+      "mode": "100644",
+      "bytes": 6713,
+      "gitBlobSha1": "b75e01d31909289a555c4b4fda4a87e123ccf47c"
+    },
+    {
+      "path": "blueprints/creative-portfolio/LICENSE.md",
+      "packageId": "creative-portfolio",
+      "mode": "100644",
+      "bytes": 528,
+      "gitBlobSha1": "097e9b64d774620f196e5efb0aceb95832d602b0"
+    },
+    {
+      "path": "blueprints/creative-portfolio/manifest.json",
+      "packageId": "creative-portfolio",
+      "mode": "100644",
+      "bytes": 2467,
+      "gitBlobSha1": "6e13c15553c3aa2a3ac2c5f5c86892751470d669"
+    },
+    {
+      "path": "blueprints/creative-portfolio/PROMPT.md",
+      "packageId": "creative-portfolio",
+      "mode": "100644",
+      "bytes": 1325,
+      "gitBlobSha1": "08349502fb43b37afb1e698383b2bb55f1b030b2"
+    },
+    {
+      "path": "blueprints/creative-portfolio/README.md",
+      "packageId": "creative-portfolio",
+      "mode": "100644",
+      "bytes": 1190,
+      "gitBlobSha1": "2e882f1298c53366a1bf790e4af320752985a9d6"
+    },
+    {
+      "path": "blueprints/creative-portfolio/styles.css",
+      "packageId": "creative-portfolio",
+      "mode": "100644",
+      "bytes": 12813,
+      "gitBlobSha1": "39b2435bc7f413de3d0f3929d9ada2dcc05280ee"
+    },
+    {
+      "path": "blueprints/creative-portfolio/TESTING.md",
+      "packageId": "creative-portfolio",
+      "mode": "100644",
+      "bytes": 568,
+      "gitBlobSha1": "7ddea3ba72de9d85165eadf1d65d0c62734d1bab"
+    },
+    {
+      "path": "blueprints/devtool-launch-kit/app.js",
+      "packageId": "devtool-launch-kit",
+      "mode": "100644",
+      "bytes": 7237,
+      "gitBlobSha1": "77a8cc69c5a795f729084a9ae0deaf90466b7113"
+    },
+    {
+      "path": "blueprints/devtool-launch-kit/browser-check.py",
+      "packageId": "devtool-launch-kit",
+      "mode": "100644",
+      "bytes": 7579,
+      "gitBlobSha1": "9f97fc9e2d43c32ad240614fae6d588f61de4495"
+    },
+    {
+      "path": "blueprints/devtool-launch-kit/changelog.html",
+      "packageId": "devtool-launch-kit",
+      "mode": "100644",
+      "bytes": 2795,
+      "gitBlobSha1": "18870fb810ebec45b99b439d18ed2bcd3709f34f"
+    },
+    {
+      "path": "blueprints/devtool-launch-kit/CHANGELOG.md",
+      "packageId": "devtool-launch-kit",
+      "mode": "100644",
+      "bytes": 283,
+      "gitBlobSha1": "35648c87661e08b18c151f8987eb06b73871ee4c"
+    },
+    {
+      "path": "blueprints/devtool-launch-kit/DESIGN.md",
+      "packageId": "devtool-launch-kit",
+      "mode": "100644",
+      "bytes": 2287,
+      "gitBlobSha1": "ce7ef0143a507cd81edb7333cda6738f02ba5019"
+    },
+    {
+      "path": "blueprints/devtool-launch-kit/docs/quickstart.html",
+      "packageId": "devtool-launch-kit",
+      "mode": "100644",
+      "bytes": 3640,
+      "gitBlobSha1": "fe168f85be12550f4488bcfc3052778fc5058462"
+    },
+    {
+      "path": "blueprints/devtool-launch-kit/index.html",
+      "packageId": "devtool-launch-kit",
+      "mode": "100644",
+      "bytes": 12558,
+      "gitBlobSha1": "d5591dd4b2a149179041711abd45953fba1dbe5b"
+    },
+    {
+      "path": "blueprints/devtool-launch-kit/LICENSE.md",
+      "packageId": "devtool-launch-kit",
+      "mode": "100644",
+      "bytes": 1227,
+      "gitBlobSha1": "fa1dd35817988b9480826cbde5f111c028c9e2d8"
+    },
+    {
+      "path": "blueprints/devtool-launch-kit/manifest.json",
+      "packageId": "devtool-launch-kit",
+      "mode": "100644",
+      "bytes": 2553,
+      "gitBlobSha1": "ba5486847d328ad3eb5d73cd6667f8f791b8cd62"
+    },
+    {
+      "path": "blueprints/devtool-launch-kit/pricing.html",
+      "packageId": "devtool-launch-kit",
+      "mode": "100644",
+      "bytes": 4262,
+      "gitBlobSha1": "5a51e9b8596112170fd5d2340592b38b4f62c780"
+    },
+    {
+      "path": "blueprints/devtool-launch-kit/PROMPT.md",
+      "packageId": "devtool-launch-kit",
+      "mode": "100644",
+      "bytes": 2436,
+      "gitBlobSha1": "5a003d438d041e763c2fd4e9a9584eeae25a19e8"
+    },
+    {
+      "path": "blueprints/devtool-launch-kit/README.md",
+      "packageId": "devtool-launch-kit",
+      "mode": "100644",
+      "bytes": 1737,
+      "gitBlobSha1": "febf258dfe1bd7ee3d7a69fce41134f85dc2cdbf"
+    },
+    {
+      "path": "blueprints/devtool-launch-kit/styles.css",
+      "packageId": "devtool-launch-kit",
+      "mode": "100644",
+      "bytes": 20803,
+      "gitBlobSha1": "b589893ec43c7d82abfaf937664921e7514b3e2b"
+    },
+    {
+      "path": "blueprints/devtool-launch-kit/TESTING.md",
+      "packageId": "devtool-launch-kit",
+      "mode": "100644",
+      "bytes": 793,
+      "gitBlobSha1": "72874356578d6a4c8e65d179aec5f437829d368f"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/app.js",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 12287,
+      "gitBlobSha1": "11ce7a97999e9138b6ca23f1116d0bbcf960610b"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/browser-check.py",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 6627,
+      "gitBlobSha1": "27f3a0308876ee7ef2e2d917597ccab14fc473d3"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/CHANGELOG.md",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 397,
+      "gitBlobSha1": "49e14ade664a65c525a00a54a15488f98d787f05"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/DESIGN.md",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 2136,
+      "gitBlobSha1": "ffd47bb9ed6acb9645454f499109b87d5155008d"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/icons/icon-192.svg",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 494,
+      "gitBlobSha1": "265e646cc9e49b0a3440319da9fc36c2c0c5ec42"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/icons/icon-512.svg",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 505,
+      "gitBlobSha1": "23be815198152e607249b3b6fe7c1978ca12bb01"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/index.html",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 8844,
+      "gitBlobSha1": "9c684b2f00753bf6380ad40af6349b27012624a6"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/LICENSE.md",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 411,
+      "gitBlobSha1": "34536389f43914c16b46df904d631dcaa1c59635"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/manifest.json",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 2858,
+      "gitBlobSha1": "0dafa9fa750daa43fe7a705e0536628ce8418b58"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/manifest.webmanifest",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 1360,
+      "gitBlobSha1": "cbe75530fd6c90bbb9608e4d3c4f589a233206ab"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/offline.html",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 585,
+      "gitBlobSha1": "442ec496906aa892cd48e61859361a3519114e1b"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/PROMPT.md",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 1990,
+      "gitBlobSha1": "b7da990982327a4943b468d13c24d9184584c303"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/README.md",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 1920,
+      "gitBlobSha1": "62ad65c194b3c34deab309df65442e6146db9c40"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/styles.css",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 17923,
+      "gitBlobSha1": "8c78b697a13f94bc33291319854ddcaa3d4329a9"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/sw.js",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 1522,
+      "gitBlobSha1": "255827db6011a1a5d81ac7fffe9a851f93fdcbf3"
+    },
+    {
+      "path": "blueprints/fieldnote-pwa/TESTING.md",
+      "packageId": "fieldnote-pwa",
+      "mode": "100644",
+      "bytes": 863,
+      "gitBlobSha1": "95b82b6e64987ba282a585c43714a98e3ad84326"
+    },
+    {
+      "path": "blueprints/forma-modular-desk-configurator/app.js",
+      "packageId": "forma-modular-desk-configurator",
+      "mode": "100644",
+      "bytes": 11918,
+      "gitBlobSha1": "67cb66c93fc78516a29e51a6c61d280ce77d927f"
+    },
+    {
+      "path": "blueprints/forma-modular-desk-configurator/browser-check.py",
+      "packageId": "forma-modular-desk-configurator",
+      "mode": "100644",
+      "bytes": 7040,
+      "gitBlobSha1": "eab4bf6a3dc5f508248e4aa06d9124cc6bae604c"
+    },
+    {
+      "path": "blueprints/forma-modular-desk-configurator/CHANGELOG.md",
+      "packageId": "forma-modular-desk-configurator",
+      "mode": "100644",
+      "bytes": 343,
+      "gitBlobSha1": "18d2b20440e4d7f4f65d11f99bc236dff0ac0f72"
+    },
+    {
+      "path": "blueprints/forma-modular-desk-configurator/core.js",
+      "packageId": "forma-modular-desk-configurator",
+      "mode": "100644",
+      "bytes": 8140,
+      "gitBlobSha1": "786eac87938ef1610c491ff7d18ba34a61c7d90b"
+    },
+    {
+      "path": "blueprints/forma-modular-desk-configurator/DESIGN.md",
+      "packageId": "forma-modular-desk-configurator",
+      "mode": "100644",
+      "bytes": 2066,
+      "gitBlobSha1": "b59870ed48056d687d81c3047a1e822b180059e9"
+    },
+    {
+      "path": "blueprints/forma-modular-desk-configurator/index.html",
+      "packageId": "forma-modular-desk-configurator",
+      "mode": "100644",
+      "bytes": 10772,
+      "gitBlobSha1": "85106b78e3d0aac1e0f355bef23c939b06b363f7"
+    },
+    {
+      "path": "blueprints/forma-modular-desk-configurator/LICENSE.md",
+      "packageId": "forma-modular-desk-configurator",
+      "mode": "100644",
+      "bytes": 411,
+      "gitBlobSha1": "34536389f43914c16b46df904d631dcaa1c59635"
+    },
+    {
+      "path": "blueprints/forma-modular-desk-configurator/manifest.json",
+      "packageId": "forma-modular-desk-configurator",
+      "mode": "100644",
+      "bytes": 2633,
+      "gitBlobSha1": "b065a2f61477c2d6c53d28a676b9f69c21ba4ca1"
+    },
+    {
+      "path": "blueprints/forma-modular-desk-configurator/PROMPT.md",
+      "packageId": "forma-modular-desk-configurator",
+      "mode": "100644",
+      "bytes": 2491,
+      "gitBlobSha1": "df38434c6a874e81d9b84f07724a399ad9b5a876"
+    },
+    {
+      "path": "blueprints/forma-modular-desk-configurator/README.md",
+      "packageId": "forma-modular-desk-configurator",
+      "mode": "100644",
+      "bytes": 2406,
+      "gitBlobSha1": "8bc87f80bd3214ba50fd3839bd6ffc338d7e7a48"
+    },
+    {
+      "path": "blueprints/forma-modular-desk-configurator/styles.css",
+      "packageId": "forma-modular-desk-configurator",
+      "mode": "100644",
+      "bytes": 11574,
+      "gitBlobSha1": "004b3ec264e6eb6401efeff2ba186609d59318a2"
+    },
+    {
+      "path": "blueprints/forma-modular-desk-configurator/TESTING.md",
+      "packageId": "forma-modular-desk-configurator",
+      "mode": "100644",
+      "bytes": 1283,
+      "gitBlobSha1": "8ba70721bddf4a5946fe7e52abc30a4adeea470f"
+    },
+    {
+      "path": "blueprints/json-workbench/browser-check.py",
+      "packageId": "json-workbench",
+      "mode": "100644",
+      "bytes": 6117,
+      "gitBlobSha1": "39ef6da35e1d991a8641f3da3ab2ecbd4e16e11d"
+    },
+    {
+      "path": "blueprints/json-workbench/CHANGELOG.md",
+      "packageId": "json-workbench",
+      "mode": "100644",
+      "bytes": 302,
+      "gitBlobSha1": "b4872e525de0d6d7756efc9934b8d7d5760e4e8a"
+    },
+    {
+      "path": "blueprints/json-workbench/DESIGN.md",
+      "packageId": "json-workbench",
+      "mode": "100644",
+      "bytes": 1314,
+      "gitBlobSha1": "8f38e4aaa1af6462c329452a16db6ce83de139d0"
+    },
+    {
+      "path": "blueprints/json-workbench/index.html",
+      "packageId": "json-workbench",
+      "mode": "100644",
+      "bytes": 7373,
+      "gitBlobSha1": "01cec7ceba77f7d3be074dea23810f1a6440a34c"
+    },
+    {
+      "path": "blueprints/json-workbench/LICENSE.md",
+      "packageId": "json-workbench",
+      "mode": "100644",
+      "bytes": 1272,
+      "gitBlobSha1": "5926585509f14428db703bb29b7470a6f3f8e21c"
+    },
+    {
+      "path": "blueprints/json-workbench/manifest.json",
+      "packageId": "json-workbench",
+      "mode": "100644",
+      "bytes": 2409,
+      "gitBlobSha1": "f9ac72c2cd30609dc7556481cea022a341a1eec2"
+    },
+    {
+      "path": "blueprints/json-workbench/PROMPT.md",
+      "packageId": "json-workbench",
+      "mode": "100644",
+      "bytes": 1837,
+      "gitBlobSha1": "48ae5c0b372cccd295f901ea12b62b2a33155a01"
+    },
+    {
+      "path": "blueprints/json-workbench/README.md",
+      "packageId": "json-workbench",
+      "mode": "100644",
+      "bytes": 1352,
+      "gitBlobSha1": "f7d6b2c60e439ccffe6d0b220c45c1e017a5abd2"
+    },
+    {
+      "path": "blueprints/json-workbench/TESTING.md",
+      "packageId": "json-workbench",
+      "mode": "100644",
+      "bytes": 928,
+      "gitBlobSha1": "af8c391a0786a972096c4e694fb4b9db1d65b3ac"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/app.js",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 3165,
+      "gitBlobSha1": "ca258c995c973bef85aface81477df99d36aa8b3"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/browser-check.py",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 2816,
+      "gitBlobSha1": "7c8bdaa5486e24d35b6a4b28aba1fe1f251748a0"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/changelog.html",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 1744,
+      "gitBlobSha1": "b52c7385e0d71cdc27f9dd3ef206998272edd317"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/CHANGELOG.md",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 338,
+      "gitBlobSha1": "a03ce36796b1744e8542b9a36f77861f6204a8e2"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/DESIGN.md",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 1227,
+      "gitBlobSha1": "c02145313089f2e466f88f15e966b2a153429245"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/docs/quickstart.html",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 3441,
+      "gitBlobSha1": "1ebc833f57aadb7b007487427d4a467c303266b4"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/index.html",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 6226,
+      "gitBlobSha1": "ce236da8ce441c48e77d55f3c3a4c440165febcb"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/LICENSE.md",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 1076,
+      "gitBlobSha1": "4e78789dbe54a4f23a559b6464f43d1b6cb47e3c"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/manifest.json",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 2436,
+      "gitBlobSha1": "2afa6898433e239a39f97f1525afd92c55e4f326"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/pricing.html",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 3478,
+      "gitBlobSha1": "ce7f6cb969a5d119ebc30869a3740eda7b5f5ae0"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/privacy.html",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 1790,
+      "gitBlobSha1": "8f4271947cae0f3451a2612bf24e575b16a46ad1"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/PROMPT.md",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 1491,
+      "gitBlobSha1": "4d5a20cb4402a79b0ea272ee7b0a6e19b7108c46"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/README.md",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 1369,
+      "gitBlobSha1": "1646ef1433823380c7257c7fb88a4148f054029f"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/styles.css",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 10607,
+      "gitBlobSha1": "12f45c30f1f430bf3af1901870630df89a371e4b"
+    },
+    {
+      "path": "blueprints/micro-saas-marketing-kit/TESTING.md",
+      "packageId": "micro-saas-marketing-kit",
+      "mode": "100644",
+      "bytes": 531,
+      "gitBlobSha1": "fe3000ca7cf01a24078db47d87fe761de23af856"
+    },
+    {
+      "path": "blueprints/operations-dashboard/app.js",
+      "packageId": "operations-dashboard",
+      "mode": "100644",
+      "bytes": 14673,
+      "gitBlobSha1": "9f29e31c4ec1c6d0d1c881a71948e786fa4346c6"
+    },
+    {
+      "path": "blueprints/operations-dashboard/browser-check.py",
+      "packageId": "operations-dashboard",
+      "mode": "100644",
+      "bytes": 4882,
+      "gitBlobSha1": "54d347b6cd97c9f343ca80961e5bd2e3dfd2c82e"
+    },
+    {
+      "path": "blueprints/operations-dashboard/CHANGELOG.md",
+      "packageId": "operations-dashboard",
+      "mode": "100644",
+      "bytes": 310,
+      "gitBlobSha1": "8931abeebe310d80b8ec27fcb498be0e2a57cb56"
+    },
+    {
+      "path": "blueprints/operations-dashboard/DESIGN.md",
+      "packageId": "operations-dashboard",
+      "mode": "100644",
+      "bytes": 1537,
+      "gitBlobSha1": "02f288479b12ceb59c58797631f4b5a6cda8fd5e"
+    },
+    {
+      "path": "blueprints/operations-dashboard/index.html",
+      "packageId": "operations-dashboard",
+      "mode": "100644",
+      "bytes": 12085,
+      "gitBlobSha1": "b1132c4d1b02fd8b06c3e7480c541eb4fab1abf6"
+    },
+    {
+      "path": "blueprints/operations-dashboard/LICENSE.md",
+      "packageId": "operations-dashboard",
+      "mode": "100644",
+      "bytes": 514,
+      "gitBlobSha1": "74ca3fbb230d81d91e68873ebe6b8b25a754e730"
+    },
+    {
+      "path": "blueprints/operations-dashboard/manifest.json",
+      "packageId": "operations-dashboard",
+      "mode": "100644",
+      "bytes": 2472,
+      "gitBlobSha1": "03adb0c97a535e40a69bec1518ffc60d21dfb2e1"
+    },
+    {
+      "path": "blueprints/operations-dashboard/PROMPT.md",
+      "packageId": "operations-dashboard",
+      "mode": "100644",
+      "bytes": 1812,
+      "gitBlobSha1": "8e90db3023aa66fe0aa83b894f703ea7daebeac9"
+    },
+    {
+      "path": "blueprints/operations-dashboard/README.md",
+      "packageId": "operations-dashboard",
+      "mode": "100644",
+      "bytes": 1564,
+      "gitBlobSha1": "cfbb99cedc0a0060084ce77279d0e5051b64cf3a"
+    },
+    {
+      "path": "blueprints/operations-dashboard/styles.css",
+      "packageId": "operations-dashboard",
+      "mode": "100644",
+      "bytes": 16220,
+      "gitBlobSha1": "6ba317e629a4dd102f55ed7db2c690f28125708b"
+    },
+    {
+      "path": "blueprints/operations-dashboard/TESTING.md",
+      "packageId": "operations-dashboard",
+      "mode": "100644",
+      "bytes": 651,
+      "gitBlobSha1": "7b6f93739d500c56a4a92974a680dc4d0132cf6e"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/about.html",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 2291,
+      "gitBlobSha1": "5bb3867e012a42c1086373d828780755076cf9c5"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/app.js",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 1964,
+      "gitBlobSha1": "416406fa81c00b5d2482c86d3dd5583599575782"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/browser-check.py",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 3576,
+      "gitBlobSha1": "1ec7d5cdd9568fed75c48b962df38bf339c06d72"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/CHANGELOG.md",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 355,
+      "gitBlobSha1": "e02a5ce143cd51988a8219d6a662e35f78a56fab"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/contact.html",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 3032,
+      "gitBlobSha1": "a76e64b2488243d11a113271109a3d57fa99f744"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/DESIGN.md",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 1395,
+      "gitBlobSha1": "a3c55b1679fc5ad4e900362025b3cdaeb3ad797a"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/index.html",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 5678,
+      "gitBlobSha1": "3d46428e9fb524dff5ec311fa1d0b9fbb6c3172e"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/LICENSE.md",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 1074,
+      "gitBlobSha1": "0d165e65e59fedf69357e04a85ecafcf9e4ef563"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/manifest.json",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 2530,
+      "gitBlobSha1": "61b9cafbf4d4cc0b9c223eb0ba6223ef800b8308"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/pricing.html",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 4140,
+      "gitBlobSha1": "714945ad906b945c2cbd12f8568eddbd01d51a4e"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/process.html",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 3247,
+      "gitBlobSha1": "bbbd7321a59f74b86b2e843c07a6214d3c5b91d4"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/PROMPT.md",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 2257,
+      "gitBlobSha1": "e44a2855553fad5ee9f72dcf4328ae2c5213e96e"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/README.md",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 1782,
+      "gitBlobSha1": "1b369616f623f3cf7041bf4d7a22aaaf01959049"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/services.html",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 3544,
+      "gitBlobSha1": "3db93555faa3a3d0912a80e29abc0b2cfc20d610"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/styles.css",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 13610,
+      "gitBlobSha1": "c49b64b2d9c04d0e31bbf697f420f8970343c9c7"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/TESTING.md",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 635,
+      "gitBlobSha1": "a174a0c689145b15cdd60f0d094748a8319e97ff"
+    },
+    {
+      "path": "blueprints/service-agency-leadgen-kit/work.html",
+      "packageId": "service-agency-leadgen-kit",
+      "mode": "100644",
+      "bytes": 3667,
+      "gitBlobSha1": "48d1be153c39e8fb74f9509b9a330dc51307632e"
+    },
+    {
+      "path": "blueprints/tracepath-api-lifecycle-explainer/app.js",
+      "packageId": "tracepath-api-lifecycle-explainer",
+      "mode": "100644",
+      "bytes": 3464,
+      "gitBlobSha1": "ef9f70deb79934e3adf95e7325c766dbf4d0604d"
+    },
+    {
+      "path": "blueprints/tracepath-api-lifecycle-explainer/browser-check.py",
+      "packageId": "tracepath-api-lifecycle-explainer",
+      "mode": "100644",
+      "bytes": 3021,
+      "gitBlobSha1": "e97606697985de2afad8946ac3789b505e2ce94d"
+    },
+    {
+      "path": "blueprints/tracepath-api-lifecycle-explainer/CHANGELOG.md",
+      "packageId": "tracepath-api-lifecycle-explainer",
+      "mode": "100644",
+      "bytes": 287,
+      "gitBlobSha1": "0ce97cf21717f76e02b9d38a753c7b3cea9f214d"
+    },
+    {
+      "path": "blueprints/tracepath-api-lifecycle-explainer/core.js",
+      "packageId": "tracepath-api-lifecycle-explainer",
+      "mode": "100644",
+      "bytes": 2903,
+      "gitBlobSha1": "5e5ce4b6938041deb76783d258a57b35e5e4914a"
+    },
+    {
+      "path": "blueprints/tracepath-api-lifecycle-explainer/DESIGN.md",
+      "packageId": "tracepath-api-lifecycle-explainer",
+      "mode": "100644",
+      "bytes": 743,
+      "gitBlobSha1": "c277ffb56200c243dfbc5289f4c718933f1a43b4"
+    },
+    {
+      "path": "blueprints/tracepath-api-lifecycle-explainer/index.html",
+      "packageId": "tracepath-api-lifecycle-explainer",
+      "mode": "100644",
+      "bytes": 4598,
+      "gitBlobSha1": "862c2cc287196ef33956e0a115cd26cbf3760987"
+    },
+    {
+      "path": "blueprints/tracepath-api-lifecycle-explainer/LICENSE.md",
+      "packageId": "tracepath-api-lifecycle-explainer",
+      "mode": "100644",
+      "bytes": 526,
+      "gitBlobSha1": "57189ff96d333d64c4de8ee2a7a31625b512490e"
+    },
+    {
+      "path": "blueprints/tracepath-api-lifecycle-explainer/manifest.json",
+      "packageId": "tracepath-api-lifecycle-explainer",
+      "mode": "100644",
+      "bytes": 1994,
+      "gitBlobSha1": "462a4dc757035a2eb14e0726466b3cbde7846fcd"
+    },
+    {
+      "path": "blueprints/tracepath-api-lifecycle-explainer/PROMPT.md",
+      "packageId": "tracepath-api-lifecycle-explainer",
+      "mode": "100644",
+      "bytes": 728,
+      "gitBlobSha1": "d901109be5141c7941c4991000031bce9768ac3b"
+    },
+    {
+      "path": "blueprints/tracepath-api-lifecycle-explainer/README.md",
+      "packageId": "tracepath-api-lifecycle-explainer",
+      "mode": "100644",
+      "bytes": 1076,
+      "gitBlobSha1": "ef80d8b0fb25f87d6138253f4dac4127e443b41b"
+    },
+    {
+      "path": "blueprints/tracepath-api-lifecycle-explainer/styles.css",
+      "packageId": "tracepath-api-lifecycle-explainer",
+      "mode": "100644",
+      "bytes": 3746,
+      "gitBlobSha1": "32226a0eb48b1e992b698569eed5e164844e53e6"
+    },
+    {
+      "path": "blueprints/tracepath-api-lifecycle-explainer/TESTING.md",
+      "packageId": "tracepath-api-lifecycle-explainer",
+      "mode": "100644",
+      "bytes": 447,
+      "gitBlobSha1": "d26adf0fed29af268721bf5b895ebb7199c7ca33"
+    }
+  ],
+  "packageCount": 11
+}

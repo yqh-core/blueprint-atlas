@@ -1,58 +1,80 @@
 name: Release blueprint source bundles
-
 on:
-  push:
-    tags:
-      - "blueprints-v*"
   workflow_dispatch:
     inputs:
-      version:
-        description: "Shared blueprint package version (for example 0.1.0)"
+      release_tag:
+        description: "Approved release tag, e.g. atlas-2026.12.04"
         required: true
         type: string
-
+      license_version:
+        description: "Exact approved licence version, e.g. 1.0.0"
+        required: true
+        type: string
+      rights_approval_reference:
+        description: "Repository path to an approved JSON record under rights/approvals/, e.g. rights/approvals/owner-approval-001.json"
+        required: true
+        type: string
 permissions:
   contents: write
-
+concurrency:
+  group: blueprint-atlas-source-release-${{ inputs.release_tag }}
+  cancel-in-progress: false
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Checkout immutable release source
-        uses: actions/checkout@v7
+      - name: Checkout exact main source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
-      - name: Verify release source is on main
-        run: |
-          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && [ "${GITHUB_REF_NAME}" != "main" ]; then echo "Manual releases must run from main"; exit 1; fi
-          git fetch origin main
-          if [ "${GITHUB_EVENT_NAME}" = "push" ]; then git merge-base --is-ancestor "$GITHUB_SHA" origin/main; fi
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
-      - name: Validate registry, schema, rights and package versions
+          cache: npm
+      - name: Install from lockfile
+        run: npm ci
+      - name: Verify publisher attestation, external-use rights and licence approval
+        env:
+          BLUEPRINT_RELEASE_TAG: ${{ inputs.release_tag }}
+          BLUEPRINT_LICENSE_VERSION: ${{ inputs.license_version }}
+          BLUEPRINT_RIGHTS_APPROVAL_REFERENCE: ${{ inputs.rights_approval_reference }}
+        run: node scripts/validate-release-authorization.mjs
+      - name: Run full verification before packaging
+        run: npm run check
+      - name: Build versioned source bundles
+        env:
+          BLUEPRINT_RELEASE_TAG: ${{ inputs.release_tag }}
+          BLUEPRINT_LICENSE_VERSION: ${{ inputs.license_version }}
+          BLUEPRINT_RIGHTS_APPROVAL_REFERENCE: ${{ inputs.rights_approval_reference }}
         run: |
-          npm run registry:check
-          npm run package:schema:check
-          if grep -R '"commercialLicense": "not granted"' blueprints/*/manifest.json; then echo "External-use licence is not approved for every package; release blocked."; exit 1; fi
-          VERSION="${GITHUB_REF_NAME#blueprints-v}"
-          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then VERSION="${{ inputs.version }}"; fi
-          BLUEPRINT_RELEASE_VERSION="$VERSION" node scripts/package-blueprints.mjs
-          echo "BLUEPRINT_RELEASE_VERSION=$VERSION" >> "$GITHUB_ENV"
+          npm run package:blueprints
+          node scripts/write-release-manifest.mjs
+      - name: Refuse to overwrite an existing release tag
+        env:
+          BLUEPRINT_RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/$BLUEPRINT_RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release tag already exists; create a new tag for any correction."
+            exit 1
+          fi
       - name: Publish ZIPs and checksums
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BLUEPRINT_RELEASE_TAG: ${{ inputs.release_tag }}
+          BLUEPRINT_LICENSE_VERSION: ${{ inputs.license_version }}
+          BLUEPRINT_RIGHTS_APPROVAL_REFERENCE: ${{ inputs.rights_approval_reference }}
         run: |
-          TAG="blueprints-v${BLUEPRINT_RELEASE_VERSION}"
           NOTES="$(mktemp)"
           cat > "$NOTES" <<EOF
-          Blueprint Atlas source bundle release ${BLUEPRINT_RELEASE_VERSION}.
+          Blueprint Atlas source bundle release $BLUEPRINT_RELEASE_TAG.
 
-          Each archive contains a complete runnable package with its manifest, prompt, design system, README, tests, licence boundary and changelog. SHA-256 checksum files are attached beside each ZIP.
+          Source commit: $GITHUB_SHA
+          Approved licence version: $BLUEPRINT_LICENSE_VERSION
+          Rights approval reference: $BLUEPRINT_RIGHTS_APPROVAL_REFERENCE
 
-          Verify before extraction with sha256sum -c <archive>.sha256.
-          Review each package LICENSE.md; source availability does not grant commercial redistribution rights.
+          Every archive includes its package manifest, documentation, evidence, rights notice and SHA-256 checksum. Review the bundled licence for the exact permitted use.
           EOF
-          gh release create "$TAG" /tmp/blueprint-atlas-packages/*.zip /tmp/blueprint-atlas-packages/*.sha256 --title "Blueprint Atlas source bundles ${BLUEPRINT_RELEASE_VERSION}" --notes-file "$NOTES"
+          gh release create "$BLUEPRINT_RELEASE_TAG" /tmp/blueprint-atlas-packages/*.zip /tmp/blueprint-atlas-packages/*.sha256 /tmp/blueprint-atlas-packages/SHA256SUMS.txt /tmp/blueprint-atlas-packages/release-manifest.json --target "$GITHUB_SHA" --title "Blueprint Atlas source bundles $BLUEPRINT_RELEASE_TAG" --notes-file "$NOTES"

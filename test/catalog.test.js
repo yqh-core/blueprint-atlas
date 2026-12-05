@@ -5,7 +5,7 @@ import { blueprints, categories, quickTags, taxonomyGroups, filterBlueprints, bu
 test("catalog has unique, complete blueprint records", () => {
   const ids = blueprints.map(item => item.id);
   assert.equal(new Set(ids).size, ids.length, "blueprint ids must be unique");
-  assert.ok(blueprints.length >= 14, "catalog should contain four concept briefs and ten runnable packages");
+  assert.ok(blueprints.length >= 15, "catalog should contain four concept briefs and eleven runnable packages");
   for (const item of blueprints) {
     for (const field of ["title", "category", "description", "audience", "goal", "revenue", "stack", "visual", "preview"]) {
       assert.ok(typeof item[field] === "string" && item[field].trim(), `${item.id} is missing ${field}`);
@@ -61,7 +61,7 @@ test("quick tags are grounded in package metadata and combine with AND semantics
 });
 
 test("evidence filter separates concept specifications from verified packages", () => {
-  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 10);
+  assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).length, 11);
   assert.equal(filterBlueprints(blueprints, { evidence: "concept" }).length, 4);
   assert.equal(filterBlueprints(blueprints, { evidence: "built" }).length, 0);
   assert.equal(filterBlueprints(blueprints, { evidence: "automated-verified" }).some(item => item.id === "devtool-launch-kit"), true);
@@ -71,7 +71,7 @@ test("evidence filter separates concept specifications from verified packages", 
 test("sort modes are deterministic", () => {
   assert.equal(filterBlueprints(blueprints, { sort: "featured" })[0].id, "json-workbench");
   assert.equal(filterBlueprints(blueprints, { sort: "alpha" })[0].title, "AI product launch page");
-  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "tracepath-api-lifecycle-explainer");
+  assert.equal(filterBlueprints(blueprints, { sort: "newest" })[0].id, "fieldnote-pwa");
   assert.equal(filterBlueprints(blueprints, { query: "JSON", sort: "relevance" })[0].id, "json-workbench");
   assert.equal(filterBlueprints(blueprints, { query: "developer tool", sort: "relevance" })[0].id, "devtool-launch-kit");
 });
@@ -95,7 +95,7 @@ test("custom brief applies safe defaults and includes release gates", () => {
 
 
 test("buyer-task taxonomy is grouped, grounded and filterable", () => {
-  assert.deepEqual(taxonomyGroups.map(group => group.label), ["Type","Use case","Audience","Style","Interaction"]);
+  assert.deepEqual(taxonomyGroups.map(group => group.label), ["Type","Use case","Audience","Style","Interaction","Industry","Stack"]);
   for (const group of taxonomyGroups) for (const tag of group.tags) {
     assert.ok(blueprints.some(item => item.tags.includes(tag)), `${group.label} tag ${tag} must be grounded in catalogue metadata`);
   }
@@ -115,3 +115,45 @@ test("FORMA configurator is a runnable product customisation experience",()=>{co
 test("Creative Portfolio is a runnable case-study and enquiry experience",()=>{const item=blueprints.find(x=>x.id==="creator-portfolio");assert.ok(item);assert.equal(item.evidenceLevel,"automated-verified");assert.equal(item.demoUrl,"/blueprints/creative-portfolio/");assert.ok(item.features.some(x=>x.toLowerCase().includes("case stud")));assert.ok(item.features.some(x=>x.toLowerCase().includes("enquiry")));assert.match(item.licenseNote,/no external/i);});
 
 test("Tracepath is a runnable interactive explainer with explicit technical boundaries",()=>{const x=blueprints.find(p=>p.id==="tracepath-api-lifecycle-explainer");assert.ok(x);assert.equal(x.evidenceLevel,"automated-verified");assert.equal(x.demoUrl,"/blueprints/tracepath-api-lifecycle-explainer/");assert.ok(x.technicalBoundaries.some(t=>t.includes("not live telemetry")));assert.match(x.licenseStatus,/All rights reserved/i)});
+
+
+test("industry and implementation-stack facets are grounded and compose with AND filtering", () => {
+  const industry = taxonomyGroups.find(group => group.id === "industry");
+  const stack = taxonomyGroups.find(group => group.id === "stack");
+  assert.ok(industry && stack);
+  assert.equal(industry.collapsed, true, "specialised buyer facets should use progressive disclosure");
+  assert.equal(stack.collapsed, true, "technical facets should use progressive disclosure");
+  for (const group of [industry, stack]) {
+    for (const tag of group.tags) {
+      assert.ok(blueprints.some(item => item.tags.includes(tag)), `${group.label} facet ${tag} must map to a catalogue record`);
+    }
+  }
+  assert.equal(filterBlueprints(blueprints, { tags: ["Software & SaaS"] }).length, 3);
+  assert.equal(filterBlueprints(blueprints, { tags: ["Developer tools & infrastructure"] }).length, 5);
+  assert.equal(filterBlueprints(blueprints, { tags: ["Vite"] }).length, 4);
+  assert.equal(filterBlueprints(blueprints, { tags: ["SVG"] }).length, 2);
+  assert.equal(filterBlueprints(blueprints, { tags: ["Software & SaaS", "Vite"] }).length, 2);
+  assert.deepEqual(
+    filterBlueprints(blueprints, { tags: ["Software & SaaS", "Vite"] }).map(item => item.id).sort(),
+    ["ai-product-waitlist", "saas-conversion"]
+  );
+  assert.deepEqual(
+    filterBlueprints(blueprints, { tags: ["Commerce & retail", "Static HTML & CSS"] }).map(item => item.id).sort(),
+    ["commerce-store", "forma-modular-desk-configurator"]
+  );
+});
+
+test("Fieldnote is an installable offline-first PWA package with a local-only data boundary",()=>{
+ const item=blueprints.find(entry=>entry.id==="fieldnote-pwa");
+ assert.ok(item);
+ assert.equal(item.category,"Mobile App");
+ assert.equal(item.evidenceLevel,"automated-verified");
+ assert.equal(item.demoUrl,"/blueprints/fieldnote-pwa/");
+ assert.equal(item.previewMode,"live-embed");
+ assert.ok(item.tags.includes("Installable PWA"));
+ assert.ok(item.tags.includes("Work offline"));
+ assert.ok(item.features.some(feature=>feature.includes("IndexedDB")));
+ assert.ok(item.technicalBoundaries.some(boundary=>boundary.includes("no server API")));
+ assert.ok(item.productionHandoff.some(step=>step.includes("conflict handling")));
+ assert.match(item.licenseStatus,/All rights reserved/i);
+});

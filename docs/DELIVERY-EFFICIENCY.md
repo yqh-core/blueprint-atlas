@@ -1,6 +1,6 @@
 # Delivery efficiency and CI operating policy
 
-Updated: 2026-12-03
+Updated: 2026-12-06
 
 ## Objective
 
@@ -63,13 +63,15 @@ A commercial-quality slice is not complete when the code compiles. It includes b
 - DORA working in small batches: https://dora.dev/capabilities/working-in-small-batches/
 - Vercel Skills CLI local source support: https://github.com/vercel-labs/skills/blob/main/docs/commands.md
 
-## Cloudflare Pages build efficiency
+## Cloudflare Workers build and acceptance efficiency
 
-- GitHub Actions is the full quality gate: clean installs, unit/syntax checks, build/HTTP smoke, package verification, Registry consumer install and Chromium browser acceptance.
-- Cloudflare Pages Git integration should run only `npm run build` and publish `dist`. Do not duplicate the full `npm run check` suite on every PR preview deployment.
-- Git integration creates preview deployments on branch/PR pushes and automatically deploys the production branch. Batch changes into one coherent push.
-- Keep the chosen Git integration mode; Cloudflare does not allow a Git-integrated Pages project to be converted later to Direct Upload.
-- Verify the first production deployment with `npm run smoke:deployed -- https://YOUR-PAGES-URL`.
+- The production host is a Cloudflare Worker with static assets, configured in `wrangler.jsonc`; use Wrangler as the single deploy/configuration path. Do not describe the live project as Cloudflare Pages.
+- GitHub Actions owns the full quality gate: lockfile install, syntax/unit/build/HTTP checks, source ZIP and checksum validation, Registry clean-consumer install, Worker dry-run and Chromium acceptance.
+- Cloudflare Workers Builds is the deployment transport, not a second full test runner. Do not duplicate `npm run check` and all browser suites in the Cloudflare build.
+- `preview-smoke.yml` runs independently on PR opened/synchronize/reopened/ready-for-review events, uses one concurrency group per PR, resolves the Preview belonging to the exact PR head SHA, then checks deployed build metadata, routes, same-origin framing, canonical URLs, robots/noindex and sitemap policy.
+- `online-smoke.yml` runs on main pushes affecting production inputs. For a production-input change it waits for `BUILD-INFO.txt` to report the exact merge SHA before checking the live Worker; acceptance-tooling-only changes test the currently deployed revision without pretending they changed the product.
+- Batch changes into one coherent branch update. A single PR synchronize event intentionally starts one full CI run and one independent remote Preview check; these are complementary checks, not duplicate test matrices.
+- After merge, trust only the online smoke that confirms the exact deployed source SHA. A green PR CI or a successful Worker build by itself does not prove that the production Worker is serving the new commit.
 
 
 ## Measured correction — 2026-12-03 Actions history
@@ -240,3 +242,121 @@ PR #66 updated the smoke expectations from the canonical generator output and ad
 Reusable rule: when a page generator or client bundle changes, update its deployed smoke markers and test fixtures in the same batch. Prefer stable semantic markers and actual data/API wiring over stale marketing copy or implementation identifiers. Include critical client bundles in production smoke so CI evidence covers the deployed user path, not just the HTML shell.
 
 Preflight rule: run `node --check` for changed JavaScript modules, `python -m py_compile` for changed Python checks, YAML/Shell syntax validation for workflow changes, and the relevant unit/smoke suite before pushing whenever a local runtime is available. The PR CI remains the final exact-head gate, not the first syntax parser.
+
+
+## 2026-12-05 — Current PR #69 exact-head workflow evidence
+
+- CI Run #388 (`47500937089`) passed on PR head `f358cf5e5eedc61ddc7da738d361f91a503c2a33` with one `verify` job; all unit, build, package/registry, ten package Chromium, site browser, ten detail-layout and comparison checks passed.
+- Independent Preview acceptance Run #3 (`47500937092`) also passed on the same SHA. It resolved the exact Cloudflare Preview and remotely verified BUILD-INFO, all 70 routes, canonical/sitemap/robots Preview policy and frame/CSP behaviour.
+- These two workflows are intentionally separate gates: one validates source/build/package/browser quality; the other validates the actual remote Preview. Do not collapse them into one check or manually rerun either when the exact head is already green.
+- The latest run sequence also contained superseded failing/cancelled heads before the final green SHA. This reinforces the existing cause analysis: reduce partial commits and branch-head churn, not test coverage or concurrency protection.
+- Keep one full CI verify job, one PR Preview smoke job, SHA-pinned actions, caches and per-branch/per-PR `cancel-in-progress`. Prepare UI, catalogue data, tests, screenshots/evidence and documentation before one consolidated push.
+
+
+## 2026-12-05 — PWA category delivery
+
+- Built Fieldnote as one vertical slice: runnable UI, installable manifest/icons, Service Worker/offline flow, IndexedDB task data, local export, buyer detail metadata, docs, manifest and Chromium checks.
+- No PWA plugin or runtime dependency was added. Vite PWA and Workbox were research references; native browser APIs fit the static Worker delivery model.
+- Updated catalogue, comparison, detail route, homepage proof points, Registry, package archive guards, Git-blob inventory, central provenance, deployment smoke and one targeted step in the existing verify job.
+- An intermediate source snapshot pins exact package blob IDs. The PR ref advances only after the final Registry and documentation commit is ready.
+- Validate only the consolidated exact head. Avoid duplicate manual workflow dispatches.
+
+
+## 2026-12-06 — Exact-SHA smoke and Worker Preview timing correction
+
+- CI Run `47540587108` on head `77f277f818edd89906f2f2a9425a75b1f4f04d82` passed all **72 Node tests**, and the build generated 15 detail routes (11 runnable + 4 concept briefs) plus an 11-package comparison matrix. The following HTTP Smoke failed only because its expected Fieldnote troubleshooting sentence was compared as raw text while the generated HTML correctly encoded the apostrophe in `browser's` as `&#39;`. The fix compares all product-specific instructional strings using the same HTML-escaping rule as the renderer; no product copy or output security was weakened.
+- The earlier exact-SHA Preview run timed out its six-minute comment poll at approximately `16:03:41Z`. Cloudflare's existing PR bot comment was updated at `16:04:19Z` with the exact SHA `7a0b65277985bdf7c367062f5fb5150f0faa368d` and an immutable `workers.dev` deployment URL—about 38 seconds after the resolver had already failed. This is a publication race, not proof that the Worker build failed.
+- The Preview resolver now uses two sequential gates: (1) poll GitHub Check Runs for the latest `Workers Builds: ...` check whose `head_sha` exactly equals the requested SHA, and require `completed/success`; (2) poll the PR's Cloudflare bot comment for that exact SHA's HTTPS `workers.dev` deployment URL. Failed or missing builds remain fail-closed. The Preview workflow grants only `checks: read` in addition to its existing read permissions and allows 15 minutes for build publication plus remote smoke.
+- Do not start the comment timer before the Cloudflare build completes. Do not accept a stale branch URL or production hostname. Prefer the immutable deployment URL in `deployment_urls` because it identifies the exact tested artifact.
+- Cloudflare's current Workers documentation says Preview Builds must be enabled in Worker → Settings → Build → Branch control, and the Preview command must be `npx wrangler preview` (Wrangler 4.135.0+); at least one Preview host (workers.dev or custom domain) must be enabled. The repository's empty `previews: {}` block is valid when no Preview-specific bindings/settings are needed; hostname enablement is an account/dashboard setting, not a guessed Wrangler key. See `docs/CLOUDFLARE-PAGES-SETUP.md`.
+
+
+## Registry consistency lesson — 2026-12-06
+
+The candidate's HTTP Smoke now passes all 99 local build routes. The next gate, `registry:check`, found that Fieldnote's manifest `summary` and `runtime` had been edited without regenerating the root `registry.json`. The 11 item IDs and each package's file list were already complete; only the generated description/runtime fields were stale.
+
+- Treat `manifest.json` as the package metadata source of truth and `registry.json` as generated output.
+- Whenever package metadata or file membership changes, run `npm run registry:generate` in the same development batch, then require `npm run registry:check` to prove byte-for-byte determinism.
+- Do not weaken the registry check to compare only package IDs or omit descriptions/runtime fields. The mismatch was a real delivery inconsistency, not a flaky test.
+- Keep one full CI run after the consolidated change; the existing verify job already orders source smoke before registry validation and should continue to fail fast.
+
+
+## Browser acceptance and asynchronous UI state — 2026-12-06
+
+Fieldnote uses IndexedDB and intentionally updates the visible queue only after its write transaction completes. The browser test previously called `.count()` immediately after clicking submit; that tested event dispatch timing rather than the persisted UI state.
+
+- For asynchronous create/update/delete flows, wait for an observable committed state (target card visible/detached, counters updated, expected filtered row count) with a bounded timeout.
+- After reload, wait for the persisted row to reappear; after offline reload, wait for the app shell and persisted task collection to hydrate.
+- Avoid arbitrary sleeps as a substitute for state assertions. Retain assertions for exact counts, IndexedDB persistence, export contents, offline operation, no remote requests and mobile overflow.
+- When any package source file changes, refresh its Git blob SHA and UTF-8 byte count in the package source inventory; update per-package/global totals and the matching provenance reference as one batch. The inventory `sourceCommit`/tree must point to the snapshot commit whose tree contains the changed files.
+
+
+## Catalogue evolution and sort-test contracts — 2026-12-06
+
+When adding a new catalogue record, review all assertions that encode ordering semantics. The homepage `newest` sort is intentionally driven by descending `added`, not by insertion order or a hardcoded product name. Fieldnote's catalogue sequence (21) exceeds Tracepath (18), so the expected newest entry must change with the catalogue data.
+
+- Keep tests tied to stable product IDs, not only visible titles.
+- Assert the expected ordering semantics from source metadata; do not freeze a previous product as first after catalogue growth.
+- Do not change product sort behaviour solely to satisfy an outdated test.
+- When evidence, catalogue records or products are added, update the buyer journey tests and route/demo smoke in the same batch.
+
+
+## Remote Service Worker acceptance — 2026-12-06
+
+The Fieldnote Worker is an app-shell cache with versioned cache names, install-time `cache.addAll(SHELL_FILES)`, activation cleanup and `clients.claim()`. Navigation requests use network-first, then cached page/offline fallback; static resources use cache-first; updates use an explicit `SKIP_WAITING` message.
+
+Remote smoke must assert the API actually implemented:
+- `caches.open(CACHE_NAME)` and `cache.addAll(SHELL_FILES)` for install-time app-shell caching.
+- `self.clients.claim()` for activation handover.
+- Navigation request handling and `offline.html` fallback.
+- The message-based update contract.
+
+Do not assert a nonexistent shortcut such as `caches.addAll`. The deployed source and unit fixture must use the same expected worker contract. A 404 or missing navigation fallback remains a hard failure.
+
+
+### Unit fixture parity
+
+A strict remote content assertion can be defeated by a mock fixture that diverges from production syntax even when the behaviour is equivalent. The Service Worker unit fixture now mirrors the same quotes and method structure as the shipped worker. Keep mock route responses semantically and textually aligned with the current built asset when route assertions inspect literal implementation tokens; update both together whenever that asset changes.
+
+
+## Catalogue-driven browser assertions — 2026-12-06
+
+The comparison page derives its available products from the canonical verified catalogue and writes that inventory to `dist/compare/comparison.json`. Browser acceptance must read that build artifact rather than hard-code the current package count.
+
+- Assert the comparison ID array is non-empty and unique.
+- Assert rendered checkbox IDs match the generated package ID array in order.
+- Assert the number of runnable demo links matches the same inventory.
+- Keep behavioural limits independent of catalogue scale: no more than three selected items, 18 comparison dimensions, selected matrix cells = dimensions × selected products, plus handoff cards, difference-only, zero-selection state, mobile layout and CSP checks.
+- A new catalogue item should automatically expand selector/demo assertions without weakening comparison constraints or editing a magic count.
+
+## Exact-SHA Preview URL source and API-token boundary — 2026-12-06
+
+Workers Builds Check Runs expose a Cloudflare Details URL containing the account ID and unique Build UUID. Prefer Cloudflare's documented Get Build API over parsing bot comments: request the build by UUID, compare its commit hash and UUID with the exact GitHub Check Run, require `build_outcome=success`, and accept only its HTTPS `preview_url` when it is not the production hostname. If the preview artifact is not yet available, poll the same Build API record for a bounded interval. Keep the exact-SHA PR-comment method as fallback, not the primary API.
+
+The Cloudflare Builds API requires a user-scoped token, not the Worker Build Token UUID. Store it as the GitHub Actions repository secret `CLOUDFLARE_API_TOKEN`; never echo it. The documented permissions are Workers Builds Configuration: Edit and Workers Scripts: Read. If the token is absent, exact-SHA PR-comment fallback remains active and must fail closed when there is no matching URL. A green Worker Build check alone is not remote HTTP acceptance.
+
+## 2026-12-06 — Measured PR #69 validation and bounded Preview fallback
+
+- The latest full CI verify job completed in about 2 minutes 25 seconds. One Ubuntu job remains the right topology: its sequential checks already passed all 11 package browser suites, 11 detail-page responsive compositions and comparison interactions; splitting them into a matrix would add runners and artifact coordination without reducing measured total time.
+- The independent Preview job took about 2 minutes 14 seconds. The Cloudflare Build check completed successfully, but the workflow had no `CLOUDFLARE_API_TOKEN`; its exact-SHA PR-comment fallback then spent roughly 90 seconds polling without finding a URL. The remote HTTP smoke step never started.
+- The resolver's default comment fallback is now 10 attempts × 5 seconds (50 seconds), sufficient to cover the previously observed delayed-comment window while bounding an unproductive wait. When configured, the Cloudflare Get Build API remains the preferred URL source. All paths still require exact PR SHA, successful Worker Build and a non-production HTTPS Preview URL; no stale URL fallback is permitted.
+- This is a bounded-failure improvement, not a Preview acceptance bypass. Until a token or valid Cloudflare Preview configuration is available, the PR Preview check correctly remains red and PR #69 must not be treated as remotely accepted.
+- Normal workflow remains: one coherent batch commit, automatic PR synchronize, one exact-head CI/Preview pair, inspect once. No matrix, manual dispatch, test removal or extra CI workflow was added.
+
+
+## 2026-12-06 — Inventory-driven browser acceptance
+
+The 11th runnable package correctly changed the homepage inventory from 10 to 11. The full-site browser test still encoded the previous count in several places (total cards, runnable kits, tag results and SaaS category count). Fix the test contract, not the catalogue, by deriving expected totals from the rendered UI:
+
+- Parse the initial result summary for total blueprints.
+- Parse the evidence summary for concept and CI-verified totals, and assert their sum equals the total.
+- Verify hero proof, stat strip and quality label all match the same inventory.
+- After applying a category/tag filter, compare visible cards with the count exposed by that facet; do not freeze a count that naturally changes as new products are added.
+- Retain identity assertions for representative products and key interaction outcomes. Dynamic counts must not turn the browser test into a superficial "whatever appeared is correct" test.
+
+This supports category expansion while still detecting disagreement between the catalogue, page copy and filters.
+
+
+## 2026-12-06 — Browser text-transform and facet-count contracts
+
+CSS text-transform may change the visible text returned by browser automation's `inner_text()`. Browser acceptance that parses visible status summaries must normalize case or use case-insensitive parsing. Do not weaken the assertions: still reconcile total catalogue items against runnable + concept totals, assert hero/stat/quality counts, and compare filtered card counts against the count the facet itself exposes. Avoid hard-coded category counts when the UI already provides an authoritative count.

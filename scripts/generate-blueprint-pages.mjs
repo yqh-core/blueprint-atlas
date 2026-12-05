@@ -93,13 +93,20 @@ function renderPage(item) {
     ? `<section class="detail-section" id="technical-boundaries"><div class="detail-section-heading"><span>05 / TECHNICAL BOUNDARIES</span><h2>What is—and is not—included</h2></div><ul class="detail-feature-list">${list(item.technicalBoundaries)}</ul></section>`
     : "";
   const buyerDecisionHtml = item.buyerFit && item.notFor
-    ? `<section class="detail-buyer-decision" id="buyer-fit" aria-label="Buyer fit"><article class="detail-buyer-card is-fit"><span>GOOD FIT</span><p>${escapeHtml(item.buyerFit)}</p></article><article class="detail-buyer-card is-not-fit"><span>NOT THE RIGHT FIT WHEN</span><p>${escapeHtml(item.notFor)}</p></article></section>`
+    ? `<section class="detail-buyer-decision-wrap shell" id="buyer-fit" aria-labelledby="buyer-decision-title"><div class="detail-buyer-decision-heading"><span>BUYER DECISION / FIT CHECK</span><h2 id="buyer-decision-title">Is this the right starting point?</h2><p>Check the intended buyer and the production boundary before investing time in the implementation.</p></div><div class="detail-buyer-decision"><article class="detail-buyer-card is-fit"><span>GOOD FIT</span><p>${escapeHtml(item.buyerFit)}</p></article><article class="detail-buyer-card is-not-fit"><span>NOT THE RIGHT FIT WHEN</span><p>${escapeHtml(item.notFor)}</p></article></div></section>`
+    : "";
+  const integrationCostDriversHtml = item.integrationCostDrivers?.length
+    ? '<section class="detail-section" id="integration-cost-drivers"><div class="detail-section-heading"><span>BUYER COST DRIVERS / PRODUCTION SCOPE</span><h2>What drives integration effort?</h2><p>These are scope drivers to price against your existing systems—not implementation-hour estimates, vendor quotes or included services.</p></div><ul class="detail-feature-list">' + list(item.integrationCostDrivers) + '</ul></section>'
     : "";
   const productionHandoffHtml = item.productionHandoff?.length
     ? `<section class="detail-section" id="production-handoff"><div class="detail-section-heading"><span>PRODUCTION HANDOFF / INTEGRATION CHECKLIST</span><h2>What needs to happen before launch</h2><p>These are production integration requirements, not features included in this browser demo.</p></div><ol class="detail-handoff-list">${item.productionHandoff.map((step, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><p>${escapeHtml(step)}</p></li>`).join("")}</ol></section>`
     : "";
+  const operationalOwnershipHtml = item.operationalOwnership
+    ? `<section class="detail-section" id="operational-ownership"><div class="detail-section-heading"><span>ONGOING OPERATIONS / OWNERSHIP</span><h2>Who owns it after launch?</h2><p>Responsibilities for an implementation based on this blueprint—not managed services included in the demo.</p></div><p>${escapeHtml(item.operationalOwnership)}</p></section>`
+    : "";
   const troubleshootingHtml = (item.troubleshooting || []).map((entry, index) => `<details><summary>${escapeHtml(["Why is this happening?", "What should I check next?", "What is required before production?"][index] || "Troubleshooting note")}</summary><p>${escapeHtml(entry)}</p></details>`).join("");
   const themeClass = runnable ? `detail-theme-${item.id}` : "";
+  const layoutClass = runnable ? `detail-layout-${item.id}` : "";
   const artDirection = item.visual || `${item.category} product system`;
   return `<!doctype html>
 <html lang="en">
@@ -120,7 +127,7 @@ function renderPage(item) {
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">${jsonLd}</script>
 </head>
-<body class="detail-page ${runnable ? "is-runnable" : "is-concept"}${themeClass ? " " + escapeHtml(themeClass) : ""}" data-art-direction="${escapeHtml(artDirection)}">
+<body class="detail-page ${runnable ? "is-runnable" : "is-concept"}${themeClass ? " " + escapeHtml(themeClass) : ""}${layoutClass ? " " + escapeHtml(layoutClass) : ""}" data-art-direction="${escapeHtml(artDirection)}">
   <a class="skip-link" href="#detail-main">Skip to blueprint details</a>
   <header class="site-header detail-site-header"><div class="header-inner shell">
     <a class="brand" href="/" aria-label="Blueprint Atlas home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>blueprint<span class="brand-light">atlas</span></span></a>
@@ -145,16 +152,18 @@ function renderPage(item) {
       </div>
       <div class="detail-facts"><div><span>AUDIENCE</span><strong>${escapeHtml(item.audience)}</strong></div><div><span>TARGET REVENUE MODEL</span><strong>${escapeHtml(item.revenue)}</strong></div><div><span>TECHNICAL FOUNDATION</span><strong>${escapeHtml(item.stack)}</strong></div><div><span>EVIDENCE</span><strong>${escapeHtml(item.evidenceLabel || "Concept specification")}</strong></div></div>
     </section>
+    ${buyerDecisionHtml}
     ${liveDemoHtml}
     <section class="detail-content shell">
       <div class="detail-main-column">
         <section class="detail-section" id="brief"><div class="detail-section-heading"><span>01 / THE BRIEF</span><h2>The job this blueprint solves</h2></div><p>${escapeHtml(item.description)}</p><div class="detail-callout"><span>CONVERSION PATH</span><p>${escapeHtml(item.conversionPath)}</p></div></section>
-        ${buyerDecisionHtml}
         <section class="detail-section" id="capabilities"><div class="detail-section-heading"><span>02 / CAPABILITIES</span><h2>${runnable ? "What works in this demo" : "What you will build"}</h2></div><ul class="detail-feature-list">${list(item.features)}</ul></section>
         <section class="detail-section" id="structure"><div class="detail-section-heading"><span>03 / STRUCTURE</span><h2>Page and workflow map</h2></div><ol class="detail-page-map">${(item.sections || []).map((section, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><strong>${escapeHtml(section)}</strong></li>`).join("")}</ol></section>
         ${walkthroughHtml}
         ${boundariesHtml}
+        ${integrationCostDriversHtml}
         ${productionHandoffHtml}
+        ${operationalOwnershipHtml}
         <section class="detail-section" id="implementation"><div class="detail-section-heading"><span>IMPLEMENTATION / BUILD REQUIREMENTS</span><h2>Build requirements</h2></div><div class="detail-requirements"><div><span>Suggested stack</span><p>${escapeHtml(item.stack)}</p></div><div><span>Runtime</span><p>${escapeHtml(item.runtime || "Select a maintainable runtime based on the project requirements.")}</p></div><div><span>Visual direction</span><p>${escapeHtml(item.visual)}</p></div><div><span>Prerequisites</span><p>${escapeHtml((item.prerequisites || ["Review the package README and verify the target environment before implementation."]).join(" "))}</p></div><div><span>Declared runtime dependencies</span><p>${runnable ? escapeHtml(declaredDependencies) : "Confirm dependencies when implementing this concept."}</p></div>${runnable ? `<div><span>Data handling</span><p>${escapeHtml(dataHandling)}</p></div><div><span>Manifest schema</span><p>${escapeHtml(manifest?.schemaVersion || "Legacy manifest without explicit schemaVersion")}</p></div>` : ""}</div></section>
         <section class="detail-section" id="quick-start"><div class="detail-section-heading"><span>GET STARTED / QUICK START</span><h2>Quick start</h2></div>${quickStart}</section>
         <section class="detail-section" id="build-prompt"><div class="detail-section-heading"><span>BUILD PROMPT / REUSABLE SPECIFICATION</span><h2>Implementation prompt</h2></div><p>The prompt below describes the intended outcome, design direction, required capabilities and release checks. Adapt the variables to your own product before implementation.</p><details class="detail-prompt"><summary>View full implementation prompt <span>＋</span></summary><pre id="implementation-prompt">${escapeHtml(prompt)}</pre><button class="detail-button detail-button-secondary" type="button" data-copy-prompt>Copy full prompt <span>⧉</span></button></details></section>
@@ -164,7 +173,7 @@ function renderPage(item) {
         <nav class="detail-toc" aria-label="On this page">
           <span class="detail-side-kicker">ON THIS PAGE</span>
           <div class="detail-toc-links">
-            ${item.demoUrl ? '<a href="#live-demo">Live demo</a>' : ""}<a href="#brief">Overview</a>${item.buyerFit && item.notFor ? '<a href="#buyer-fit">Buyer fit</a>' : ""}<a href="#capabilities">What works</a><a href="#structure">Page map</a><a href="#demo-walkthrough">Demo walkthrough</a><a href="#technical-boundaries">Technical boundaries</a>${item.productionHandoff?.length ? '<a href="#production-handoff">Production handoff</a>' : ""}<a href="#implementation">Build requirements</a><a href="#quick-start">Quick start</a><a href="#build-prompt">Build prompt</a><a href="#package-contents">Package contents</a><a href="#questions">Questions</a>
+            ${item.demoUrl ? '<a href="#live-demo">Live demo</a>' : ""}<a href="#brief">Overview</a>${item.buyerFit && item.notFor ? '<a href="#buyer-fit">Buyer fit</a>' : ""}<a href="#capabilities">What works</a><a href="#structure">Page map</a><a href="#demo-walkthrough">Demo walkthrough</a><a href="#technical-boundaries">Technical boundaries</a>${item.integrationCostDrivers?.length ? '<a href="#integration-cost-drivers">Integration cost drivers</a>' : ""}${item.productionHandoff?.length ? '<a href="#production-handoff">Production handoff</a>' : ""}${item.operationalOwnership ? '<a href="#operational-ownership">Ongoing ownership</a>' : ""}<a href="#implementation">Build requirements</a><a href="#quick-start">Quick start</a><a href="#build-prompt">Build prompt</a><a href="#package-contents">Package contents</a><a href="#questions">Questions</a>
           </div>
         </nav>
         <section class="detail-side-card"><span class="detail-side-kicker">QUALITY EVIDENCE</span><h2>${escapeHtml(status)}</h2><p>${escapeHtml(item.evidenceNote || "This entry is a concept specification. No completed build, automated verification or real-user outcome is claimed.")}</p><p class="detail-rights-note">Automated checks do not establish human design review, production deployment or market demand.</p></section>
@@ -228,6 +237,7 @@ function renderMarkdown(item) {
     const manifest = manifestById[item.id] || {};
     markdown += "## Runtime and data handling\n\n- **Declared dependencies:** " + (manifest.dependencies?.length ? manifest.dependencies.join(", ") : "None declared in package manifest") + "\n- **Data handling:** " + (manifest.dataHandling || "Not separately documented in the package manifest.") + "\n- **Manifest schema:** " + (manifest.schemaVersion || "Legacy manifest without explicit schemaVersion") + "\n\n";
   }
+  if (runnable && item.operationalOwnership) markdown += "## Ongoing operational ownership\n\n" + item.operationalOwnership + "\n\n";
   markdown += markdownList("Capabilities", item.features);
   markdown += markdownList("Page and workflow map", item.sections);
   markdown += markdownList("Quick start", item.quickStartSteps || (runnable ? ["Open the live demo and test the primary workflow.", "Read the package README and DESIGN.md.", "Replace documented variables with real project data.", "Run package checks and review integration boundaries."] : ["Confirm the audience, outcome and conversion path.", "Adapt the brief and implementation prompt.", "Build an original implementation; no runnable package is included.", "Verify desktop, mobile and integration boundaries."]));

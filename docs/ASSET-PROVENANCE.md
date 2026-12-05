@@ -1,6 +1,6 @@
 # Blueprint Atlas — source, asset and licence provenance
 
-**Review date:** 2026-12-04  
+**Review date:** 2026-12-05  
 **Repository:** https://github.com/yqh-core/blueprint-atlas  
 **Scope:** ten runnable packages, shared site assets, package/runtime dependencies, CI-only tools and rights notices.
 
@@ -16,7 +16,7 @@ The repeatable inventory found:
 - No remote script, stylesheet, image, iframe, CSS asset or direct external network request in package runtime code.
 - Root and all package rights remain **All Rights Reserved**. No external-use, commercial, client-delivery, redistribution or resale permission is granted.
 
-The machine-readable inventory is assets/provenance.json. CI enforces package manifest fields, local asset references, shared-media inventory, file sizes, dependency declarations, rights notices and absence of unreviewed remote runtime assets.
+The linked machine-readable inventories are `assets/provenance.json` (package, dependency, media, licence and rights status) and `assets/package-source-manifest.json` (all 123 tracked files within the ten runnable packages, with file-level Git blob SHA-1 and byte-size records). CI enforces exact package-file set parity, file-content identities, shared-media identities, package/root licence identities, dependency declarations, local asset references and the absence of unreviewed remote runtime assets. The same direct-network scan covers the shipped site modules under src/ and the Worker entrypoint worker.js, not only the ten product packages.
 
 **Important boundary:** this is a technical repository inventory, not a legal opinion or independent proof of authorship. Publisher authorship attestation and final commercial licence approval remain pending.
 
@@ -131,3 +131,17 @@ The audit now cross-checks, for every runnable package:
 - the complete shared-media file inventory and screenshot hashes/byte sizes.
 
 A new or changed third-party asset remains fail-closed until its exact creator, canonical source, licence identifier/text, attribution, permitted use and file hash are recorded. The automated inventory does not approve legal rights. Publisher attestation remains a separate owner action.
+
+
+## 3. File-level package source identity — 2026-12-05
+
+The package source manifest records **123 tracked files across ten runnable packages** (425,775 bytes in the recorded snapshot). It covers each package's application code, HTML, CSS, README, Prompt, Design, testing notes, changelog, manifest, package-specific licence and browser acceptance script. Every record includes the repository path, package ID, Git file mode, byte length and Git blob SHA-1. The source snapshot is commit `0534c71f0c3439dbb9f6d4192cc180a203e5e8ef` with actual Git Tree SHA `176ad3816ddbfa93522be0b4259e05f9cb76ee47`.
+
+The CI audit verifies the exact package file list and recomputes every Git blob ID from the checked-out bytes. Any unregistered file, missing file, duplicate/unsafe path, byte-size change or content hash mismatch fails the gate. Intentional package edits must include an updated source inventory in the same development batch.
+
+This records which bytes are in the repository. It does not prove authorship, historical originality or legal title. Publisher attestation is still pending for all ten packages; external use and commercial use remain not granted.
+
+
+## Source archive verification — 2026-12-05
+
+Each package ZIP is now checked against the exact per-file source inventory twice: once before packaging and once after extraction. The package builder rejects extra/missing paths, byte-length drift and Git blob SHA-1 mismatches. The release manifest adds a SHA-256 digest for the global and per-package source inventory records alongside the SHA-256 of each ZIP. This links delivery artifacts to a reproducible source snapshot without changing the rights notice or granting external-use permissions.

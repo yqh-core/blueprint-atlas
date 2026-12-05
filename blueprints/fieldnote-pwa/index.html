@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17251e">
+  <meta name="description" content="A privacy-first field worklog that stays useful offline. Install it, organise visits and keep checklists on your device.">
+  <meta name="color-scheme" content="light">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
+  <title>Fieldnote — Offline Worklog</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="side-rail" aria-label="Workspace navigation">
+      <a class="brand" href="./" aria-label="Fieldnote home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>fieldnote<small>FIELD OPERATIONS</small></span>
+      </a>
+      <div class="workspace-switcher">
+        <span class="workspace-avatar">N</span>
+        <span><strong>Northline field team</strong><small>Personal workspace</small></span>
+        <span class="switch-chevron" aria-hidden="true">⌄</span>
+      </div>
+      <nav class="rail-nav">
+        <a class="rail-link is-active" href="#today" aria-current="page"><span>◫</span> Today <small id="rail-open-count">0</small></a>
+        <a class="rail-link" href="#capture"><span>＋</span> Capture a task</a>
+        <a class="rail-link" href="#privacy"><span>⌑</span> Data & privacy</a>
+      </nav>
+      <div class="rail-bottom">
+        <span class="rail-kicker">BUILT FOR THE FIELD</span>
+        <p>Good work starts with a clear next step.</p>
+        <div class="rail-status"><span class="status-dot"></span><span>Local-first workspace</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="today">
+      <header class="topbar">
+        <div class="breadcrumb"><span>WORKSPACE</span><i>/</i><strong>Today</strong></div>
+        <div class="top-actions">
+          <div id="network-status" class="network-status" role="status" aria-live="polite"><span class="status-dot"></span><span>Checking connection</span></div>
+          <button class="button button-quiet" id="install-app" type="button">Install app <span aria-hidden="true">↗</span></button>
+          <button class="button button-dark" id="export-data" type="button">Export data <span aria-hidden="true">↓</span></button>
+        </div>
+      </header>
+
+      <section class="intro">
+        <div class="intro-copy">
+          <span class="eyebrow">TUESDAY / FIELD LOG 001</span>
+          <h1>Keep every visit <em>accounted for.</em></h1>
+          <p>A quiet place for the details that keep field work moving. Capture the next action, check it off and carry on — even without a signal.</p>
+        </div>
+        <div class="intro-stamp" aria-label="Offline first"><span class="stamp-ring">FN</span><small>OFFLINE<br>BY DESIGN</small></div>
+      </section>
+
+      <section class="summary-grid" aria-label="Task summary">
+        <article class="summary-card summary-primary"><span class="summary-label">OPEN TASKS</span><strong id="open-count">0</strong><small>Ready for the next visit</small><span class="summary-icon" aria-hidden="true">↗</span></article>
+        <article class="summary-card"><span class="summary-label">COMPLETED</span><strong id="done-count">0</strong><small>Recorded on this device</small><span class="summary-icon" aria-hidden="true">✓</span></article>
+        <article class="summary-card"><span class="summary-label">STORED LOCALLY</span><strong>100<span class="summary-percent">%</span></strong><small>No account or cloud sync</small><span class="summary-icon" aria-hidden="true">⌑</span></article>
+      </section>
+
+      <section class="work-section" aria-labelledby="work-heading">
+        <div class="section-heading">
+          <div><span class="eyebrow">YOUR WORK QUEUE</span><h2 id="work-heading">A clear list. A better day.</h2><p>These sample tasks are editable examples, not real job records.</p></div>
+          <span class="queue-count" id="queue-count">0 ITEMS</span>
+        </div>
+        <div class="list-toolbar">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="task-search" type="search" placeholder="Find a task" autocomplete="off" aria-label="Search tasks"></label>
+          <div class="filter-tabs" role="group" aria-label="Filter tasks">
+            <button type="button" class="filter-tab is-selected" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-tab" data-filter="open" aria-pressed="false">Open</button>
+            <button type="button" class="filter-tab" data-filter="done" aria-pressed="false">Done</button>
+          </div>
+        </div>
+        <div id="task-list" class="task-list" aria-live="polite" aria-relevant="additions text"></div>
+        <div id="empty-state" class="empty-state" hidden><span>✓</span><strong>Nothing on this list.</strong><p>Try another filter or capture a new task.</p></div>
+      </section>
+
+      <section class="privacy-strip" id="privacy">
+        <span class="privacy-mark" aria-hidden="true">⌑</span>
+        <div><strong>Your notes stay on this device.</strong><p>Fieldnote stores tasks in this browser using IndexedDB. Nothing is uploaded. Export a JSON backup before clearing site data or changing devices.</p></div>
+        <a href="#capture">Add a task <span>↗</span></a>
+      </section>
+      <footer class="page-footer"><span>FIELDNOTE / LOCAL WORKSPACE</span><span>NO ACCOUNT · NO TRACKING · NO CLOUD SYNC</span></footer>
+    </main>
+
+    <aside class="capture-panel" id="capture" aria-labelledby="capture-heading">
+      <div class="capture-topline"><span class="eyebrow">QUICK CAPTURE</span><span class="capture-index">01 / 01</span></div>
+      <div class="capture-heading"><span class="capture-icon" aria-hidden="true">＋</span><h2 id="capture-heading">Put it on the list.</h2><p>Save the next action while it is still fresh.</p></div>
+      <form id="task-form">
+        <label for="task-title">Task name <span>Required</span></label>
+        <input id="task-title" name="title" type="text" maxlength="90" placeholder="e.g. Check the site entrance" required>
+        <label for="task-category">Work type</label>
+        <select id="task-category" name="category">
+          <option>Site visit</option><option>Inspection</option><option>Follow-up</option><option>Inventory</option><option>Other</option>
+        </select>
+        <label for="task-note">Useful context <small>Optional</small></label>
+        <textarea id="task-note" name="note" rows="4" maxlength="320" placeholder="A detail you will want to remember…"></textarea>
+        <button class="button button-accent capture-submit" type="submit">Add to work queue <span>↗</span></button>
+        <p class="form-hint"><span>⌑</span> Saved locally as soon as you add it.</p>
+      </form>
+      <div class="capture-divider"></div>
+      <div class="install-card"><span class="install-card-icon">↗</span><div><strong>Take Fieldnote with you.</strong><p>Install the app for a focused, full-screen workspace that opens from your home screen.</p><button type="button" id="install-help">How installation works <span>→</span></button></div></div>
+      <div id="update-banner" class="update-banner" hidden><span>↻</span><div><strong>A new version is ready.</strong><small>Reload to apply the update.</small></div><button id="apply-update" type="button">Reload</button></div>
+    </aside>
+  </div>
+
+  <dialog class="help-dialog" id="install-dialog" aria-labelledby="install-dialog-title">
+    <div class="dialog-top"><span class="eyebrow">INSTALL FIELDNOTE</span><button type="button" id="close-install-help" aria-label="Close install instructions">×</button></div>
+    <h2 id="install-dialog-title">A worklog that travels with you.</h2>
+    <p id="install-dialog-intro">Add Fieldnote to your home screen for a standalone app window. It works offline after the first successful load.</p>
+    <div class="install-steps"><article><span>01</span><div><strong>Open the browser menu</strong><p>Use the browser's Install app or Add to Home Screen option.</p></div></article><article><span>02</span><div><strong>Confirm the installation</strong><p>Fieldnote appears alongside your other apps.</p></div></article><article><span>03</span><div><strong>Work without a signal</strong><p>Your task list remains on this device. Export a backup before changing devices.</p></div></article></div>
+    <button type="button" class="button button-dark dialog-done" id="close-install-done">Got it</button>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,54 +1,46 @@
-# Blueprint Atlas — authoritative continuity handoff
+# Blueprint Atlas — continuity handoff
 
-Updated: 2026-12-04
-Repository: https://github.com/yqh-core/blueprint-atlas
-Scope: Blueprint Atlas only.
+> **Latest exact-head checkpoint — 2026-12-06:** PR #69 head `7fac8af9c70d7f258517fba4a26598423d28787c`. CI Run [47546529928](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546529928) passed 76 tests, package/build/registry gates and 11 package-specific Chromium suites, then failed in the new browser helper because CSS text-transform caused result text to be uppercase while the parser expected title case. The parser is being corrected to ignore case; one hard-coded industry filter count is also replaced by the filter's reported count. Preview Run [47546529929](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546529929) confirmed exact-SHA Worker Build success but no exact-SHA PR-comment Preview URL appeared within 50 seconds; Cloudflare API token is not configured, and remote smoke did not execute. Do not call this remote acceptance. Production remains on PR #67; no commercial rights are granted.
+>
 
-## Current source and production deployment
 
-- Latest main and deployed product source: PR #67 merge `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
-- Production: https://blueprint-atlas.yqhgry.workers.dev.
-- PR #67 exact-head CI Run #47325297482 passed all syntax, Node, build, package ZIP/SHA, Registry, schema, catalogue, provenance, Worker dry-run and Chromium acceptance checks.
-- Production online acceptance Run #47325603095 passed 70 routes plus canonical URLs, sitemap, robots and frame policy; tested deployed source SHA exactly matches `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
-- PR #64 repaired online smoke workflow (merge `c584ad6ed8b161e50954d2f7717f098d466005a1`, CI Run #321). PR #66 aligned comparison smoke assertions and added deployed client-bundle checks (merge `5216abe9fe05a848ff89e44928a4e6220f3689a8`, CI Run #327); production Run #34 (`47303800935`) passed 70 routes.
-- Catalogue: 14 entries — 10 runnable packages, 4 concept briefs. All ten runnable packages have dedicated buyer journeys, real demos, package manifests, ZIP/SHA-256 and Registry validation. Comparison workspace retains 16 grounded dimensions across five groups.
-- PR #67 adds ten distinct product-level detail art directions, delivery profiles in comparison summaries, and continuous package-manifest-to-provenance-ledger consistency checks.
-- Package Schema v1.0.0 and Agent Skill are shipped. MCP/CLI remain deferred.
-- Rights: all ten packages remain All Rights Reserved; `commercialLicense: not granted`. Publisher authorship attestation remains pending. No commercial reuse, client delivery, paid downloads or checkout are authorised.
+> **Latest exact-head checkpoint — 2026-12-06:** PR #69 head `8a3e885ff077b883a409c1ab01cb35e796ed0f44`. Preview Run [47546167982](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546167982) **passed**: Cloudflare resolved the exact-SHA Preview `https://092ed985-blueprint-atlas.yqhgry.workers.dev`; remote smoke passed 81 routes plus Preview canonical, sitemap, robots and frame policy. CI Run [47546167960](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546167960) reached the final full-site Chromium check after the 76 Node tests, package/build/Registry checks and all 11 standalone package browser suites passed. It then exposed one stale assertion in `scripts/browser-check.py` (expected the old homepage runnable count `10` after the product count had correctly become `11`). This is a test-baseline defect, not a product browser failure. The follow-up source update reads total/runnable/concept counts from the rendered catalogue summary and uses category/tag facets' own result counts rather than hard-coded product totals. Re-run one exact-head CI and Preview cycle after the consolidated correction. Production remains on PR #67 source `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`; PR #69 remains unmerged/unpublished. All candidate package rights remain All Rights Reserved; no commercial or client-use entitlement is activated.
+>
 
-## Product and competitive strategy
+> **Latest verified checkpoint — 2026-12-06 (supersedes older head/run details below):** Active PR [#69](https://github.com/yqh-core/blueprint-atlas/pull/69), branch `feat/detail-structure-comparison-supply-chain`, latest inspected head `9bd228842bd9e3d5a6b0a4f2095935d914595aee`. Latest exact-head CI Run [47543747388](https://github.com/yqh-core/blueprint-atlas/actions/runs/47543747388) passed; its single verify job completed syntax/tests/build/HTTP smoke, schema/catalogue/provenance/workflow audits, Worker dry-run, 11 package Chromium suites, 11 desktop/mobile detail compositions, comparison browser acceptance, ZIP/SHA and clean Registry/Skill consumer checks. Exact-SHA Preview Run [47543747389](https://github.com/yqh-core/blueprint-atlas/actions/runs/47543747389) did **not** run remote HTTP smoke: Cloudflare Workers Build succeeded, but the workflow had no `CLOUDFLARE_API_TOKEN` and no matching exact-SHA PR bot comment/Preview URL. This is an environment/Preview-address blocker, not a product-test pass or a product defect. Do not reuse an older Preview URL or mark remote acceptance green. The next code batch fixes visible homepage inventory drift (15 total = 11 runnable + 4 concepts), makes CI assert homepage counts against the canonical catalogue, and bounds the comment fallback to 10 × 5 seconds instead of 18 × 5 seconds. Production remains on PR #67 source `8f4005f4016b0c0a85ae6eabbe1d4b38b2dc4e4f`; PR #69 is not deployed. All 11 candidate packages remain All Rights Reserved and external/commercial use is not granted.
+>
+> Cloudflare account/build settings and GitHub Actions secrets are not writable through the connected GitHub repository interface. To close Preview acceptance, the repository owner must add a user-scoped account token as Actions secret `CLOUDFLARE_API_TOKEN` (Workers Builds Configuration: Edit + Workers Scripts: Read), or correct Worker Preview configuration in Cloudflare Dashboard. Cloudflare's current guidance requires Preview Builds/host enabled and a valid Preview command such as `npx wrangler preview`; see [Preview deployments](https://developers.cloudflare.com/workers/configuration/previews/) and [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/build-configuration/).
+>
 
-- Compete with VibeFather on the complete buyer path: discovery → real demo → prompt/design/source → reproducible verification → agent handoff → explicit rights.
-- Differentiation: Build → Verify → Ship. Explain what works, what is illustrative, how to run, how to integrate, what remains and what rights are not granted.
-- FORMA already covers Product Configurator; Tracepath already covers Interactive Explainer. Do not add near-duplicates or inflate catalogue count. Expand only where a distinct buyer task is not served by the current ten packages.
-- Agent Skill is active. Defer MCP/CLI until repeated workflows demonstrate value beyond the website and Skill.
-- External interviews are not an active development or release prerequisite. Automated tests are the engineering gate; they are not proof of user adoption, purchase intent or revenue.
-- No traffic, user, conversion or revenue claims without measured evidence.
+## Current checkpoint — 2026-12-06
 
-## Completed second-pass batch
+- Repository scope: `yqh-core/blueprint-atlas` only.
+- Production URL: https://blueprint-atlas.yqhgry.workers.dev.
+- Production source remains PR #67 merge/deployed product SHA `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`, verified by CI `47325297482` and production acceptance `47325603095`. Production catalogue: 14 entries (10 runnable + 4 concepts).
+- Active PR: #69, branch `feat/detail-structure-comparison-supply-chain`. Exact candidate `1c3776c3d52bf0db64ca44379fb82d66f6579807` passed 37/37 CI steps. The comparison browser now derives its catalogue package IDs from build output and validates checkbox/demo parity for all 11 packages, preserving max-3 selection, 18 dimensions, matrix, delivery, filters, empty-state, mobile and CSP checks. Independent Preview failed closed: exact-SHA Workers Build passed, but Cloudflare did not publish a matching PR-comment URL. Resolver now prefers Cloudflare Get Build API using the Build UUID/account ID parsed from the exact Check Run details URL; require matching commit/UUID/success outcome and HTTPS `preview_url`; exact-SHA comment fallback remains. Workflow reads optional GitHub Actions secret `CLOUDFLARE_API_TOKEN` (user-scoped, Workers Builds Configuration: Edit and Workers Scripts: Read). Preview acceptance remains a merge gate; production remains on PR #67.
+- Exact-head CI Run `47541787668` on `5902b9b7063d6bcd766cd6c5dda65e4e1e1302d5` passed 73 Node tests, source/build/99-route Smoke, Registry, package/schema, Worker config, ZIP/hash, release tooling, Registry/Skill consumer checks and all 11 package Chromium suites. Full site Chromium failed only because the `newest` sort test expected stale Tracepath priority; Fieldnote is newer (`added:21` vs `18`) and the test now checks the stable package ID/title.
+- Fieldnote source snapshot remains commit `b66511c467ff57eb4126bdcaa5d3440f695600d6`, tree `9d4cbbec315aeddcd254edc4439ed482e625ba3d`; source inventory includes 139 tracked package files, 11 package summaries and 486,000 bytes.
+- Comparison workspace: 18 grounded dimensions. Agent Skill and Package Manifest Schema v1.0.0 remain the shared distribution contract. MCP/CLI remain deferred until stable public source releases and a repeated integration need justify them.
+- Rights: all 11 candidate packages remain All Rights Reserved; publisher attestation is pending. External use, commercial/client use, redistribution and paid downloads are not granted. No checkout or paid entitlement is active.
+- Latest competitor snapshot (2026-12-06): VibeFather's directory displayed 423 templates with Type/Use case/Role/Style/Effect/Stack/Industry facets; homepage displayed 1,034 live websites, while pricing displayed 1,034 source projects and 161 Pro prompts. These are public marketing counters, not audited traffic or revenue. See `docs/COMPETITIVE-RESEARCH-ADDENDUM.md` and `docs/OPEN-SOURCE-TEMPLATE-REFERENCE-PLAYBOOK.md`.
 
-- PR #67: `feat/second-pass-product-art-direction`, merged as `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
-- Ten runnable detail pages use product-specific visual systems; buyer demos, content, boundaries and rights remain intact.
-- Comparison summaries surface runtime, dependencies, production handoff count and data handling; full 16-dimension matrix is preserved.
-- Provenance CI cross-checks manifest source origin, attestation, dependencies and third-party asset inventory against the central ledger.
-- Exact-head CI Run #47325297482 passed; production acceptance Run #47325603095 passed 70 routes against the exact deployed SHA.
-- No rights or checkout activation. All Rights Reserved remains active; publisher attestation is pending.
+## Operating rules
 
-## Next development batch
+1. Read this handoff, README, ROADMAP, PROGRESS, decision log and current PR before changing code.
+2. Work only in `yqh-core/blueprint-atlas`. Prepare a coherent vertical slice: buyer journey, UI/copy, actual functionality, mobile/responsive behaviour, package manifests/source, tests, provenance and docs.
+3. Keep the canonical package schema and source inventory aligned. Never hard-code product counts in tests; derive package IDs from the source inventory and route coverage from the deployment smoke definitions.
+4. Keep one full CI verify job. It already uses SHA-pinned Actions, Node 22, lockfile installs, cached CLI/Playwright tooling, PR-branch concurrency and all eleven package browser suites. Do not add a matrix or manually dispatch duplicates without measured evidence.
+5. PR Preview is a separate exact-SHA Cloudflare acceptance layer; production online smoke runs only after deployed production inputs change. A green PR CI does not prove deployment.
+6. Commit all related changes together, push once, and inspect one final exact-head result. If it fails, inspect the failed step, fix the root cause in one batch, then validate the new head.
+7. Merge only when the latest exact-head CI and Preview gates pass. After merge, confirm the Cloudflare Worker BUILD-INFO source SHA and production smoke result.
+8. Preserve history and evidence. Record exact SHA/run URL/status; do not label untested packages automated-verified or infer revenue, demand or customer adoption from catalogue counts.
+9. Do not enable paid downloads, commercial use or client-delivery rights before an explicit rights-owner approval binds package versions and licence classes.
 
-1. Refine product-specific first-screen compositions and actual demo framing using the new art-direction themes; check contrast and responsive reading order across all ten pages.
-2. Improve comparison matrix scanability and mobile ergonomics, especially long handoff and limitations cells; keep all 16 grounded dimensions.
-3. Continue rights-chain review and CI supply-chain hardening (including pinned GitHub Action SHAs and transitive CI tool inventories).
-4. Keep Package Schema v1.0.0 and Agent Skill stable; consider MCP only after a repeated workflow demonstrates value beyond the website and Skill.
-5. Do not add duplicate Configurator/Explainer products, grant commercial rights, or enable checkout before explicit owner approval.
+## Next product sequence
 
-## Delivery discipline
+- Browser Game / Interactive Toy: original mechanics/art; keyboard and touch; pause/resume/restart; deterministic state tests; reduced motion; responsive performance.
+- Slide Deck / Investor Presentation: complete slide narrative, editable/exportable output and usage instructions.
+- Restaurant / Hospitality / Event: menus/programmes, availability/request boundaries, contact and mobile conversion.
+- Directory / Marketplace / Community: only with real search/filter/detail/data ownership and clearly stated account/payment/moderation boundaries.
 
-1. Read this handoff, `docs/ROADMAP.md`, `docs/PROGRESS.md`, the current open PR and the exact current workflow before editing.
-2. Ship one coherent buyer-facing vertical slice with UI, responsive behaviour, copy, tests and docs together.
-3. Before opening a PR, preflight changed JavaScript, Python, YAML and shell syntax plus local tests/build where the runtime is available.
-4. Push the finished batch once; let PR synchronization trigger full CI. Do not manually dispatch a duplicate run for the same head.
-5. Inspect one exact-head result. If it fails, inspect the failing step once, fix the root cause in one consolidated update, and validate the new exact head.
-6. Merge only after green exact-head CI. Product changes require Cloudflare deployment and the self-triggered online smoke against the deployed source SHA. Acceptance-tool-only changes trigger smoke against the current deployed source.
-7. Keep the single-job CI topology; avoid matrices, repeated polling and duplicate runs.
-8. Update README, ROADMAP, PROGRESS, continuity and reusable playbooks with verified SHAs and run IDs.
+Long-term method: build a small portfolio of genuinely useful, visually differentiated, verifiable products first; then scale category coverage through a repeatable package intake and release pipeline. Do not chase a template-count headline with shallow duplicates.

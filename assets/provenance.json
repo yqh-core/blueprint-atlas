@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "reviewedAt": "2026-12-04",
+  "reviewedAt": "2026-12-05",
   "reviewScope": "Static inventory of all ten runnable package folders, root runtime assets, manifests, lockfile and CI-only tools.",
   "reviewMethod": "Repository tree and source inspection plus a repeatable CI audit for local asset references, remote asset/network calls, bundled fonts, runtime dependencies, manifest rights and asset provenance.",
   "publisherAttestation": "pending",
@@ -18,14 +18,16 @@
       "kind": "brand-mark-vector",
       "origin": "Original in-repository Blueprint Atlas SVG artwork",
       "thirdParty": false,
-      "rights": "All Rights Reserved"
+      "rights": "All Rights Reserved",
+      "gitBlobSha1": "ad6605e89008d15da41f0eb7b333257bc03b29a3"
     },
     {
       "path": "assets/og-blueprint-atlas.svg",
       "kind": "open-graph-vector",
       "origin": "Original in-repository Blueprint Atlas SVG composition; generic Arial/Georgia font-family declarations",
       "thirdParty": false,
-      "rights": "All Rights Reserved"
+      "rights": "All Rights Reserved",
+      "gitBlobSha1": "b25e712a174b9a9456902d0cef37679b6eb81bb4"
     },
     {
       "path": "assets/previews/runnable-kits.svg",
@@ -35,7 +37,8 @@
       "sourceCommit": "230f56b83d084cf9c7103727f81522cd4c1eac14",
       "artifactId": "15624985208",
       "thirdParty": false,
-      "rights": "All Rights Reserved"
+      "rights": "All Rights Reserved",
+      "gitBlobSha1": "af0b1ba9191710b9a1730cdef5873bdf97fdbbec"
     },
     {
       "path": "assets/previews/commerce-storefront-desktop.webp",
@@ -48,7 +51,8 @@
       "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
       "artifactId": "15722985302",
       "viewport": "1440x960",
-      "bytes": 34166
+      "bytes": 34166,
+      "gitBlobSha1": "31cc863d8b2d2f310907be132a22919dcccdf27a"
     },
     {
       "path": "assets/previews/commerce-storefront-mobile.webp",
@@ -61,7 +65,8 @@
       "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
       "artifactId": "15722985302",
       "viewport": "390x844",
-      "bytes": 16620
+      "bytes": 16620,
+      "gitBlobSha1": "b12bab42168b13458e27541970f6cddf8bc9dd83"
     },
     {
       "path": "assets/previews/operations-dashboard-desktop.webp",
@@ -74,7 +79,8 @@
       "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
       "artifactId": "15722985302",
       "viewport": "1440x1000",
-      "bytes": 55702
+      "bytes": 55702,
+      "gitBlobSha1": "0bae3346d191bd9217fa17e26555657357f84a39"
     },
     {
       "path": "assets/previews/operations-dashboard-mobile.webp",
@@ -87,7 +93,8 @@
       "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
       "artifactId": "15722985302",
       "viewport": "390x844",
-      "bytes": 23118
+      "bytes": 23118,
+      "gitBlobSha1": "bf1722237b5aa9200ca40f0a0eae82f616b9e4fa"
     },
     {
       "path": "assets/previews/appointment-booking-desktop.webp",
@@ -100,7 +107,8 @@
       "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
       "artifactId": "15722985302",
       "viewport": "1440x1000",
-      "bytes": 39586
+      "bytes": 39586,
+      "gitBlobSha1": "09ec01a0565a13e205951e6eb03d806f3347a25e"
     },
     {
       "path": "assets/previews/appointment-booking-mobile.webp",
@@ -113,7 +121,8 @@
       "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
       "artifactId": "15722985302",
       "viewport": "390x844",
-      "bytes": 19280
+      "bytes": 19280,
+      "gitBlobSha1": "ce65120c7efeeeaa502d1a0919edbcfbb67fe4f2"
     },
     {
       "path": "assets/previews/creative-portfolio-desktop.webp",
@@ -126,7 +135,8 @@
       "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
       "artifactId": "15722985302",
       "viewport": "1440x1000",
-      "bytes": 35256
+      "bytes": 35256,
+      "gitBlobSha1": "9826105b74db23a7790d4688e1e5425fb29c90c7"
     },
     {
       "path": "assets/previews/creative-portfolio-mobile.webp",
@@ -139,7 +149,8 @@
       "sourceCommit": "c304140ab1a561f7788d865a68cc2604959fe582",
       "artifactId": "15722985302",
       "viewport": "390x844",
-      "bytes": 21010
+      "bytes": 21010,
+      "gitBlobSha1": "5967ad83c4d2788f0cdbc018abaec8c2c47ca309"
     }
   ],
   "packages": [
@@ -150,7 +161,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/json-workbench/LICENSE.md",
+      "licenseFileGitBlobSha1": "5926585509f14428db703bb29b7470a6f3f8e21c"
     },
     {
       "id": "devtool-launch-kit",
@@ -159,7 +172,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/devtool-launch-kit/LICENSE.md",
+      "licenseFileGitBlobSha1": "fa1dd35817988b9480826cbde5f111c028c9e2d8"
     },
     {
       "id": "micro-saas-marketing-kit",
@@ -168,7 +183,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/micro-saas-marketing-kit/LICENSE.md",
+      "licenseFileGitBlobSha1": "4e78789dbe54a4f23a559b6464f43d1b6cb47e3c"
     },
     {
       "id": "service-agency-leadgen-kit",
@@ -177,7 +194,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/service-agency-leadgen-kit/LICENSE.md",
+      "licenseFileGitBlobSha1": "0d165e65e59fedf69357e04a85ecafcf9e4ef563"
     },
     {
       "id": "commerce-storefront",
@@ -186,7 +205,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/commerce-storefront/LICENSE.md",
+      "licenseFileGitBlobSha1": "74ca3fbb230d81d91e68873ebe6b8b25a754e730"
     },
     {
       "id": "operations-dashboard",
@@ -195,7 +216,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/operations-dashboard/LICENSE.md",
+      "licenseFileGitBlobSha1": "74ca3fbb230d81d91e68873ebe6b8b25a754e730"
     },
     {
       "id": "appointment-booking",
@@ -204,7 +227,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/appointment-booking/LICENSE.md",
+      "licenseFileGitBlobSha1": "74ca3fbb230d81d91e68873ebe6b8b25a754e730"
     },
     {
       "id": "creative-portfolio",
@@ -213,7 +238,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/creative-portfolio/LICENSE.md",
+      "licenseFileGitBlobSha1": "097e9b64d774620f196e5efb0aceb95832d602b0"
     },
     {
       "id": "forma-modular-desk-configurator",
@@ -222,7 +249,9 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/forma-modular-desk-configurator/LICENSE.md",
+      "licenseFileGitBlobSha1": "34536389f43914c16b46df904d631dcaa1c59635"
     },
     {
       "id": "tracepath-api-lifecycle-explainer",
@@ -231,7 +260,20 @@
       "thirdPartyAssets": [],
       "runtimeDependencies": [],
       "fonts": [],
-      "icons": []
+      "icons": [],
+      "licenseFile": "blueprints/tracepath-api-lifecycle-explainer/LICENSE.md",
+      "licenseFileGitBlobSha1": "57189ff96d333d64c4de8ee2a7a31625b512490e"
+    },
+    {
+      "id": "fieldnote-pwa",
+      "source": "Original in-repository Blueprint Atlas implementation",
+      "publisherAttestation": "pending",
+      "thirdPartyAssets": [],
+      "runtimeDependencies": [],
+      "fonts": [],
+      "icons": [],
+      "licenseFile": "blueprints/fieldnote-pwa/LICENSE.md",
+      "licenseFileGitBlobSha1": "34536389f43914c16b46df904d631dcaa1c59635"
     }
   ],
   "nonRuntimeEvidence": [
@@ -343,5 +385,19 @@
     "clientDelivery": "not granted",
     "redistribution": "not granted",
     "resale": "not granted"
+  },
+  "repositoryLicense": {
+    "path": "LICENSE",
+    "gitBlobSha1": "34536389f43914c16b46df904d631dcaa1c59635"
+  },
+  "packageSourceInventory": {
+    "path": "assets/package-source-manifest.json",
+    "schemaVersion": "1.0.0",
+    "sourceCommit": "68536c4c43634dd27574f03454cab54fb59371b4",
+    "sourceTreeSha": "cf1ede3ed0b597440da128d36d9349e9ec6f3e04",
+    "fileCount": 139,
+    "totalBytes": 486497,
+    "packageCount": 11,
+    "publisherAttestation": "pending"
   }
 }

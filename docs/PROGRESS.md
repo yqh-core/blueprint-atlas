@@ -1,5 +1,13 @@
 # Progress Log
 
+## 2026-12-05 — Shared asset content identity
+
+- Added a pinned Git blob SHA-1 identity to all 11 shared media records in `assets/provenance.json`: two brand SVGs, the runnable preview sprite and eight browser-captured WebP screenshots.
+- `scripts/audit-third-party-assets.mjs` now recomputes the canonical Git blob object SHA-1 from raw file bytes and fails on missing/mismatched identities or changed declared byte sizes.
+- The audit describes this accurately as a Git object identity/change detector—not a SHA-256 signature, signed provenance, proof of authorship or licence grant.
+- Existing capture lineage remains intact: the eight WebP files record CI Run 233, exact source commit and artifact; the sprite retains its original evidence metadata.
+- No third-party assets are newly declared; publisher attestation remains pending and all rights remain All Rights Reserved.
+
 ## 2026-12-05 — Post-launch operational ownership added to the buyer journey
 
 - Added tailored `operationalOwnership` records to all ten runnable catalogue entries, covering the real product/business owner and the technical/operational responsibilities after launch.

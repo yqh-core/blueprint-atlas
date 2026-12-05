@@ -118,3 +118,11 @@ Sources: https://vibefather.ai/ · https://vibefather.ai/templates · https://vi
   EXPECTED_DEPLOY_COMMIT=6924288ea477e13eb5fde8a0fcd5a15a891951df DEPLOY_SMOKE_MODE=preview PRODUCTION_ORIGIN=https://blueprint-atlas.yqhgry.workers.dev npm run smoke:deployed -- https://47d0e6a2-blueprint-atlas.yqhgry.workers.dev
   ```
 - Production command is intentionally not issued as part of this batch; it may run only after a future explicitly approved production deployment.
+
+
+## 9. Shared asset integrity — 2026-12-05
+
+- All 11 shared assets now carry `gitBlobSha1` in the central provenance ledger.
+- The CI asset audit recomputes each Git blob identifier from raw bytes and checks declared byte counts when supplied.
+- This is reproducible repository object identity/change detection only. It is not a SHA-256 package checksum, signed attestation, ownership proof or commercial licence.
+- All 11 records remain declared first-party and All Rights Reserved. Publisher attestation is pending; no licence or release gate has been relaxed.

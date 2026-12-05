@@ -56,3 +56,12 @@ Before any external-use release, the publisher must explicitly confirm:
 The CI-only GitHub Actions in the current workflow are pinned to full commit SHAs and checked by `npm run audit:workflows`. Top-level transient npx tools have exact versions, but their complete transitive dependency graph is not locked by the root package lockfile. Treat that as a remaining CI reproducibility risk, not as a runtime dependency or a completed SBOM.
 
 The Agent Skill and Package Schema v1.0.0 remain unchanged. Skill installation, Registry validation and ZIP/checksum generation are technical workflows only; none grants source reuse. Public release assets, commercial downloads and checkout remain disabled until the publisher and licence gates are satisfied.
+
+
+## Shared asset content identity — 2026-12-05
+
+The central `assets/provenance.json` ledger now records a `gitBlobSha1` for every one of the 11 shared media files: the favicon, Open Graph artwork, screenshot sprite and eight desktop/mobile WebP captures. The CI asset audit recomputes Git's canonical blob object identifier from the raw file bytes (`SHA-1("blob " + byteLength + NUL + content)`) and fails if the stored identity or a declared byte count differs.
+
+This gives each checked-in asset a stable, independently reproducible repository-content identity and detects accidental or unreviewed byte changes. It is a **Git blob SHA-1**, not a SHA-256 artifact checksum, signed provenance attestation, trusted timestamp, upstream source proof or authorship/copyright determination. The SHA-256 checksums generated for distributable package archives remain a separate release-integrity mechanism. Asset hashes identify bytes; they do not confer a licence.
+
+All 11 shared media assets are currently declared first-party and All Rights Reserved. Their source/artifact metadata remains recorded per asset. The eight WebP captures retain their CI run, exact source commit, artifact ID, viewport and byte count. The sprite retains its earlier capture provenance. Publisher authorship attestation remains pending; no third-party rights or commercial permissions are inferred from these hashes.

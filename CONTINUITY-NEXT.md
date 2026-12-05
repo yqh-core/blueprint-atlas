@@ -27,6 +27,8 @@ Updated: 2026-12-05
 - The Preview acceptance interpretation is documented in PR discussion. Do not reopen the old Cloudflare Preview failure investigation; `wrangler.jsonc` `previews: {}` resolved it.
 - Previous Smoke-tool-only code head `7c0228e5b14ada6ddae24c0b27a1c8fa05e46656` passed full GitHub Actions CI Run #364 (`47478396823`) and Cloudflare Preview build `cfe82f62-d946-4813-b193-16aa30293489`, preview URL `https://57414ab7-blueprint-atlas.yqhgry.workers.dev`.
 - On head `56291712059d826d6865bc39e43b40a8ebc2caf6`, Run #366 (`47479039557`) passed npm checks, Registry, package tests and all ten package Chromium suites but failed the full-site browser test because its detail TOC still expected 13 rather than 14 links. The test is now updated to require the “Ongoing ownership” anchor and section text. The next exact head must pass before this buyer batch is considered green.
+- Exact buyer-ownership/TOC validation head `321107c42e9dcccf2eaccd48cdd43c94dbbbf818` passed CI Run #367 (`47479270074`) and Cloudflare Preview Build `bf5dac5b-1cb0-4eba-b635-96de710fc562`; current Preview `https://c5bb9ca3-blueprint-atlas.yqhgry.workers.dev`.
+- The next asset-integrity batch adds reproducible `gitBlobSha1` values for all 11 shared media files; CI recalculates them from raw bytes. This records Git object identity, not authorship or permission.
 - The current PR head is the commit containing this handoff. Always read PR #69 metadata before assuming its exact SHA or CI result.
 
 ## Smoke gate semantics
@@ -52,7 +54,7 @@ npm run smoke:deployed -- https://<current-pr-preview-host>
 - Comparison workspace selects up to three runnable packages; it now compares 17 grounded dimensions across five decision groups, including ongoing operational ownership. No popularity, price or implementation-hour estimates are invented.
 - Each of the ten runnable package records has a distinct operationalOwnership statement. Product detail pages and generated Markdown show this post-launch ownership alongside the initial production handoff.
 - Detail pages show ten product-specific hero compositions. PR #69 also refines long values and mobile comparison cards.
-- Provenance ledger covers all ten packages and shared visual assets. It shows no declared runtime dependencies or third-party assets in the current package inventory, but publisher attestation is pending; static inspection is not proof of authorship.
+- Provenance ledger covers all ten packages and shared visual assets. All 11 shared media records now pin their Git blob SHA-1 for reproducible byte-level change detection. The current package inventory has no declared runtime dependencies or third-party assets, but publisher attestation is pending; static inspection and hashes are not proof of authorship.
 
 ## Current development priorities
 

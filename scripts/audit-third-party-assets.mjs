@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { access, readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +11,8 @@ const failures = [];
 const mediaExtensions = new Set([".svg", ".webp", ".png", ".jpg", ".jpeg", ".avif", ".gif", ".woff", ".woff2", ".ttf", ".otf"]);
 const runtimeExtensions = new Set([".html", ".css", ".js", ".mjs", ".svg"]);
 const ignoredDirectories = new Set([".git", "node_modules", "dist"]);
+
+const gitBlobSha1 = content => createHash("sha1").update(`blob ${content.length}\\0`).update(content).digest("hex");
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true }).catch(() => []);
@@ -118,7 +121,18 @@ const declaredAssets = provenance.sharedAssets.map(item => item.path).sort();
 if (JSON.stringify(actualAssets) !== JSON.stringify(declaredAssets)) failures.push("Shared asset inventory differs from assets/provenance.json");
 for (const item of provenance.sharedAssets) {
   const file = path.join(root, item.path);
-  if (!await access(file).then(() => true).catch(() => false)) failures.push("Declared shared asset is missing: " + item.path);
+  if (!await access(file).then(() => true).catch(() => false)) {
+    failures.push("Declared shared asset is missing: " + item.path);
+    continue;
+  }
+  const content = await readFile(file);
+  if (!/^[a-f0-9]{40}$/.test(item.gitBlobSha1 || "")) {
+    failures.push("Shared asset has no valid pinned Git blob SHA-1: " + item.path);
+  } else {
+    const actualGitBlobSha1 = gitBlobSha1(content);
+    if (actualGitBlobSha1 !== item.gitBlobSha1) failures.push("Shared asset Git blob SHA-1 differs from provenance ledger: " + item.path);
+  }
+  if (Number.isInteger(item.bytes) && item.bytes !== content.length) failures.push("Shared asset byte size differs from provenance ledger: " + item.path);
   if (item.thirdParty !== false || item.rights !== "All Rights Reserved") failures.push("Shared asset requires explicit source/licence review: " + item.path);
 }
 for (const item of provenance.nonRuntimeEvidence) if (!await access(path.join(root, item.path)).then(() => true).catch(() => false)) failures.push("Declared evidence asset is missing: " + item.path);

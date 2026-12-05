@@ -648,3 +648,10 @@ PR #69 is the active consolidated batch after PR #67. Its exact head passed full
 - Browser acceptance was extended to assert the new navigation anchor and ownership section. A stale 13-link count was corrected to 14 after Run #366 identified it; next exact-head CI must verify the fix.
 - Do not present this responsibility guidance as staffed maintenance, on-call support, service-level commitment or a price estimate.
 - Next: continue provenance/asset integrity traceability and buyer-facing implementation clarity. Keep PR #69 open, no production changes and all commercial rights closed until explicit approval.
+
+
+## 2026-12-05 — Shared media integrity records
+
+- Pinned Git blob SHA-1 identifiers for all 11 shared media files in the central provenance ledger.
+- The CI asset audit now recomputes object identifiers from raw bytes and verifies optional byte-length metadata; unexplained content drift fails the gate.
+- This is file identity/change detection only. It does not establish ownership, third-party licence coverage or permission to distribute assets. Publisher attestation remains a separate closed gate.

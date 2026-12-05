@@ -6,7 +6,7 @@ const comment=rows=>({body:"[cloudflare-bot-data]: #"+Buffer.from(JSON.stringify
 test("selects only exact-SHA Cloudflare Preview deployments",()=>{
  const comments=[comment([{commit_hash:"a".repeat(40),deployment_urls:["https://old.workers.dev"]}]),comment([{commit_hash:sha,deployment_urls:["https://a1bd60ee-blueprint-atlas.yqhgry.workers.dev"]}])];
  assert.equal(selectPreviewUrl(comments,sha),"https://a1bd60ee-blueprint-atlas.yqhgry.workers.dev");
- assert.equal(selectPreviewUrl(comments,sha.slice(0,7)),null);
+ assert.throws(()=>selectPreviewUrl(comments,sha.slice(0,7)),/40-character/);
 });
 test("rejects production, insecure and non-workers.dev URLs",()=>{
  const comments=[comment([{commit_hash:sha,deployment_urls:["https://blueprint-atlas.yqhgry.workers.dev","http://unsafe.workers.dev","https://example.com"]}])];

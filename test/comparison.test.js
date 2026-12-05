@@ -22,7 +22,7 @@ test("comparison matrix groups buyer, setup, deliverables, integration, evidence
   assert.deepEqual([...new Set(matrix.map(row => row.group))], [
     "Buyer decision", "Build requirements", "Included package", "Production integration", "Evidence and rights"
   ]);
-  assert.equal(matrix.length, 17);
+  assert.equal(matrix.length, 18);
   assert.ok(matrix.every(row => row.values.length === 2));
   assert.ok(matrix.find(row => row.id === "rights").values.every(cell => /All rights reserved/i.test(cell.value)));
   assert.ok(matrix.find(row => row.id === "dependencies").values.every(cell => /None declared in package manifest/.test(cell.value)));
@@ -48,5 +48,6 @@ test("comparison preserves actual production handoff rather than inventing time 
   const packages = comparablePackages(blueprints);
   const matrix = buildComparisonMatrix(packages, [packages[0].id, packages[1].id]);
   assert.ok(matrix.find(row => row.id === "integration").values.every(cell => cell.value.length > 20));
+  assert.ok(matrix.find(row => row.id === "integration-cost-drivers").values.every(cell => cell.value.length > 50));
   assert.ok(!matrix.some(row => /hours|\$\d/.test(row.values.map(cell => cell.value).join(" "))));
 });

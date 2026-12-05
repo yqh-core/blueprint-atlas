@@ -55,7 +55,7 @@ npm run smoke:deployed -- https://<current-pr-preview-host>
 - 14 catalogue entries: 10 runnable packages and 4 concept briefs.
 - Ten runnable packages: JSON Workbench, Developer Tool Launch Kit, Micro-SaaS Marketing Kit, Service & Agency Lead Generation Kit, Commerce Storefront, Operations Dashboard, Appointment Booking, Creative Portfolio, FORMA Modular Desk Configurator and Tracepath API Request Lifecycle Explorer.
 - Each runnable package has a real demo, source package, README/PROMPT/DESIGN/manifest/license/testing docs, buyer fit/non-fit, prerequisites, walkthrough, technical boundaries, production handoff and rights disclosure.
-- Comparison workspace selects up to three runnable packages; it now compares 17 grounded dimensions across five decision groups, including ongoing operational ownership. No popularity, price or implementation-hour estimates are invented.
+- Comparison workspace selects up to three runnable packages; it now compares 18 grounded dimensions across five decision groups, including ongoing operational ownership. No popularity, price or implementation-hour estimates are invented.
 - Each of the ten runnable package records has a distinct operationalOwnership statement. Product detail pages and generated Markdown show this post-launch ownership alongside the initial production handoff.
 - Detail pages show ten product-specific hero compositions. PR #69 also refines long values and mobile comparison cards.
 - Provenance ledger covers all ten packages and shared visual assets. All 11 shared media records now pin their Git blob SHA-1 for reproducible byte-level change detection. The current package inventory has no declared runtime dependencies or third-party assets, but publisher attestation is pending; static inspection and hashes are not proof of authorship.
@@ -76,13 +76,13 @@ npm run smoke:deployed -- https://<current-pr-preview-host>
 - Schema: `schemas/rights-owner-approval.schema.v1.json`; template: `docs/RIGHTS-OWNER-APPROVAL-TEMPLATE.md`.
 - Approval must match source commit/tree/inventory SHA-256, root licence, all ten package licences, shared media hashes, exact package IDs and each package entitlement.
 - `rights/approvals/README.md` states no real approval record exists; no real record was created. Pending/revoked/stale records fail closed.
-- This is an auditable human reference, not cryptographic signature verification or legal determination. Actual author attestation and rights remain pending/not granted.
+- Approval schemaVersion 1.1.0 requires an Ed25519 signature checked against a trusted public-key ring and signed revocation registry. Signature verification proves record integrity/key possession, not the signer's identity or legal authority; verify that out of band before registering a key. Keyring and revocation registry remain empty; actual author attestation and rights remain pending/not granted.
 
 
 ## Release-manifest approval binding
 
 - The formal release workflows pass licence version and repository-local rights approval path to `write-release-manifest.mjs` only after `validate-release-authorization.mjs` passes.
-- The manifest captures approval ID/path/date/version, approval JSON SHA-256 and Git blob SHA-1 plus source commit/tree/inventory binding.
+- The manifest captures approval ID/path/date/version, verified Ed25519 signer key/fingerprint, revocation registry hash, approval JSON SHA-256 and Git blob SHA-1 plus source commit/tree/inventory binding.
 - Routine CI without approval input writes `rightsApproval: null`; it is not a paid/approved release.
 - Node tests verify no-approval CI, exact approved metadata, and rejection of pending/mismatched approval records. No actual approval file exists and no release workflow has been dispatched.
 
@@ -91,3 +91,11 @@ npm run smoke:deployed -- https://<current-pr-preview-host>
 
 - Run #378 (`47483419420`) found a JavaScript temporal-dead-zone issue in the approved-record branch of `write-release-manifest.mjs`: `expectedPackageIds` was referenced before declaration. Routine no-approval CI manifest test passed; approved-record fixture caught it.
 - Fixed by defining package IDs immediately after loading the source inventory and reusing them. Next exact head must pass the approved-record test and full CI.
+
+
+## 2026-12-05 next consolidated batch after Run #380
+
+- Run #380 (`47485292327`) passed on exact head `64a753c6fbdf3ffdecab36f2b0467a2905a583c1`, including site/Worker runtime asset audit expansion.
+- The next exact head adds per-run npm/Python dependency SBOM evidence, Ed25519 approval and revocation verification, and product-specific integration cost drivers on all ten detail pages plus an 18th comparison dimension. Run full exact-head CI once after this batch.
+- The npm npx dependency snapshot is evidence from the CI cache, not an immutable committed lock. Keep that remaining supply-chain risk explicit.
+- PR #69 remains open and unmerged; no production change. Do not add trusted keys, create a real approval, dispatch release workflows or activate paid downloads without genuine rights-owner action.

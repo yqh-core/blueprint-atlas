@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile, readdir, lstat } from "node:fs/promises";
 import path from "node:path";
+import { verifyRightsApproval } from "./rights-approval.mjs";
 
 const root = process.cwd();
 const tag = process.env.BLUEPRINT_RELEASE_TAG || "";
@@ -48,13 +49,9 @@ if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(licenseVersion)) fail("An approv
 if (!/^rights\/approvals\/[a-z0-9][a-z0-9.-]*\.json$/.test(approvalReference)) {
   fail("BLUEPRINT_RIGHTS_APPROVAL_REFERENCE must point to a JSON record under rights/approvals/.");
 }
-const approvalPath = path.resolve(root, approvalReference);
-const approvalsRoot = path.resolve(root, "rights", "approvals") + path.sep;
-if (!approvalPath.startsWith(approvalsRoot)) fail("Rights approval path escapes rights/approvals.");
-const approvalInfo = await lstat(approvalPath).catch(() => null);
-if (!approvalInfo?.isFile() || approvalInfo.isSymbolicLink()) fail("Rights approval reference must be an existing regular JSON file (not a symlink).");
-const approval = await jsonFile(approvalPath, "Rights-owner approval record");
-if (approval.schemaVersion !== "1.0.0") fail("Unsupported rights-owner approval schemaVersion.");
+const signedApproval = await verifyRightsApproval(root, approvalReference);
+const approval = signedApproval.approval;
+if (approval.schemaVersion !== "1.1.0") fail("Unsupported rights-owner approval schemaVersion.");
 const approvalId = requiredText(approval.approvalId, "Approval ID");
 if (!/^[a-z0-9][a-z0-9.-]{2,79}$/.test(approvalId)) fail("Approval ID must be a stable lowercase identifier.");
 if (approval.status !== "approved") fail("Rights-owner approval record is not approved (status must be approved).");
@@ -133,8 +130,10 @@ if (!sameStringMap(approval.sharedAssetGitBlobSha1, expectedSharedAssetHashes)) 
 
 console.log(JSON.stringify({
   releaseTag: tag, approvalId, approvalReference, approvedAt: approval.approvedAt,
+  signingKeyId: signedApproval.signingKeyId, signingKeyFingerprintSha256: signedApproval.signingKeyFingerprintSha256,
+  revocationRegistrySha256: signedApproval.revocationRegistrySha256,
   rightsOwner: owner.legalName, licenceVersion: licenseVersion,
   sourceCommit: sourceManifest.sourceCommit, sourceTreeSha: sourceManifest.sourceTreeSha,
   approvedPackageIds: expectedIds,
-  notice: "The approval record is an auditable repository reference; this script does not cryptographically verify an electronic signature or independently determine legal authority."
+  notice: "The Ed25519 signature verifies against the repository trust keyring; key registration and the signer’s legal authority still require independent out-of-band verification."
 }, null, 2));

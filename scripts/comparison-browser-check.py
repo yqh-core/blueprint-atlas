@@ -39,7 +39,8 @@ def main() -> None:
             choices = page.locator("input[data-kit]")
             assert choices.count() == 10
             assert page.locator("input[data-kit]:checked").count() == 3
-            assert page.locator("#compare-table tbody tr[data-dimension]").count() == 17
+            assert page.locator("#compare-table tbody tr[data-dimension]").count() == 18
+            assert page.locator("#compare-table tbody tr[data-dimension=\"integration-cost-drivers\"] td[data-product]").count() == 3
             assert page.locator("#compare-summary-grid .compare-summary-card").count() == 3
             assert page.locator(".compare-delivery-profile").count() == 3
             assert page.locator(".compare-delivery-profile dt").count() == 24
@@ -56,7 +57,7 @@ def main() -> None:
             assert page.locator(".compare-summary-handoff[open] li").count() > 0
             assert page.locator(".compare-kit-option label a").count() == 0
             assert page.locator("a.compare-kit-demo").count() == 10
-            assert page.locator("#compare-table tbody td[data-product]").count() == 51
+            assert page.locator("#compare-table tbody td[data-product]").count() == 54
             diff = page.locator("#compare-differences-only")
             all_rows = page.locator("#compare-table tbody tr[data-dimension]").count()
             diff.check()

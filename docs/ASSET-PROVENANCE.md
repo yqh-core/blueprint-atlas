@@ -16,7 +16,7 @@ The repeatable inventory found:
 - No remote script, stylesheet, image, iframe, CSS asset or direct external network request in package runtime code.
 - Root and all package rights remain **All Rights Reserved**. No external-use, commercial, client-delivery, redistribution or resale permission is granted.
 
-The linked machine-readable inventories are `assets/provenance.json` (package, dependency, media, licence and rights status) and `assets/package-source-manifest.json` (all 123 tracked files within the ten runnable packages, with file-level Git blob SHA-1 and byte-size records). CI enforces exact package-file set parity, file-content identities, shared-media identities, package/root licence identities, dependency declarations, local asset references and the absence of unreviewed remote runtime assets.
+The linked machine-readable inventories are `assets/provenance.json` (package, dependency, media, licence and rights status) and `assets/package-source-manifest.json` (all 123 tracked files within the ten runnable packages, with file-level Git blob SHA-1 and byte-size records). CI enforces exact package-file set parity, file-content identities, shared-media identities, package/root licence identities, dependency declarations, local asset references and the absence of unreviewed remote runtime assets. The same direct-network scan covers the shipped site modules under src/ and the Worker entrypoint worker.js, not only the ten product packages.
 
 **Important boundary:** this is a technical repository inventory, not a legal opinion or independent proof of authorship. Publisher authorship attestation and final commercial licence approval remain pending.
 

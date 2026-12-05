@@ -1,6 +1,6 @@
 # CI and dependency supply-chain review
 
-Review date: 2026-12-04  
+Review date: 2026-12-05  
 Repository: yqh-core/blueprint-atlas  
 Scope: GitHub Actions, CI-only command-line tools, Python browser tooling, package lockfiles, shared assets and release authorization.
 
@@ -40,9 +40,22 @@ This remains an explicit residual supply-chain risk. Do not describe the CLI dep
 
 Python browser packages are version-pinned in CI. Chromium is cached by an explicit Playwright cache key and installed only on a cache miss; revisit that key whenever Playwright or the browser version changes.
 
+## Per-run transitive dependency and licence snapshot
+
+After the three pinned npx tools and Playwright are installed, CI runs `scripts/audit-ci-toolchain.mjs`. The existing browser-evidence artifact also carries `blueprint-atlas-ci-toolchain-sbom.json`, which records:
+
+- Each npm-generated npx cache lock graph: package name/version, resolved URL, integrity value, dependency edges and upstream-declared licence metadata.
+- The installed Python dependency closure rooted at Playwright, including versions, declared licence fields and dependency declarations.
+- Every GitHub Actions reference used by the workflow, with a machine check that each ends in a full 40-character commit SHA.
+- Unknown licence declarations as `NOASSERTION`, rather than silently assigning a licence.
+
+This is a **per-run resolved graph snapshot**, not yet a committed, immutable transitive lock. npm's generated npx cache lockfiles are evidence of what that runner resolved; they do not guarantee a fresh runner will resolve the identical graph. Python's Playwright dependency closure is also recorded after install, while the workflow currently pins the top-level Playwright version. The root package-lock remains intentionally free of product dependencies. Do not describe the CI toolchain as fully reproducible until a reviewed dedicated lockfile-backed tool environment is committed and used by CI.
+
+The SBOM is retained with the CI evidence artifact for 14 days. Any `NOASSERTION` package requires licence review before that tool is promoted into a shipped product/runtime dependency. Current tools are CI-only and are not bundled in the ten product ZIPs.
+
 ## Product asset and rights review
 
-The existing asset audit inventories all ten package folders, package manifests, shared image/font/icon assets, local references and direct remote asset/network references. The reviewed package manifests declare no runtime dependencies, bundled/remote fonts, third-party icon packages, bundled/remote images or third-party assets. Shared brand artwork and preview captures are inventoried in assets/provenance.json with their repository or CI-artifact origin.
+The repeatable asset audit covers shipped root HTML/CSS, SVG assets, site modules under src/, the Worker entrypoint worker.js and all ten package runtime files. It checks local references and direct remote asset/network requests, plus bundled fonts, shared media identities and package dependency/rights declarations. The reviewed package manifests declare no runtime dependencies, bundled/remote fonts, third-party icon packages, bundled/remote images or third-party assets. Shared brand artwork and preview captures are inventoried in assets/provenance.json with their repository or CI-artifact origin.
 
 This is a repository-level source inventory, not independent proof of copyright ownership. Publisher authorship attestation remains pending for every package. Do not convert an inventory result into a legal ownership claim.
 
@@ -50,7 +63,7 @@ This is a repository-level source inventory, not independent proof of copyright 
 
 Both source-release workflows require execution from main, a versioned release tag, an exact licence version and a non-empty rights-owner approval reference. The validator additionally requires all ten package manifests to record confirmed publisher authorship attestation and external-use rights as granted, and requires every package licence file to contain the exact approved licence version. Full package/schema/provenance/browser checks must pass before packaging.
 
-A workflow input is only an approval reference, not proof of approval. The owner must ensure it points to an actual signed record. Public repository visibility, a green CI run, ZIP checksums, Registry installation and Agent Skill compatibility do not grant package-use rights.
+A workflow input is only an approval reference, not proof of approval. Schema 1.1.0 requires an Ed25519 signature verified against the trusted public-key keyring; the approval-specific revocation registry is also signature-checked at release time. Key revocation invalidates grants signed by that key, while a signed approval revocation invalidates that approval ID. The trust keyring and revocation registry currently remain empty. The signature proves record integrity and key possession, not legal identity or authority; verify both out of band before registering a key. Public repository visibility, a green CI run, ZIP checksums, Registry installation and Agent Skill compatibility do not grant package-use rights.
 
 ## Repeatable checks
 

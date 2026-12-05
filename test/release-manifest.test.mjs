@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
+import { createHash, generateKeyPairSync, sign } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, writeFile, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -11,6 +11,7 @@ const writer=fileURLToPath(new URL("../scripts/write-release-manifest.mjs",impor
 const ids=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio","forma-modular-desk-configurator","tracepath-api-lifecycle-explainer"];
 function sha256(content){return createHash("sha256").update(content).digest("hex");}
 function blobSha1(content){return createHash("sha1").update("blob "+content.length+String.fromCharCode(0)).update(content).digest("hex");}
+function canonicalize(value){if(Array.isArray(value))return "["+value.map(canonicalize).join(",")+"]";if(value&&typeof value==="object")return "{"+Object.keys(value).sort().map(k=>JSON.stringify(k)+":"+canonicalize(value[k])).join(",")+"}";return JSON.stringify(value);}
 
 async function runFixture({approval=false,status="approved",sourceMatch=true}={}){
  const cwd=await mkdtemp(path.join(tmpdir(),"blueprint-release-manifest-"));
@@ -35,13 +36,22 @@ async function runFixture({approval=false,status="approved",sourceMatch=true}={}
    const relative="rights/approvals/fixture.json";
    const full=path.join(cwd,relative);
    await mkdir(path.dirname(full),{recursive:true});
+   await mkdir(path.join(cwd,"rights","trust"),{recursive:true});
+   await mkdir(path.join(cwd,"rights","revocations"),{recursive:true});
    const record={
     status,approvalId:"fixture-approval",approvedAt:"2026-12-05T00:00:00.000Z",licenseVersion:"1.0.0",
     approvedPackageIds:ids,
     sourceInventory:{path:"assets/package-source-manifest.json",sourceCommit:sourceMatch?sourceCommit:"d".repeat(40),sourceTreeSha,filesSha256:sha256(JSON.stringify(sourceFiles))}
    };
+   const {publicKey,privateKey}=generateKeyPairSync("ed25519");
+   const publicKeyPem=publicKey.export({type:"spki",format:"pem"});
+   const fingerprint=createHash("sha256").update(publicKey.export({type:"spki",format:"der"})).digest("hex");
+   await writeFile(path.join(cwd,"rights","trust","approval-keyring.json"),JSON.stringify({schemaVersion:"1.0.0",keys:[{keyId:"fixture-owner-key",algorithm:"Ed25519",publicKeyPem,publicKeySha256:fingerprint,capabilities:["approve","revoke"],status:"active",validFrom:"2026-01-01T00:00:00.000Z"}]},null,2));
+   record.signature={algorithm:"Ed25519",keyId:"fixture-owner-key",value:""};
+   record.signature.value=sign(null,Buffer.from(canonicalize(record)),privateKey).toString("base64");
    approvalBytes=Buffer.from(JSON.stringify(record,null,2));
    await writeFile(full,approvalBytes);
+   await writeFile(path.join(cwd,"rights","revocations","registry.json"),JSON.stringify({schemaVersion:"1.0.0",records:[]},null,2));
    approvalPath=relative;
    env.BLUEPRINT_LICENSE_VERSION="1.0.0";
    env.BLUEPRINT_RIGHTS_APPROVAL_REFERENCE=relative;
@@ -74,6 +84,9 @@ test("formal release manifest records the exact supplied approval reference and 
   assert.equal(manifest.rightsApproval.approvalReference,fixture.approvalPath);
   assert.equal(manifest.rightsApproval.approvalId,"fixture-approval");
   assert.equal(manifest.rightsApproval.licenseVersion,"1.0.0");
+  assert.equal(manifest.rightsApproval.signatureVerified,true);
+  assert.equal(manifest.rightsApproval.signatureAlgorithm,"Ed25519");
+  assert.equal(manifest.rightsApproval.signingKeyId,"fixture-owner-key");
   assert.equal(manifest.rightsApproval.recordSha256,sha256(fixture.approvalBytes));
   assert.equal(manifest.rightsApproval.recordGitBlobSha1,blobSha1(fixture.approvalBytes));
   assert.equal(manifest.rightsApproval.sourceInventory.filesSha256,sha256(JSON.stringify(JSON.parse(await readFile(path.join(fixture.cwd,"assets/package-source-manifest.json"),"utf8")).files)));
@@ -82,7 +95,7 @@ test("formal release manifest records the exact supplied approval reference and 
 
 test("release manifest refuses pending or source-mismatched approval records",async()=>{
  const pending=await runFixture({approval:true,status:"pending"});
- try{assert.notEqual(pending.result.status,0);assert.match(pending.result.stderr,/pending or malformed rights approval/);}
+ try{assert.notEqual(pending.result.status,0);assert.match(pending.result.stderr,/not approved/);}
  finally{await cleanup(pending);}
  const stale=await runFixture({approval:true,sourceMatch:false});
  try{assert.notEqual(stale.result.status,0);assert.match(stale.result.stderr,/does not match the current package source inventory/);}

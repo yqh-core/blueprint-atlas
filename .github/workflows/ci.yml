@@ -83,6 +83,8 @@ jobs:
           key: playwright-${{ runner.os }}-chromium-1.56.0
       - name: Install Playwright Python package
         run: python -m pip install playwright==1.56.0
+      - name: Capture exact CI tool dependency graph and licence metadata
+        run: node scripts/audit-ci-toolchain.mjs --output /tmp/blueprint-atlas-ci-toolchain-sbom.json
       - name: Install Playwright Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: python -m playwright install chromium
@@ -135,5 +137,6 @@ jobs:
             /tmp/blueprint-atlas-packages/*.sha256
             /tmp/blueprint-atlas-packages/release-manifest.json
             /tmp/blueprint-atlas-packages/SHA256SUMS.txt
+            /tmp/blueprint-atlas-ci-toolchain-sbom.json
           if-no-files-found: warn
           retention-days: 14

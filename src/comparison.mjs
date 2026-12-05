@@ -17,6 +17,7 @@ export const comparisonFields = [
   { group: "Included package", id: "deliverables", label: "Included deliverables", get: item => item.packageFiles },
   { group: "Included package", id: "capabilities", label: "Working capabilities", get: item => item.features },
   { group: "Included package", id: "walkthrough", label: "Guided demo workflow", get: item => item.demoWalkthrough },
+  { group: "Production integration", id: "integration-cost-drivers", label: "Main integration cost drivers", get: item => item.integrationCostDrivers },
   { group: "Production integration", id: "integration", label: "Production handoff work", get: item => item.productionHandoff },
   { group: "Production integration", id: "operational-ownership", label: "Ongoing operational ownership", get: item => item.operationalOwnership },
   { group: "Production integration", id: "boundaries", label: "Current functional boundaries", get: item => item.technicalBoundaries },

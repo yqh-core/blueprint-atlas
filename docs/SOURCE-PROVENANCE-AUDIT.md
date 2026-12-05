@@ -101,7 +101,7 @@ The generated release manifest records the source commit and actual source tree 
 
 The release gate no longer accepts an arbitrary non-empty approval reference. `BLUEPRINT_RIGHTS_APPROVAL_REFERENCE` must point to an existing regular JSON file under `rights/approvals/` conforming to `schemas/rights-owner-approval.schema.v1.json`. It must contain approved status, owner identity, authority basis, evidence reference, approval timestamp and licence version. The record is bound to the exact ten package IDs and per-package external-use/licence classes; source commit/tree and SHA-256 of the complete source inventory; root/package licence Git blob IDs; and all shared media Git blob IDs. Missing, pending, revoked, expired, malformed, stale or mismatched records fail closed.
 
-The JSON is an auditable human approval reference. The CI script does **not** cryptographically verify an electronic signature and does not independently determine legal authority; the evidence reference must point to the underlying signed approval/resolution and remain subject to human/legal review. No actual approval JSON exists in this repository. The template is deliberately pending and must not be used as approval. Real manifests remain publisher-attestation pending and external/commercial rights not granted.
+The rights approval contract is now schemaVersion 1.1.0 and requires an Ed25519 signature over the canonical record. CI verifies the signature against a repository trust keyring, checks the key fingerprint and approve capability, and verifies any approval-specific revocation records signed by a key with the revoke capability. Marking a signer key revoked disables every approval signed by it. This proves record integrity and possession of a registered key; it does **not** independently establish the signer's identity or legal authority. That must be verified out of band before registering a trusted public key. The keyring and revocation registry currently contain no entries, and no real approval JSON exists. The release gate therefore remains closed; publisher attestation is pending and external/commercial rights remain not granted.
 
 
 ## Release manifest approval binding — 2026-12-05
@@ -112,3 +112,12 @@ Formal release workflows pass the already-validated rights approval reference in
 ## Release manifest approval-binding test correction — 2026-12-05
 
 Run #378 identified a temporal-dead-zone error in the optional approved-manifest path: the expected package ID list was declared after the approval branch used it. The inventory-derived package list is now initialized immediately after reading the source manifest and reused by the archive-count and approval-scope checks. The ordinary CI/no-approval manifest path was already passing; this fixes the approved-record fixture path without weakening any checks.
+
+
+## Signed approval and revocation controls — 2026-12-05
+
+- `schemas/rights-owner-approval.schema.v1.json` is now schemaVersion 1.1.0 and requires an Ed25519 signature bound to the exact record.
+- `rights/trust/approval-keyring.json` holds trusted public keys, fingerprints, approve/revoke capabilities, activation and revocation state. The keyring is empty until a real rights owner (or authorised representative) is independently identified and authorised out of band.
+- `rights/revocations/registry.json` stores signed approval-specific revocations. A revoked approval ID cannot be reused; a later grant requires a new approval ID and signature. Revoking a signer key invalidates all grants signed by that key.
+- `scripts/sign-rights-approval.mjs` and `scripts/revoke-rights-approval.mjs` read private keys from an external path. No private key, real approval or release was generated in this batch.
+- Package Manifest Schema v1.0.0, Agent Skill and all ten current package rights remain unchanged. No commercial rights are activated.

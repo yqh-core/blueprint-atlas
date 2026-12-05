@@ -23,7 +23,7 @@ const routes = [
   {path:"/methodology",contentType:"text/html",validate:body=>body.includes("Build methodology")},
   {path:"/compare/",contentType:"text/html",validate:body=>body.includes("BUYER DECISION WORKSPACE")&&body.includes("Check fit before features")&&body.includes("/compare/comparison.js")},
   {path:"/compare/comparison.js",contentType:"text/javascript",validate:body=>body.includes('fetch("/compare/comparison.json")')&&body.includes("addEventListener")},
-  {path:"/compare/comparison.json",contentType:"application/json",validate:body=>{const data=JSON.parse(body);return data.packages.length===10&&data.matrix.length===17;}},
+  {path:"/compare/comparison.json",contentType:"application/json",validate:body=>{const data=JSON.parse(body);return data.packages.length===10&&data.matrix.length===18;}},
   {path:"/src/app.js",contentType:"text/javascript",validate:body=>body.includes("preview-demo-frame")&&body.includes("dialog-live-preview-frame")},
   {path:"/src/catalog.mjs",contentType:"text/javascript",validate:body=>body.includes("previewMode")&&body.includes("live-embed")&&body.includes("forma-modular-desk-configurator")&&body.includes("tracepath-api-lifecycle-explainer")},
   ...packages.flatMap(item=>[

@@ -17,7 +17,7 @@ const requiredStrings = [
   "runtime", "demoUrl", "sourceUrl", "evidenceNote", "licenseStatus", "licenseNote", "operationalOwnership"
 ];
 const requiredArrays = [
-  "features", "sections", "risks", "variables", "packageFiles",
+  "features", "sections", "risks", "variables", "packageFiles", "integrationCostDrivers",
   "quickStartSteps", "demoWalkthrough", "technicalBoundaries", "troubleshooting",
   "prerequisites", "productionHandoff"
 ];
@@ -62,6 +62,7 @@ for (const item of runnable) {
   assert.ok(typeof item.notFor === "string" && item.notFor.length >= 40, `${item.id}: state when the package is not a fit`);
   assert.ok(item.prerequisites.length >= 1, `${item.id}: document prerequisites`);
   assert.ok(item.productionHandoff.length >= 3, `${item.id}: document production integration handoff steps`);
+  assert.ok(item.integrationCostDrivers.length >= 2, `${item.id}: document buyer-facing integration cost drivers without fabricated estimates`);
   assert.ok(item.operationalOwnership.length >= 120, `${item.id}: document specific post-launch operational ownership`);
   assert.ok(item.demoUrl.startsWith("/blueprints/") && item.demoUrl.endsWith("/"), `${item.id}: demoUrl must be a local package route`);
   assert.ok(item.sourceUrl.startsWith("https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/"), `${item.id}: sourceUrl must point to its repository package`);

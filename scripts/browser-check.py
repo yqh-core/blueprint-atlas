@@ -438,6 +438,8 @@ def main() -> None:
             toc_links = detail_page.locator(".detail-toc a")
             assert toc_links.count() == 14
             assert toc_links.filter(has_text="Ongoing ownership").get_attribute("href") == "#operational-ownership"
+            assert toc_links.filter(has_text="Integration cost drivers").get_attribute("href") == "#integration-cost-drivers"
+            assert detail_page.locator("#integration-cost-drivers").count() == 1
             ownership_section = detail_page.locator("#operational-ownership")
             assert ownership_section.count() == 1
             assert "site maintainer owns static hosting" in ownership_section.inner_text().lower()

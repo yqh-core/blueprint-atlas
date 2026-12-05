@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { lstat, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { verifyRightsApproval } from "./rights-approval.mjs";
 
 const output = path.resolve(process.env.BLUEPRINT_PACKAGE_OUTPUT || "/tmp/blueprint-atlas-packages");
 const sourceCommit = process.env.GITHUB_SHA || process.env.BLUEPRINT_SOURCE_COMMIT || "local-unpinned-source";
@@ -24,16 +25,8 @@ if (rightsApprovalReference) {
   if (!/^rights\/approvals\/[a-z0-9][a-z0-9.-]*\.json$/.test(normalizedReference)) {
     throw new Error("BLUEPRINT_RIGHTS_APPROVAL_REFERENCE must point to a JSON record under rights/approvals/");
   }
-  const approvalPath = path.resolve(normalizedReference);
-  const approvalsRoot = path.resolve("rights", "approvals") + path.sep;
-  if (!approvalPath.startsWith(approvalsRoot)) throw new Error("Rights approval path escapes rights/approvals.");
-  const info = await lstat(approvalPath).catch(() => null);
-  if (!info?.isFile() || info.isSymbolicLink()) throw new Error("Rights approval reference must be an existing regular JSON file (not a symlink).");
-  const approvalBytes = await readFile(approvalPath);
-  const approval = JSON.parse(approvalBytes.toString("utf8"));
-  if (approval.status !== "approved" || typeof approval.approvalId !== "string" || !approval.approvalId.trim()) {
-    throw new Error("Release manifest cannot include a pending or malformed rights approval record.");
-  }
+  const verifiedApproval = await verifyRightsApproval(process.cwd(), normalizedReference);
+  const { approval, approvalBytes } = verifiedApproval;
   if (!licenseVersion || approval.licenseVersion !== licenseVersion) {
     throw new Error("Release manifest approval licence version does not match BLUEPRINT_LICENSE_VERSION.");
   }
@@ -56,6 +49,11 @@ if (rightsApprovalReference) {
     approvalReference: normalizedReference,
     approvedAt: approval.approvedAt,
     licenseVersion,
+    signatureVerified: true,
+    signatureAlgorithm: "Ed25519",
+    signingKeyId: verifiedApproval.signingKeyId,
+    signingKeyFingerprintSha256: verifiedApproval.signingKeyFingerprintSha256,
+    revocationRegistrySha256: verifiedApproval.revocationRegistrySha256,
     recordSha256: createHash("sha256").update(approvalBytes).digest("hex"),
     recordGitBlobSha1: createHash("sha1").update("blob " + approvalBytes.length + String.fromCharCode(0)).update(approvalBytes).digest("hex"),
     sourceInventory: {
@@ -64,7 +62,7 @@ if (rightsApprovalReference) {
       sourceTreeSha: sourceInventory.sourceTreeSha,
       filesSha256: inventoryFilesSha256
     },
-    notice: "Auditable rights-owner approval reference; not an independently verified electronic signature."
+    notice: "The Ed25519 signature was verified against the trusted keyring, and the current signed revocation registry was checked. Signer identity and legal authority still require independent out-of-band verification."
   };
 }
 

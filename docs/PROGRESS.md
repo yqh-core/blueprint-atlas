@@ -772,3 +772,12 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - The CI Wrangler dry-run succeeded but does not test Cloudflare's remote Workers Builds configuration, credentials, Preview command or actual deployment. The current production baseline remains PR #67 merge `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`; production online acceptance Run `47325603095` verified that exact deployed SHA across 70 routes. It does not validate PR #69.
 - Next gate: inspect Cloudflare Workers > blueprint-atlas > Deployments > View Build History for build `6f5b4d74-9e7a-4e42-837e-a0b27ba49cd8`; resolve the actual remote build/preview failure, rerun against the unchanged exact PR head where possible, verify a preview URL and run the deployed smoke against its exact source SHA. If the Cloudflare project is configured for production-branch-only builds, enable and configure Worker Previews / `npx wrangler preview` before treating the PR preview gate as satisfied. This account-level setting cannot be inspected or changed through the connected GitHub repository tools.
 - No production deploy, merge, public release or commercial authorization was performed. Package Schema v1.0.0 and Agent Skill remain unchanged; all ten packages remain All Rights Reserved and `commercialLicense: not granted`.
+
+
+## 2026-12-05 — consolidated buyer, dependency and rights-governance batch
+
+- Baseline exact-head CI Run #380 (`47485292327`) passed on commit `64a753c6fbdf3ffdecab36f2b0467a2905a583c1`, including expanded runtime asset/network audit coverage for published site modules and the Worker.
+- This PR batch adds per-run npm npx/Python dependency graph and declared-licence snapshots to the CI evidence artifact; it does not claim those transient graphs are a committed immutable lock.
+- Rights approval moves to schema 1.1.0 with Ed25519 signatures, an explicit trusted public-key registry, signed approval-specific revocation records and emergency signer-key revocation. The keyring and registry remain empty; no real approval or private key is committed.
+- Ten runnable products receive product-specific integration cost drivers; the comparison matrix moves from 17 to 18 dimensions. No hours, dollar costs, demand or customer results are fabricated.
+- The new exact PR HEAD must pass full CI before this batch is considered verified. PR #69 remains open/unmerged and production unchanged.

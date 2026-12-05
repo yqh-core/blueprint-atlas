@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
+import { createHash, generateKeyPairSync, sign } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -12,12 +12,13 @@ const approvalRef="rights/approvals/fixture-owner-approval-001.json";
 const version="1.0.0";
 function blobHash(content){const b=Buffer.isBuffer(content)?content:Buffer.from(content);return createHash("sha1").update("blob "+b.length+String.fromCharCode(0)).update(b).digest("hex");}
 function sha256(value){return createHash("sha256").update(value).digest("hex");}
+function canonicalize(value){if(Array.isArray(value))return "["+value.map(canonicalize).join(",")+"]";if(value&&typeof value==="object")return "{"+Object.keys(value).sort().map(k=>JSON.stringify(k)+":"+canonicalize(value[k])).join(",")+"}";return JSON.stringify(value);}
 async function runFixture(options={}){
  const cwd=await mkdtemp(path.join(tmpdir(),"atlas-rights-fixture-"));
  try{
   const s={status:"approved",publisher:"confirmed",external:"granted",tier:"personal",manifestVersion:version,fileVersion:version,approvalVersion:version,allIds:true,inventoryMatch:true,rootMatch:true,packageMapMatch:true,entitlementMatch:true,sharedMatch:true,owner:true,authority:true,evidence:true,...options};
-  const bp=path.join(cwd,"blueprints"),assets=path.join(cwd,"assets"),approvals=path.join(cwd,"rights","approvals");
-  await Promise.all([mkdir(bp,{recursive:true}),mkdir(assets,{recursive:true}),mkdir(approvals,{recursive:true})]);
+  const bp=path.join(cwd,"blueprints"),assets=path.join(cwd,"assets"),approvals=path.join(cwd,"rights","approvals"),trust=path.join(cwd,"rights","trust"),revocations=path.join(cwd,"rights","revocations");
+  await Promise.all([mkdir(bp,{recursive:true}),mkdir(assets,{recursive:true}),mkdir(approvals,{recursive:true}),mkdir(trust,{recursive:true}),mkdir(revocations,{recursive:true})]);
   const rootText="Copyright (c) 2026 Blueprint Atlas. All rights reserved.\\nNo permission is granted to copy, modify or distribute without prior written permission.\\n";
   await writeFile(path.join(cwd,"LICENSE"),rootText);
   const rootHash=blobHash(rootText),assetPath="assets/fixture.svg",assetText="<svg></svg>\\n";
@@ -46,7 +47,7 @@ async function runFixture(options={}){
   if(!s.packageMapMatch)approvedHashes[packageIds[0]]="0".repeat(40);
   if(!s.entitlementMatch)approvedRights[packageIds[0]]={externalUse:"granted",commercialLicense:"commercial"};
   const approval={
-   schemaVersion:"1.0.0",approvalId:"fixture-owner-approval-001",status:s.status,approvedAt:"2026-12-05T00:00:00.000Z",
+   schemaVersion:"1.1.0",approvalId:"fixture-owner-approval-001",status:s.status,approvedAt:"2026-12-05T00:00:00.000Z",
    rightsOwner:{legalName:s.owner?"Fixture Rights Owner Ltd":" ",authorityBasis:s.authority?"Sole rights owner":" ",evidenceReference:s.evidence?"https://evidence.example/approval/fixture":" "},
    licenseVersion:s.approvalVersion,approvedPackageIds:approvedIds,
    sourceInventory:{path:"assets/package-source-manifest.json",sourceCommit:s.inventoryMatch?sourceCommit:"c".repeat(40),sourceTreeSha:sourceTreeSha,filesSha256:s.inventoryMatch?sha256(JSON.stringify(sourceFiles)):"f".repeat(64)},
@@ -55,7 +56,19 @@ async function runFixture(options={}){
    sharedAssetGitBlobSha1:s.sharedMatch?{[assetPath]:assetHash}:{[assetPath]:"0".repeat(40)}
   };
   if(s.expired)approval.expiresAt="2020-01-01T00:00:00.000Z";
+  const {publicKey,privateKey}=generateKeyPairSync("ed25519");
+  const publicKeyPem=publicKey.export({type:"spki",format:"pem"});
+  const fingerprint=sha256(publicKey.export({type:"spki",format:"der"}));
+  const keyring={schemaVersion:"1.0.0",keys:[{keyId:"fixture-owner-key",algorithm:"Ed25519",publicKeyPem,publicKeySha256:fingerprint,capabilities:["approve","revoke"],status:s.keyRevoked?"revoked":"active",validFrom:"2026-01-01T00:00:00.000Z",...(s.keyRevoked?{revokedAt:"2026-12-05T00:01:00.000Z",revocationReference:"fixture-key-revocation"}:{})}]};
+  await writeFile(path.join(trust,"approval-keyring.json"),JSON.stringify(keyring,null,2));
+  approval.signature={algorithm:"Ed25519",keyId:"fixture-owner-key",value:""};
+  approval.signature.value=sign(null,Buffer.from(canonicalize(approval)),privateKey).toString("base64");
+  if(s.tamperSignature)approval.signature.value=(approval.signature.value[0]==="A"?"B":"A")+approval.signature.value.slice(1);
   await writeFile(path.join(cwd,approvalRef),JSON.stringify(approval,null,2));
+  const registry={schemaVersion:"1.0.0",records:[]};
+  if(s.revoked){const record={approvalId:approval.approvalId,revokedAt:"2026-12-05T00:01:00.000Z",reason:"Fixture approval revoked",evidenceReference:"https://evidence.example/revocation/fixture"};record.signature={algorithm:"Ed25519",keyId:"fixture-owner-key",value:""};
+   record.signature.value=sign(null,Buffer.from(canonicalize(record)),privateKey).toString("base64");registry.records.push(record);}
+  await writeFile(path.join(revocations,"registry.json"),JSON.stringify(registry,null,2));
   const env={...process.env,BLUEPRINT_RELEASE_TAG:"atlas-2026.12.05",BLUEPRINT_LICENSE_VERSION:version,BLUEPRINT_RIGHTS_APPROVAL_REFERENCE:approvalRef,...s.environment};
   return spawnSync(process.execPath,[releaseScript],{cwd:cwd,env:env,encoding:"utf8"});
  }finally{await rm(cwd,{recursive:true,force:true});}
@@ -75,7 +88,10 @@ test("requires approved status, owner identity, authority, evidence and a live e
  await rejects({authority:false},/rightsOwner.authorityBasis is missing/);
  await rejects({evidence:false},/rightsOwner.evidenceReference is missing/);
  await rejects({expired:true},/has expired/);
+ await rejects({tamperSignature:true},/signature verification failed/);
+ await rejects({keyRevoked:true},/Signing key is not active/);
 });
+test("rejects an approval present in the signed revocation registry",async()=>{ await rejects({revoked:true},/approval has been revoked/); });
 test("binds approval to the exact current source inventory",async()=>{
  await rejects({inventoryMatch:false},/sourceInventory.sourceCommit|sourceInventory.filesSha256/);
 });
@@ -103,5 +119,6 @@ test("accepts only a complete internally consistent ten-package fixture",async()
  assert.equal(data.approvedPackageIds.length,10);assert.equal(data.licenceVersion,version);
  assert.equal(data.approvalReference,approvalRef);assert.equal(data.approvalId,"fixture-owner-approval-001");
  assert.equal(data.rightsOwner,"Fixture Rights Owner Ltd");assert.match(data.sourceTreeSha,/^[a-f0-9]{40}$/);
- assert.match(data.notice,/does not cryptographically verify/);
+ assert.equal(data.signingKeyId,"fixture-owner-key");
+ assert.match(data.notice,/legal authority/);
 });

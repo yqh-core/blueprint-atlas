@@ -11,7 +11,7 @@ Updated: 2026-12-05
 - All ten automated-verified packages with both a live demo and source reference are eligible.
 - Select two or three packages; concept briefs are excluded.
 - Selection summaries show each package's best-fit buyer and explicit non-fit.
-- A side-by-side matrix groups 17 decision dimensions into buyer decision, build requirements, included package, production integration, and evidence/rights.
+- A side-by-side matrix groups 18 decision dimensions into buyer decision, build requirements, included package, production integration, and evidence/rights.
 - A "differences only" control hides rows whose documented values are identical across the current selection.
 - The table remains keyboard-scrollable and usable on mobile.
 
@@ -23,7 +23,7 @@ If a manifest field is absent, the interface says it is not documented. An empty
 
 ## Cost and evidence policy
 
-Do not invent implementation hours, integration prices, user demand, ratings or product rankings. Show concrete production handoff tasks and name the roles responsible for ongoing operation instead. Actual cost depends on the buyer's existing stack, providers, data model, security requirements and delivery scope.
+Do not invent implementation hours, integration prices, user demand, ratings or product rankings. Show product-specific integration cost drivers separately from concrete production handoff tasks, and name the roles responsible for ongoing operation. The drivers describe scope factors, not implementation-hour or vendor-cost estimates. Actual cost depends on the buyer's existing stack, providers, data model, security requirements and delivery scope.
 
 Automated verification means the named CI and browser checks passed. It does not establish human visual review, production integrations, legal ownership, user adoption or revenue.
 

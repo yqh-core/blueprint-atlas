@@ -378,5 +378,15 @@
   "repositoryLicense": {
     "path": "LICENSE",
     "gitBlobSha1": "34536389f43914c16b46df904d631dcaa1c59635"
+  },
+  "packageSourceInventory": {
+    "path": "assets/package-source-manifest.json",
+    "schemaVersion": "1.0.0",
+    "sourceCommit": "0534c71f0c3439dbb9f6d4192cc180a203e5e8ef",
+    "sourceTreeSha": "0534c71f0c3439dbb9f6d4192cc180a203e5e8ef",
+    "fileCount": 123,
+    "totalBytes": 425775,
+    "packageCount": 10,
+    "publisherAttestation": "pending"
   }
 }

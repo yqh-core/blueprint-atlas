@@ -1,5 +1,14 @@
 # Progress Log
 
+## 2026-12-05 — File-level source inventory for all runnable packages
+
+- Added `assets/package-source-manifest.json` with exact Git object identities for all 123 tracked files across ten package folders (appointment-booking: 11 files; commerce-storefront: 11 files; creative-portfolio: 11 files; devtool-launch-kit: 14 files; forma-modular-desk-configurator: 12 files; json-workbench: 9 files; micro-saas-marketing-kit: 15 files; operations-dashboard: 11 files; service-agency-leadgen-kit: 17 files; tracepath-api-lifecycle-explainer: 12 files).
+- Each record includes package ID, repository path, Git mode, byte size and Git blob SHA-1; the inventory records source commit/tree snapshot and aggregate byte counts.
+- `npm run audit:assets` now checks exact file-set parity, duplicate/path safety, file bytes and Git blob IDs, per-package totals and central-ledger cross-references.
+- Intentional package source additions/removals/edits require refreshing the file inventory in the same batch; an unregistered file or stale digest fails CI.
+- The inventory traces current repository bytes; it is not authorship proof or legal clearance. Publisher attestation remains pending and external/commercial rights remain closed.
+
+
 ## 2026-12-05 — Root and package licence text pinned
 
 - Added the root `LICENSE` and all ten package-specific `LICENSE.md` files to central provenance with exact Git blob SHA-1 identifiers.

@@ -72,3 +72,12 @@ All 11 shared media assets are currently declared first-party and All Rights Res
 The central provenance ledger now pins the root `LICENSE` and each of the ten package-specific `LICENSE.md` files using `gitBlobSha1`. CI recomputes each Git blob identifier from the exact raw file bytes and requires the expected root/package rights notices to remain present. This makes accidental edits, omissions and silent drift in legal-status text fail the same source audit as shared media drift.
 
 Package licence notes remain package-specific and are not normalised or overwritten: some call out fictional brands, evaluation boundaries, commercial redistribution, client delivery or resale. The ledger records which exact text is present; it does not interpret or expand the legal meaning of the notes. Any future permission model still requires a versioned licence approved by the rights owner and qualified legal review. No proposed Personal, Commercial, Client, Agency or OEM tier is currently active.
+
+
+## Package source-file inventory — 2026-12-05
+
+`assets/package-source-manifest.json` contains the exact repository object identities for all **123 tracked files** across the ten runnable package directories, including application source, HTML/CSS, package manifests, prompts, design notes, testing instructions, changelogs, browser tests and package-specific licence files. Each row records its path, package ID, Git mode, byte size and Git blob SHA-1. The snapshot was enumerated from commit `0534c71f0c3439dbb9f6d4192cc180a203e5e8ef` and Git tree `0534c71f0c3439dbb9f6d4192cc180a203e5e8ef`.
+
+The CI audit compares the inventory with the actual package directory file set, rejects duplicate/unsafe/missing/unregistered paths, recalculates every Git blob SHA-1 from raw bytes and checks per-package/total byte counts. A package file add/remove/rename/edit therefore requires an explicit inventory update in the same development batch; CI fails closed if the file catalogue becomes stale.
+
+This provides file-level change traceability for the current repository snapshot. It does not prove who authored a file, whether an unrecorded historical adaptation occurred, or whether the publisher has legal title. The ten package records remain `publisherAttestation: pending`, and external/commercial rights remain not granted.

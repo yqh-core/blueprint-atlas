@@ -95,6 +95,52 @@ if (!repositoryLicense || repositoryLicense.path !== "LICENSE" || !/^[a-f0-9]{40
     if (!/all rights reserved/i.test(rootLicenseText) || !/no permission is granted to copy/i.test(rootLicenseText)) failures.push("Repository root licence no longer carries the expected All Rights Reserved/no-permission notice");
   }
 }
+const packageSourceInventory = provenance.packageSourceInventory;
+const packageSourceManifest = JSON.parse(await readFile(path.join(assetRoot, "package-source-manifest.json"), "utf8"));
+if (packageSourceManifest.schemaVersion !== "1.0.0" || packageSourceInventory?.path !== "assets/package-source-manifest.json") {
+  failures.push("Package source inventory schema/reference is missing or unsupported");
+}
+if (packageSourceInventory && (packageSourceInventory.sourceCommit !== packageSourceManifest.sourceCommit
+  || packageSourceInventory.sourceTreeSha !== packageSourceManifest.sourceTreeSha
+  || packageSourceInventory.fileCount !== packageSourceManifest.fileCount
+  || packageSourceInventory.totalBytes !== packageSourceManifest.totalBytes)) failures.push("Package source inventory metadata differs from central provenance");
+if (!/^[a-f0-9]{40}$/.test(packageSourceManifest.sourceCommit || "") || !/^[a-f0-9]{40}$/.test(packageSourceManifest.sourceTreeSha || "")) failures.push("Package source inventory does not identify a valid Git commit and tree");
+if (!Array.isArray(packageSourceManifest.files) || packageSourceManifest.files.length !== packageSourceManifest.fileCount) {
+  failures.push("Package source inventory file count is inconsistent");
+} else {
+  const expectedPaths = packageSourceManifest.files.map(item => item.path).sort();
+  const actualPackagePaths = (await walk(packageRoot)).map(relative).sort();
+  if (JSON.stringify(expectedPaths) !== JSON.stringify(actualPackagePaths)) {
+    const expectedSet = new Set(expectedPaths), actualSet = new Set(actualPackagePaths);
+    for (const file of expectedPaths.filter(file => !actualSet.has(file))) failures.push("Tracked package source file is missing: " + file);
+    for (const file of actualPackagePaths.filter(file => !expectedSet.has(file))) failures.push("Unregistered package source file: " + file);
+  }
+  const seenPaths = new Set();
+  let actualTotalBytes = 0;
+  for (const item of packageSourceManifest.files) {
+    if (typeof item.path !== "string" || !item.path.startsWith("blueprints/") || item.path.split("/").includes("..") || path.isAbsolute(item.path)) {
+      failures.push("Package source inventory contains an unsafe path: " + String(item.path)); continue;
+    }
+    if (seenPaths.has(item.path)) failures.push("Duplicate package source inventory path: " + item.path);
+    seenPaths.add(item.path);
+    if (item.packageId !== item.path.split("/")[1] || !["100644", "100755"].includes(item.mode)
+      || !Number.isInteger(item.bytes) || item.bytes < 0 || !/^[a-f0-9]{40}$/.test(item.gitBlobSha1 || "")) {
+      failures.push("Package source inventory record is malformed: " + item.path); continue;
+    }
+    const content = await readFile(path.resolve(root, item.path)).catch(() => null);
+    if (!content) { failures.push("Package source inventory file cannot be read: " + item.path); continue; }
+    actualTotalBytes += content.length;
+    if (content.length !== item.bytes) failures.push("Package source inventory byte count differs: " + item.path);
+    if (gitBlobSha1(content) !== item.gitBlobSha1) failures.push("Package source inventory Git blob SHA-1 differs: " + item.path);
+  }
+  if (actualTotalBytes !== packageSourceManifest.totalBytes) failures.push("Package source inventory total byte count differs");
+  const actualSummary = {};
+  for (const item of packageSourceManifest.files) {
+    actualSummary[item.packageId] ??= {fileCount:0,totalBytes:0};
+    actualSummary[item.packageId].fileCount++; actualSummary[item.packageId].totalBytes += item.bytes;
+  }
+  if (JSON.stringify(actualSummary) !== JSON.stringify(packageSourceManifest.packageSummaries)) failures.push("Package source inventory per-package summary differs");
+}
 const packageDirs = (await readdir(packageRoot, { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
 const declaredPackages = provenance.packages.map(item => item.id).sort();
 assert.deepEqual(declaredPackages, packageDirs, "Asset provenance package inventory must match runnable package folders");

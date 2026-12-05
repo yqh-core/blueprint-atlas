@@ -133,3 +133,10 @@ Sources: https://vibefather.ai/ · https://vibefather.ai/templates · https://vi
 - The central provenance ledger pins the root `LICENSE` and all ten package-specific `LICENSE.md` files by Git blob SHA-1.
 - CI recomputes each blob identifier from raw bytes and validates the root no-permission notice remains present in every package's rights text.
 - Existing package-specific language remains intact. Proposed licence tiers remain non-operative drafts. All packages remain All Rights Reserved / commercial licence not granted.
+
+
+## 11. Package source-file inventory — 2026-12-05
+
+- Added `assets/package-source-manifest.json`: 123 tracked files, 10 runnable packages, per-file path/package/mode/bytes/Git blob SHA-1 and aggregate totals.
+- `scripts/audit-third-party-assets.mjs` now compares the complete package file set and recalculates every hash. Extra, missing, duplicate, unsafe or changed files fail the asset audit.
+- Snapshot source commit `0534c71f0c3439dbb9f6d4192cc180a203e5e8ef`; tree `0534c71f0c3439dbb9f6d4192cc180a203e5e8ef`. Publisher authorship remains pending. This inventory is not legal chain-of-title proof and grants no rights.

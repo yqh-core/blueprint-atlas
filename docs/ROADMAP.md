@@ -662,3 +662,10 @@ PR #69 is the active consolidated batch after PR #67. Its exact head passed full
 - Pin the exact root and package-specific licence text in the provenance ledger and verify those bytes in CI.
 - Preserve existing per-package warnings and root All Rights Reserved status. The proposed licence tier matrix remains an internal draft and not a customer-facing entitlement.
 - A hash validates which text was reviewed; it is not legal advice, proof of authority or a grant of permission.
+
+
+## 2026-12-05 — Package source inventory
+
+- Maintain a file-level Git object inventory for all 123 tracked files under the ten runnable package directories.
+- CI rejects missing, extra, duplicate, unsafe or content-modified package files unless the inventory is intentionally updated with the implementation batch.
+- The file manifest is a repository integrity/provenance aid, not proof of copyright ownership. Publisher attestation and third-party rights review remain separate release gates.

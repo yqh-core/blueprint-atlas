@@ -67,7 +67,7 @@ test("requires release metadata and a repository-local approval JSON path",async
  await rejects({environment:{BLUEPRINT_LICENSE_VERSION:""}},/approved, versioned licence is required/);
  await rejects({environment:{BLUEPRINT_RIGHTS_APPROVAL_REFERENCE:"fixture-approval"}},/must point to a JSON record/);
  await rejects({environment:{BLUEPRINT_RIGHTS_APPROVAL_REFERENCE:"rights\\/approvals\\/..\\/elsewhere.json"}},/must point to a JSON record/);
- await rejects({environment:{BLUEPRINT_RIGHTS_APPROVAL_REFERENCE:"rights/approvals/missing.json"}},/cannot be read as JSON/);
+ await rejects({environment:{BLUEPRINT_RIGHTS_APPROVAL_REFERENCE:"rights/approvals/missing.json"}},/existing regular JSON file/);
 });
 test("requires approved status, owner identity, authority, evidence and a live expiry",async()=>{
  await rejects({status:"pending"},/not approved/);
@@ -100,7 +100,7 @@ test("rejects package manifests that are not explicitly confirmed and licensed",
 });
 test("accepts only a complete internally consistent ten-package fixture",async()=>{
  const r=await runFixture();assert.equal(r.status,0,out(r));const data=JSON.parse(r.stdout);
- assert.equal(data.approvedPackageIds.length,10);assert.equal(data.licenseVersion,version);
+ assert.equal(data.approvedPackageIds.length,10);assert.equal(data.licenceVersion,version);
  assert.equal(data.approvalReference,approvalRef);assert.equal(data.approvalId,"fixture-owner-approval-001");
  assert.equal(data.rightsOwner,"Fixture Rights Owner Ltd");assert.match(data.sourceTreeSha,/^[a-f0-9]{40}$/);
  assert.match(data.notice,/does not cryptographically verify/);

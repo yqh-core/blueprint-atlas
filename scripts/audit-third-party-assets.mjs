@@ -12,7 +12,7 @@ const mediaExtensions = new Set([".svg", ".webp", ".png", ".jpg", ".jpeg", ".avi
 const runtimeExtensions = new Set([".html", ".css", ".js", ".mjs", ".svg"]);
 const ignoredDirectories = new Set([".git", "node_modules", "dist"]);
 
-const gitBlobSha1 = content => createHash("sha1").update(`blob ${content.length}\\0`).update(content).digest("hex");
+const gitBlobSha1 = content => createHash("sha1").update("blob " + content.length + String.fromCharCode(0)).update(content).digest("hex");
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true }).catch(() => []);

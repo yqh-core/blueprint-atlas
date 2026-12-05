@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "inventoryType": "tracked-package-file-content-inventory",
   "sourceCommit": "0534c71f0c3439dbb9f6d4192cc180a203e5e8ef",
-  "sourceTreeSha": "0534c71f0c3439dbb9f6d4192cc180a203e5e8ef",
+  "sourceTreeSha": "176ad3816ddbfa93522be0b4259e05f9cb76ee47",
   "capturedAt": "2026-12-05",
   "repository": "https://github.com/yqh-core/blueprint-atlas",
   "scope": "All tracked regular files under blueprints/ for the ten runnable packages, including source, HTML/CSS, manifests, documentation, tests and package licence files.",

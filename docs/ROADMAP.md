@@ -669,3 +669,10 @@ PR #69 is the active consolidated batch after PR #67. Its exact head passed full
 - Maintain a file-level Git object inventory for all 123 tracked files under the ten runnable package directories.
 - CI rejects missing, extra, duplicate, unsafe or content-modified package files unless the inventory is intentionally updated with the implementation batch.
 - The file manifest is a repository integrity/provenance aid, not proof of copyright ownership. Publisher attestation and third-party rights review remain separate release gates.
+
+
+## 2026-12-05 — Source manifest and release gate regression tests
+
+- Corrected the recorded Git Tree SHA for the 123-file source snapshot; keep commit and tree identifiers as distinct fields.
+- Added Node regression tests that validate the source manifest's exact ten-package inventory and the release authorisation script's denial cases using disposable fixtures.
+- The authorisation test's positive fixture does not change live rights; production manifests remain not granted. Keep all actual release and payment paths blocked until publisher attestation and owner-approved licence text are present.

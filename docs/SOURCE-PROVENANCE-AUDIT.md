@@ -81,3 +81,10 @@ Package licence notes remain package-specific and are not normalised or overwrit
 The CI audit compares the inventory with the actual package directory file set, rejects duplicate/unsafe/missing/unregistered paths, recalculates every Git blob SHA-1 from raw bytes and checks per-package/total byte counts. A package file add/remove/rename/edit therefore requires an explicit inventory update in the same development batch; CI fails closed if the file catalogue becomes stale.
 
 This provides file-level change traceability for the current repository snapshot. It does not prove who authored a file, whether an unrecorded historical adaptation occurred, or whether the publisher has legal title. The ten package records remain `publisherAttestation: pending`, and external/commercial rights remain not granted.
+
+
+## Release authorization gate tests — 2026-12-05
+
+A dedicated Node test suite executes `scripts/validate-release-authorization.mjs` inside temporary ten-package fixtures. It verifies rejection when required release metadata or rights-owner approval is missing; publisher authorship is pending; external-use rights are not granted; the licence class is not approved; the manifest and requested licence versions differ; the bundled licence text omits the approved version; or the package set is incomplete. A positive fixture confirms the validator accepts only a complete ten-package set whose publisher, external-use permission, licence class, licence version and bundled licence text all agree.
+
+These positive fixtures test the gate's logic only. They do not modify the actual package manifests or attest that the real Blueprint Atlas packages have received approval. The actual repository remains fail-closed: publisher attestation pending, external use not granted, commercial licence not granted.

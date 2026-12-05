@@ -1,5 +1,15 @@
 # Progress Log
 
+## 2026-12-05 — Package source manifest and release gate tests
+
+- Corrected the source snapshot's Git Tree SHA to the actual tree object `176ad3816ddbfa93522be0b4259e05f9cb76ee47`, distinct from the source commit SHA.
+- Added Node tests for the 123-file package inventory contract, its ten-package summaries and the unchanged pending/no-commercial-rights state.
+- Added isolated ten-package fixture tests for `validate-release-authorization.mjs`: missing release identity/approval, pending authorship, absent external-use permission, unapproved class, version mismatch, missing licence text and incomplete package set all fail; an internally consistent ten-package fixture passes.
+- Added syntax checks for both the source/asset audit and release authorization scripts.
+- Run #371 (`47481239204`) passed on exact head `4e2818279810244966197a6213171a6673bf93fb`; all package, site, detail, comparison and artifact checks passed, and Cloudflare Preview Build `4667c219-6e75-4dff-ad3d-dffafb648654` succeeded.
+- A fixture passing the authorization validator is only a code-path test. Actual packages remain publisher-attestation pending, All Rights Reserved and commercial licence not granted.
+
+
 ## 2026-12-05 — File-level source inventory for all runnable packages
 
 - Added `assets/package-source-manifest.json` with exact Git object identities for all 123 tracked files across ten package folders (appointment-booking: 11 files; commerce-storefront: 11 files; creative-portfolio: 11 files; devtool-launch-kit: 14 files; forma-modular-desk-configurator: 12 files; json-workbench: 9 files; micro-saas-marketing-kit: 15 files; operations-dashboard: 11 files; service-agency-leadgen-kit: 17 files; tracepath-api-lifecycle-explainer: 12 files).

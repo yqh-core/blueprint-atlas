@@ -209,8 +209,9 @@ for (const item of provenance.nonRuntimeEvidence) if (!await access(path.join(ro
 const fontFiles = (await walk(root)).filter(file => [".woff", ".woff2", ".ttf", ".otf"].includes(path.extname(file).toLowerCase()));
 if (fontFiles.length) failures.push("Bundled font files require individual licence records: " + fontFiles.map(relative).join(", "));
 
+// Scan shipped site code as well as product packages. CI/maintenance scripts are intentionally excluded.
 const runtimeFiles = [
-  ...["index.html", "methodology.html", "styles.css"].map(file => path.join(root, file)),
+  ...["index.html", "methodology.html", "styles.css", "worker.js"].map(file => path.join(root, file)),
   ...(await walk(path.join(root, "src"))).filter(file => runtimeExtensions.has(path.extname(file).toLowerCase())),
   ...(await walk(packageRoot)).filter(file => runtimeExtensions.has(path.extname(file).toLowerCase())),
   ...(await walk(assetRoot)).filter(file => path.extname(file).toLowerCase() === ".svg")
@@ -220,7 +221,7 @@ for (const file of runtimeFiles) {
   const ext = path.extname(file).toLowerCase();
   if (ext === ".html" || ext === ".svg") await scanHtml(file, content);
   if (ext === ".css") await scanCss(file, content);
-  if ([".js", ".mjs"].includes(ext) && file.startsWith(packageRoot + path.sep)) scanJavaScript(file, content);
+  if ([".js", ".mjs"].includes(ext)) scanJavaScript(file, content);
 }
 const captures = JSON.parse(await readFile(path.join(assetRoot, "previews/browser-captures-manifest.json"), "utf8"));
 if (String(captures.source_commit) !== provenance.captureEvidence.sourceCommit || String(captures.source_run_id) !== provenance.captureEvidence.sourceRunId || String(captures.source_artifact_id) !== provenance.captureEvidence.artifactId) failures.push("Browser capture metadata does not match central asset provenance");

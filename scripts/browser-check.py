@@ -111,6 +111,46 @@ def assert_accessible_semantics(page, surface: str) -> None:
     assert report["mainCount"] == 1, f"{surface}: expected one main landmark, found {report['mainCount']}"
     assert report["visibleH1Count"] == 1, f"{surface}: expected one visible H1, found {report['visibleH1Count']}"
 
+def assert_catalogue_inventory(page) -> tuple[int, int, int]:
+    """Derive inventory expectations from the rendered canonical catalogue."""
+    result_text = page.locator("#results-count").inner_text().strip()
+    result_match = re.fullmatch(r"Showing \d+ of (\d+) blueprints", result_text)
+    assert result_match, f"Unexpected catalogue result summary: {result_text!r}"
+    total = int(result_match.group(1))
+
+    evidence_text = page.locator("#results-status").inner_text().strip()
+    evidence_match = re.fullmatch(r"(\d+) concepts\s*·\s*(\d+) CI-verified", evidence_text)
+    assert evidence_match, f"Unexpected catalogue evidence summary: {evidence_text!r}"
+    concepts, runnable = map(int, evidence_match.groups())
+
+    assert total == runnable + concepts, (
+        f"Catalogue inventory must reconcile: total={total}, runnable={runnable}, concepts={concepts}"
+    )
+    assert page.locator(".blueprint-card").count() == total, "Rendered cards must match the reported catalogue total"
+    assert page.locator("#blueprint-count").inner_text().strip() == str(total)
+    stats = page.locator(".signal-inner > div")
+    assert stats.nth(0).locator("strong").inner_text().strip() == str(total)
+    assert stats.nth(1).locator("strong").inner_text().strip() == str(runnable)
+    hero_proof = page.locator(".hero-proofline").inner_text().lower()
+    assert f"{runnable} runnable kits" in hero_proof
+    assert f"{concepts} concept briefs" in hero_proof
+    quality_status = page.locator(".quality-status").inner_text().lower()
+    assert f"{runnable} automated-verified packages" in quality_status
+    return total, runnable, concepts
+
+
+def tag_filter_count(page, tag: str) -> int:
+    count_text = page.locator(f'#tag-filter-row [data-tag="{tag}"] small').inner_text().strip()
+    assert count_text.isdigit(), f"Tag filter {tag!r} must expose a numeric result count"
+    return int(count_text)
+
+
+def category_filter_count(page, category: str) -> int:
+    count_text = page.locator(f'[data-category="{category}"] span').inner_text().strip()
+    assert count_text.isdigit(), f"Category filter {category!r} must expose a numeric result count"
+    return int(count_text)
+
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the optional Blueprint Atlas browser checks")
@@ -153,11 +193,7 @@ def main() -> None:
             assert page.get_by_role("link", name=re.compile("Open a live demo")).get_attribute("href") == "/blueprints/json-workbench/"
             assert_accessible_semantics(page, "homepage")
             assert not page_errors, f"Homepage JavaScript errors: {page_errors}"
-            assert page.locator(".blueprint-card").count() == 15
-            assert "11 runnable kits" in page.locator(".hero-proofline").inner_text().lower()
-            assert "4 concept briefs" in page.locator(".hero-proofline").inner_text().lower()
-            assert page.locator(".signal-inner > div").nth(1).locator("strong").inner_text() == "10"
-            assert "11 automated-verified packages" in page.locator(".quality-status").inner_text().lower()
+            catalogue_total, runnable_total, concept_total = assert_catalogue_inventory(page)
             hero_tiles = page.locator(".hero-preview-tile")
             assert hero_tiles.count() == 4
             assert [hero_tiles.nth(index).get_attribute("href") for index in range(4)] == [
@@ -247,50 +283,54 @@ def main() -> None:
             assert page.locator(".blueprint-card").count() == 3
             assert "1 selected" in industry_group.locator("summary").inner_text()
             stack_group.locator("summary").click()
+            vite_count = tag_filter_count(page, "Vite")
             page.locator('[data-tag="Vite"]').click()
-            assert page.locator(".blueprint-card").count() == 2
-            assert set(page.locator(".card-content h3").all_inner_texts()) == {"SaaS conversion system", "AI product launch page"}
+            assert page.locator(".blueprint-card").count() == vite_count
+            assert {"SaaS conversion system", "AI product launch page"}.issubset(set(page.locator(".card-content h3").all_inner_texts()))
             page.locator("[data-clear-tags]").click()
-            assert page.locator(".blueprint-card").count() == 15
+            assert page.locator(".blueprint-card").count() == catalogue_total
             page.locator("#search-input").fill("calendar")
             assert page.locator(".blueprint-card").count() == 1
             assert page.locator("#clear-search").is_visible()
             page.locator("#clear-search").click()
-            assert page.locator(".blueprint-card").count() == 15
+            assert page.locator(".blueprint-card").count() == catalogue_total
             page.locator("#search-input").fill("JSON")
             page.locator("#sort-select").select_option("relevance")
             assert page.locator(".card-content h3").first.inner_text() == "JSON Workbench"
             page.locator("#search-input").fill("no-such-blueprint")
             assert page.locator("#empty-state").is_visible()
             page.locator("#clear-filters").click()
-            assert page.locator(".blueprint-card").count() == 15
+            assert page.locator(".blueprint-card").count() == catalogue_total
 
+            lead_generation_count = tag_filter_count(page, "Lead generation")
             page.locator('[data-tag="Lead generation"]').click()
-            assert page.locator(".blueprint-card").count() == 4
+            assert page.locator(".blueprint-card").count() == lead_generation_count
             assert "Stillpoint Studio Appointment Booking" in page.locator(".card-content h3").all_inner_texts()
+            appointment_count = tag_filter_count(page, "Book appointments")
             page.locator('[data-tag="Book appointments"]').click()
-            assert page.locator(".blueprint-card").count() == 1
+            assert page.locator(".blueprint-card").count() == appointment_count
             assert page.locator(".card-content h3").first.inner_text() == "Stillpoint Studio Appointment Booking"
             page.locator("[data-clear-tags]").click()
-            assert page.locator(".blueprint-card").count() == 15
+            assert page.locator(".blueprint-card").count() == catalogue_total
             page.locator("#tag-filter-row [data-tag='Landing page']").click()
             assert page.locator("#tag-filter-row [data-tag='Landing page']").get_attribute("aria-pressed") == "true"
             page.locator("#tag-filter-row [data-clear-tags]").click()
             assert page.locator("#tag-filter-row [data-tag='Landing page']").get_attribute("aria-pressed") == "false"
-            assert "03" in page.locator('[data-category="SaaS"]').inner_text()
+            saas_count = category_filter_count(page, "SaaS")
             page.locator('[data-category="SaaS"]').click()
+            assert page.locator(".blueprint-card").count() == saas_count
             assert page.locator("#clear-filters-inline").is_visible()
             page.locator("#clear-filters-inline").click()
-            assert page.locator(".blueprint-card").count() == 15
+            assert page.locator(".blueprint-card").count() == catalogue_total
 
             page.locator("#evidence-select").select_option("automated-verified")
-            assert page.locator(".blueprint-card").count() == 11
+            assert page.locator(".blueprint-card").count() == runnable_total
             verified_titles = page.locator(".card-content h3").all_inner_texts()
             assert "JSON Workbench" in verified_titles and "Developer Tool Launch Kit" in verified_titles and "Micro-SaaS Marketing Kit" in verified_titles and "Service & Agency Lead Generation Kit" in verified_titles and "FORMA Objects Commerce Storefront" in verified_titles and "Northstar Operations Dashboard" in verified_titles and "Stillpoint Studio Appointment Booking" in verified_titles and "Aster Studio Creative Portfolio" in verified_titles and "FORMA Modular Desk Configurator" in verified_titles and "Tracepath — API Request Lifecycle Explorer" in verified_titles and "Fieldnote — Offline Worklog" in verified_titles
             page.locator("#evidence-select").select_option("built")
             assert page.locator(".blueprint-card").count() == 0
             page.locator("#evidence-select").select_option("All")
-            assert page.locator(".blueprint-card").count() == 15
+            assert page.locator(".blueprint-card").count() == catalogue_total
 
             page.locator("#sort-select").select_option("newest")
             newest_card = page.locator(".blueprint-card").first

@@ -342,3 +342,16 @@ The Cloudflare Builds API requires a user-scoped token, not the Worker Build Tok
 - The resolver's default comment fallback is now 10 attempts × 5 seconds (50 seconds), sufficient to cover the previously observed delayed-comment window while bounding an unproductive wait. When configured, the Cloudflare Get Build API remains the preferred URL source. All paths still require exact PR SHA, successful Worker Build and a non-production HTTPS Preview URL; no stale URL fallback is permitted.
 - This is a bounded-failure improvement, not a Preview acceptance bypass. Until a token or valid Cloudflare Preview configuration is available, the PR Preview check correctly remains red and PR #69 must not be treated as remotely accepted.
 - Normal workflow remains: one coherent batch commit, automatic PR synchronize, one exact-head CI/Preview pair, inspect once. No matrix, manual dispatch, test removal or extra CI workflow was added.
+
+
+## 2026-12-06 — Inventory-driven browser acceptance
+
+The 11th runnable package correctly changed the homepage inventory from 10 to 11. The full-site browser test still encoded the previous count in several places (total cards, runnable kits, tag results and SaaS category count). Fix the test contract, not the catalogue, by deriving expected totals from the rendered UI:
+
+- Parse the initial result summary for total blueprints.
+- Parse the evidence summary for concept and CI-verified totals, and assert their sum equals the total.
+- Verify hero proof, stat strip and quality label all match the same inventory.
+- After applying a category/tag filter, compare visible cards with the count exposed by that facet; do not freeze a count that naturally changes as new products are added.
+- Retain identity assertions for representative products and key interaction outcomes. Dynamic counts must not turn the browser test into a superficial "whatever appeared is correct" test.
+
+This supports category expansion while still detecting disagreement between the catalogue, page copy and filters.

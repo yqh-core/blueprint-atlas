@@ -1,5 +1,14 @@
 # Blueprint Atlas continuity — current handoff
 
+## Latest exact-head addendum — 2026-12-06
+
+- Candidate head inspected: `8a3e885ff077b883a409c1ab01cb35e796ed0f44`.
+- Preview acceptance passed 81 routes and Preview canonical/sitemap/robots/frame policy using exact-SHA URL `https://092ed985-blueprint-atlas.yqhgry.workers.dev` (Run [47546167982](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546167982)).
+- CI passed 76 Node tests, build/HTTP smoke, schema/catalogue/rights/workflow audits, Worker dry-run, Registry/Skill consumer checks and all 11 package Chromium suites; full-site Chromium then failed on a stale fixed count in `scripts/browser-check.py` (Run [47546167960](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546167960)).
+- The catalogue UI is correct at 15 entries: 11 runnable + 4 concepts. The old browser test expected ten in the stat strip and hard-coded 15/11/tag facet counts. The follow-up replaces these with catalogue- and facet-derived assertions, preserving representative product-identity checks.
+- Revalidate the corrected exact head once before merge. Production remains on PR #67; PR #69 has not been deployed.
+
+
 Updated: 2026-12-06  
 Repository: https://github.com/yqh-core/blueprint-atlas  
 Active candidate: [PR #69](https://github.com/yqh-core/blueprint-atlas/pull/69)  

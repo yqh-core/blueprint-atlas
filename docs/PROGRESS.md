@@ -1,3 +1,11 @@
+## 2026-12-06 — Make full-site catalogue browser assertions inventory-driven
+
+- On PR #69 head `8a3e885ff077b883a409c1ab01cb35e796ed0f44`, Preview Run [47546167982](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546167982) passed exact-SHA remote smoke: 81 routes, canonical, sitemap, robots and frame policy on the immutable Preview URL `https://092ed985-blueprint-atlas.yqhgry.workers.dev`.
+- CI Run [47546167960](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546167960) passed 76 Node tests, the local build/HTTP smoke, schema/catalogue/rights/workflow audits, Worker dry-run, Registry and Skill consumer checks, and all 11 package-specific Chromium suites. Full-site Chromium then failed on an outdated expected homepage counter: `scripts/browser-check.py` still expected 10 runnable packages after the candidate catalogue reached 11.
+- The full-site browser test also contained fixed 15-item total assertions and fixed Vite, Lead generation, appointment and SaaS category result counts. These would keep recurring as the catalogue grows.
+- Reworked the browser check to derive the total inventory from the visible result summary, reconcile it with runnable + concept counts, and verify the hero/overview/quality proof points against that data. Reset and filter assertions now use the actual catalogue and the relevant facet's reported count. Key product-name assertions remain, so the test continues to validate meaningful content rather than only numbers.
+- This is a test-contract repair; no product feature, route or acceptance coverage is removed. The correction is prepared in the next consolidated head; validation is pending.
+
 ## 2026-12-06 — Homepage inventory contract and Preview polling efficiency
 
 - Latest inspected PR #69 head before this batch: `9bd228842bd9e3d5a6b0a4f2095935d914595aee`.

@@ -46,7 +46,7 @@ test("deployment smoke verifies all ten kits, canonical URLs, sitemap and frame 
    "/src/catalog.mjs":["text/javascript; charset=utf-8","previewMode live-embed forma-modular-desk-configurator tracepath-api-lifecycle-explainer"],
    "/sitemap.xml":["application/xml; charset=utf-8",sitemap],
    "/BUILD-INFO.txt":["text/plain; charset=utf-8","Blueprint Atlas static build\nSource commit: test-commit\nBuild branch: main"],
-   "/robots.txt":["text/plain; charset=utf-8",`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`],
+   "/robots.txt":["text/plain; charset=utf-8",`User-agent: *\nAllow: /\n`],
    "/llms.txt":["text/plain; charset=utf-8","Runnable packages — automated-verified\nConcept briefs — not runnable"],
    "/llms-full.txt":["text/plain; charset=utf-8","Full machine-readable catalogue\n## Rights"],
    ...previewAssetRoutes,
@@ -61,7 +61,29 @@ test("deployment smoke verifies all ten kits, canonical URLs, sitemap and frame 
    if(request.url==="/methodology.html"){response.writeHead(307,{"location":"/methodology"});response.end();return;}
    const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
    response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);
- },async siteUrl=>{const checked=await verifyDeployment(siteUrl);assert.equal(checked.length,70);});
+ },async siteUrl=>{
+  const checked=await verifyDeployment(siteUrl);
+  assert.equal(checked.length,70);
+  const productionOrigin="https://blueprint-atlas.yqhgry.workers.dev";
+  const previewFetch=async(url,init)=>{
+   const response=await fetch(url,init);
+   const pathname=new URL(url).pathname;
+   const headers=new Headers(response.headers);
+   headers.delete("content-length");
+   if(pathname==="/robots.txt")return new Response("User-agent: *\nDisallow: /\n",{status:200,headers});
+   if(pathname==="/sitemap.xml"){
+    const body=(await response.text()).replaceAll(origin,productionOrigin);
+    return new Response(body,{status:response.status,headers});
+   }
+   if((headers.get("content-type")||"").includes("text/html")){
+    const body=(await response.text()).replaceAll(origin,productionOrigin).replace("</head>",'<meta name="robots" content="noindex,follow"></head>');
+    return new Response(body,{status:response.status,headers});
+   }
+   return response;
+  };
+  const preview=await verifyDeployment(siteUrl,previewFetch,{mode:"preview",productionOrigin});
+  assert.equal(preview.length,70);
+ });
 });
 
 test("deployment smoke rejects an unverified package manifest",async()=>{

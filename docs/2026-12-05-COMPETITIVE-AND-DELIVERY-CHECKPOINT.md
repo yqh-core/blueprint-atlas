@@ -23,25 +23,18 @@ Active PR: https://github.com/yqh-core/blueprint-atlas/pull/69
 
 ## 2. Active PR #69 — exact verification state
 
-- Branch: feat/detail-structure-comparison-supply-chain.
-- Exact code head at checkpoint: e966a9feb9da76f9d056a7a323afdda53b93794d.
-- Latest GitHub Actions result: CI Run #358, ID 47366125050, conclusion success.
-- One verify job passed all checks. Browser suites executed successfully; Chromium download was skipped because the pinned browser cache was restored.
-- Acceptance included ten package Chromium suites, full-site Chromium, ten detail-page desktop/mobile composition checks, buyer-comparison interactions, package ZIP/SHA-256 verification and clean Registry installation.
-- Product changes include ten distinct detail-page hero compositions, the buyer-fit snapshot before demo exploration, improved mobile comparison cards and expandable integration tasks, full-SHA GitHub Actions pins, workflow/toolchain audit and version-specific CI tool licence references.
-- Package Schema v1.0.0 and Agent Skill were not changed.
-
-### Cloudflare gate
-- The previously recorded Cloudflare Preview failure belongs to older head 7f68ad5419e5cb0735c5e40b8ea1de25671979a8, build 6f5b4d74-9e7a-4e42-837e-a0b27ba49cd8.
-- The available PR comments do not confirm a Cloudflare Preview result for current head e966a9f.
-- A green GitHub Actions run and successful Wrangler dry-run do not prove remote Cloudflare Workers Builds configuration or Preview deployment.
-- Next action: obtain one Preview build for the current PR head; if it fails, inspect the first concrete error in Cloudflare Build History and correct only the demonstrated cause. Then run deployed smoke against the Preview URL and verify the exact source SHA.
-- Do not merge or claim release until the Preview and exact-source smoke are green. Do not rerun GitHub Actions for the already-green e966a9f head.
+- Branch: `feat/detail-structure-comparison-supply-chain`.
+- Exact PR head: `6924288ea477e13eb5fde8a0fcd5a15a891951df`.
+- GitHub Actions CI Run #359, ID `47373843556`, completed successfully on that exact SHA.
+- Cloudflare Workers Builds check run `145184085527` completed successfully on the same SHA; Preview build ID `240973b8-0bb9-4f77-9158-ddb63307b6bd`, generated Preview URL `https://47d0e6a2-blueprint-atlas.yqhgry.workers.dev`.
+- The maintainer ran deployed smoke against that Preview. BUILD-INFO matched the exact SHA and branch `feat/detail-structure-comparison-supply-chain`. It reported 69/70 route assertions passing; the sole route assertion was `/robots.txt`.
+- Independent curl observations showed Preview `robots.txt` returns `User-agent: *` plus `Disallow: /`; the homepage canonical points to the production origin and its robots meta is `noindex,follow`. The additional 13 canonical and 13 sitemap-origin diagnostics came from the smoke script comparing against the Preview origin. These are correct Preview isolation semantics, not product defects.
+- Accepted Preview functional result: exact deployed SHA; all 69 substantive route/content checks pass, including package/detail routes, comparison assets, manifest routes, demo framing, CSP and methodology redirect. SEO assertions need environment-aware expectations.
+- This PR remains OPEN and unmerged at the maintainer's explicit direction. No production configuration, production deployment or production domain content has been changed by this batch.
+- A follow-up code batch makes `scripts/deploy-smoke.mjs` mode-aware: Preview expects production canonical/sitemap URLs plus `noindex,follow` and `Disallow: /`; Production expects same-origin canonical/sitemap URLs and an indexable robots policy. Automated tests exercise both modes using the same full route fixture.
 
 ### Overlapping PR control
-- PR #68 is a separate divergent branch from the same main base; its exact head 3998984e95c87e3be3af0eb6d0c77a8889e19996 passed CI Run #337.
-- PR #68 and PR #69 overlap in detail-page layout, comparison, styles and workflow files; they are not ancestor/descendant branches.
-- Do not merge both. Keep PR #69 as the current candidate because it contains the later buyer-fit placement refinement and expanded workflow/toolchain audit. Before closing PR #68, reconcile any genuinely unique requirement; then close it as superseded to avoid competing implementations and merge conflicts.
+- PR #68 was closed without merge as the superseded overlapping implementation. PR #69 remains the only active implementation candidate. Do not revive or merge PR #68.
 
 ## 3. Fresh commercial benchmark — reviewed 2026-12-05
 
@@ -93,12 +86,13 @@ Sources: https://vibefather.ai/ · https://vibefather.ai/templates · https://vi
 
 ## 6. Next execution sequence
 
-1. Verify or repair one Cloudflare Preview for current PR #69 head; do not guess the remote build root cause.
-2. If Preview and exact-SHA smoke pass, merge PR #69. Reconcile and close overlapping PR #68 without merging a second implementation.
-3. Verify production source SHA and all routes after deployment.
-4. Continue the next product batch: final buyer-copy/onboarding pass, comparison decision clarity and provenance/licence traceability, without repeating completed visual/layout work.
-5. Develop the original catalogue expansion plan around missing buyer jobs and design directions. Evaluate open-source starter kits individually; accept only projects with compatible licences and a complete provenance record. No mass-copying or bulk import.
-6. Only after rights approval, define the actual Free/paid/client/agency entitlements and validate a one-off paid offer before accounts, subscriptions or checkout engineering.
+1. Complete and validate the Preview/Production-aware online smoke so one command tests the correct SEO rules for either environment.
+2. Continue the next product batch without repeating PR #69's completed hero/layout work: tighten buyer-specific decision copy, onboarding steps, implementation prerequisites and "not included" boundaries across all ten product details.
+3. Deepen comparison decisions where evidence supports them: surface integration effort, required backend/services, data/security implications, maintenance ownership and concrete handoff tasks. Keep every dimension sourced from the package manifest or tested behaviour.
+4. Extend provenance traceability from package-level inventory toward exact source/asset records where actual third-party material exists. Record source URL, exact commit/version, file paths, licence text, required notices, modifications and review status. Do not invent third-party origins for first-party files.
+5. Keep Package Manifest Schema v1.0.0 and Agent Skill compatible. Add consumer tests before changing either contract; defer MCP/CLI until their distribution semantics and rights are settled.
+6. Keep public source release, paid downloads and checkout fail-closed. Publisher authorship attestation, third-party rights, licence wording and the owner's exact external-use permissions remain unresolved and cannot be asserted by static code inspection.
+7. Do not merge PR #69 or change production until the maintainer explicitly changes that instruction. Later production verification must use the production-mode smoke and actual merged/deployed source SHA.
 
 ## Source links
 
@@ -110,3 +104,14 @@ Sources: https://vibefather.ai/ · https://vibefather.ai/templates · https://vi
 - GitHub Actions concurrency: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
 - Playwright best practices: https://playwright.dev/docs/best-practices
 - DORA small batches: https://dora.dev/capabilities/working-in-small-batches/
+
+## 7. Smoke mode contract — 2026-12-05
+
+- `DEPLOY_SMOKE_MODE=preview` validates Preview deployment SHA and all route/content/frame checks while expecting production-origin canonical and sitemap URLs, a `noindex,follow` page directive and `Disallow: /` robots policy.
+- `DEPLOY_SMOKE_MODE=production` (default) validates same-origin canonical and sitemap URLs, a public `Allow: /` robots policy and absence of a `noindex` page directive. The sitemap is checked at `/sitemap.xml`; a `Sitemap:` directive in `robots.txt` is optional.
+- Both modes use the same required route set and exact `EXPECTED_DEPLOY_COMMIT` check. A successful GitHub Actions run does not replace this remote deployment check.
+- Preview command example:
+  ```sh
+  EXPECTED_DEPLOY_COMMIT=6924288ea477e13eb5fde8a0fcd5a15a891951df DEPLOY_SMOKE_MODE=preview PRODUCTION_ORIGIN=https://blueprint-atlas.yqhgry.workers.dev npm run smoke:deployed -- https://47d0e6a2-blueprint-atlas.yqhgry.workers.dev
+  ```
+- Production command is intentionally not issued as part of this batch; it may run only after a future explicitly approved production deployment.

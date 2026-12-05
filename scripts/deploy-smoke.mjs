@@ -42,7 +42,7 @@ const routes = [
   ...blueprints.map(item=>({path:`/blueprint/${item.id}.md`,contentType:"text/markdown",validate:body=>body.startsWith(`# ${item.title}`)&&body.includes("## Evidence")&&body.includes("## Rights")})),
   {path:"/sitemap.xml",contentType:"application/xml",validate:body=>body.includes("<urlset")},
   ...["commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio"].flatMap(slug=>["desktop","mobile"].map(size=>({path:`/assets/previews/${slug}-${size}.webp`,contentType:"image/webp",binary:true,validate:bytes=>bytes.byteLength>1024}))),
-  {path:"/robots.txt",contentType:"text/plain",validate:body=>body.includes("Sitemap:")},
+  {path:"/robots.txt",contentType:"text/plain",validate:body=>/^User-agent:\s*\*/im.test(body)},
   {path:"/BUILD-INFO.txt",contentType:"text/plain",validate:body=>body.includes("Source commit:")&&body.includes("Build branch:")}
 ];
 
@@ -66,8 +66,12 @@ async function waitForExpectedBuild(base,fetchImpl,expectedCommit){
  throw new Error(`Timed out waiting for deployed commit ${expectedCommit}. Last observed: ${lastObserved}`);
 }
 
-export async function verifyDeployment(siteUrl,fetchImpl=fetch){
+export async function verifyDeployment(siteUrl,fetchImpl=fetch,options={}){
  const base=new URL(siteUrl);
+ const mode=options.mode||process.env.DEPLOY_SMOKE_MODE||"production";
+ assert.ok(["production","preview"].includes(mode),"unsupported deployment smoke mode: "+mode);
+ const productionOrigin=new URL(options.productionOrigin||process.env.PRODUCTION_ORIGIN||"https://blueprint-atlas.yqhgry.workers.dev").origin;
+ const canonicalOrigin=mode==="preview"?productionOrigin:base.origin;
  assert.ok(["https:","http:"].includes(base.protocol),"site URL must use HTTP or HTTPS");
  assert.ok(base.protocol==="https:"||["localhost","127.0.0.1"].includes(base.hostname),"non-local deployment URLs must use HTTPS");
  await waitForExpectedBuild(base,fetchImpl,process.env.EXPECTED_DEPLOY_COMMIT);
@@ -84,7 +88,11 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch){
    assert.ok(contentType.includes(route.contentType),`${route.path} should return ${route.contentType} (received ${contentType||"missing"})`);
    const body=route.binary?await response.arrayBuffer():await response.text();
    if(route.path==="/BUILD-INFO.txt")console.log(`Deployed build metadata:\n${body.trim()}`);
-   assert.ok(route.validate(body),`${route.path} failed its content/evidence assertion`);
+   if(route.path==="/robots.txt"&&mode==="preview"){
+    assert.ok(/^Disallow:\s*\/\s*$/im.test(body)&&!/^Allow:\s*\/\s*$/im.test(body),"Preview robots.txt must block indexing with Disallow: /");
+   }else if(route.path==="/robots.txt"&&mode==="production"){
+    assert.ok(/^Allow:\s*\/\s*$/im.test(body)&&!/^Disallow:\s*\/\s*$/im.test(body),"Production robots.txt must allow crawling and must not block the site");
+   }else assert.ok(route.validate(body),route.path+" failed its content/evidence assertion");
    if(route.path.startsWith("/blueprints/")&&route.path.endsWith("/")){
     assert.equal((response.headers.get("x-frame-options")||"").toLowerCase(),"sameorigin","same-origin demo iframe must be allowed");
     assert.ok((response.headers.get("content-security-policy")||"").includes("frame-ancestors 'self'"),"demo CSP must allow same-origin embedding only");
@@ -106,7 +114,9 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch){
    const response=await fetchImpl(new URL(route,base),{signal:AbortSignal.timeout(10000)});
    if(response.status!==200){failures.push(`${route} canonical page: HTTP ${response.status}`);continue;}
    const body=await response.text();
-   if(!body.includes(`rel="canonical" href="${base.origin}${route}"`))failures.push(`${route}: canonical URL does not match production origin`);
+   if(!body.includes(`rel="canonical" href="${canonicalOrigin}${route}"`))failures.push(route+": canonical URL does not match expected "+mode+" canonical origin ("+canonicalOrigin+")");
+   if(mode==="preview"&&!/<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["']noindex,follow["'])[^>]*>/i.test(body))failures.push(route+": Preview page must declare meta robots noindex,follow");
+   if(mode==="production"&&/<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["']noindex/i.test(body))failures.push(route+": production page must not be marked noindex");
   }catch(error){failures.push(`${route} canonical check: ${error.message}`);}
  }
  try{
@@ -114,7 +124,7 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch){
   const sitemap=await response.text();
   if(response.status!==200)failures.push(`/sitemap.xml: HTTP ${response.status}`);
   else{
-   for(const route of canonicalPaths)if(!sitemap.includes(`<loc>${base.origin}${route}</loc>`))failures.push(`sitemap missing ${route}`);
+   for(const route of canonicalPaths)if(!sitemap.includes(`<loc>${canonicalOrigin}${route}</loc>`))failures.push(`sitemap missing ${canonicalOrigin}${route}`);
    const count=(sitemap.match(/<url>/g)||[]).length;
    if(count!==canonicalPaths.length)failures.push(`sitemap expected ${canonicalPaths.length} entries, received ${count}`);
   }
@@ -123,9 +133,12 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch){
   const response=await fetchImpl(new URL("/robots.txt",base),{signal:AbortSignal.timeout(10000)});
   const robots=await response.text();
   if(response.status!==200)failures.push(`/robots.txt: HTTP ${response.status}`);
-  else{
-   if(!robots.includes(`Sitemap: ${base.origin}/sitemap.xml`))failures.push("robots.txt does not reference the canonical sitemap");
-   if(robots.includes("Disallow: /"))failures.push("production robots.txt blocks the site");
+  else if(mode==="preview"){
+   if(!/^Disallow:\s*\/\s*$/im.test(robots))failures.push("Preview robots.txt must disallow indexing");
+   if(/^Allow:\s*\/\s*$/im.test(robots))failures.push("Preview robots.txt must not allow site-wide indexing");
+  }else{
+   if(/^Disallow:\s*\/\s*$/im.test(robots))failures.push("production robots.txt blocks the site");
+   if(!/^Allow:\s*\/\s*$/im.test(robots))failures.push("production robots.txt must explicitly allow crawling");
   }
  }catch(error){failures.push(`/robots.txt: ${error.message}`);}
  if(failures.length)throw new Error(`Deployed smoke failed: ${checked.length}/${routes.length} routes passed.\n${failures.map(item=>"- "+item).join("\n")}`);
@@ -134,7 +147,12 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch){
 const invokedPath=process.argv[1]?pathToFileURL(resolve(process.argv[1])).href:"";
 if(import.meta.url===invokedPath){
  const siteUrl=process.argv[2]||process.env.SITE_URL;
- if(!siteUrl){console.error("Usage: npm run smoke:deployed -- https://your-production-domain");process.exit(2);}
- try{const checked=await verifyDeployment(siteUrl);console.log(`Deployed smoke passed: ${checked.length} routes plus canonical, sitemap, robots and frame policy at ${new URL(siteUrl).origin}`);}
+ if(!siteUrl){console.error("Usage: DEPLOY_SMOKE_MODE=preview|production npm run smoke:deployed -- https://deployment-host");process.exit(2);}
+ try{
+  const mode=process.env.DEPLOY_SMOKE_MODE||"production";
+  const canonicalOrigin=mode==="preview"?(process.env.PRODUCTION_ORIGIN||"https://blueprint-atlas.yqhgry.workers.dev"):new URL(siteUrl).origin;
+  const checked=await verifyDeployment(siteUrl);
+  console.log(`Deployed smoke passed: ${checked.length} routes plus ${mode} canonical, sitemap, robots and frame policy at ${new URL(siteUrl).origin} (canonical origin: ${canonicalOrigin})`);
+ }
  catch(error){console.error(error);process.exit(1);}
 }

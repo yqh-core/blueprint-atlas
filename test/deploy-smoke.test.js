@@ -65,6 +65,7 @@ test("deployment smoke verifies all ten kits, canonical URLs, sitemap and frame 
   const checked=await verifyDeployment(siteUrl);
   assert.equal(checked.length,70);
   const productionOrigin="https://blueprint-atlas.yqhgry.workers.dev";
+  const localOrigin=new URL(siteUrl).origin;
   const previewFetch=async(url,init)=>{
    const response=await fetch(url,init);
    const pathname=new URL(url).pathname;
@@ -72,11 +73,11 @@ test("deployment smoke verifies all ten kits, canonical URLs, sitemap and frame 
    headers.delete("content-length");
    if(pathname==="/robots.txt")return new Response("User-agent: *\nDisallow: /\n",{status:200,headers});
    if(pathname==="/sitemap.xml"){
-    const body=(await response.text()).replaceAll(origin,productionOrigin);
+    const body=(await response.text()).replaceAll(localOrigin,productionOrigin);
     return new Response(body,{status:response.status,headers});
    }
    if((headers.get("content-type")||"").includes("text/html")){
-    const body=(await response.text()).replaceAll(origin,productionOrigin).replace("</head>",'<meta name="robots" content="noindex,follow"></head>');
+    const body=(await response.text()).replaceAll(localOrigin,productionOrigin).replace("</head>",'<meta name="robots" content="noindex,follow"></head>');
     return new Response(body,{status:response.status,headers});
    }
    return response;

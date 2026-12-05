@@ -163,3 +163,11 @@ Sources: https://vibefather.ai/ · https://vibefather.ai/templates · https://vi
 - The record is fingerprint-bound to the exact source inventory commit/tree/files digest, root/package licence files, shared assets, ten package IDs and each package entitlement.
 - Added schema, pending template and fail-closed tests. No real approval record exists; pending/revoked/stale records cannot authorize release.
 - The record is not a cryptographic signature. Underlying evidence and legal authority require human/legal validation. Live manifests/licences remain unchanged and no rights are granted.
+
+
+## 15. Approval evidence bound into release manifest — 2026-12-05
+
+- Formal release workflows pass `BLUEPRINT_RIGHTS_APPROVAL_REFERENCE` and `BLUEPRINT_LICENSE_VERSION` to the release-manifest writer after the validator succeeds.
+- Authorized release manifests record approval ID/path/date/version, the approval JSON SHA-256/Git blob SHA-1 and the source snapshot binding; ordinary CI emits `rightsApproval: null`.
+- Both manual release workflows guide maintainers to supply a repository-local `rights/approvals/*.json` path and publish the same release-manifest/checksum assets while refusing existing tags.
+- Added fixture tests for routine CI, exact approved metadata and pending/mismatched approval rejection. No real approval record exists; no workflow was dispatched.

@@ -690,3 +690,10 @@ PR #69 is the active consolidated batch after PR #67. Its exact head passed full
 - Release tooling now requires an existing JSON record under `rights/approvals/`, not arbitrary text.
 - CI binds the approval to source inventory commit/tree/files digest, root/package licence files, shared assets, package IDs and per-package rights.
 - No actual approval record exists. The template is pending and cannot unlock release. Human/legal review of underlying evidence remains required; no cryptographic signature verification is claimed.
+
+
+## 2026-12-05 — Approval-to-release-manifest binding
+
+- Preserve the distinction between ordinary CI artifacts and authorized distribution. Routine CI must carry no approval claim; formal workflows must pass the validated rights-owner record into the release manifest.
+- Store the approval record's ID, path, timestamp, licence version, SHA-256/Git blob identities and exact source inventory binding in the release manifest.
+- Keep manual releases gated on the evidence-backed validator; do not dispatch the workflow until a genuine approval record and owner attestation exist.

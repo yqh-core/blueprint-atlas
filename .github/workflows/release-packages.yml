@@ -12,7 +12,7 @@ on:
         required: true
         type: string
       rights_approval_reference:
-        description: Reference to signed publisher/legal approval
+        description: Repository path to an approved JSON record under rights/approvals/, e.g. rights/approvals/owner-approval-001.json
         required: true
         type: string
 
@@ -51,6 +51,8 @@ jobs:
       - name: Build and verify versioned source archives
         env:
           BLUEPRINT_RELEASE_TAG: ${{ inputs.release_tag }}
+          BLUEPRINT_LICENSE_VERSION: ${{ inputs.license_version }}
+          BLUEPRINT_RIGHTS_APPROVAL_REFERENCE: ${{ inputs.rights_approval_reference }}
         run: |
           npm run package:blueprints
           node scripts/write-release-manifest.mjs

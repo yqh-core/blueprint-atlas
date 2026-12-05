@@ -11,7 +11,7 @@ on:
         required: true
         type: string
       rights_approval_reference:
-        description: "Reference to signed publisher/rightsholder approval"
+        description: "Repository path to an approved JSON record under rights/approvals/, e.g. rights/approvals/owner-approval-001.json"
         required: true
         type: string
 permissions:
@@ -47,9 +47,19 @@ jobs:
       - name: Build versioned source bundles
         env:
           BLUEPRINT_RELEASE_TAG: ${{ inputs.release_tag }}
+          BLUEPRINT_LICENSE_VERSION: ${{ inputs.license_version }}
+          BLUEPRINT_RIGHTS_APPROVAL_REFERENCE: ${{ inputs.rights_approval_reference }}
         run: |
           npm run package:blueprints
           node scripts/write-release-manifest.mjs
+      - name: Refuse to overwrite an existing release tag
+        env:
+          BLUEPRINT_RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/$BLUEPRINT_RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release tag already exists; create a new tag for any correction."
+            exit 1
+          fi
       - name: Publish ZIPs and checksums
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -67,4 +77,4 @@ jobs:
 
           Every archive includes its package manifest, documentation, evidence, rights notice and SHA-256 checksum. Review the bundled licence for the exact permitted use.
           EOF
-          gh release create "$BLUEPRINT_RELEASE_TAG" /tmp/blueprint-atlas-packages/*.zip /tmp/blueprint-atlas-packages/*.sha256 --title "Blueprint Atlas source bundles $BLUEPRINT_RELEASE_TAG" --notes-file "$NOTES"
+          gh release create "$BLUEPRINT_RELEASE_TAG" /tmp/blueprint-atlas-packages/*.zip /tmp/blueprint-atlas-packages/*.sha256 /tmp/blueprint-atlas-packages/SHA256SUMS.txt /tmp/blueprint-atlas-packages/release-manifest.json --target "$GITHUB_SHA" --title "Blueprint Atlas source bundles $BLUEPRINT_RELEASE_TAG" --notes-file "$NOTES"

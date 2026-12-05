@@ -1,5 +1,14 @@
 # Progress Log
 
+## 2026-12-05 — Rights approval recorded in formal release manifest
+
+- Formal manual release workflows now pass the validated approval JSON path and licence version into release-manifest generation.
+- The release manifest records approval ID/reference, approved timestamp/version, approval JSON SHA-256 and Git blob SHA-1, and the source inventory binding.
+- Routine CI without approval input writes `rightsApproval: null`; it is not labelled as an authorized release.
+- Both manual release workflows now tell maintainers to supply a repository path under `rights/approvals/`, and publish the same checksum/source-manifest artifacts while refusing existing tags.
+- Added Node fixture tests for no-approval CI, full approved-reference metadata, and rejection of pending/source-mismatched approval records. No actual rights approval was created; no dispatch/release was performed.
+
+
 ## 2026-12-05 — Evidence-backed rights-owner approval gate
 
 - Replaced the release gate's arbitrary non-empty approval string with a required regular JSON record under `rights/approvals/`, validated against a restrictive schema.

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFile, readdir, stat, writeFile } from "node:fs/promises";
+import { lstat, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const output = path.resolve(process.env.BLUEPRINT_PACKAGE_OUTPUT || "/tmp/blueprint-atlas-packages");
@@ -15,6 +15,58 @@ if (sourceInventory.schemaVersion !== "1.0.0"
   throw new Error("Package source inventory is missing or inconsistent.");
 }
 const inventoryFilesSha256 = createHash("sha256").update(JSON.stringify(sourceInventory.files)).digest("hex");
+const rightsApprovalReference = process.env.BLUEPRINT_RIGHTS_APPROVAL_REFERENCE || null;
+const licenseVersion = process.env.BLUEPRINT_LICENSE_VERSION || null;
+let rightsApproval = null;
+if (rightsApprovalReference) {
+  const normalizedReference = rightsApprovalReference.replaceAll("\\", "/");
+  if (!/^rights\/approvals\/[a-z0-9][a-z0-9.-]*\.json$/.test(normalizedReference)) {
+    throw new Error("BLUEPRINT_RIGHTS_APPROVAL_REFERENCE must point to a JSON record under rights/approvals/");
+  }
+  const approvalPath = path.resolve(normalizedReference);
+  const approvalsRoot = path.resolve("rights", "approvals") + path.sep;
+  if (!approvalPath.startsWith(approvalsRoot)) throw new Error("Rights approval path escapes rights/approvals.");
+  const info = await lstat(approvalPath).catch(() => null);
+  if (!info?.isFile() || info.isSymbolicLink()) throw new Error("Rights approval reference must be an existing regular JSON file (not a symlink).");
+  const approvalBytes = await readFile(approvalPath);
+  const approval = JSON.parse(approvalBytes.toString("utf8"));
+  if (approval.status !== "approved" || typeof approval.approvalId !== "string" || !approval.approvalId.trim()) {
+    throw new Error("Release manifest cannot include a pending or malformed rights approval record.");
+  }
+  if (!licenseVersion || approval.licenseVersion !== licenseVersion) {
+    throw new Error("Release manifest approval licence version does not match BLUEPRINT_LICENSE_VERSION.");
+  }
+  if (approval.expiresAt && Date.parse(approval.expiresAt) <= Date.now()) {
+    throw new Error("Release manifest approval record has expired.");
+  }
+  if (approval.sourceInventory?.path !== sourceManifestPath
+    || approval.sourceInventory?.sourceCommit !== sourceInventory.sourceCommit
+    || approval.sourceInventory?.sourceTreeSha !== sourceInventory.sourceTreeSha
+    || approval.sourceInventory?.filesSha256 !== inventoryFilesSha256) {
+    throw new Error("Release manifest approval does not match the current package source inventory.");
+  }
+  const approvedPackageIds = [...(approval.approvedPackageIds || [])].sort();
+  if (JSON.stringify(approvedPackageIds) !== JSON.stringify(expectedPackageIds)) {
+    throw new Error("Release manifest approval does not cover the exact runnable package set.");
+  }
+  rightsApproval = {
+    status: "approved",
+    approvalId: approval.approvalId,
+    approvalReference: normalizedReference,
+    approvedAt: approval.approvedAt,
+    licenseVersion,
+    recordSha256: createHash("sha256").update(approvalBytes).digest("hex"),
+    recordGitBlobSha1: createHash("sha1").update("blob " + approvalBytes.length + String.fromCharCode(0)).update(approvalBytes).digest("hex"),
+    sourceInventory: {
+      path: sourceManifestPath,
+      sourceCommit: sourceInventory.sourceCommit,
+      sourceTreeSha: sourceInventory.sourceTreeSha,
+      filesSha256: inventoryFilesSha256
+    },
+    notice: "Auditable rights-owner approval reference; not an independently verified electronic signature."
+  };
+}
+
 const names = (await readdir(output)).filter(name => name.endsWith(".zip")).sort();
 const expectedPackageIds = Object.keys(sourceInventory.packageSummaries || {}).sort();
 if (names.length !== expectedPackageIds.length) throw new Error("Expected " + expectedPackageIds.length + " versioned archives, found " + names.length);
@@ -68,6 +120,7 @@ const releaseManifest = {
   repository: "https://github.com/yqh-core/blueprint-atlas",
   releaseTag,
   sourceCommit,
+  rightsApproval,
   sourceInventory: {
     path: sourceManifestPath,
     sourceCommit: sourceInventory.sourceCommit,

@@ -77,3 +77,11 @@ npm run smoke:deployed -- https://<current-pr-preview-host>
 - Approval must match source commit/tree/inventory SHA-256, root licence, all ten package licences, shared media hashes, exact package IDs and each package entitlement.
 - `rights/approvals/README.md` states no real approval record exists; no real record was created. Pending/revoked/stale records fail closed.
 - This is an auditable human reference, not cryptographic signature verification or legal determination. Actual author attestation and rights remain pending/not granted.
+
+
+## Release-manifest approval binding
+
+- The formal release workflows pass licence version and repository-local rights approval path to `write-release-manifest.mjs` only after `validate-release-authorization.mjs` passes.
+- The manifest captures approval ID/path/date/version, approval JSON SHA-256 and Git blob SHA-1 plus source commit/tree/inventory binding.
+- Routine CI without approval input writes `rightsApproval: null`; it is not a paid/approved release.
+- Node tests verify no-approval CI, exact approved metadata, and rejection of pending/mismatched approval records. No actual approval file exists and no release workflow has been dispatched.

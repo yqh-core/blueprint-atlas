@@ -1,1 +1,74 @@
-{"schemaVersion":"1.0.0","id":"tracepath-api-lifecycle-explainer","version":"0.1.0","title":"Tracepath — API Request Lifecycle Explorer","summary":"Five interactive API request branches with SVG routing, inspectable trace steps, illustrative timing and versioned exports.","status":"automated-verified","evidence":{"level":"automated-verified","automatedTests":"Node tests cover five deterministic branches, route fixtures, waterfall totals and versioned exports. Playwright Chromium checks scenario changes, SVG state, trace navigation, exports, keyboard, reduced motion, mobile and no remote requests.","browser":"Playwright 1.56.0 Chromium","humanReview":"Pending","userObserved":false},"runtime":"Static HTML, CSS, SVG and native JavaScript modules; serve over HTTP, no install or backend.","dependencies":[],"dataHandling":"All data is local illustrative fixture data; no request or user information is transmitted.","commercial":{"commercialLicense":"not granted","samplePricing":false,"checkout":false,"formBackend":false},"limitations":["Simplified teaching architecture, not a deployment topology or security reference.","Statuses, metadata and durations are illustrative, not live telemetry, measured latency, SLA or benchmark.","No API, identity, cache, service, database or observability backend is connected.","Human visual review and buyer validation remain pending."],"provenance":{"source":{"origin":"Original in-repository Blueprint Atlas implementation","externalSourceCode":"No third-party source files or runtime libraries included; static inventory is not a legal authorship certification.","publisherAttestation":"pending"},"fonts":{"bundled":[],"remote":[],"strategy":"System font stack only."},"icons":{"thirdPartyPackages":[],"strategy":"Original SVG and CSS; no icon package."},"images":{"bundled":[],"remote":[],"strategy":"No raster images; original SVG."},"runtimeDependencies":[],"rights":{"repositoryLicense":"All Rights Reserved","externalUse":"not granted"}}}
+{
+  "schemaVersion": "1.0.0",
+  "id": "tracepath-api-lifecycle-explainer",
+  "version": "0.1.0",
+  "title": "Tracepath — API Request Lifecycle Explorer",
+  "summary": "Five interactive API request branches with SVG routing, inspectable trace steps, illustrative timing and versioned exports.",
+  "status": "automated-verified",
+  "evidence": {
+    "level": "automated-verified",
+    "automatedTests": "Node tests cover five deterministic branches, route fixtures, waterfall totals and versioned exports. Playwright Chromium checks scenario changes, SVG state, trace navigation, exports, keyboard, reduced motion, mobile and no remote requests.",
+    "browser": "Playwright 1.56.0 Chromium",
+    "humanReview": "Pending",
+    "userObserved": false,
+    "prompt": {
+      "path": "PROMPT.md",
+      "hashAlgorithm": "SHA-256",
+      "sha256": "4b31d49c29778d58927a877a35b39aaabaf925607516496537109d11e8a23a7e",
+      "role": "published-build-brief"
+    },
+    "generation": {
+      "status": "not-recorded",
+      "method": "not-recorded",
+      "freshProject": "not-recorded",
+      "modelProvider": "not-recorded",
+      "model": "not-recorded",
+      "modelVersion": "not-recorded",
+      "agentTool": "not-recorded",
+      "agentToolVersion": "not-recorded",
+      "manualChangesStatus": "not-recorded",
+      "note": "No contemporaneous generation record is retained for this package. The repository does not identify the model/provider or coding agent used, whether the build began in a clean project, or which manual edits followed. The PROMPT.md fingerprint proves the current published prompt file identity only; it does not prove that this prompt generated the current demo without manual changes."
+    }
+  },
+  "runtime": "Static HTML, CSS, SVG and native JavaScript modules; serve over HTTP, no install or backend.",
+  "dependencies": [],
+  "dataHandling": "All data is local illustrative fixture data; no request or user information is transmitted.",
+  "commercial": {
+    "commercialLicense": "not granted",
+    "samplePricing": false,
+    "checkout": false,
+    "formBackend": false
+  },
+  "limitations": [
+    "Simplified teaching architecture, not a deployment topology or security reference.",
+    "Statuses, metadata and durations are illustrative, not live telemetry, measured latency, SLA or benchmark.",
+    "No API, identity, cache, service, database or observability backend is connected.",
+    "Human visual review and buyer validation remain pending."
+  ],
+  "provenance": {
+    "source": {
+      "origin": "Original in-repository Blueprint Atlas implementation",
+      "externalSourceCode": "No third-party source files or runtime libraries included; static inventory is not a legal authorship certification.",
+      "publisherAttestation": "pending"
+    },
+    "fonts": {
+      "bundled": [],
+      "remote": [],
+      "strategy": "System font stack only."
+    },
+    "icons": {
+      "thirdPartyPackages": [],
+      "strategy": "Original SVG and CSS; no icon package."
+    },
+    "images": {
+      "bundled": [],
+      "remote": [],
+      "strategy": "No raster images; original SVG."
+    },
+    "runtimeDependencies": [],
+    "rights": {
+      "repositoryLicense": "All Rights Reserved",
+      "externalUse": "not granted"
+    }
+  }
+}

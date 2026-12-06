@@ -84,6 +84,101 @@
         },
         "userObserved": {
           "type": "boolean"
+        },
+        "prompt": {
+          "type": "object",
+          "required": [
+            "path",
+            "hashAlgorithm",
+            "sha256",
+            "role"
+          ],
+          "properties": {
+            "path": {
+              "const": "PROMPT.md"
+            },
+            "hashAlgorithm": {
+              "const": "SHA-256"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "role": {
+              "const": "published-build-brief"
+            }
+          },
+          "additionalProperties": false
+        },
+        "generation": {
+          "type": "object",
+          "required": [
+            "status",
+            "method",
+            "freshProject",
+            "modelProvider",
+            "model",
+            "modelVersion",
+            "agentTool",
+            "agentToolVersion",
+            "manualChangesStatus",
+            "note"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "not-recorded",
+                "recorded"
+              ]
+            },
+            "method": {
+              "enum": [
+                "not-recorded",
+                "AI-assisted",
+                "manual",
+                "hybrid"
+              ]
+            },
+            "freshProject": {
+              "enum": [
+                "not-recorded",
+                "yes",
+                "no"
+              ]
+            },
+            "modelProvider": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1
+            },
+            "modelVersion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "agentTool": {
+              "type": "string",
+              "minLength": 1
+            },
+            "agentToolVersion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "manualChangesStatus": {
+              "enum": [
+                "not-recorded",
+                "none-declared",
+                "recorded"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 40
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": true

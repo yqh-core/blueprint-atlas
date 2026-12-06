@@ -12,7 +12,25 @@
     "humanReview": "pending",
     "userObserved": false,
     "sourceCommit": "a603d5ce2359689383de69e3dc543716724dc7dd",
-    "verifiedAt": "2026-12-03T00:40:07Z"
+    "verifiedAt": "2026-12-03T00:40:07Z",
+    "prompt": {
+      "path": "PROMPT.md",
+      "hashAlgorithm": "SHA-256",
+      "sha256": "aec1c2654ae28a9904b722e609e72367e5ace4611109ecd10c610f242b8c970f",
+      "role": "published-build-brief"
+    },
+    "generation": {
+      "status": "not-recorded",
+      "method": "not-recorded",
+      "freshProject": "not-recorded",
+      "modelProvider": "not-recorded",
+      "model": "not-recorded",
+      "modelVersion": "not-recorded",
+      "agentTool": "not-recorded",
+      "agentToolVersion": "not-recorded",
+      "manualChangesStatus": "not-recorded",
+      "note": "No contemporaneous generation record is retained for this package. The repository does not identify the model/provider or coding agent used, whether the build began in a clean project, or which manual edits followed. The PROMPT.md fingerprint proves the current published prompt file identity only; it does not prove that this prompt generated the current demo without manual changes."
+    }
   },
   "runtime": "Static HTML, CSS and browser JavaScript",
   "dependencies": [],

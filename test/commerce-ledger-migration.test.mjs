@@ -1,0 +1,79 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { DatabaseSync } from "node:sqlite";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const migration=await readFile(path.join(root,"migrations/0001_commerce_ledger.sql"),"utf8");
+
+function database(){
+ const db=new DatabaseSync(":memory:");
+ db.exec(migration);
+ return db;
+}
+function insertOrder(db,{orderId="order-001",licenseeId="licensee-001",packageId="sample-kit",packageVersion="1.2.3",licenseVersion="1.0.0",status="pending"}={}){
+ db.prepare(`INSERT INTO commerce_orders
+ (order_id,licensee_id,sku_id,package_id,package_version,license_version,amount_minor,currency,status,provider,provider_checkout_id,created_at,updated_at,paid_at)
+ VALUES (?,?,?,?,?,?,1000,'USD',?,'paddle','checkout-001','2026-12-06T00:00:00Z','2026-12-06T00:00:00Z',?)`)
+ .run(orderId,licenseeId,"single-project-"+packageId,packageId,packageVersion,licenseVersion,status,status==="paid"?"2026-12-06T00:00:00Z":null);
+}
+function insertEvent(db,eventId="evt-001"){
+ db.prepare(`INSERT INTO payment_events
+ (provider,event_id,event_type,order_id,occurred_at,received_at,payload_sha256,processing_status)
+ VALUES ('paddle',?,'transaction.completed','order-001','2026-12-06T00:00:00Z','2026-12-06T00:00:01Z',?,'received')`)
+ .run(eventId,"a".repeat(64));
+}
+function insertGrant(db,{grantId="grant-001",licenseeId="licensee-001",packageId="sample-kit",orderId="order-001"}={}){
+ db.prepare(`INSERT INTO entitlement_grants
+ (grant_id,licensee_id,package_id,package_version,license_version,permissions_json,max_projects,project_ids_json,issued_at,status,order_id)
+ VALUES (?,?,?,'1.2.3','1.0.0','{"commercialUse":true,"clientDelivery":false}',1,'["project-001"]','2026-12-06T00:00:00Z','active',?)`)
+ .run(grantId,licenseeId,packageId,orderId);
+}
+
+test("D1 commerce migration creates normalized orders, events and grants without raw payload storage",()=>{
+ const db=database();
+ const tables=db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(row=>row.name);
+ assert.deepEqual(tables,["commerce_orders","entitlement_grants","payment_events"]);
+ const columns=db.prepare("PRAGMA table_info(payment_events)").all().map(row=>row.name);
+ assert.equal(columns.includes("raw_payload"),false);
+ assert.equal(columns.includes("webhook_secret"),false);
+ db.close();
+});
+
+test("provider event identity is idempotent and immutable",()=>{
+ const db=database();insertOrder(db);insertEvent(db);
+ assert.throws(()=>insertEvent(db),/UNIQUE constraint failed/);
+ assert.throws(()=>db.prepare("UPDATE payment_events SET event_id='evt-002' WHERE provider='paddle' AND event_id='evt-001'").run(),/payment event identity and digest are immutable/);
+ db.close();
+});
+
+test("grants require a matching paid order and immutable package/license scope",()=>{
+ const db=database();insertOrder(db);
+ assert.throws(()=>insertGrant(db),/must match a paid order/);
+ db.prepare("UPDATE commerce_orders SET status='paid',paid_at='2026-12-06T00:01:00Z',updated_at='2026-12-06T00:01:00Z' WHERE order_id='order-001'").run();
+ insertGrant(db);
+ assert.throws(()=>insertGrant(db,{grantId:"grant-002",licenseeId:"other-licensee"}),/must match a paid order/);
+ assert.throws(()=>db.prepare("UPDATE entitlement_grants SET permissions_json='{"resale":true}' WHERE grant_id='grant-001'").run(),/grant scope is immutable/);
+ db.close();
+});
+
+test("commercial order price and package snapshot cannot be edited after creation",()=>{
+ const db=database();insertOrder(db);
+ assert.throws(()=>db.prepare("UPDATE commerce_orders SET amount_minor=1 WHERE order_id='order-001'").run(),/commercial order snapshot is immutable/);
+ assert.throws(()=>db.prepare("UPDATE commerce_orders SET package_version='9.9.9' WHERE order_id='order-001'").run(),/commercial order snapshot is immutable/);
+ db.close();
+});
+
+test("database constraints reject invalid currency, event digest and inconsistent order states",()=>{
+ const db=database();
+ assert.throws(()=>db.prepare(`INSERT INTO commerce_orders
+ (order_id,licensee_id,sku_id,package_id,package_version,license_version,amount_minor,currency,status,created_at,updated_at)
+ VALUES ('bad-order','licensee-001','sku','sample-kit','1.2.3','1.0.0',100,'US','paid','2026-12-06T00:00:00Z','2026-12-06T00:00:00Z')`).run());
+ insertOrder(db);
+ assert.throws(()=>db.prepare(`INSERT INTO payment_events
+ (provider,event_id,event_type,order_id,occurred_at,received_at,payload_sha256)
+ VALUES ('paddle','evt-bad','transaction.completed','order-001','2026-12-06T00:00:00Z','2026-12-06T00:00:01Z','bad')`).run());
+ db.close();
+});

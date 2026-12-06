@@ -21,3 +21,14 @@ test("detects mixed batches if any deployed runtime input changes",()=>{
 test("requires exact base and head commit SHAs",()=>{
  assert.throws(()=>changedFilesBetween("main","abc"),/exact 40-character/);
 });
+
+test("compares the exact base and head commits without shell interpolation",()=>{
+ const base="a".repeat(40),head="b".repeat(40);
+ const files=changedFilesBetween(base,head,(command,args,options)=>{
+  assert.equal(command,"git");
+  assert.deepEqual(args,["diff","--name-only",base,head]);
+  assert.equal(options.encoding,"utf8");
+  return "README.md\\nsrc/app.js\\n";
+ });
+ assert.deepEqual(files,["README.md","src/app.js"]);
+});

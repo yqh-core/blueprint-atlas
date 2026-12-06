@@ -393,10 +393,10 @@
   "packageSourceInventory": {
     "path": "assets/package-source-manifest.json",
     "schemaVersion": "1.0.0",
-    "sourceCommit": "68536c4c43634dd27574f03454cab54fb59371b4",
-    "sourceTreeSha": "cf1ede3ed0b597440da128d36d9349e9ec6f3e04",
-    "fileCount": 139,
-    "totalBytes": 486497,
+    "sourceCommit": "289553c3c98df56430457b1199526cfd9ba90b4a",
+    "sourceTreeSha": "208a70d7f9f639b18a4587e9f1b6cb9eef7afb35",
+    "fileCount": 141,
+    "totalBytes": 489064,
     "packageCount": 11,
     "publisherAttestation": "pending"
   }

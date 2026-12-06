@@ -56,6 +56,16 @@
         "failed"
       ]
     },
+    "amountMinor": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Verified provider-captured amount in the order currency; required for canonical payment.succeeded events."
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "Verified ISO 4217 order currency."
+    },
     "processedAt": {
       "type": "string",
       "format": "date-time"
@@ -70,6 +80,13 @@
     }
   },
   "allOf": [
+    {
+      "if": {
+        "properties": { "eventType": { "const": "payment.succeeded" } },
+        "required": ["eventType"]
+      },
+      "then": { "required": ["amountMinor", "currency"] }
+    },
     {
       "if": {
         "properties": {

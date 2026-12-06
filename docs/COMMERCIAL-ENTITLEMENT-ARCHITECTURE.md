@@ -15,7 +15,7 @@ Blueprint Atlas should sell a verified starting point and clearly bounded usage 
 | Reproducible delivery | Versioned ZIP, checksum, Registry consumer verification | Built and CI-verified; public stable release is not active |
 | Usage rights | Package/version-specific licence and entitlement | Fail-closed evaluator exists; no grant is active |
 | Checkout and account | Opaque account identity contract, owner-scoped D1 reads, order/receipt/download-history data model | Tested repository/auth boundary; no login provider, session issuer, checkout or customer account route |
-| Private delivery | Private R2 staging/read adapter, content-addressed ZIP, checksum, download audit and rate-limit primitives | Tested adapter/ledger boundaries; no production R2 binding, authenticated delivery route or paid artifact |
+| Private delivery | Private R2 staging/read adapter, unmounted route-ready handler, metadata-verified artifact registry, byte-counted audit and rate limit | Tested libraries and SQLite contracts; no production D1/R2 binding, identity provider, promoted real artifact or public download route |
 
 ### Recommended launch sequence
 
@@ -144,3 +144,12 @@ All 11 runnable packages remain All Rights Reserved, the publisher attestation a
 The route-ready `handlePrivateSourceDownload()` service composes the identity, owner-scoped order/grant repositories, rights-aware source authorization, account quota, private R2 checksum read and safe HTTP attachment response. It uses server-injected session verification and a server-side package/artifact resolver; client-supplied licensee IDs, URLs, object keys, prices and rights are ignored. A download is re-authorized on every request.
 
 The response body is pull-streamed with backpressure and audited. The service records request, authorization and stream-start events before returning bytes; it records completion only after the byte count equals the artifact's immutable size, and records failure for storage errors, size mismatches and client cancellation. The Worker entry point is unchanged and does not expose this handler. It remains unmounted until a real identity provider, production bindings, rights approval and operational review are complete.
+
+
+## Immutable private artifact registry and promotion gate
+
+The registry is a separate, test-only migration plus a server-side repository. It binds the exact release-manifest bytes and source inventories to the private archive digest/size and R2 object metadata. Registration proves only that a private object with the expected bytes and metadata is staged; it does not mean the package is approved or downloadable.
+
+Promotion re-verifies the signed approval through a trusted server-side adapter and requires all of the following: approval signature verified, approval not revoked, exact package included, exact commercial entitlement for the package/licence, out-of-band verification that the signer has legal authority, exact release/source-inventory linkage and an R2 metadata checksum recheck. The test-only callback is synthetic and must not be used as production evidence. All 11 current packages remain All Rights Reserved.
+
+The append-only registry event is the only way to change status. Database triggers allow `staged → available → withdrawn` and `staged → withdrawn`; withdrawal is terminal. There is no direct SQL status update path or registry delete path. The route-ready delivery handler remains unmounted and still needs a trusted artifact resolver backed by this registry, production identity, approved D1/R2 bindings, monitoring and operational rollout before any public endpoint can be introduced.

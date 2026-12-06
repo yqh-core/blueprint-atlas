@@ -1,3 +1,26 @@
+# Current authoritative handoff — 2026-12-06 private source delivery orchestration
+
+- Repository: `yqh-core/blueprint-atlas`.
+- Latest merged main: `f6650dd9613dc98dd24997e4aae4948195ade3e3` (PR #89).
+- PR #89 exact-head CI Run `47641044764`: success. Exact-head Preview Run `47641044730`: success. Post-merge online deployment acceptance Run `47642210059`: success. The PR changed no public runtime route; online smoke is a main deployment acceptance workflow, not proof that payment/delivery routes exist.
+- PR #89 connects persisted verified webhook events to existing atomic settlement and refund/dispute processing. It does not select a provider or activate a webhook route.
+- Current development branch: `feat/private-source-delivery-orchestration-2026-12-06`. It adds a route-ready private download handler that derives owner only from the trusted session verifier; uses owner-scoped order/grant queries; checks exact package/version/licence; checks active grant and paid order; loads package/artifact metadata only through a server-side resolver; enforces per-account rate limiting; reads a private R2 object only after checksum/metadata verification; and returns a private no-store ZIP stream with actual byte-count completion/failure auditing.
+- The handler is deliberately not mounted by `worker.js`; it is not a public download endpoint. The identity provider/session verifier, production identity secret, D1 migration/binding, R2 bucket/binding, artifact registry/promotion, production quota settings and package rights approval remain separate gates.
+- All 11 runnable packages remain All Rights Reserved. Issue #61 publisher attestation/exact-scope rights approval and seller/legal readiness remain unresolved external gates.
+- Issue #79 stays open. Issue #9 and Issue #10 remain open.
+
+## Next sequence
+
+1. Complete this private-delivery handler's exact-head CI, full browser matrix and Preview scope where triggered; merge only after exact-head checks are green.
+2. Do not mount the handler until production identity, D1/R2, rights approval, quota values, monitoring and rollback are reviewed.
+3. Add server-owned SKU/licence policy and customer order/licence/download surfaces only after rights and seller inputs exist. Do not invent prices or processor.
+4. Real payment provider selection still requires verified seller legal entity, payout jurisdiction/account ownership, supported methods, tax and consumer/refund obligations.
+5. Keep every runnable package All Rights Reserved and all public/paid source distribution closed until genuine publisher approval and exact licence review.
+
+---
+
+# Historical continuity records
+
 # Current authoritative handoff — 2026-12-06 verified commerce event processing
 
 - Repository: `yqh-core/blueprint-atlas`; main baseline: `40f7c677304c70f05bcacd62acd19bd41551be6a`.
@@ -180,4 +203,5 @@ No production D1 migration, R2 binding, account/login route, checkout, payment p
 - Keep one sequential verify job, current caches, action SHA pinning and concurrency cancellation. Do not create a matrix or manually dispatch duplicate runs without measured benefit.
 - Keep Preview and production acceptance separate and exact-SHA.
 - The new entitlement suspension-reason change specifically needs exact-head CI before PR #80 is accepted.
+
 

@@ -3,7 +3,7 @@
 **Historical override — 2026-12-06 after PR #80 merge (superseded by the current checkpoint below):** PR #78 and PR #80 are merged. PR #80 merge SHA: d7cc74b616080b82973cb262f321c54b304565e1; exact-head CI #451 passed and Preview #59 completed with the expected non-runtime skip. The account/refund/R2 changes are tested engineering contracts only. All 11 runnable packages remain All Rights Reserved; no production login, checkout, D1/R2 binding or paid delivery is active. The current competitive audit and product sequence are in [the dated VibeFather benchmark](COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md). Older historical status in this document must not override this checkpoint.
 
 
-**Current checkpoint — 2026-12-06 after PR #88:** Main baseline before the event-dispatch batch is `40f7c677304c70f05bcacd62acd19bd41551be6a`. PR #88 adds provider-neutral verified webhook ingress and immutable checkout binding. The active implementation branch `feat/verified-commerce-event-dispatch-2026-12-06` adds a provider-neutral dispatcher from persisted `received` events to the existing atomic paid-settlement or refund/dispute lifecycle repositories. It is a library-only change: the D1 migration remains unapplied; there is no production webhook route, identity provider, payment gateway, checkout, R2 binding or paid fulfilment. Exact-head CI is required before merge. Rights-owner attestation and seller/legal readiness remain external gates; all 11 runnable packages remain All Rights Reserved.
+**Current checkpoint — 2026-12-06 after PR #89 merge:** Main is `f6650dd9613dc98dd24997e4aae4948195ade3e3`. PR #89 connects the verified webhook ingress to existing atomic paid settlement and refund/dispute lifecycle processing. Its exact-head CI Run `47641044764` and Preview Run `47641044730` both passed; post-merge online deployment acceptance Run `47642210059` also passed. The current private-delivery batch on branch `feat/private-source-delivery-orchestration-2026-12-06` adds a route-ready, unmounted handler that combines trusted account derivation, owner-scoped order/grant checks, entitlement/rights evaluation, per-account rate limiting, private R2 integrity read and byte-counted streamed audit. No production D1/R2 binding, identity provider, webhook route, download route, checkout or paid fulfilment is active. All 11 runnable packages remain All Rights Reserved; rights-owner and seller/legal gates remain external.
 
 **Version:** 1.0  
 **Snapshot:** 2026-12-06  
@@ -266,3 +266,8 @@ Implemented in this engineering batch:
 This is an adapter interface and deterministic contract test, not a provider SDK, live webhook route or selected gateway. It does not settle orders or issue grants. The migration remains unapplied; no production D1/R2, checkout, payment, webhook, account or download route is enabled.
 
 Remaining Stage E blockers: select a provider only after seller jurisdiction, account ownership and supported payment methods are known; implement that provider's documented signature protocol; add sandbox replay/invalid-signature/late-event tests; connect verified events to the existing atomic lifecycle only after rights and seller gates pass.
+
+
+### Current private-delivery engineering batch — 2026-12-06
+
+The route-ready handler and failure-path tests are implemented on `feat/private-source-delivery-orchestration-2026-12-06`. It is intentionally not mounted in `worker.js`. Exact-head CI and Preview are required where triggered. No production D1 migration or R2 binding is applied. All packages remain All Rights Reserved.

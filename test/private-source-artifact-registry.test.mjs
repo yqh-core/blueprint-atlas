@@ -400,3 +400,16 @@ test("artifact registry state cannot be edited directly without an append-only e
     .run("2026-12-06T12:02:00.000Z", state.registration.artifactId), /append-only event/);
   state.close();
 });
+
+
+test("private artifact registry schema keeps URLs out and requires authority evidence for available records", async () => {
+  const schema = JSON.parse(await readFile(path.join(root, "schemas/private-source-artifact-registry.schema.v1.json"), "utf8"));
+  assert.equal(schema.additionalProperties, false);
+  assert.equal(schema.properties.status.enum.join(","), "staged,available,withdrawn");
+  assert.equal("url" in schema.properties, false);
+  assert.equal("signedUrl" in schema.properties, false);
+  const available = schema.allOf.find(rule => rule.if?.properties?.status?.const === "available");
+  assert.ok(available);
+  assert.equal(available.then.properties.rights.properties.externalUse.const, "granted");
+  assert.equal(available.then.properties.rights.properties.authorityEvidenceReference.type, "string");
+});

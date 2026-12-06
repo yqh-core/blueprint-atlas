@@ -5,7 +5,7 @@ import { blueprints, buildBlueprintPrompt } from "../src/catalog.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist", "blueprint");
-const siteUrl = (process.env.SITE_URL || (process.env.WORKERS_CI ? "https://blueprint-atlas.yqhgry.workers.dev" : "")).replace(/\/+$/, "");
+const siteUrl = (process.env.SITE_URL || (process.env.WORKERS_CI ? "https://blueprint.digdevbox.com" : "")).replace(/\/+$/, "");
 const isPreview = Boolean((process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== "main") || (process.env.WORKERS_CI_BRANCH && process.env.WORKERS_CI_BRANCH !== "main"));
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"

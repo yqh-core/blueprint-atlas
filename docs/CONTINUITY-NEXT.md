@@ -1,3 +1,13 @@
+# Domain decision — 2026-12-06
+
+- Canonical production hostname selected: `https://blueprint.digdevbox.com`.
+- Worker custom-domain binding is declared in `wrangler.jsonc` using Cloudflare Custom Domains; canonical URLs, sitemap, robots Sitemap directive and production/Preview smoke expectations are aligned to this hostname.
+- The former `workers.dev` endpoint is retained temporarily as a rollback/diagnostic endpoint. Do not remove it until the custom hostname has passed exact-source production acceptance and Search Console/Sitemap checks are updated.
+- DNS and certificate provisioning require the `digdevbox.com` zone to be active in the Cloudflare account and the hostname to have no conflicting CNAME. The user has confirmed both conditions and same-account Worker ownership on 2026-12-06.
+- This document records the domain decision and release gates; the hostname is not considered live until DNS/TLS and exact-source production acceptance pass.
+
+---
+
 # Current authoritative handoff — 2026-12-06 commercial engineering batch
 
 - Repository: `yqh-core/blueprint-atlas`; main baseline before this batch: `708443d97f1293946357b0e88f955be3ccb9f4e9`.

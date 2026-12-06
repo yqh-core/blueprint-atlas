@@ -12,5 +12,11 @@
   "observability": {
     "enabled": true
   },
-  "previews": {}
+  "previews": {},
+  "routes": [
+    {
+      "pattern": "blueprint.digdevbox.com",
+      "custom_domain": true
+    }
+  ]
 }

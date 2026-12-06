@@ -4,7 +4,7 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> **Current verified production baseline — 2026-12-06:** Latest production release is PR [#83](https://github.com/yqh-core/blueprint-atlas/pull/83), merge commit `45397a0dd5b92241d6f4a1929f6499f1c017650b`. Exact-head CI #460 ([Run 47621805239](https://github.com/yqh-core/blueprint-atlas/actions/runs/47621805239)) and Preview #68 ([Run 47621805411](https://github.com/yqh-core/blueprint-atlas/actions/runs/47621805411)) passed. Online Deployment Acceptance #38 ([Run 47622070398](https://github.com/yqh-core/blueprint-atlas/actions/runs/47622070398)) confirmed that exact source SHA is deployed and passed 81 routes plus production canonical, sitemap, robots and frame policy. Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. Catalogue: 15 entries (11 runnable packages + 4 concept briefs). PR #83 fixes detail-theme contrast, Fieldnote mobile overflow and JSON Workbench same-origin CSS/JS under strict CSP; all 11 detail pages passed desktop/mobile contrast and overflow checks. PRs #78/#80 provide payment, entitlement, account/refund and private-delivery engineering contracts only. No production D1/R2 binding, login, account route, checkout, payment processor or paid download is active. All 11 runnable packages remain All Rights Reserved pending publisher attestation and rights approval. See [current handoff](CONTINUITY-NEXT.md) and [VibeFather benchmark](docs/COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md).
+> **Current verified production baseline — 2026-12-06:** Latest production release is PR [#83](https://github.com/yqh-core/blueprint-atlas/pull/83), merge commit `45397a0dd5b92241d6f4a1929f6499f1c017650b`. Exact-head CI #460 ([Run 47621805239](https://github.com/yqh-core/blueprint-atlas/actions/runs/47621805239)) and Preview #68 ([Run 47621805411](https://github.com/yqh-core/blueprint-atlas/actions/runs/47621805411)) passed. Online Deployment Acceptance #38 ([Run 47622070398](https://github.com/yqh-core/blueprint-atlas/actions/runs/47622070398)) confirmed that exact source SHA is deployed and passed 81 routes plus production canonical, sitemap, robots and frame policy. Production Cloudflare Worker: https://blueprint.digdevbox.com. Catalogue: 15 entries (11 runnable packages + 4 concept briefs). PR #83 fixes detail-theme contrast, Fieldnote mobile overflow and JSON Workbench same-origin CSS/JS under strict CSP; all 11 detail pages passed desktop/mobile contrast and overflow checks. PRs #78/#80 provide payment, entitlement, account/refund and private-delivery engineering contracts only. No production D1/R2 binding, login, account route, checkout, payment processor or paid download is active. All 11 runnable packages remain All Rights Reserved pending publisher attestation and rights approval. See [current handoff](CONTINUITY-NEXT.md) and [VibeFather benchmark](docs/COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md).
 
 ## Current product
 
@@ -102,12 +102,14 @@ docs/                   Strategy, research, roadmap and continuity notes
 
 ## Deployment
 
-The current production target is a Cloudflare Worker serving generated dist assets through a root Worker entrypoint and ASSETS binding. Production URL: https://blueprint-atlas.yqhgry.workers.dev. The deployed source revision is recorded in BUILD-INFO.txt; the online smoke workflow validates routes, canonical URLs, sitemap, robots and same-origin demo framing.
+See [Custom-domain migration runbook](docs/CUSTOM-DOMAIN-MIGRATION.md) for the canonical hostname, Cloudflare prerequisites, rollout and rollback checks. The legacy `workers.dev` endpoint is retained temporarily for rollback.
+
+The current production target is a Cloudflare Worker serving generated dist assets through a root Worker entrypoint and ASSETS binding. Production URL: https://blueprint.digdevbox.com. The deployed source revision is recorded in BUILD-INFO.txt; the online smoke workflow validates routes, canonical URLs, sitemap, robots and same-origin demo framing.
 
 For local production acceptance:
 
 ```bash
-npm run smoke:deployed -- https://blueprint-atlas.yqhgry.workers.dev
+npm run smoke:deployed -- https://blueprint.digdevbox.com
 ```
 
 Historical Pages deployment notes are retained for reference; the live project is a Cloudflare Worker deployed with Wrangler.

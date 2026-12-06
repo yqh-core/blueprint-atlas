@@ -92,7 +92,7 @@ test("deployment smoke verifies every runnable kit, canonical URLs, sitemap and 
  },async siteUrl=>{
   const checked=await verifyDeployment(siteUrl);
   assert.deepEqual(checked, deploymentRoutePaths);
-  const productionOrigin="https://blueprint-atlas.yqhgry.workers.dev";
+  const productionOrigin="https://blueprint.digdevbox.com";
   const localOrigin=new URL(siteUrl).origin;
   const previewFetch=async(url,init)=>{
    const response=await fetch(url,init);

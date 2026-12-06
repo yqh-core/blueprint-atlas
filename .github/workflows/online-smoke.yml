@@ -91,4 +91,4 @@ jobs:
       - name: Verify deployed Blueprint Atlas routes and SEO policy
         env:
           EXPECTED_DEPLOY_COMMIT: ${{ steps.deployment.outputs.expected_commit }}
-        run: DEPLOY_SMOKE_MODE=production npm run smoke:deployed -- https://blueprint-atlas.yqhgry.workers.dev
+        run: DEPLOY_SMOKE_MODE=production npm run smoke:deployed -- https://blueprint.digdevbox.com

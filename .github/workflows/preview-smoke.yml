@@ -66,5 +66,5 @@ jobs:
         env:
           DEPLOY_SMOKE_MODE: preview
           EXPECTED_DEPLOY_COMMIT: ${{ github.event.pull_request.head.sha }}
-          PRODUCTION_ORIGIN: https://blueprint-atlas.yqhgry.workers.dev
+          PRODUCTION_ORIGIN: https://blueprint.digdevbox.com
         run: npm run smoke:deployed -- "${{ steps.preview.outputs.preview_url }}"

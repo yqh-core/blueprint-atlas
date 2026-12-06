@@ -80,7 +80,7 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch,options={}){
  const base=new URL(siteUrl);
  const mode=options.mode||process.env.DEPLOY_SMOKE_MODE||"production";
  assert.ok(["production","preview"].includes(mode),"unsupported deployment smoke mode: "+mode);
- const productionOrigin=new URL(options.productionOrigin||process.env.PRODUCTION_ORIGIN||"https://blueprint-atlas.yqhgry.workers.dev").origin;
+ const productionOrigin=new URL(options.productionOrigin||process.env.PRODUCTION_ORIGIN||"https://blueprint.digdevbox.com").origin;
  const canonicalOrigin=mode==="preview"?productionOrigin:base.origin;
  assert.ok(["https:","http:"].includes(base.protocol),"site URL must use HTTP or HTTPS");
  assert.ok(base.protocol==="https:"||["localhost","127.0.0.1"].includes(base.hostname),"non-local deployment URLs must use HTTPS");
@@ -160,7 +160,7 @@ if(import.meta.url===invokedPath){
  if(!siteUrl){console.error("Usage: DEPLOY_SMOKE_MODE=preview|production npm run smoke:deployed -- https://deployment-host");process.exit(2);}
  try{
   const mode=process.env.DEPLOY_SMOKE_MODE||"production";
-  const canonicalOrigin=mode==="preview"?(process.env.PRODUCTION_ORIGIN||"https://blueprint-atlas.yqhgry.workers.dev"):new URL(siteUrl).origin;
+  const canonicalOrigin=mode==="preview"?(process.env.PRODUCTION_ORIGIN||"https://blueprint.digdevbox.com"):new URL(siteUrl).origin;
   const checked=await verifyDeployment(siteUrl);
   console.log(`Deployed smoke passed: ${checked.length} routes plus ${mode} canonical, sitemap, robots and frame policy at ${new URL(siteUrl).origin} (canonical origin: ${canonicalOrigin})`);
  }

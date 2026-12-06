@@ -1565,3 +1565,67 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .taxonomy-group-advanced[open] .taxonomy-group-state:after{content:"−"}
 .taxonomy-group-advanced .taxonomy-group-options{padding:0 14px 13px}
 @media(max-width:760px){.taxonomy-group-summary{padding:11px 12px}.taxonomy-group-state{gap:8px}}
+
+
+/* Detail-page contrast repair: preserve each package theme, but keep reading surfaces legible. */
+.detail-theme-fieldnote-pwa {
+  --detail-accent:#62836b;
+  --detail-paper:#f0f4ec;
+  --detail-ink:#26392d;
+  --detail-muted:#627266;
+  --detail-panel:#e3ece2;
+  --detail-line:#cbd8ca;
+  --detail-display:Georgia,serif;
+}
+.detail-page[class*="detail-theme-"] .detail-section-heading h2,
+.detail-page[class*="detail-theme-"] .detail-buyer-decision-heading h2,
+.detail-page[class*="detail-theme-"] .detail-page-map li strong,
+.detail-page[class*="detail-theme-"] .detail-primary-goal strong,
+.detail-page[class*="detail-theme-"] .detail-facts strong {
+  color:var(--detail-ink);
+}
+.detail-page[class*="detail-theme-"] .detail-section-heading>p,
+.detail-page[class*="detail-theme-"] .detail-section>p,
+.detail-page[class*="detail-theme-"] .detail-section>ol,
+.detail-page[class*="detail-theme-"] .detail-callout p,
+.detail-page[class*="detail-theme-"] .detail-feature-list li,
+.detail-page[class*="detail-theme-"] .detail-buyer-decision-heading p,
+.detail-page[class*="detail-theme-"] .detail-buyer-card p,
+.detail-page[class*="detail-theme-"] .detail-handoff-list p,
+.detail-page[class*="detail-theme-"] .detail-requirements p,
+.detail-page[class*="detail-theme-"] .detail-side-card p,
+.detail-page[class*="detail-theme-"] .detail-page-map li p {
+  color:var(--detail-muted);
+}
+.detail-page[class*="detail-theme-"] .detail-section-heading>span,
+.detail-page[class*="detail-theme-"] .detail-side-kicker,
+.detail-page[class*="detail-theme-"] .detail-buyer-card>span,
+.detail-page[class*="detail-theme-"] .detail-facts span,
+.detail-page[class*="detail-theme-"] .detail-primary-goal span,
+.detail-page[class*="detail-theme-"] .detail-callout>span,
+.detail-page[class*="detail-theme-"] .detail-requirements span,
+.detail-page[class*="detail-theme-"] .detail-handoff-list li>span {
+  color:var(--detail-accent);
+}
+.detail-page[class*="detail-theme-"] .detail-buyer-card,
+.detail-page[class*="detail-theme-"] .detail-toc,
+.detail-page[class*="detail-theme-"] .detail-side-card {
+  background:var(--detail-panel);
+  border-color:var(--detail-line);
+}
+.detail-page[class*="detail-theme-"] .detail-toc-links a,
+.detail-page[class*="detail-theme-"] .detail-file-list a,
+.detail-page[class*="detail-theme-"] .detail-prompt summary {
+  color:var(--detail-ink);
+}
+.detail-theme-fieldnote-pwa .detail-status.is-verified {
+  color:#355c43;
+  border-color:#adc5af;
+  background:#e7eee4;
+}
+.detail-theme-fieldnote-pwa .detail-button-secondary {
+  color:#263b35;
+  background:rgba(255,255,255,.76);
+  border-color:#b8c1b6;
+}
+.detail-theme-fieldnote-pwa .detail-button-text { color:#236f67; }

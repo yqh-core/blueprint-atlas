@@ -909,3 +909,15 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Added Fieldnote to the licensing matrix and clarified that the earlier provenance review is a historical ten-package snapshot; the current package-source manifest is authoritative.
 - Added `docs/COMMERCIAL-ENTITLEMENT-ARCHITECTURE.md`: staged monetization model, package/version-bound entitlements, webhook/idempotency requirements, refunds/revocation, and private paid delivery. Public GitHub Release assets are not suitable as paid-download access control.
 - No package rights were granted, no key was registered, no public release was created, and no payment/account/download service was enabled. All 11 packages remain All Rights Reserved; publisher attestation is pending.
+
+
+## 2026-12-06 — Entitlement and payment-event contracts
+
+- PR #71 merged as `12d0db1f36572ae91a84c62fb13cfecf9353cdac`; exact-head CI Run #47586653311 and exact-SHA Preview Run #47586653175 passed. Preview verified 81 routes and policy endpoints; the batch did not change Worker runtime assets, so production remains on the previously verified product SHA.
+- Added `schemas/entitlement-grant.schema.v1.json` for server-issued, package/version/licence-bound grants, explicit use permissions, project/seat scopes, expiry, and optional order/payment provenance.
+- Added `validateEntitlementGrant()` and fail-closed structural validation to the entitlement evaluator. The evaluator still does not authenticate issuers, issue grants, process payments or persist orders.
+- Added `schemas/payment-event.schema.v1.json` for normalized provider event metadata, payload digests and processing status. Future persistence must enforce a unique `(provider, eventId)` key and must not store webhook secrets or raw payment payloads in the grant record.
+- Added tests for malformed grants, unsupported schema versions, permission boundaries, project/seat scope consistency, payment reference tuple and the schema contracts.
+- PR #72 is the active implementation batch; no account, checkout, payment provider, public source release or paid entitlement has been activated.
+
+- Optimized PR Preview acceptance with a tested runtime-input classifier: exact-SHA Cloudflare Preview smoke is required when site/blueprint/asset/Worker/build inputs change; docs, rights governance, tests and other non-runtime PRs skip remote Preview while retaining full CI. This prevents a non-deployable documentation/tooling batch from failing solely because Cloudflare did not publish a Preview URL.

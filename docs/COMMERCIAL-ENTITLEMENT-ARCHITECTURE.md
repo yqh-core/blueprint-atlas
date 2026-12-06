@@ -38,13 +38,15 @@ The package manifest remains the canonical product metadata. A grant must be bou
 - `issuedAt`, `validFrom`, optional `expiresAt`, status and immutable `grantId`;
 - source payment/order reference and provider event reference, stored server-side only.
 
-`lib/entitlements.mjs` is a pure, fail-closed evaluator. It does not issue grants, process payments, authenticate users or persist orders. Only a trusted server-side payment/administration service may create a grant after verifying the relevant event and approved package rights. Never trust a client-submitted grant object.
+`schemas/entitlement-grant.schema.v1.json` defines the versioned grant contract, and `validateEntitlementGrant()` in `lib/entitlements.mjs` performs fail-closed structural checks before `evaluateEntitlement()` accepts a grant. These checks do not authenticate the issuer. The module does not issue grants, process payments, authenticate users or persist orders. Only a trusted server-side payment/administration service may create a grant after verifying the relevant event and approved package rights. Never trust a client-submitted grant object.
 
-A payment does not widen a licence. A paid event for one SKU must not unlock a different package, package version, seat count or use case.
+A payment does not widen a licence. A paid event for one SKU must not unlock a different package, package version, seat count or use case. The evaluator requires the authenticated server-side licensee ID to match the grant's opaque licensee ID; email addresses and other direct personal data do not belong in the grant record.
 
 ## 3. Checkout and payment event lifecycle
 
 Provider selection remains open until seller legal entity, supported payout country, tax treatment, consumer-law obligations, refund policy and operational fees are confirmed. Prefer evaluating a Merchant of Record where cross-border tax collection would otherwise become a major burden; compare total fees, payout availability, supported seller jurisdictions, refund/chargeback tooling and webhook reliability before selecting one.
+
+An initial provider-neutral event record is defined in `schemas/payment-event.schema.v1.json`. The persistence layer must enforce a unique key on `(provider, eventId)`, store only normalized metadata plus a payload digest, and keep raw webhook bodies and secrets out of the grant ledger.
 
 Required lifecycle:
 1. Create a server-side order from a fixed SKU-to-package/version/licence mapping.

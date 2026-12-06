@@ -207,3 +207,120 @@ A batch is complete only when:
 - If a gate depends on information not present in the repository, mark it **external evidence required** and build the surrounding engineering boundary; do not fabricate the evidence or block unrelated code work.
 
 The detailed stage gates, owners and definition-of-done matrix are maintained in `docs/COMMERCIAL-DELIVERY-ROADMAP-2026-12.md`.
+
+## Deep public-surface audit — VibeFather, 2026-12-06
+
+This dated audit reviews the public homepage, template directory, taxonomy, representative detail pages, design handoff, AI/agent entry points, model-comparison pages, pricing, terms and published creation methodology. It is evidence about the public product surface, not a claim that volatile counters, prices or availability will remain unchanged.
+
+### 1. What the public product is actually composed of
+
+VibeFather is a connected product system rather than a gallery:
+
+1. **Discovery:** a searchable directory with overlapping filters for type, use case, role/audience, style, effects, stack, industry, tool and AI model. The directory displayed 423 template records on the review date. Representative counts included landing pages 177, e-commerce 58, portfolios 41, dashboards 29 and SaaS 29; lead generation 120, bookings 93 and showcasing work 94; small businesses 179, creators 107 and developers 74; minimalist 239, editorial 226, dark 131 and playful 98; micro-interactions 389 and scroll animation 222; React 376 and Tailwind CSS 348. These are overlapping facet counts, not additive inventory.
+2. **Evaluation:** cards expose classification and a direct live-demo path. Detail pages explain the intended outcome, show the real demo, provide prompt/design handoff and specify implementation decisions and limitations. Some entries show multiple cases or model outputs created from the same prompt with changed inputs.
+3. **Design handoff:** design documentation can specify color values, typographic roles, content width, spacing, border radius, motion, reduced-motion behavior and imagery direction. The buyer can understand what to preserve and what to customize.
+4. **Agent activation:** prompts and builder deep links are complemented by Agent Skill, remote MCP, CLI search/add/login flows and text-first catalogue endpoints. The library can be used inside the developer's existing agent workflow.
+5. **Comparison and proof:** the public model comparison surface exposes outputs generated from the same prompt. Its dated snapshot showed 15 models, 78 head-to-head comparisons, 399 templates built with two or more models and 89 built with three or more models. This adds an evaluation/evidence layer beyond template count.
+6. **Delivery and rights:** Free, Pro and Lifetime offers connect source ZIPs, prompt access, commercial/client-work permissions, account-bound access, download limits and refunds. The pricing surface observed on this date displayed $9 monthly Pro and a $199 founding Lifetime offer. Its headline panel showed 423 templates, 1,034 source projects, 15 AI models and 161 Pro prompts; the homepage separately displayed 1,034 live websites. Treat templates, source projects and live websites as separate published counters; never silently equate them.
+7. **Supply and trust:** its published creation method describes starting from an original brief, generating the demo from the published prompt in a clean project, checking desktop/mobile behavior, console errors, network requests and dependency/font licences, and using human review when automated quality is insufficient. It also describes attribution and takedown handling.
+
+### 2. Detail-level lessons Atlas should adopt
+
+- **A detail page is a buying-decision page.** It must answer who the package is for, what outcome it creates, what the live demo really does, what is included, how its visual system is constructed, how to reproduce it and where the implementation stops.
+- **The demo must match the handoff.** Strong evidence means a real demo reproducible from the published prompt and exact package. A decorative screenshot or CSS-only mock-up is not equivalent.
+- **Show variation without hiding provenance.** Where multiple model outputs or cases exist, show the shared prompt and changed inputs. Do not imply separate source packages or production integrations if only content values differ.
+- **Use precise design language.** Replace vague adjectives with typography roles, layout constraints, color tokens, component behavior, motion/reduced-motion handling and real responsive decisions.
+- **Label backend boundaries.** A clickable sample interaction is not a booking, payment or persistence integration. Explain local state, mock data, external dependencies and missing production work.
+- **Help the user finish the job.** Prompt copy, builder links, installation instructions, source contents and next actions should be close to the demo, not buried after marketing copy.
+
+### 3. Atlas parity matrix — evidence, not aspiration
+
+| Area | Blueprint Atlas evidence | VibeFather public benchmark | Gap / next move |
+|---|---|---|---|
+| Catalogue | 15 entries: 11 runnable packages + 4 concepts | 423 template records; separately reports 1,034 source projects/live websites | Material breadth gap. Finish runnable coverage before inflating counts. |
+| Discovery | Search, best-match ranking, grouped facets, evidence filters, sort and contextual counts | More granular type/use-case/role/style/effect/stack/industry/model/tool taxonomy and curated paths | Strong foundation; add intent-led discovery and only facets supported by real inventory. |
+| Detail/demo | Dedicated crawlable pages, real demos/captures, package and evidence disclosure | Live demo, richer narrative, detailed design decisions and, on some entries, multiple cases/model outputs | Review all 11 pages individually; upgrade each composition rather than repeating one layout. |
+| Comparison | 18 grounded dimensions, compare 2–3 runnable packages, differences-only mode | Public same-prompt model comparison and benchmark layer | Atlas compares products well; it lacks same-prompt model-output comparison. |
+| Agent handoff | Package Schema v1.0.0, Agent Skill, generated Markdown and Registry | Skill, remote MCP, CLI, builder deep links and AI-tool guides | MCP and CLI are clear distribution gaps; build adapters over the canonical schema. |
+| Source delivery | ZIP/SHA and clean Registry install verification in CI; private delivery contracts exist | Buyer-facing source downloads and plan-based delivery | Engineering foundation improved, but no public release asset or paid download is active. |
+| Commercial rights | Signed-rights/revocation scaffolding; no populated approval registry | Explicit personal vs commercial/client-work permissions, terms and refunds | Rights-owner and seller gates remain external blockers; keep sales CTAs disabled. |
+| Quality/trust | Provenance audit, package browser tests, exact-head CI and Preview/production checks | Published creation methodology, prompt/demo correspondence, asset/dependency checks and takedown process | Formalize a package quality dossier and publish a clear methodology. |
+| Visual merchandising | Technical direction, distinct demos and responsive design primitives | Rich page merchandising with varied art direction and detailed design breakdowns | Improve homepage first impression and give every category/detail its own coherent composition. |
+
+**Competitive position:** Atlas has meaningful engineering depth in reproducible packages, comparison, provenance and fail-closed delivery contracts. It is not yet at commercial parity. The largest user-visible gaps are catalogue breadth, richer product-specific detail merchandising, multi-model/case variation, MCP/CLI activation and an actually usable source/licence offer. Backend commerce contracts alone do not close these gaps.
+
+### 4. Recommended Atlas business model
+
+Do not copy VibeFather prices or its subscription/Lifetime promise. At 11 runnable packages, Atlas cannot credibly promise a large catalogue of new templates forever.
+
+- Keep browsing, comparison and live demos free.
+- Once package-specific ownership and permission are verified, begin with a **single package + one named production project** commercial licence.
+- Make client handoff a separate, explicit permission with defined recipient and scope; do not hide it inside generic commercial use.
+- State redistribution, resale, SaaS embedding, seats, project scope, updates, support duration, termination and third-party exclusions in the actual licence.
+- Add bundles only when packages form useful workflows; subscriptions only after repeatable supply and support exist; Lifetime only after perpetual obligations and continuity are economically sustainable.
+- Keep checkout, paid downloads and commercial-use claims closed until rights, seller jurisdiction, tax, consumer/refund terms, privacy, support and production security are independently ready.
+
+### 5. Original template supply strategy
+
+Build a curated, differentiated library rather than importing a directory. Organize intake around buyer jobs and underrepresented verticals:
+
+- SaaS, developer tools and technical launch workflows.
+- Commerce, product catalogues, storefronts and service businesses.
+- Creator/portfolio, studio, agency and lead-generation sites.
+- Booking, hospitality, events, venues and local discovery.
+- Education, documentation, explainers and content publications.
+- Directories, marketplaces, communities and member portals.
+- Games, interactive toys, data storytelling and visual configurators.
+- Mobile-first tools and offline-capable PWA experiences.
+
+**Inventory milestones:** first turn the four existing concept briefs into runnable packages or explicitly retire them; then grow from 11 to 15, 25 and 40 runnable packages by distinct buyer jobs. A 400+ directory-scale target is a long-range ambition, not a near-term promise or justification for low-quality near-duplicates.
+
+For open-source references, use shadcn.io's template/awesome directories, Cruip's free template catalogue, Vercel's template directory, Square UI and appsgit as discovery sources. Every candidate must be checked at its own source repository: exact commit/tag, maintainer, licence text/SPDX, notices, dependencies, fonts/icons/images, security/activity, demo, responsive behavior and redistribution rights. A directory listing is not a licence grant. Distinguish permissive licences from GPL/copyleft and proprietary terms; never bulk-copy themes or reuse their distinctive assets, copy or composition.
+
+### 6. Product execution batches after this audit
+
+**Batch 1 — first impression and catalogue UX**
+- Rework homepage narrative around find → inspect → adapt → ship, with concise human copy and visible paths by buyer intent.
+- Upgrade catalogue cards with outcome, audience, category/style/stack signals, real preview and direct demo action.
+- Make high-value filters discoverable without empty or noisy taxonomies.
+- Verify desktop and narrow mobile layouts, keyboard use, visible focus, empty/no-result states and rendered content.
+
+**Batch 2 — 11 detail-page conversion pass**
+- Give every package its own visual composition while retaining shared navigation, accessibility and typography primitives.
+- Standardize buyer information: audience/outcome, demo scope, package contents, stack/runtime, dependencies, setup, customization, data handling, limitations, evidence, licence and next action.
+- Add precise design-system detail where missing; write instructions as task → action → expected result → troubleshooting.
+- Pair each product screenshot/demo with a reproducible test and source version.
+
+**Batch 3 — category breadth and visual quality**
+- Convert concepts into runnable experiences before creating near-duplicate cards.
+- Add verticals based on the taxonomy gaps above; each new package ships with a real demo, prompt, design spec, manifest, README, tests, responsive evidence and provenance.
+- Add same-prompt variants/model comparisons only when outputs are genuinely reproducible and clearly labelled.
+
+**Batch 4 — agent activation**
+- Keep Package Schema as the only source of truth.
+- Add stable search/get/version/rights operations, then expose them through MCP and CLI with contract tests against Skill, Registry, ZIP and Markdown.
+- Add builder handoff links only where prompt/output formats are actually compatible.
+
+**Batch 5 — commercial activation after external gates**
+- Finish rights approval, seller/tax/refund/privacy/support readiness.
+- Select a payment provider only after seller-country eligibility and total operational cost are known.
+- Then add production identity/session provider, account pages, provider webhook verification, D1 binding, private R2 binding, authenticated streaming, cancellation/refund and support flows.
+- Do not activate production paths merely because library contracts are tested.
+
+### 7. CI and software-lifecycle decision
+
+The current workflow cadence already matches the requested discipline: one sequential CI verify job on PRs plus manual dispatch; branch/ref concurrency cancels superseded runs; package, source, Registry, Skill, Chromium, responsive detail and comparison checks share one workspace; Preview is separate and scope-aware, skipping non-runtime-only batches. Keep this structure. Do not add a matrix, extra job split, duplicate main-push full suite or manual duplicate run without measured runner/time evidence. Keep one final exact-head CI result for a coherent batch and run remote Preview only when deployed runtime/build inputs change.
+
+Branch-protection settings could not be independently read through the connected GitHub integration (403); therefore this audit does not assert that required-check protection is configured. Do not weaken safeguards based on an unverified assumption.
+
+Automated checks can verify behavior, links, responsive overflow, package installation and screenshots; they cannot certify subjective art direction, legal rights, seller eligibility or market demand. For visual polish, collect desktop/mobile browser screenshots for every release candidate and evaluate them against a documented visual rubric. This audit did not complete a pixel-by-pixel live comparison of the Atlas Worker because the public Worker page could not be rendered through the available browser inspection path; do not label that task visually passed.
+
+### 8. Primary public references reviewed
+
+- VibeFather: https://vibefather.ai/ ; https://vibefather.ai/templates ; https://vibefather.ai/tags
+- Representative detail and design handoff: https://vibefather.ai/templates/aquarium ; https://vibefather.ai/templates/3d-globe
+- Agent distribution and model comparison: https://vibefather.ai/ai ; https://vibefather.ai/compare ; https://vibefather.ai/benchmark
+- Commercial and methodology: https://vibefather.ai/pricing ; https://vibefather.ai/terms ; https://vibefather.ai/how-we-make-templates
+- Reference discovery: https://www.shadcn.io/template ; https://www.shadcn.io/awesome/templates ; https://cruip.com/free-templates/ ; https://vercel.com/templates ; https://github.com/zerostaticthemes/square-ui ; https://appsgit.com/templates
+
+Reviewed on 2026-12-06. Re-check prices, counters, plans and terms before any commercial decision.

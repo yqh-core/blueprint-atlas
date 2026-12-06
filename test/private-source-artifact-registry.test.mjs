@@ -360,7 +360,7 @@ test("withdrawal is append-only and terminal for both staged and available artif
   })), null);
   assert.equal((await getPrivateSourceArtifactRecord({ db, artifactId: registration.artifactId })).artifact.status, "withdrawn");
   assert.throws(() => sqlite.prepare("UPDATE private_source_artifacts SET status='available' WHERE artifact_id=?")
-    .run(registration.artifactId), /event transition|status requires an append-only/i);
+    .run(registration.artifactId), /state requires an append-only lifecycle event/i);
   assert.throws(() => sqlite.prepare("DELETE FROM private_source_artifacts WHERE artifact_id=?")
     .run(registration.artifactId), /retained; withdraw instead/);
   assert.throws(() => sqlite.prepare("UPDATE private_source_artifact_events SET reason_code='changed' WHERE event_id='artifact-withdraw-001'")
@@ -397,7 +397,7 @@ test("artifact registry state cannot be edited directly without an append-only e
   assert.throws(() => state.sqlite.prepare("UPDATE private_source_artifacts SET bytes=bytes+1 WHERE artifact_id=?")
     .run(state.registration.artifactId), /identity is immutable/);
   assert.throws(() => state.sqlite.prepare("UPDATE private_source_artifacts SET status='withdrawn',withdrawn_at=? WHERE artifact_id=?")
-    .run("2026-12-06T12:02:00.000Z", state.registration.artifactId), /append-only event/);
+    .run("2026-12-06T12:02:00.000Z", state.registration.artifactId), /state requires an append-only lifecycle event/);
   state.close();
 });
 

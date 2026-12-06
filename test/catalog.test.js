@@ -25,6 +25,20 @@ test("every runnable package has a task-specific first-run result for each quick
   }
 });
 
+test("all eleven runnable products have distinct, evidence-led buyer decision journeys", () => {
+  const runnable = blueprints.filter(item => item.evidenceLevel === "automated-verified");
+  assert.equal(runnable.length, 11);
+  const models = runnable.map(item => item.decisionPath?.model);
+  assert.equal(new Set(models).size, 11, "Each product needs its own decision model, not a repeated marketing layout");
+  for (const item of runnable) {
+    const path = item.decisionPath;
+    assert.ok(path?.heading && path?.intro && path?.note, `${item.id}: buyer decision context is required`);
+    assert.equal(path.stages.length, 3, `${item.id}: provide three concrete buying checks`);
+    assert.ok(path.stages.every(stage => stage.title && stage.check && stage.demo && stage.production), `${item.id}: distinguish buyer question, current demo proof and production requirement`);
+    assert.match(item.licenseStatus.toLowerCase(), /all rights reserved/);
+  }
+});
+
 test("JSON Workbench is linked to a real automated-verified package", () => {
   const item = blueprints.find(blueprint => blueprint.id === "json-workbench");
   assert.ok(item, "JSON Workbench should be in the catalogue");

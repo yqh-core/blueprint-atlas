@@ -1,24 +1,21 @@
-# Current authoritative handoff — 2026-12-06 after PR #97
+# Current authoritative handoff — 2026-12-06, Stage 2 detail decision batch
 
 - Repository/scope: `yqh-core/blueprint-atlas` only.
-- Latest merged main at start of Stage A buyer-discovery work: `82e1e59cb35fb3145158bd04964787856a4d311d` (PR #97 merge).
-- Deployed production Worker source SHA: `26d54ef1a34d4ba3eb6adf5b2b7ee8110218abf9`. PR #97 was libraries/tests/docs only; this remains the exact deployed runtime.
-- Canonical hostname: https://blueprint.digdevbox.com. Rollback/diagnostic alias: https://blueprint-atlas.yqhgry.workers.dev. Both passed **81/81** routes, canonical, sitemap, robots, CSP and Fieldnote clean-URL checks against the same runtime SHA in [Online Deployment Acceptance Run 47659998913, Attempt 2](https://github.com/yqh-core/blueprint-atlas/actions/runs/47659998913).
-- PRs #94–#96 restored and verified dual-host rollback, exact-SHA host checks, Preview trigger scoping, and documentation/handoff. PR #97 merged as `82e1e59c`; exact-head CI [47663743883](https://github.com/yqh-core/blueprint-atlas/actions/runs/47663743883) passed 37 verification steps. It adds the registry-backed private-delivery scope resolver and final pre-R2 registry recheck; the handler remains unmounted.
-- Product baseline: 15 catalogue entries (11 genuinely runnable packages + 4 concepts). Every runnable package has its real browser capture or live interactive iframe, dedicated Chromium checks and buyer-facing detail documentation.
-- **Current Stage A batch / Issue #98:** replace duplicated fixed workflow shortcuts with six curated buyer-job paths sourced from existing Use case tags; derive result counts from canonical package metadata; selecting a path resets conflicting filters and applies the exact tag; add a concise build-base line to each product card and refresh the outcome-led first-screen copy. The browser test verifies all six paths and counts, real desktop/mobile capture pairs, runnable demo actions, concept-only labels, existing filters and no mobile overflow. See [Stage A progress record](docs/PROGRESS-2026-12-06-BUYER-INTENT-DISCOVERY.md) and [Issue #98](https://github.com/yqh-core/blueprint-atlas/issues/98).
-- **Next Stage A/B sequence:** after the homepage/intent slice, review all 11 detail pages individually for differentiated buying-decision compositions and clear audience, outcome, demo, stack, dependencies, delivery scope, integration prerequisites, operations ownership, evidence and rights. Follow with comparison-workspace scan hierarchy and mobile trade-offs. Do not force one repeated visual template across products.
-- **Distribution stage:** preserve Package Schema v1.0.0 as canonical, keep Agent Skill compatible, then build MCP and CLI adapters with contract tests. Expand product supply only with distinct, fully runnable buyer jobs—not concept count inflation or recolours.
-- **Commercial boundary:** all 11 runnable packages remain All Rights Reserved. Issue [#61](https://github.com/yqh-core/blueprint-atlas/issues/61) publisher attestation/exact-scope approval and seller readiness remain external evidence gates. No production D1/R2 migrations/bindings, identity provider, checkout, webhook/download route, public stable source release, commercial grant or paid fulfilment are active.
-- CI discipline: one consolidated implementation/docs/test batch, one exact-head full CI. Run exact-SHA Preview when `index.html`, `src/`, styles or other deployed inputs change; run production deployment/online smoke only after runtime inputs merge. No duplicate workflow or manual rerun for progress watching.
-- The domain migration and production dual-host Smoke are closed. Do not reopen unless a new runtime deployment fails exact-source acceptance.
+- Main at the start of this batch: `dbee79cf449e321b067cd98c53380190ecc67471` (PR #99 merged).
+- Production source currently deployed: `dbee79cf449e321b067cd98c53380190ecc67471`. [Online Deployment Acceptance Run 47665952868](https://github.com/yqh-core/blueprint-atlas/actions/runs/47665952868) verified that exact source commit and passed 81 routes, canonical URL, sitemap, robots and frame policy on both [https://blueprint.digdevbox.com](https://blueprint.digdevbox.com) and [https://blueprint-atlas.yqhgry.workers.dev](https://blueprint-atlas.yqhgry.workers.dev). The custom hostname is canonical; workers.dev remains the rollback/diagnostic alias.
+- Stage 1 homepage discovery is complete: [Issue #98](https://github.com/yqh-core/blueprint-atlas/issues/98) closed; [PR #99](https://github.com/yqh-core/blueprint-atlas/pull/99) merged as `dbee79cf449e321b067cd98c53380190ecc67471`. Six buyer-job entry paths use canonical tags and live result counts; search/facets remain available; cards distinguish runnable build bases from proposed concept stacks. CI [47665602250](https://github.com/yqh-core/blueprint-atlas/actions/runs/47665602250) passed 34 verification steps, Preview [47665602236](https://github.com/yqh-core/blueprint-atlas/actions/runs/47665602236) passed, and dual-host production acceptance passed 81 routes each.
+- Catalogue baseline: 15 entries = 11 runnable packages + 4 concepts. Do not inflate runnable count.
+- Current Stage 2: [Issue #100](https://github.com/yqh-core/blueprint-atlas/issues/100), “all 11 product detail pages distinct buyer-decision journeys”. Working branch: `feat/individual-detail-decision-journeys-2026-12-06`. The batch adds 11 unique catalogue-backed decision models and corresponding generator/CSS/static/browser tests. See [Stage 2 progress record](docs/PROGRESS-2026-12-06-DETAIL-DECISIONS.md). Do not call this complete until exact-head CI, exact-SHA Preview, merge and deployed-SHA production acceptance pass.
+- Stage 3 after #100: comparison workspace readability, narrow-screen comparisons, delivery differences, integration costs/prerequisites and operations ownership.
+- Stage 4: Package Schema consistency, Agent Skill compatibility, then MCP/CLI as adapters over the same canonical contract. Expand supply only with genuinely different runnable buyer jobs.
+- Issue [#79](https://github.com/yqh-core/blueprint-atlas/issues/79) remains OPEN. PR #97's private-delivery resolver is a tested, route-unmounted boundary; it performs a final exact rights/package/version/registry check before private object reads. It does not enable production R2, login, payment or downloads.
+- Issue [#61](https://github.com/yqh-core/blueprint-atlas/issues/61) remains an external/legal gate. All 11 runnable packages are **All Rights Reserved**. Publisher authority, per-package scope approval, seller entity/jurisdiction, payout, tax, consumer/refund, privacy and support readiness are not established by code or CI.
+- No production D1 migration/R2 binding, authentication provider, checkout, live payment webhook, entitlement grant or paid download is active.
+- CI discipline: complete one coherent development batch with tests/docs/GitHub state sync; one exact-head full CI; exact-SHA Preview for runtime/static asset inputs; production deployment and online acceptance only after merge. Do not run duplicate workflows to poll for progress.
 
----
+## Next actions
 
-## Historical continuity records
-
-
-
-
-
-
+1. Verify the staged Stage 2 code and documents against the current branch; fix any generator/static/browser test defects before creating the PR.
+2. Create PR #100 and wait for the exact PR head's single full CI plus exact-SHA Preview to pass.
+3. Merge only when the CI and Preview are tied to the exact same final PR head; then verify exact deployed SHA and both production hosts.
+4. Close Issue #100 only with all run IDs and exact SHA recorded. Leave Issue #79 open. Start Stage 3 comparison UX as the next product batch.

@@ -51,7 +51,39 @@ export function parseCloudflareBuildReference(detailsUrl) {
   if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(buildUuid)) {
     throw new Error("Could not extract the Cloudflare Build UUID from the Workers Build details URL.");
   }
-  return { accountId, buildUuid };
+  const viewIndex = parts.indexOf("view");
+  const previewIndex = parts.indexOf("previews");
+  if (viewIndex < 0 || previewIndex <= viewIndex || buildsIndex <= previewIndex + 1) {
+    throw new Error("Cloudflare Build details URL is not a Worker Preview build path.");
+  }
+  const workerName = parts[viewIndex + 1] || "";
+  const previewName = parts[previewIndex + 1] || "";
+  if (!/^[a-z0-9][a-z0-9-]{0,62}$/i.test(workerName)) {
+    throw new Error("Could not extract the Worker name from the Cloudflare Build details URL.");
+  }
+  if (!/^[a-z0-9][a-z0-9-]{0,62}$/i.test(previewName)) {
+    throw new Error("Could not extract the Preview name from the Cloudflare Build details URL.");
+  }
+  return { accountId, buildUuid, workerName: workerName.toLowerCase(), previewName: previewName.toLowerCase() };
+}
+
+export function deriveWorkersPreviewUrl(detailsUrl) {
+  const reference = parseCloudflareBuildReference(detailsUrl);
+  const [productionWorker, accountSubdomain, domain, zone] = PRODUCTION_HOST.split(".");
+  if (reference.workerName !== productionWorker) {
+    throw new Error("Cloudflare Build details refer to an unexpected Worker; refusing to derive its Preview host.");
+  }
+  if (domain !== "workers" || zone !== "dev" || !accountSubdomain) {
+    throw new Error("The configured production workers.dev hostname is not a valid account base for Preview derivation.");
+  }
+  // Cloudflare Workers Preview hosts use:
+  // <preview-name>-<worker-name>.<account-subdomain>.workers.dev
+  // https://developers.cloudflare.com/workers/previews/
+  const previewLabel = reference.previewName + "-" + reference.workerName;
+  if (previewLabel.length > 63) {
+    throw new Error("Derived Cloudflare Preview DNS label exceeds the 63-character limit.");
+  }
+  return new URL("https://" + previewLabel + "." + accountSubdomain + ".workers.dev").origin;
 }
 
 export function validateCloudflareBuildPreview(payload, { expectedCommit, expectedBuildUuid }) {
@@ -132,7 +164,7 @@ export async function resolvePreview({
   buildIntervalMs = 10000,
   apiAttempts = 18,
   apiIntervalMs = 5000,
-  commentAttempts = 30,
+  commentAttempts = 1,
   commentIntervalMs = 5000
 }) {
   if (!/^[^/]+\/[^/]+$/.test(repository || "")) throw new Error("Invalid GITHUB_REPOSITORY.");
@@ -189,6 +221,12 @@ export async function resolvePreview({
   const setupHint = cloudflareApiToken
     ? " Verify that the token can read Workers Builds and that Preview Builds are enabled."
     : " Add a user-scoped CLOUDFLARE_API_TOKEN GitHub Actions secret with Workers Builds Configuration: Edit and Workers Scripts: Read permissions, or wait for Cloudflare's exact-SHA PR comment.";
+  // The exact-SHA Workers Build details path contains both Preview and Worker names.
+  // This is only a candidate: the following remote smoke independently verifies
+  // BUILD-INFO.txt against EXPECTED_DEPLOY_COMMIT before accepting the deployment.
+  const derivedPreviewUrl = deriveWorkersPreviewUrl(build.details_url || build.html_url);
+  console.log("Exact-SHA Workers Preview candidate derived from its Build details: " + derivedPreviewUrl);
+  return derivedPreviewUrl;
   throw new Error("Cloudflare Workers Build succeeded, but no exact-SHA Preview URL was available from the Build API or PR comments." + setupHint);
 }
 

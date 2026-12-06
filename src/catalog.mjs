@@ -65,7 +65,35 @@ export const blueprints = [
     notFor: "Merchants needing live stock, authoritative pricing, tax/shipping calculations, accounts, order management, refunds, payment capture or fulfilment.",
     prerequisites: ["A modern browser and a local static HTTP server. No package installation or build step is required.","Prepare a real catalogue, stable SKU/variant identifiers, approved product copy, currency and fulfilment policies before adapting the sample."],
     productionHandoff: ["Connect a server-authoritative catalogue, SKU/variant mapping, inventory source and price calculation; never trust browser cart totals as an order amount.","Implement server-side tax and shipping calculation, customer/session handling and an order API with idempotent writes.","Use hosted checkout, verify signed payment webhooks and define payment failure, refund, cancellation and fulfilment states.","Replace fictional artwork, prices, delivery/returns copy and policies with approved assets and operational rules."],
-  },
+  
+  decisionPath: {
+    "model": "commerce-order-path",
+    "eyebrow": "COMMERCE / ORDER AUTHORITY",
+    "heading": "Verify the order path, not just the storefront",
+    "intro": "The shopping experience is interactive, but a real order depends on catalogue, pricing, inventory and payment systems that are not part of this static package.",
+    "note": "Treat the visible bag as a user-experience demonstration—not an order, stock reservation or payment record.",
+    "stages": [
+      {
+        "title": "Catalogue and variant truth",
+        "check": "Can each product, SKU, finish and price be reconciled to an approved source of truth?",
+        "demo": "Six fictional products, collection filters, price sorting and selectable finishes are available in the browser.",
+        "production": "Connect an authoritative catalogue, SKU mapping, inventory and approved product and policy content."
+      },
+      {
+        "title": "Cart and price authority",
+        "check": "Will the server independently validate the selected variant, quantity, price, tax and delivery?",
+        "demo": "The in-memory cart recalculates a sample subtotal and resets on reload; it is not a trusted order total.",
+        "production": "Add server-side cart state and price, stock, tax and shipping validation before creating an order."
+      },
+      {
+        "title": "Checkout and fulfilment",
+        "check": "What event creates the order and who handles payment failure, refunds and fulfilment?",
+        "demo": "Continue to checkout shows an integration notice. No order or payment is created.",
+        "production": "Integrate hosted checkout, verified idempotent payment events, order lifecycle, fulfilment and customer support."
+      }
+    ]
+  }
+},
   {
     id: "developer-tool",
     title: "Developer tool launchpad",
@@ -132,7 +160,35 @@ export const blueprints = [
     notFor: "Teams looking for a CMS, multi-author publishing platform, asset library, client portal, live CRM integration or a portfolio containing genuine client work out of the box.",
     prerequisites: ["A modern browser and a local static HTTP server. No build step or third-party runtime dependency is required.","Prepare an approved profile, service offer, real project assets, contribution details, client permissions and a clear enquiry route."],
     productionHandoff: ["Replace the fictional profile and concept projects with authorised work; verify role, deliverables, client permissions and every outcome claim.","Optimise and license images, write meaningful alt text and preserve responsive image dimensions and focal points.","Connect the enquiry form to a secure endpoint or CRM with server-side validation, spam controls, privacy disclosure and retention policy.","Confirm service scope, availability, contact ownership, metadata and social-preview assets before publication."],
-  },
+  
+  decisionPath: {
+    "model": "creator-proof-chain",
+    "eyebrow": "PORTFOLIO / PROOF AND ENQUIRY",
+    "heading": "Make the work credible before asking for the enquiry",
+    "intro": "A portfolio converts when the visitor can judge relevant work, understand your contribution and trust the contact path—not when the grid simply looks polished.",
+    "note": "The Aster Studio projects and profile are fictional examples. Replace them only with work, images and claims you have authority to publish.",
+    "stages": [
+      {
+        "title": "Relevant work",
+        "check": "Can a prospect find work in the same discipline and problem space as their own?",
+        "demo": "Six fictional case studies can be filtered and opened to inspect each brief, approach, deliverables and tools.",
+        "production": "Replace examples with authorised projects and verify client permissions, image rights, role and outcomes."
+      },
+      {
+        "title": "Contribution and service fit",
+        "check": "Can the buyer distinguish your role, deliverables and working process from visual decoration?",
+        "demo": "Case-study details, service information and process content demonstrate the intended story structure.",
+        "production": "Write specific responsibilities, scope, exclusions, review stages and service availability without invented credentials."
+      },
+      {
+        "title": "Enquiry delivery",
+        "check": "Will a submitted enquiry reach the right person with consent and a defined retention policy?",
+        "demo": "The form validates fields and renders a local preview; no message is transmitted or stored.",
+        "production": "Connect a secure form endpoint or CRM with server-side validation, spam controls, privacy notice and monitored delivery."
+      }
+    ]
+  }
+},
   {
     id: "local-booking",
     title: "Stillpoint Studio Appointment Booking",
@@ -177,7 +233,35 @@ export const blueprints = [
     notFor: "Businesses needing conflict-safe live availability, guaranteed reservations, calendar synchronisation, payment, reminders, cancellation handling or multi-staff capacity management out of the box.",
     prerequisites: ["A modern browser and a local static HTTP server. No runtime package installation is required.","Prepare service durations, fees, buffers, bookable hours, minimum notice, booking horizon and the business's IANA time-zone identifier."],
     productionHandoff: ["Connect a calendar/availability provider and represent appointment instants canonically in UTC while retaining the IANA time-zone identifier.","Revalidate availability at submission and reserve slots atomically to prevent concurrent double booking; handle daylight-saving transitions explicitly.","Add transactional confirmation/reminder delivery, cancellation and reschedule tokens, rate limits and operational recovery.","If deposits or payments are required, define payment timing and refund/cancellation policy, then integrate hosted payment."],
-  },
+  
+  decisionPath: {
+    "model": "booking-integrity-rail",
+    "eyebrow": "BOOKING / SLOT INTEGRITY",
+    "heading": "A booking flow is only as reliable as its calendar boundary",
+    "intro": "Service selection and a clear request summary are useful. A real reservation additionally needs timezone-safe availability, conflict prevention and a complete confirmation lifecycle.",
+    "note": "This demo prepares a local request preview. It does not reserve an appointment, query a calendar or send a confirmation.",
+    "stages": [
+      {
+        "title": "Service and duration",
+        "check": "Does the selected service determine the correct duration, fee and booking rules?",
+        "demo": "Three sample session types update the displayed duration, indicative fee and request summary.",
+        "production": "Connect the approved service catalogue, staff eligibility, working hours, buffers and cancellation rules."
+      },
+      {
+        "title": "Availability and timezone",
+        "check": "Can the system reserve one slot safely across guest and host timezones?",
+        "demo": "Deterministic slots use the visitor's browser-local time; no live calendar or concurrency check exists.",
+        "production": "Use a calendar API, canonical UTC instants with IANA timezone IDs, server revalidation and atomic slot holds."
+      },
+      {
+        "title": "Confirmation and changes",
+        "check": "Can guests receive, cancel or reschedule a confirmed appointment reliably?",
+        "demo": "Submission displays a local confirmation preview only; no booking record, email or payment is created.",
+        "production": "Add durable booking records, transactional notifications, cancellation and reschedule tokens, and recovery paths."
+      }
+    ]
+  }
+},
   {
     id: "analytics-dashboard",
     title: "Northstar Operations Dashboard",
@@ -222,7 +306,35 @@ export const blueprints = [
     notFor: "Teams expecting live observability, alert delivery, authenticated workspaces, tenant isolation, RBAC, audit logging, paging or production data governance.",
     prerequisites: ["A modern browser and a local static HTTP server. No build step or third-party runtime dependency is required.","Define the operational audience, service catalogue, metric units, SLI/SLO semantics, freshness expectations and reporting time zone before connecting real data."],
     productionHandoff: ["Connect authenticated server-side telemetry adapters and define metric names, units, aggregation windows, freshness and missing/stale-data behaviour.","Enforce identity, tenant isolation and role-based access on the server; never rely on hidden UI controls for authorization.","Implement incident mutation APIs, audit trails, alert ownership/routing and explicit acknowledgement semantics.","Apply export authorization, data minimisation, retention and redaction policies; test error, empty and loading states against real APIs."],
-  },
+  
+  decisionPath: {
+    "model": "operations-control-plane",
+    "eyebrow": "OPERATIONS / SIGNAL TO ACTION",
+    "heading": "Separate a useful console from a real control plane",
+    "intro": "An operations dashboard must communicate whether signals are trustworthy, whether an action is authorised and who owns the resulting incident—not just display attractive metrics.",
+    "note": "All current metrics and incidents are deterministic fictional fixtures. This interface is not live monitoring, alerting or incident-control infrastructure.",
+    "stages": [
+      {
+        "title": "Signal meaning and freshness",
+        "check": "Are metric units, aggregation windows, time ranges and freshness explicit?",
+        "demo": "Changing the period updates sample KPI and traffic views; no telemetry adapter or live source is connected.",
+        "production": "Connect authenticated telemetry APIs and define units, aggregation, timezone, freshness and stale/error states."
+      },
+      {
+        "title": "Incident action authority",
+        "check": "Can an operator investigate and acknowledge an incident with the right tenant and permissions?",
+        "demo": "Search, severity filters, detail timelines and local acknowledgement are interactive in the browser.",
+        "production": "Implement server-side identity, tenant isolation, RBAC, incident APIs, audit trail and alert ownership."
+      },
+      {
+        "title": "Reporting and operations",
+        "check": "Can exported data be scoped, redacted, retained and audited appropriately?",
+        "demo": "CSV exports contain sample data and are not access-controlled.",
+        "production": "Enforce export permissions, data minimisation, redaction, retention, monitoring and operational recovery."
+      }
+    ]
+  }
+},
   {
     id: "ai-product-waitlist",
     title: "AI product launch page",
@@ -311,7 +423,35 @@ export const blueprints = [
     notFor: "Teams needing JSON Schema or OpenAPI contract validation, collaboration, saved history, pipeline checks or streaming support for very large files.",
     prerequisites: ["A modern browser with native JSON support. No package installation, build step, account or API key is required.","For local source work, serve the package folder over HTTP or open its standalone index.html as documented in README.md."],
     productionHandoff: ["If schema validation is required, pin the JSON Schema draft and validator version; add positive and negative contract fixtures.","For large payloads, define file-size limits and evaluate a Web Worker or streaming parser before raising supported-size claims.","Keep processing local unless remote handling is explicitly required; if added, document data flows, retention, access controls and deletion.","Deploy static files with a tested CSP and verify keyboard, mobile and browser compatibility."],
-  },
+  
+  decisionPath: {
+    "model": "json-transform-pipeline",
+    "eyebrow": "DEVELOPER UTILITY / INPUT TO OUTPUT",
+    "heading": "Judge the transformation workflow and its validation boundary",
+    "intro": "The value is a fast, private browser-local loop from raw JSON to a readable or compact result. Buyers should not mistake syntax parsing for schema or API-contract validation.",
+    "note": "JSON is processed locally without network requests or persisted input. Schema/OpenAPI validation, collaboration, history and very large streaming files are outside this package's scope.",
+    "stages": [
+      {
+        "title": "Bring representative input",
+        "check": "Can the user paste or load a payload without setting up an account, API key or project?",
+        "demo": "The two-pane workspace accepts pasted JSON and includes a representative sample.",
+        "production": "No backend is required for the current use case; document browser and payload-size expectations for the target users."
+      },
+      {
+        "title": "Run the right operation",
+        "check": "Does the tool distinguish valid JSON syntax from application-specific schema correctness?",
+        "demo": "Format, minify and syntax validation use native JSON parsing/stringifying with parser feedback for malformed input.",
+        "production": "Use a separately versioned JSON Schema or OpenAPI validator when semantic validation is required."
+      },
+      {
+        "title": "Use the resulting document",
+        "check": "Can the user copy a predictable result without exposing source payloads to a service?",
+        "demo": "The output is rendered in the browser for review and copying; the package makes no network requests.",
+        "production": "Keep the local-only model unless a deliberate persistence or sharing requirement justifies security and privacy design."
+      }
+    ]
+  }
+},
   {
     id: "devtool-launch-kit",
     title: "Developer Tool Launch Kit",
@@ -356,7 +496,35 @@ export const blueprints = [
     notFor: "Teams looking for a working webhook receiver, event pipeline, SDK, production API, authentication, durable event storage or billing system.",
     prerequisites: ["A modern browser and a local static HTTP server such as `python -m http.server 8080`. No runtime package installation is required.","Before publishing, prepare a real product name, supported runtime matrix, endpoint contract, installation instructions and approved pricing/limits."],
     productionHandoff: ["Replace local event fixtures with a documented real receiver contract and safe representative payloads.","Implement server-side signature verification, replay protection, durable event storage, retry policy, idempotency and observable delivery outcomes.","Test every published Node.js, Python and cURL example against a real, versioned API contract.","Replace sample pricing, changelog and claims with approved commercial facts; connect accounts and hosted billing only when they exist."],
-  },
+  
+  decisionPath: {
+    "model": "developer-activation-ladder",
+    "eyebrow": "DEVTOOLS / TRUST TO INTEGRATION",
+    "heading": "A developer landing page must earn trust before the install click",
+    "intro": "Technical buyers look for a precise product promise, credible integration detail and a verifiable next step. The kit demonstrates that communication layer, not a hosted developer tool.",
+    "note": "The brand, pricing and event examples are placeholders. The event inspector is a local simulation—not a webhook receiver or payment system.",
+    "stages": [
+      {
+        "title": "Technical trust",
+        "check": "Can a developer understand the problem, capability and limits without decoding vague marketing claims?",
+        "demo": "The multi-page package provides product positioning, feature narrative, sample changelog and technical content surfaces.",
+        "production": "Replace placeholder claims with real API behavior, supported versions, error semantics and owned documentation."
+      },
+      {
+        "title": "Integration clarity",
+        "check": "Can an engineer inspect an event shape and understand authentication, retries and failure handling?",
+        "demo": "Sample webhook events and JSON payloads can be inspected locally; nothing is received, signed, stored or retried.",
+        "production": "Build the actual API/webhook service, signature verification, idempotency, retry policy, observability and security docs."
+      },
+      {
+        "title": "Activation and commercial path",
+        "check": "Are pricing, plan limits and the activation action real and technically connected?",
+        "demo": "Sample pricing and CTA patterns are illustrative; there is no account, API key issuance, billing or checkout.",
+        "production": "Connect real onboarding, key lifecycle, server-side plan enforcement, billing and customer support only when approved."
+      }
+    ]
+  }
+},
   {
     id:"micro-saas-marketing-kit",title:"Micro-SaaS Marketing Kit",category:"SaaS",
     description:"A product-led multi-page SaaS site with a believable workflow demo, clear sample pricing, onboarding and trust pages.",
@@ -392,7 +560,35 @@ export const blueprints = [
     notFor: "Teams expecting a functioning SaaS application, live feedback ingestion, user authentication, analytics, subscriptions, email delivery or production privacy controls.",
     prerequisites: ["A modern browser and Python 3 (or another static HTTP server) to serve the package folder.","A defined primary buyer, repeatable product workflow, verified value metric, actual plan limits and documented data-handling model."],
     productionHandoff: ["Replace the fictional SignalDesk story and sample workflow with a real product journey; label simulated output and state its data source.","Define identity, tenant boundaries, server-side authorization, database and actual workflow/API integrations.","Validate the value metric, plan limits, billing interval and upgrade triggers; connect hosted checkout and entitlement checks only after commercial terms are approved.","Replace the privacy scaffold with a reviewed notice matching actual processors, retention, deletion and user-rights workflows."],
-  },
+  
+  decisionPath: {
+    "model": "subscription-fit",
+    "eyebrow": "MICRO-SAAS / VALUE AND PLAN FIT",
+    "heading": "Make the plan decision explainable before introducing billing",
+    "intro": "A small SaaS site should connect the user's problem to the product workflow and make plan differences understandable. Sample prices are not a commercial offer.",
+    "note": "SignalDesk, its metrics, customer quotes, product details and plan prices are illustrative placeholders; no live SaaS service, account, billing or AI call exists.",
+    "stages": [
+      {
+        "title": "Problem and product value",
+        "check": "Can the target user connect the promise to a concrete workflow and observable product surface?",
+        "demo": "The landing page, dashboard preview and theme tabs demonstrate the story and local sample interactions.",
+        "production": "Replace sample context with the actual product, verified capabilities, data source and support boundaries."
+      },
+      {
+        "title": "Plan and limit clarity",
+        "check": "Can a buyer compare what changes between plans without relying on invented testimonials or usage claims?",
+        "demo": "The pricing page toggles illustrative tiers and billing intervals; all plan names and prices are samples.",
+        "production": "Define enforceable entitlements, accurate limits, billing interval, cancellation and support terms."
+      },
+      {
+        "title": "Signup and service readiness",
+        "check": "Does the primary action create a real account or paid subscription with clear data handling?",
+        "demo": "No form submission, account, persistence, API, analytics, billing or hosted checkout is connected.",
+        "production": "Build secure identity, service APIs, entitlement enforcement, privacy controls and tested billing only after the legal gate."
+      }
+    ]
+  }
+},
   {
     id:"service-agency-leadgen-kit",title:"Service & Agency Lead Generation Kit",category:"Services",
     description:"An editorial seven-page service studio website with service detail, filterable concept work, transparent sample packages, process and enquiry.",
@@ -429,7 +625,35 @@ export const blueprints = [
     notFor: "Teams expecting a CMS, portfolio asset-management system, CRM, calendar, automated lead routing, live quote engine or working payment flow.",
     prerequisites: ["A modern browser and Python 3 (or another static HTTP server) to serve the package folder.","Prepare an approved niche, ideal-customer profile, real service deliverables, verified case studies, exclusions and engagement terms."],
     productionHandoff: ["Replace fictional studio identity, concept projects, biographies, service geography and sample package prices with authorised facts.","For each case study, confirm client permission, your role, challenge, approach, deliverables and measurable results before publication.","Define scope, exclusions, revision policy, acceptance criteria, change control, timeline assumptions and payment terms in a statement of work.","Connect a server-side enquiry endpoint with validation, spam protection, consent, privacy notice, retention policy and tested delivery/CRM workflow."],
-  },
+  
+  decisionPath: {
+    "model": "agency-qualification-funnel",
+    "eyebrow": "AGENCY / QUALIFICATION BEFORE QUOTE",
+    "heading": "Qualify the project before promising scope or price",
+    "intro": "The buyer needs enough evidence to judge relevance, then enough scope clarity to decide whether an enquiry is worth making. The demo deliberately keeps fictional credentials and fees visible as placeholders.",
+    "note": "Northline Studio and all work examples, credentials and package fees are fictional. This is a browser-side enquiry demonstration, not a production lead-capture system.",
+    "stages": [
+      {
+        "title": "Evidence and relevance",
+        "check": "Can the prospect see relevant work and understand the studio's actual contribution?",
+        "demo": "Work filters, concept case studies and process pages show how proof can be organised.",
+        "production": "Replace fictional work with authorised case studies and verify every client, role, credential and outcome claim."
+      },
+      {
+        "title": "Scope and commercial fit",
+        "check": "Are deliverables, exclusions, revisions, acceptance and timeline assumptions clear?",
+        "demo": "The service package selector presents sample scope and price context; it does not create a quote or contract.",
+        "production": "Define a statement of work, exclusions, revision policy, change control, timeline assumptions and payment terms."
+      },
+      {
+        "title": "Lead handoff",
+        "check": "Will a complete enquiry reach the correct owner with consent and spam controls?",
+        "demo": "The contact form validates locally; no message is sent and no personal data is stored.",
+        "production": "Connect a secure endpoint or CRM, server validation, spam protection, consent, privacy notice and monitored follow-up."
+      }
+    ]
+  }
+},
 
   {
     id:"forma-modular-desk-configurator",title:"FORMA Modular Desk Configurator",category:"Commerce",
@@ -466,10 +690,66 @@ export const blueprints = [
     prerequisites:["A modern browser with JavaScript enabled and a local static HTTP server such as python -m http.server 8080; no package installation or API key is required.","Before adapting the demo, prepare real product SKUs, option identifiers, supplier constraints, pricing rules and approved product imagery/copy."],
     productionHandoff:["Connect a server-authoritative product catalogue, SKU/variant mapping, supplier availability and versioned compatibility rules.","Recalculate prices and validate all option combinations on the server; never trust browser totals or client-side validation for an order.","Integrate inventory, PIM/BOM, tax, shipping, customer identity and order APIs with explicit failure and idempotency handling.","Add hosted checkout and verify signed payment webhooks only after pricing, cancellation, refund and fulfilment policies are approved.","Define persistence, privacy, retention, audit logging, analytics consent and support workflows before collecting customer configurations."],
     previewMode: "live-embed",
-  },
+  
+  decisionPath: {
+    "model": "configurator-constraint-map",
+    "eyebrow": "CONFIGURATOR / VALID CONFIGURATION",
+    "heading": "The buying decision is whether a configuration is valid and portable",
+    "intro": "The core value is not a decorative product preview: it is the relationship between options, compatibility constraints, indicative price and a specification a downstream team can interpret.",
+    "note": "The catalogue, dimensions, prices and compatibility rules are illustrative. A saved or exported configuration is not a supplier quote, inventory reservation, manufacturing BOM or order.",
+    "stages": [
+      {
+        "title": "Option compatibility",
+        "check": "Can buyers see why a size, frame or accessory is allowed or blocked?",
+        "demo": "Dependent options update a live SVG preview and explain incompatible combinations instead of silently changing the selection.",
+        "production": "Replace fixtures with a versioned product/SKU catalogue and server-maintained compatibility rules."
+      },
+      {
+        "title": "Price and availability authority",
+        "check": "Can the displayed total be trusted for an actual purchase?",
+        "demo": "The browser calculates an itemised indicative price from sample rules; no supplier, inventory, tax or shipping source is connected.",
+        "production": "Revalidate configuration and price on a trusted server and integrate inventory, PIM/BOM, tax and shipping."
+      },
+      {
+        "title": "Specification handoff",
+        "check": "Can another system or operator reproduce the chosen options unambiguously?",
+        "demo": "Up to two local variants can be compared and exported as versioned JSON or readable text.",
+        "production": "Define canonical SKU mapping, schema versioning, persistence, order APIs and fulfilment ownership."
+      }
+    ]
+  }
+},
   {id:"tracepath-api-lifecycle-explainer",title:"Tracepath — API Request Lifecycle Explorer",category:"Developer Tools",description:"An interactive technical explainer with five API request branches, a live SVG architecture route and inspectable request trace.",audience:"Product marketers, developer-relations teams and solution engineers at DevTools, cloud infrastructure and technical SaaS companies",goal:"Explain where an API request travels and why it succeeds or fails",revenue:"Technical product education and sales enablement; no hosted service or lead capture",complexity:"Medium",stack:"Semantic HTML, CSS, inline SVG and browser-native JavaScript ES modules; zero runtime dependencies",visual:"Dark technical editorial with cyan request paths, violet focus states and precise architecture labels",tags:["Interactive Explainer","API lifecycle","Developer Tools","DevOps","Cloud infrastructure","Technical SaaS","Architecture diagram","Request tracing","Interactive","Product education", "Developer tools & infrastructure", "Static HTML & CSS", "Browser JavaScript", "SVG"],features:["Five deterministic branches: success, cache hit, authentication denied, rate limited and upstream timeout","Scenario-driven SVG architecture route highlights active and bypassed components","Guided navigation and direct selection of every trace step","Request metadata, HTTP outcome and per-layer explanation","Illustrative latency waterfall derived from deterministic fixtures","Versioned JSON trace export and human-readable text handoff","Keyboard operation, responsive layout, visible focus and reduced-motion support"],sections:["Scenario selection","Interactive architecture route","Request trace inspector","Illustrative latency waterfall","Versioned export and handoff","Engineering boundary"],conversionPath:"Technical content → choose scenario → inspect route and trace → understand policy or failure → export a reusable explanation",risks:["Architecture is a simplified teaching model, not a deployment topology or security reference.","All statuses, metadata and durations are illustrative fixtures, not live telemetry, measured latency, SLA or benchmark.","No gateway, identity provider, cache, service, database or observability backend is connected."],variables:["Actual system topology and service ownership","Authentication and authorization policies","Cache keys, TTL and invalidation behaviour","Rate-limit dimensions, quotas and retry policy","Upstream deadlines and error taxonomy"],preview:"tool",accent:"cyan",added:18,featured:0,evidenceLevel:"automated-verified",evidenceLabel:"CI verified",evidenceNote:"Node tests cover five branches, route fixtures, waterfall and exports. Dedicated Chromium acceptance checks scenario switching, SVG state, trace navigation, exports, keyboard, reduced motion, mobile and no remote requests. Human review and buyer validation remain separate.",packageFiles:["README.md","PROMPT.md","DESIGN.md","manifest.json","LICENSE.md","TESTING.md","CHANGELOG.md","browser-check.py","index.html","styles.css","core.js","app.js"],runtime:"Static HTML, CSS, inline SVG and native JavaScript modules; serve over HTTP, no install or backend.",demoUrl:"/blueprints/tracepath-api-lifecycle-explainer/",sourceUrl:"https://github.com/yqh-core/blueprint-atlas/tree/main/blueprints/tracepath-api-lifecycle-explainer",licenseNote:"All Rights Reserved. No external copying, modification, client delivery, redistribution, resale or commercial rights are granted.",licenseStatus:"All rights reserved — no external-use licence",licenseUrl:"https://github.com/yqh-core/blueprint-atlas/blob/main/LICENSE",quickStartSteps:["Serve this folder with python -m http.server 8080 and open http://127.0.0.1:8080.","Choose one of five request scenarios; route, outcome and trace update together.","Select a trace step or use Previous/Next to inspect component metadata.","Review the illustrative waterfall and export JSON or readable notes."],
     quickStartResults: ["The interactive explainer loads with its architecture route and default request trace.","The selected scenario updates the route, HTTP outcome and trace as one deterministic state.","Selecting a trace step reveals its component metadata and explanation.","The waterfall and exported JSON/text describe illustrative fixtures, not live telemetry."],demoWalkthrough:["Start with Successful request and follow the client-to-data path.","Switch to Cache hit and confirm service and data are bypassed.","Choose Authentication denied or Rate limited and inspect the terminal policy decision.","Open Upstream timeout, inspect the deadline and export the trace."],technicalBoundaries:["All scenarios and timings are local fixtures, not live telemetry or measured latency.","The SVG is a simplified reference architecture, not a vendor deployment.","No API integration, telemetry ingestion, hosted analytics or backend exists."],troubleshooting:["Serve over HTTP rather than opening index.html directly so ES modules load.","If a download is blocked, allow downloads or use text export.","If the diagram differs from a real environment, update and review topology before publication."],buyerFit:"Technical SaaS, DevTools, cloud infrastructure and agency teams needing an interactive explanation of request routing, identity, caching, rate limits and upstream failures.",integrationCostDrivers: ["Architecture and scenario fact-checking by the named service owners","Whether scenarios remain static fixtures or require measured/sourced technical evidence","Any telemetry or API integration adds data access, redaction, retention and security-review scope"],
-    operationalOwnership:"The technical content owner reviews the architecture, service names, policy examples and sanitised scenarios whenever the product changes. The current static-fixture demo has no live telemetry to operate; any later live integration needs a named service owner, data-access review and retention and incident runbooks.",notFor:"Teams seeking live observability, production tracing, API testing, security enforcement, hosted demo recording, customer analytics or CRM integration.",prerequisites:["A modern browser with JavaScript modules and a local static HTTP server; no API key or external service."],productionHandoff:["Replace the simplified topology with an architecture reviewed by service owners.","Replace fixtures with approved examples and remove secrets or personal data.","Validate auth scopes, cache policy, retry behaviour, rate limits and timeout budgets.","Add security/content review and browser acceptance for every published scenario."],previewMode:"live-embed"},
+    operationalOwnership:"The technical content owner reviews the architecture, service names, policy examples and sanitised scenarios whenever the product changes. The current static-fixture demo has no live telemetry to operate; any later live integration needs a named service owner, data-access review and retention and incident runbooks.",notFor:"Teams seeking live observability, production tracing, API testing, security enforcement, hosted demo recording, customer analytics or CRM integration.",prerequisites:["A modern browser with JavaScript modules and a local static HTTP server; no API key or external service."],productionHandoff:["Replace the simplified topology with an architecture reviewed by service owners.","Replace fixtures with approved examples and remove secrets or personal data.","Validate auth scopes, cache policy, retry behaviour, rate limits and timeout budgets.","Add security/content review and browser acceptance for every published scenario."],previewMode:"live-embed",
+  decisionPath: {
+    "model": "api-trace-path",
+    "eyebrow": "API EXPLAINER / FOLLOW THE REQUEST",
+    "heading": "Evaluate the explanation path, not the diagram alone",
+    "intro": "A useful technical explainer connects a scenario to the request path, the policy decision and the evidence a learner can take away. It is not a live trace product.",
+    "note": "All statuses, request metadata and timings are deterministic teaching fixtures—not measured latency, live telemetry, SLA evidence or security enforcement.",
+    "stages": [
+      {
+        "title": "Choose a real scenario",
+        "check": "Does the example cover a recognizable success or failure mode for the intended API audience?",
+        "demo": "Five deterministic scenarios cover success, cache hit, authentication denied, rate limited and upstream timeout.",
+        "production": "Have service owners fact-check the topology, policy semantics and terminology for the actual product."
+      },
+      {
+        "title": "Follow the policy path",
+        "check": "Can users see which component handles the request and where the outcome changes?",
+        "demo": "The SVG route, trace navigation, component metadata and illustrative waterfall update with the selected scenario.",
+        "production": "Keep diagrams aligned to reviewed architecture; do not present fixtures as runtime observability or measured timing."
+      },
+      {
+        "title": "Export a useful explanation",
+        "check": "Can the explanation be reused without leaking secrets or implying a live trace?",
+        "demo": "Versioned JSON and readable text exports package the selected illustrative scenario.",
+        "production": "Sanitise approved examples and review auth scopes, cache, retry, rate-limit and timeout statements."
+      }
+    ]
+  }
+},
 
   {
     id:"fieldnote-pwa",
@@ -514,7 +794,35 @@ export const blueprints = [
     notFor:"Teams requiring native app-store distribution, guaranteed background sync, remote notifications, shared live records, role-based access, remote audit history or regulated data retention out of the box.",
     prerequisites:["A modern browser with JavaScript, IndexedDB and Service Worker support; development must use HTTPS or localhost.","Define the field task record, device/browser support and local-data retention policy before adapting the example."],
     productionHandoff:["Replace the sample tasks, categories and Northline workspace branding with approved operational content and workflow states.","Test installation and offline behaviour across the target Android, iOS and desktop browser matrix; document browser-specific installation steps.","Define an export/restore and data-retention policy. Confirm device-loss, shared-device and browser-storage clearing scenarios.","For multi-user or multi-device delivery, design authentication, authorisation, encrypted API transport, conflict handling, server backup and audit history before adding synchronisation.","Review Service Worker scope, cache invalidation, CSP, storage quotas, accessibility and application update/rollback behaviour."]
-  },
+  ,
+  decisionPath: {
+    "model": "offline-first-lifecycle",
+    "eyebrow": "PWA / OFFLINE WORKFLOW",
+    "heading": "Evaluate installation, local records and recovery as separate concerns",
+    "intro": "Offline capability is a lifecycle: install and cache the app shell, capture records locally, then explain what happens when a device is lost or a team needs shared data.",
+    "note": "Records remain in IndexedDB for the current browser profile. The package has no remote sync, account, shared team record or guaranteed background recovery.",
+    "stages": [
+      {
+        "title": "Install and cache readiness",
+        "check": "Can the target browser install the app and cache its shell before the user goes offline?",
+        "demo": "The manifest, Service Worker, install guidance and offline fallback are exercised over HTTPS or localhost.",
+        "production": "Validate installation and cache updates on the real target browser and device matrix and keep Service Worker scope correct."
+      },
+      {
+        "title": "Local work capture",
+        "check": "Can field staff create, find and complete work while connectivity is intermittent?",
+        "demo": "Task CRUD, search and status filters use IndexedDB in the current browser profile.",
+        "production": "Define device ownership, access controls, retention and data export or restore before handling operational records."
+      },
+      {
+        "title": "Offline recovery and team sync",
+        "check": "What happens after storage is cleared, a device changes or multiple users need the same record?",
+        "demo": "After initial online cache population the app shell reloads offline; users can export a local JSON backup.",
+        "production": "Design authentication, encrypted sync, conflict resolution, remote backup, audit history and incident recovery if collaboration is required."
+      }
+    ]
+  }
+},
 ];
 
 export const categories = ["All", ...new Set(blueprints.map(item => item.category))];

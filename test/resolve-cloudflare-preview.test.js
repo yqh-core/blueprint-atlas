@@ -4,6 +4,7 @@ import {
   selectPreviewUrl,
   resolvePreview,
   parseCloudflareBuildReference,
+  deriveWorkersPreviewUrl,
   validateCloudflareBuildPreview
 } from "../scripts/resolve-cloudflare-preview.mjs";
 
@@ -47,7 +48,10 @@ test("selects only exact-SHA Cloudflare Preview deployments from bot comments", 
 });
 
 test("extracts account ID and Build UUID only from Cloudflare Build details links", () => {
-  assert.deepEqual(parseCloudflareBuildReference(detailsUrl), { accountId, buildUuid });
+  assert.deepEqual(parseCloudflareBuildReference(detailsUrl), { accountId, buildUuid, workerName: "blueprint-atlas", previewName: "test-branch" });
+  assert.equal(deriveWorkersPreviewUrl(detailsUrl), "https://test-branch-blueprint-atlas.yqhgry.workers.dev");
+  assert.throws(() => deriveWorkersPreviewUrl(detailsUrl.replace("/view/blueprint-atlas/", "/view/unexpected-worker/")), /unexpected Worker/);
+  assert.throws(() => deriveWorkersPreviewUrl(detailsUrl.replace("/previews/test-branch/", "/previews/")), /Worker Preview build path/);
   assert.throws(() => parseCloudflareBuildReference("https://example.com/builds/" + buildUuid), /dash.cloudflare.com/);
 });
 
@@ -147,6 +151,7 @@ test("waits long enough for a delayed exact-SHA Cloudflare bot comment", async (
     expectedCommit: sha,
     token: "github-test",
     buildAttempts: 1,
+    commentAttempts: 30,
     commentIntervalMs: 0,
     fetchImpl: async url => {
       if (url.includes("/check-runs?per_page=100")) return response({ check_runs: [buildCheck()] });
@@ -184,4 +189,45 @@ test("fails closed when the exact-SHA Workers Build fails", async () => {
 test("fails closed for short SHA and missing GitHub token", async () => {
   assert.throws(() => selectPreviewUrl([], sha.slice(0, 7)), /40-character/);
   await assert.rejects(resolvePreview({ repository: "yqh-core/blueprint-atlas", prNumber: 69, expectedCommit: sha }), /GITHUB_TOKEN/);
+});
+
+
+test("derives a candidate Preview host only from a successful exact-SHA Build when API token and bot comment are absent", async () => {
+  let commentCalls = 0;
+  const result = await resolvePreview({
+    repository: "yqh-core/blueprint-atlas",
+    prNumber: 101,
+    expectedCommit: sha,
+    token: "github-test",
+    buildAttempts: 1,
+    commentAttempts: 1,
+    fetchImpl: async url => {
+      if (url.includes("/check-runs?per_page=100")) return response({ check_runs: [buildCheck()] });
+      if (url.includes("/issues/101/comments")) {
+        commentCalls++;
+        return response([]);
+      }
+      throw new Error("Unexpected API route: " + url);
+    }
+  });
+  assert.equal(result, "https://test-branch-blueprint-atlas.yqhgry.workers.dev");
+  assert.equal(commentCalls, 1);
+});
+
+test("does not derive a Preview host when exact-SHA Workers Build details are not a Worker Preview path", async () => {
+  await assert.rejects(resolvePreview({
+    repository: "yqh-core/blueprint-atlas",
+    prNumber: 101,
+    expectedCommit: sha,
+    token: "github-test",
+    buildAttempts: 1,
+    commentAttempts: 1,
+    fetchImpl: async url => {
+      if (url.includes("/check-runs?per_page=100")) {
+        return response({ check_runs: [buildCheck({ details_url: "https://dash.cloudflare.com/" + accountId + "/workers/services/view/blueprint-atlas/production/builds/" + buildUuid })] });
+      }
+      if (url.includes("/issues/101/comments")) return response([]);
+      throw new Error("Unexpected API route: " + url);
+    }
+  }), /Worker Preview build path/);
 });

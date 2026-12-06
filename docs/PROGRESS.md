@@ -1,3 +1,53 @@
+## 2026-12-06 — Theme-aware prompt disclosure control
+
+- Screenshot inspection of the final Prompt evidence panel found the adjacent “View full implementation prompt” disclosure still inherited a pale foreground from dark product theme tokens over a light surface.
+- Changed the disclosure summary to use each product's paired `--detail-panel` background and `--detail-ink` foreground, with its theme border and a minimum 44px touch target.
+- Added the disclosure summary to desktop/mobile contrast assertions so the prompt control cannot regress on dark or light product themes.
+- This fix is isolated to the shared detail-page prompt control; each runnable blueprint retains its own theme palette and composition. Final exact-head CI/Preview are pending.
+
+## 2026-12-06 — Prompt evidence note contrast correction
+
+- The previous final-head CI run passed the full site and all prompt audit/smoke checks, then the detail layout contrast audit found that `.detail-prompt-evidence-note` is also a direct `.detail-section > p` child.
+- The dark theme's general direct-section paragraph rule had greater specificity than the initial local note color. Added a targeted high-specificity override for this evidence note while leaving the global contrast audit enabled.
+- The note remains explicitly readable on the pale provenance panel; no test is skipped or relaxed. Re-run full CI and Preview on the corrected exact SHA.
+
+## 2026-12-06 — Prompt provenance panel dark-theme contrast fix
+
+- The final PR #87 candidate passed the full-site browser test after its section-driven TOC correction. The 11-detail responsive audit then found that the analytics dark-theme rule had higher specificity than the prompt-evidence panel's initial foreground styles.
+- Added theme-aware high-specificity overrides for the provenance heading, explanatory text, kicker and metadata values, preserving the panel's neutral reading surface.
+- Added the prompt-evidence kicker to the 4.5:1 text contrast audit alongside heading, explanatory copy, hash, labels and status.
+- The exact-SHA Preview already passed; the corrected final head must receive new full CI and Preview before merge.
+
+## 2026-12-06 — Buyer detail navigation made inventory/section driven
+
+- PR #87 initial exact-head CI Run 47630869070 passed package/schema/prompt audit, Registry, Skill and all 11 product Chromium suites; exact-SHA Preview Run 47630869069 passed.
+- Full-site Chromium then found one stale fixed-count assertion: the JSON Workbench detail TOC gained the new Prompt provenance link, while the browser test still required exactly 15 links.
+- Updated the browser test to validate that TOC hrefs are unique and each resolves to exactly one real section, with explicit assertions for the Prompt provenance link, 64-character SHA-256 and `Not recorded` state. This is stronger than changing 15 to 16 and supports future valid detail sections.
+- No product bug or evidence-hash mismatch was reported in the preceding run. The corrected final head must receive a new complete CI/Preview pair.
+
+## 2026-12-06 — Prompt evidence page boundary and historical inventory correction
+
+- Restricted the prompt-generation FAQ and fingerprint section to runnable packages only; concept briefs have no packaged `PROMPT.md` and must not imply a runnable generation record.
+- Extended HTTP Smoke so all 11 runnable pages must expose the fingerprint, `not-recorded` status and non-causality disclaimer, while all four concept pages must not expose this evidence.
+- Updated asset provenance to the current 11-package / 141-file / 499,995-byte snapshot; the earlier ten-package / 123-file figures remain clearly labelled as dated historical evidence in the separate audit.
+- This is the final content-boundary correction before PR creation; full CI and exact-SHA Preview will run once on the final branch head.
+
+## 2026-12-06 — PR #86 guided first-run experience deployed
+
+- PR #86 final head 758b08a1cf9674934cfee4ac4c2220205791b0c5 passed exact-head CI Run 47629494029 and exact-SHA Preview Run 47629493966.
+- Visual inspection of the final screenshot artifact 15978619352 confirmed the guided heading is readable on a dark product theme after adding a dedicated neutral reading panel; the contrast audit includes the heading, explanatory text and kicker.
+- All 11 runnable product pages now show product-specific ACTION / EXPECTED RESULT tutorial steps after the demo and buyer-fit decision.
+- Merged as d0c41b742b89b7bc86d18df5eedf892fe83ed5de. Production Online Deployment Acceptance Run 47629825561 verified that exact merge SHA, 81 routes and canonical/sitemap/robots/frame policy.
+
+## 2026-12-06 — Prompt identity and generation provenance contract (active batch)
+
+- Additive Package Manifest v1.0.0 evidence extension: exact `PROMPT.md` path, SHA-256 fingerprint and explicit generation-provenance state.
+- SHA-256 fingerprints were calculated from the current 11 packaged PROMPT.md files; the matching values are present in all 11 package manifests and the source inventory is refreshed against the exact manifest snapshot commit/tree.
+- Existing generation metadata is deliberately `not-recorded`. The repository does not retain contemporaneous model/provider, model version, Agent tool/version, clean-project run or manual-change details for current demos. No retrospective prompt-to-output claim is made.
+- Generated detail pages show the exact published prompt fingerprint and generation status on runnable packages, with a clear statement that a file hash does not prove generation causality. Concept pages do not show a runnable prompt-provenance section.
+- New automated audit recalculates actual PROMPT.md bytes; unit and browser checks cover the 11 manifests and visible detail page state.
+- The source inventory is tied to snapshot commit 9507846d950199aa5e8a6691fd7166a1e52ad674 / tree b5621b7435ca97638be5ca8c84a09849d02437dd; 141 files and 499,995 bytes are synchronized, including updated manifest Git blob hashes. CI/Preview are pending on this branch.
+
 ## 2026-12-06 — Visual screenshot review: guided-heading contrast correction
 
 - Inspected the real PR #86 CI screenshot artifact, including the JSON Workbench mobile page. The step cards were readable, but the guided-first-run heading inherited a dark-theme surface with a dark foreground and did not meet the visual contrast standard.

@@ -30,6 +30,8 @@ A higher label does not mean commercial success. “Verified” is not a convers
 - Required environment variables have safe sample values; no secrets in repository.
 - External services are isolated behind adapters with failure behaviour documented.
 - Generated artifact and source commit are linked by checksum/manifest.
+- The exact packaged `PROMPT.md` bytes match the manifest SHA-256 fingerprint.
+- Generation provenance identifies model/provider, coding agent/version, clean-project state and manual changes—or explicitly says `not-recorded`; no prompt-to-demo causation is inferred from a hash alone.
 
 ## Gate 3 — Functional user journey
 
@@ -76,6 +78,8 @@ Suggested per-version package:
 ```text
 /evidence/<blueprint-id>/<version>/
   manifest.json
+  prompt-fingerprint.json
+  generation-record.json
   build.log
   unit-test.log
   e2e-report/
@@ -88,7 +92,7 @@ Suggested per-version package:
   human-review.md
 ```
 
-`manifest.json` should include blueprint ID/version, source commit, prompt hash, tool/model version (if AI-generated), runtime versions, test date, viewport sizes, test outcomes, artifact checksum and reviewer. Preserve failed runs; do not publish only the best output.
+`manifest.json` should include blueprint ID/version, source commit, prompt hash, generation provenance status and any recorded tool/model versions, runtime versions, test date, viewport sizes, test outcomes, artifact checksum and reviewer. If generation history is missing, record `not-recorded` rather than inferring it. Preserve failed runs; do not publish only the best output.
 
 ## Comparison and ranking policy
 

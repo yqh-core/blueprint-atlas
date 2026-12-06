@@ -1,14 +1,14 @@
 # Blueprint Atlas — source, asset and licence provenance
 
-**Review date:** 2026-12-05  
+**Review date:** 2026-12-06  
 **Repository:** https://github.com/yqh-core/blueprint-atlas  
-**Scope:** ten runnable packages, shared site assets, package/runtime dependencies, CI-only tools and rights notices.
+**Scope:** eleven runnable packages, shared site assets, package/runtime dependencies, CI-only tools and rights notices.
 
 ## Executive result
 
 The repeatable inventory found:
 
-- **10 runnable packages; 0 declared runtime dependencies** in package manifests.
+- **11 runnable packages; 0 declared runtime dependencies** in package manifests.
 - Root package.json has no dependencies or devDependencies; package-lock.json contains only the root project record.
 - No bundled font files or remote web-font service references.
 - No third-party icon package; interfaces use inline SVG, CSS shapes and Unicode glyphs.
@@ -16,7 +16,7 @@ The repeatable inventory found:
 - No remote script, stylesheet, image, iframe, CSS asset or direct external network request in package runtime code.
 - Root and all package rights remain **All Rights Reserved**. No external-use, commercial, client-delivery, redistribution or resale permission is granted.
 
-The linked machine-readable inventories are `assets/provenance.json` (package, dependency, media, licence and rights status) and `assets/package-source-manifest.json` (all 123 tracked files within the ten runnable packages, with file-level Git blob SHA-1 and byte-size records). CI enforces exact package-file set parity, file-content identities, shared-media identities, package/root licence identities, dependency declarations, local asset references and the absence of unreviewed remote runtime assets. The same direct-network scan covers the shipped site modules under src/ and the Worker entrypoint worker.js, not only the ten product packages.
+The linked machine-readable inventories are `assets/provenance.json` (package, dependency, media, licence and rights status) and `assets/package-source-manifest.json` (all 141 tracked files within the eleven runnable packages, with file-level Git blob SHA-1 and byte-size records). CI enforces exact package-file set parity, file-content identities, shared-media identities, package/root licence identities, dependency declarations, local asset references and the absence of unreviewed remote runtime assets. The same direct-network scan covers the shipped site modules under src/ and the Worker entrypoint worker.js, not only the eleven product packages.
 
 **Important boundary:** this is a technical repository inventory, not a legal opinion or independent proof of authorship. Publisher authorship attestation and final commercial licence approval remain pending.
 
@@ -34,6 +34,7 @@ The linked machine-readable inventories are `assets/provenance.json` (package, d
 | Aster Studio Creative Portfolio | In-repository HTML/CSS/JS | 0 | System/Georgia | Unicode/CSS | None |
 | FORMA Modular Desk Configurator | In-repository HTML/CSS/JS modules | 0 | System/Inter fallback | Inline SVG/CSS | None |
 | Tracepath API Request Lifecycle Explorer | In-repository HTML/CSS/JS modules | 0 | System stack | Original inline SVG/CSS | None |
+| Fieldnote — Offline Worklog | In-repository HTML/CSS/JS, Web App Manifest and Service Worker | 0 | System stack | Native browser APIs | None |
 
 "Inter" is a preferred local font-family name, not a downloaded asset. If it is unavailable on a device, the declared system fallback is used. No @font-face, Google Fonts import, remote font preconnect or font binary is shipped.
 
@@ -56,7 +57,7 @@ The four PNGs under evidence/mvp-preview/ are historical, non-runtime MVP captur
 
 ### Product/runtime dependencies
 
-- Each of the ten package manifests declares dependencies: [].
+- Each of the eleven package manifests declares dependencies: [].
 - No package folder contains a package manager manifest or vendored runtime library.
 - The root package.json declares no runtime or development dependencies.
 - The root lockfile contains only the root project entry.
@@ -133,16 +134,18 @@ The audit now cross-checks, for every runnable package:
 A new or changed third-party asset remains fail-closed until its exact creator, canonical source, licence identifier/text, attribution, permitted use and file hash are recorded. The automated inventory does not approve legal rights. Publisher attestation remains a separate owner action.
 
 
-## 3. File-level package source identity — 2026-12-05
+## 3. File-level package source identity — current snapshot 2026-12-06
 
-The package source manifest records **123 tracked files across ten runnable packages** (425,775 bytes in the recorded snapshot). It covers each package's application code, HTML, CSS, README, Prompt, Design, testing notes, changelog, manifest, package-specific licence and browser acceptance script. Every record includes the repository path, package ID, Git file mode, byte length and Git blob SHA-1. The source snapshot is commit `0534c71f0c3439dbb9f6d4192cc180a203e5e8ef` with actual Git Tree SHA `176ad3816ddbfa93522be0b4259e05f9cb76ee47`.
+The current package source manifest records **141 tracked files across eleven runnable packages** (499,995 bytes in the recorded snapshot). It covers each package's application code, HTML, CSS, README, Prompt, Design, testing notes, changelog, manifest, package-specific licence and browser acceptance script. Every record includes repository path, package ID, Git file mode, byte length and Git blob SHA-1.
 
-The CI audit verifies the exact package file list and recomputes every Git blob ID from the checked-out bytes. Any unregistered file, missing file, duplicate/unsafe path, byte-size change or content hash mismatch fails the gate. Intentional package edits must include an updated source inventory in the same development batch.
+The source snapshot is commit `9507846d950199aa5e8a6691fd7166a1e52ad674` with actual Git Tree SHA `b5621b7435ca97638be5ca8c84a09849d02437dd`. The 11 updated package-manifest rows include exact manifest Git blob IDs and byte lengths. `assets/provenance.json` mirrors the same snapshot commit/tree, 141 files, 499,995 bytes and eleven-package count. This snapshot commit precedes the inventory-ledger commit so the ledger can refer to an immutable source tree without self-reference.
 
-This records which bytes are in the repository. It does not prove authorship, historical originality or legal title. Publisher attestation is still pending for all ten packages; external use and commercial use remain not granted.
+The CI audit verifies the exact package file list and recomputes every Git blob ID from checked-out bytes. Any unregistered file, missing file, duplicate/unsafe path, byte-size change or content hash mismatch fails the gate. Intentional package edits must include an updated source inventory in the same delivery batch.
+
+The prompt evidence extension pins each packaged `PROMPT.md` by SHA-256. It does not prove that the prompt generated the current demo. Original model/provider, agent tool/version, clean-project and manual-change records are unavailable for these historical builds and remain explicitly `not-recorded`. Publisher attestation remains pending for all eleven packages; external use and commercial use remain not granted.
 
 
-## Source archive verification — 2026-12-05
+## Source archive verification — 2026-12-06
 
 Each package ZIP is now checked against the exact per-file source inventory twice: once before packaging and once after extraction. The package builder rejects extra/missing paths, byte-length drift and Git blob SHA-1 mismatches. The release manifest adds a SHA-256 digest for the global and per-package source inventory records alongside the SHA-256 of each ZIP. This links delivery artifacts to a reproducible source snapshot without changing the rights notice or granting external-use permissions.
 
@@ -150,3 +153,12 @@ Each package ZIP is now checked against the exact per-file source inventory twic
 ## 2026-12-06 catalogue scope correction
 
 The original inventory sections above describe the ten-package review performed on 2026-12-05. PR #69 subsequently added Fieldnote PWA as an eleventh runnable package. The canonical current package inventory is `assets/package-source-manifest.json`; rights approval, package archives and release manifests must derive their package IDs from its `packageSummaries` map, not from the historical ten-package list in this report. Fieldnote remains All Rights Reserved and publisher attestation pending, just like the other packages. The historical review remains valid only for its stated ten-package snapshot and must not be presented as a complete current inventory.
+
+
+## 2026-12-06 — Published prompt identity and generation provenance
+
+All eleven runnable package manifests now pin the current packaged `PROMPT.md` bytes with a SHA-256 fingerprint. The standard `audit:prompts` quality gate reads each actual prompt file, recalculates its digest and fails if the manifest identity is stale.
+
+The generation record is intentionally `not-recorded` for all current packages. The repository history does not contain contemporaneous model/provider, model version, Agent tool/version, clean-project execution or manual-edit records for these existing demos. Do not treat a matching prompt fingerprint as proof that the prompt generated the current output. Future clean-project experiments must capture the prompt revision, initial project state, model/tool versions, environment, manual changes, source commit and desktop/mobile evidence as a single immutable run record.
+
+The package-source inventory is refreshed from the exact commit that contains the manifest changes. Its SHA-1 file identities and byte counts remain independently checked by the existing asset-provenance audit. All publisher attestations remain pending; no new external-use or commercial rights are granted.

@@ -85,3 +85,8 @@ Report:
 - Deployment URL only when the exact deployed revision has been checked.
 
 Separate facts, assumptions and unresolved questions. Never claim sales, adoption, performance or rights without direct evidence.
+
+
+## Prompt fingerprint and generation record
+
+For every runnable package, inspect `manifest.evidence.prompt` and verify that its SHA-256 fingerprint corresponds to the packaged `PROMPT.md`. Read `manifest.evidence.generation` separately. A `not-recorded` generation status means the model/provider, agent tool/version, clean-project conditions or manual changes are not evidenced. Never claim the published prompt generated the current demo based only on a matching file hash. Only compare model/tool outputs when prompt, initial files, runtime, acceptance tests and run metadata are controlled and recorded.

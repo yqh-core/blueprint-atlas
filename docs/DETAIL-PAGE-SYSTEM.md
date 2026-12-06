@@ -145,3 +145,15 @@ Runnable detail pages place the guided first-run section directly after the real
 - Keep product-specific art direction in existing per-package hero themes; the shared guided-step component provides reading rhythm, not a forced visual rebrand.
 
 - The guided first-run heading must remain readable on both light and dark product themes. Use a deliberate local surface or theme-aware foreground; desktop/mobile browser checks include the heading, explanatory copy and kicker in the contrast audit.
+
+
+## Prompt identity and generation provenance — 2026-12-06
+
+Runnable detail pages expose the package's current published `PROMPT.md` SHA-256 fingerprint and generation-provenance status from the canonical Package Manifest.
+
+- The prompt fingerprint is calculated from the exact packaged file bytes and checked by `npm run audit:prompts`.
+- The page must distinguish published prompt identity from a recorded model-generation run.
+- When historical generation details are unavailable, display `Not recorded` and state that the fingerprint does not prove the demo was generated from the prompt.
+- Do not invent model/provider, coding agent/version, clean-project execution or manual-edit history.
+- The same manifest fields travel with source ZIPs and shadcn Registry items; the Agent Skill is instructed to preserve this distinction.
+- Desktop/mobile detail acceptance checks the visible hash, status, disclaimer and text contrast.

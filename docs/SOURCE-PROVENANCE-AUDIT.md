@@ -1,5 +1,12 @@
 # Blueprint Atlas — Source and third-party asset audit
 
+## Current inventory supersedes historical figures — 2026-12-06
+
+This audit was originally written on 2026-12-03; its ten-package counts below are retained as historical evidence. The current repository has **eleven runnable packages**. The authoritative refreshed inventory is `docs/ASSET-PROVENANCE.md`, `assets/provenance.json` and `assets/package-source-manifest.json`: 141 tracked package files, 499,995 bytes, source snapshot commit `9507846d950199aa5e8a6691fd7166a1e52ad674`, tree `b5621b7435ca97638be5ca8c84a09849d02437dd`. The additional package is Fieldnote PWA.
+
+All eleven package manifests now pin the exact packaged `PROMPT.md` bytes with SHA-256. Historical generation details (model/provider, agent tool/version, clean-project state and manual edits) were not retained for these existing builds; the current manifests say so explicitly. The prompt hash identifies the current brief file only and is not proof of generation causality. Publisher attestation and all external/commercial permissions remain pending/not granted.
+
+
 Updated: 2026-12-03
 
 ## Scope and method

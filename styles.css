@@ -1773,3 +1773,93 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 #quick-start{scroll-margin-top:104px}
 @media(max-width:900px){.detail-quick-start-shell{grid-template-columns:1fr;gap:1.2rem}.detail-quick-start-heading p{max-width:48rem}}
 @media(max-width:560px){.detail-quick-start-shell{padding-block:1.8rem 2rem}.detail-quick-start{grid-template-columns:1fr;gap:.55rem}.detail-quick-start-step{grid-template-columns:43px minmax(0,1fr);gap:.65rem;padding:.85rem}.detail-quick-start-step p{font-size:.76rem}}
+
+
+/* Prompt-to-demo provenance: expose the published brief fingerprint without implying generation causality. */
+.detail-prompt-evidence {
+  padding: 1.25rem;
+  border: 1px solid #ded6c9;
+  border-radius: 10px;
+  background: #f1ede4;
+  color: #34312c;
+}
+.detail-prompt-evidence .detail-section-heading > span,
+.detail-prompt-evidence-grid dt {
+  color: #8d503d;
+  font: 600 .62rem/1.45 var(--font-mono, monospace);
+  letter-spacing: .1em;
+}
+.detail-prompt-evidence .detail-section-heading h2 { color: #34312c; }
+.detail-prompt-evidence .detail-section-heading > p,
+.detail-prompt-evidence-note {
+  color: #514c44;
+  font-size: .8rem;
+  line-height: 1.65;
+}
+.detail-prompt-evidence-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, .7fr) minmax(0, 1.6fr);
+  gap: .65rem;
+  margin: 1rem 0;
+}
+.detail-prompt-evidence-grid > div {
+  min-width: 0;
+  padding: .8rem;
+  border: 1px solid #ded6c9;
+  background: #faf8f2;
+}
+.detail-prompt-evidence-grid dt { margin-bottom: .45rem; }
+.detail-prompt-evidence-grid dd {
+  margin: 0;
+  color: #34312c;
+  font-size: .78rem;
+  font-weight: 650;
+}
+.detail-prompt-hash {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #273b4d;
+  font: 600 .67rem/1.6 var(--font-mono, monospace);
+}
+.detail-prompt-evidence-note { margin: .7rem 0 0; }
+@media(max-width:700px) {
+  .detail-prompt-evidence { padding: .9rem; }
+  .detail-prompt-evidence-grid { grid-template-columns: 1fr 1fr; }
+  .detail-prompt-evidence-hash { grid-column: 1 / -1; }
+  .detail-prompt-hash { font-size: .63rem; }
+}
+
+
+/* Keep the provenance reading surface legible against dark product theme overrides. */
+.detail-page[class*="detail-theme-"] .detail-prompt-evidence .detail-section-heading h2,
+.detail-page[class*="detail-theme-"] .detail-prompt-evidence-grid dd {
+  color: #34312c;
+}
+.detail-page[class*="detail-theme-"] .detail-prompt-evidence .detail-section-heading > p,
+.detail-page[class*="detail-theme-"] .detail-prompt-evidence-note {
+  color: #514c44;
+}
+.detail-page[class*="detail-theme-"] .detail-prompt-evidence .detail-section-heading > span,
+.detail-page[class*="detail-theme-"] .detail-prompt-evidence-grid dt {
+  color: #8d503d;
+}
+
+
+/* The note is a direct .detail-section paragraph; outrank generic dark-theme section text. */
+.detail-page[class*="detail-theme-"] .detail-prompt-evidence.detail-section > p.detail-prompt-evidence-note {
+  color: #514c44;
+}
+
+
+/* Prompt disclosure follows each product theme and remains a clear touch target. */
+.detail-page[class*="detail-theme-"] .detail-prompt summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .8rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--detail-line);
+  border-radius: 6px;
+  background: var(--detail-panel);
+  color: var(--detail-ink);
+}

@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "inventoryType": "tracked-package-file-content-inventory",
-  "sourceCommit": "289553c3c98df56430457b1199526cfd9ba90b4a",
-  "sourceTreeSha": "208a70d7f9f639b18a4587e9f1b6cb9eef7afb35",
+  "sourceCommit": "9507846d950199aa5e8a6691fd7166a1e52ad674",
+  "sourceTreeSha": "b5621b7435ca97638be5ca8c84a09849d02437dd",
   "capturedAt": "2026-12-06",
   "repository": "https://github.com/yqh-core/blueprint-atlas",
   "scope": "All tracked regular files under blueprints/ for the eleven runnable packages, including source, HTML/CSS, manifests, documentation, browser tests and package licence files.",
@@ -11,51 +11,51 @@
   "packageSummaries": {
     "appointment-booking": {
       "fileCount": 11,
-      "totalBytes": 32927
+      "totalBytes": 33893
     },
     "commerce-storefront": {
       "fileCount": 11,
-      "totalBytes": 23673
+      "totalBytes": 24639
     },
     "creative-portfolio": {
       "fileCount": 11,
-      "totalBytes": 38239
+      "totalBytes": 39205
     },
     "devtool-launch-kit": {
       "fileCount": 14,
-      "totalBytes": 70190
+      "totalBytes": 71156
     },
     "fieldnote-pwa": {
       "fileCount": 16,
-      "totalBytes": 60722
+      "totalBytes": 61688
     },
     "forma-modular-desk-configurator": {
       "fileCount": 12,
-      "totalBytes": 61077
+      "totalBytes": 62043
     },
     "json-workbench": {
       "fileCount": 11,
-      "totalBytes": 25471
+      "totalBytes": 26437
     },
     "micro-saas-marketing-kit": {
       "fileCount": 15,
-      "totalBytes": 41735
+      "totalBytes": 42701
     },
     "operations-dashboard": {
       "fileCount": 11,
-      "totalBytes": 56720
+      "totalBytes": 57686
     },
     "service-agency-leadgen-kit": {
       "fileCount": 17,
-      "totalBytes": 54777
+      "totalBytes": 55743
     },
     "tracepath-api-lifecycle-explainer": {
       "fileCount": 12,
-      "totalBytes": 23533
+      "totalBytes": 24804
     }
   },
   "fileCount": 141,
-  "totalBytes": 489064,
+  "totalBytes": 499995,
   "files": [
     {
       "path": "blueprints/appointment-booking/app.js",
@@ -103,8 +103,8 @@
       "path": "blueprints/appointment-booking/manifest.json",
       "packageId": "appointment-booking",
       "mode": "100644",
-      "bytes": 2577,
-      "gitBlobSha1": "fddfd50649b914a0491ce0558b3148aad3aa58f5"
+      "bytes": 3543,
+      "gitBlobSha1": "da1946264b0d1bf9f1f5d04261edbc8a6d2b25f1"
     },
     {
       "path": "blueprints/appointment-booking/PROMPT.md",
@@ -180,8 +180,8 @@
       "path": "blueprints/commerce-storefront/manifest.json",
       "packageId": "commerce-storefront",
       "mode": "100644",
-      "bytes": 2363,
-      "gitBlobSha1": "3a61efbc8e3e0dcfa896adc5e96259ec00acde32"
+      "bytes": 3329,
+      "gitBlobSha1": "b4f6cde48e9bb85d42b994d377f66b24f9414c66"
     },
     {
       "path": "blueprints/commerce-storefront/PROMPT.md",
@@ -257,8 +257,8 @@
       "path": "blueprints/creative-portfolio/manifest.json",
       "packageId": "creative-portfolio",
       "mode": "100644",
-      "bytes": 2467,
-      "gitBlobSha1": "6e13c15553c3aa2a3ac2c5f5c86892751470d669"
+      "bytes": 3433,
+      "gitBlobSha1": "51d10bca388e412ff93cce691af425f7c590b48f"
     },
     {
       "path": "blueprints/creative-portfolio/PROMPT.md",
@@ -348,8 +348,8 @@
       "path": "blueprints/devtool-launch-kit/manifest.json",
       "packageId": "devtool-launch-kit",
       "mode": "100644",
-      "bytes": 2553,
-      "gitBlobSha1": "ba5486847d328ad3eb5d73cd6667f8f791b8cd62"
+      "bytes": 3519,
+      "gitBlobSha1": "8e94e1fec6e0d56d2c46133119d15a3507708589"
     },
     {
       "path": "blueprints/devtool-launch-kit/pricing.html",
@@ -446,8 +446,8 @@
       "path": "blueprints/fieldnote-pwa/manifest.json",
       "packageId": "fieldnote-pwa",
       "mode": "100644",
-      "bytes": 2858,
-      "gitBlobSha1": "0dafa9fa750daa43fe7a705e0536628ce8418b58"
+      "bytes": 3824,
+      "gitBlobSha1": "f98c8770dade31d811e78c6ba6028746972d6f17"
     },
     {
       "path": "blueprints/fieldnote-pwa/manifest.webmanifest",
@@ -551,8 +551,8 @@
       "path": "blueprints/forma-modular-desk-configurator/manifest.json",
       "packageId": "forma-modular-desk-configurator",
       "mode": "100644",
-      "bytes": 2633,
-      "gitBlobSha1": "b065a2f61477c2d6c53d28a676b9f69c21ba4ca1"
+      "bytes": 3599,
+      "gitBlobSha1": "9b26fcb040704081f8a6c6e121578df1189e3101"
     },
     {
       "path": "blueprints/forma-modular-desk-configurator/PROMPT.md",
@@ -628,8 +628,8 @@
       "path": "blueprints/json-workbench/manifest.json",
       "packageId": "json-workbench",
       "mode": "100644",
-      "bytes": 2409,
-      "gitBlobSha1": "f9ac72c2cd30609dc7556481cea022a341a1eec2"
+      "bytes": 3375,
+      "gitBlobSha1": "2afd3bd3ba2009205da2b5068267c1b9d49b9a16"
     },
     {
       "path": "blueprints/json-workbench/PROMPT.md",
@@ -719,8 +719,8 @@
       "path": "blueprints/micro-saas-marketing-kit/manifest.json",
       "packageId": "micro-saas-marketing-kit",
       "mode": "100644",
-      "bytes": 2436,
-      "gitBlobSha1": "2afa6898433e239a39f97f1525afd92c55e4f326"
+      "bytes": 3402,
+      "gitBlobSha1": "d157ed29f38d28c24794fb06443b7ffcda8b32fb"
     },
     {
       "path": "blueprints/micro-saas-marketing-kit/pricing.html",
@@ -810,8 +810,8 @@
       "path": "blueprints/operations-dashboard/manifest.json",
       "packageId": "operations-dashboard",
       "mode": "100644",
-      "bytes": 2472,
-      "gitBlobSha1": "03adb0c97a535e40a69bec1518ffc60d21dfb2e1"
+      "bytes": 3438,
+      "gitBlobSha1": "c7c61ec39639d5c1b6fa143316f181e010815918"
     },
     {
       "path": "blueprints/operations-dashboard/PROMPT.md",
@@ -901,8 +901,8 @@
       "path": "blueprints/service-agency-leadgen-kit/manifest.json",
       "packageId": "service-agency-leadgen-kit",
       "mode": "100644",
-      "bytes": 2530,
-      "gitBlobSha1": "61b9cafbf4d4cc0b9c223eb0ba6223ef800b8308"
+      "bytes": 3496,
+      "gitBlobSha1": "23238af7febe9e069c5c15f35db8169faf00a489"
     },
     {
       "path": "blueprints/service-agency-leadgen-kit/pricing.html",
@@ -1013,8 +1013,8 @@
       "path": "blueprints/tracepath-api-lifecycle-explainer/manifest.json",
       "packageId": "tracepath-api-lifecycle-explainer",
       "mode": "100644",
-      "bytes": 1994,
-      "gitBlobSha1": "462a4dc757035a2eb14e0726466b3cbde7846fcd"
+      "bytes": 3265,
+      "gitBlobSha1": "212ebfec446c2043e7793f46ae27b706f75e8795"
     },
     {
       "path": "blueprints/tracepath-api-lifecycle-explainer/PROMPT.md",

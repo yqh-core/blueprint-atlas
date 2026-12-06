@@ -24,6 +24,16 @@ for (const dir of packageDirs) {
   assert.match(manifest.version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/, `Invalid semantic version: ${dir.name}`);
   assert.ok(["concept", "built", "automated-verified", "human-reviewed", "user-observed"].includes(manifest.status), `Invalid status: ${dir.name}`);
   assert.ok(manifest.evidence && ["concept", "built", "automated-verified", "human-reviewed", "user-observed"].includes(manifest.evidence.level), `Invalid evidence level: ${dir.name}`);
+  assert.equal(manifest.evidence.prompt?.path, "PROMPT.md", `Missing published prompt path: ${dir.name}`);
+  assert.equal(manifest.evidence.prompt?.hashAlgorithm, "SHA-256", `Unsupported prompt hash algorithm: ${dir.name}`);
+  assert.match(manifest.evidence.prompt?.sha256 || "", /^[a-f0-9]{64}$/, `Invalid prompt SHA-256: ${dir.name}`);
+  assert.equal(manifest.evidence.prompt?.role, "published-build-brief", `Prompt evidence role must be explicit: ${dir.name}`);
+  assert.ok(manifest.evidence.generation && ["not-recorded", "recorded"].includes(manifest.evidence.generation.status), `Missing generation provenance state: ${dir.name}`);
+  assert.ok(["not-recorded", "AI-assisted", "manual", "hybrid"].includes(manifest.evidence.generation.method), `Invalid generation method: ${dir.name}`);
+  assert.ok(["not-recorded", "yes", "no"].includes(manifest.evidence.generation.freshProject), `Invalid clean-project provenance: ${dir.name}`);
+  assert.ok(["not-recorded", "none-declared", "recorded"].includes(manifest.evidence.generation.manualChangesStatus), `Invalid manual-change provenance: ${dir.name}`);
+  assert.ok(typeof manifest.evidence.generation.note === "string" && manifest.evidence.generation.note.length >= 40, `Generation provenance note is required: ${dir.name}`);
+
   assert.ok(typeof manifest.title === "string" && manifest.title.trim());
   assert.ok(typeof manifest.summary === "string" && manifest.summary.trim());
   assert.ok(typeof manifest.runtime === "string" && manifest.runtime.trim());

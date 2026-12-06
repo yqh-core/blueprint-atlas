@@ -513,7 +513,15 @@ def main() -> None:
             assert detail_page.locator(".detail-taxonomy span").count() >= 2
             assert detail_page.locator(".detail-prompt summary").count() == 1
             toc_links = detail_page.locator(".detail-toc a")
-            assert toc_links.count() == 15
+            toc_hrefs = toc_links.evaluate_all("(links) => links.map(link => link.getAttribute('href'))")
+            assert len(toc_hrefs) >= 15, "Runnable detail navigation must retain its core sections"
+            assert len(toc_hrefs) == len(set(toc_hrefs)), f"Detail navigation contains duplicate targets: {toc_hrefs}"
+            assert all(href and href.startswith("#") and detail_page.locator(href).count() == 1 for href in toc_hrefs), f"Every detail navigation item must resolve to one real section: {toc_hrefs}"
+            assert toc_links.filter(has_text="Prompt provenance").get_attribute("href") == "#prompt-evidence"
+            prompt_evidence = detail_page.locator("#prompt-evidence")
+            assert prompt_evidence.count() == 1
+            assert len(prompt_evidence.locator(".detail-prompt-hash").get_attribute("data-prompt-sha256") or "") == 64
+            assert prompt_evidence.locator("[data-generation-status]").inner_text() == "Not recorded"
             assert toc_links.filter(has_text="Ongoing ownership").get_attribute("href") == "#operational-ownership"
             assert toc_links.filter(has_text="Integration cost drivers").get_attribute("href") == "#integration-cost-drivers"
             assert detail_page.locator("#integration-cost-drivers").count() == 1

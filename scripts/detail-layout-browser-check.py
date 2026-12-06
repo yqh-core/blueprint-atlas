@@ -46,6 +46,13 @@ def assert_readable_content(page, package_id: str, viewport_name: str) -> None:
         ".detail-quick-start-heading > span",
         ".detail-quick-start-step p",
         ".detail-quick-start-step strong",
+        ".detail-prompt-evidence .detail-section-heading>p",
+        ".detail-prompt-evidence .detail-section-heading > span",
+        ".detail-prompt summary",
+        ".detail-prompt-evidence-grid dt",
+        ".detail-prompt-evidence-grid dd",
+        ".detail-prompt-evidence-note",
+        ".detail-prompt-hash",
         ".detail-handoff-list p",
     ]
     for selector in selectors:
@@ -129,6 +136,14 @@ def main() -> None:
                     assert step.locator("strong").all_inner_texts() == ["ACTION", "EXPECTED RESULT"]
                     assert all(text.strip() for text in step.locator("p").all_inner_texts())
                 assert quick_start.evaluate("(el) => el.getBoundingClientRect().top < document.querySelector('.detail-content').getBoundingClientRect().top"), package_id + ": quick start must appear before long-form implementation details"
+                prompt_evidence = desktop.locator("#prompt-evidence")
+                assert prompt_evidence.count() == 1, package_id + ": prompt evidence section missing"
+                prompt_hash = prompt_evidence.locator(".detail-prompt-hash")
+                assert prompt_hash.count() == 1
+                assert len(prompt_hash.get_attribute("data-prompt-sha256") or "") == 64
+                assert prompt_evidence.locator("[data-generation-status]").inner_text() == "Not recorded"
+                assert "does not prove" in prompt_evidence.locator(".detail-prompt-evidence-note").inner_text().lower()
+                assert desktop.locator('.detail-toc a[href="#prompt-evidence"]').count() == 1
                 body_class = desktop.locator("body").get_attribute("class") or ""
                 assert "detail-layout-" + package_id in body_class, package_id + ": wrong layout identity"
                 assert "detail-theme-" + package_id in body_class, package_id + ": wrong art-direction identity"
@@ -193,6 +208,7 @@ def main() -> None:
                 assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), package_id + ": mobile horizontal overflow"
                 assert mobile.locator(".detail-hero-grid").count() == 1
                 assert mobile.locator("#quick-start .detail-quick-start-step").count() >= 3, package_id + ": mobile guided first-run missing"
+                assert mobile.locator("#prompt-evidence .detail-prompt-hash").count() == 1, package_id + ": mobile prompt fingerprint missing"
                 assert mobile.locator(".detail-preview-wrap").first.bounding_box()["height"] > 120
                 mobile.screenshot(path="/tmp/blueprint-detail-layout-evidence/" + package_id + "-mobile.png", full_page=True)
             assert len(layouts) >= 7, "Expected materially different desktop hero grid compositions, got " + str(len(layouts))

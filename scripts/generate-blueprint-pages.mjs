@@ -26,6 +26,11 @@ function renderPage(item) {
   const manifest = manifestById[item.id] || null;
   const declaredDependencies = manifest?.dependencies?.length ? manifest.dependencies.join(", ") : "None declared in package manifest";
   const dataHandling = manifest?.dataHandling || "Not separately documented in the package manifest.";
+  const promptEvidence = manifest?.evidence?.prompt || null;
+  const generationEvidence = manifest?.evidence?.generation || null;
+  if (runnable && (!promptEvidence?.sha256 || !generationEvidence?.status)) {
+    throw new Error(`${item.id}: package manifest must expose prompt identity and generation provenance.`);
+  }
   const status = runnable ? "CI verified" : "Concept brief";
   const description = (item.description || item.goal || item.title).slice(0, 155);
   const canonical = siteUrl ? `<link rel="canonical" href="${siteUrl}/blueprint/${item.id}/">` : "";
@@ -79,6 +84,21 @@ function renderPage(item) {
     : "";
   const prompt = buildBlueprintPrompt(item);
   const rights = item.licenseNote || "Review the repository licence before any reuse. Public access does not itself grant copying, modification, deployment, client-delivery or resale rights.";
+  const promptEvidenceHtml = runnable
+    ? `<section class="detail-section detail-prompt-evidence" id="prompt-evidence" aria-labelledby="prompt-evidence-title">
+        <div class="detail-section-heading">
+          <span>REPRODUCIBILITY / SOURCE TRACE</span>
+          <h2 id="prompt-evidence-title">Prompt identity and build record</h2>
+          <p>This SHA-256 fingerprint identifies the exact published <code>PROMPT.md</code> file in the package. It is a file-identity check, not proof that this prompt generated the demo.</p>
+        </div>
+        <dl class="detail-prompt-evidence-grid">
+          <div><dt>PACKAGED PROMPT</dt><dd><code>${escapeHtml(promptEvidence.path)}</code></dd></div>
+          <div><dt>GENERATION RECORD</dt><dd data-generation-status="${escapeHtml(generationEvidence.status)}">${generationEvidence.status === "recorded" ? "Recorded" : "Not recorded"}</dd></div>
+          <div class="detail-prompt-evidence-hash"><dt>SHA-256 FINGERPRINT</dt><dd><code class="detail-prompt-hash" data-prompt-sha256="${escapeHtml(promptEvidence.sha256)}">${escapeHtml(promptEvidence.sha256)}</code></dd></div>
+        </dl>
+        <p class="detail-prompt-evidence-note">${escapeHtml(generationEvidence.note)}</p>
+      </section>`
+    : "";
   const docsHtml = item.packageFiles && item.sourceUrl
     ? packageLinks
     : '<p class="detail-muted">This concept is a planning brief, not a completed source package.</p>';
@@ -174,13 +194,14 @@ function renderPage(item) {
         ${operationalOwnershipHtml}
         <section class="detail-section" id="implementation"><div class="detail-section-heading"><span>IMPLEMENTATION / BUILD REQUIREMENTS</span><h2>Build requirements</h2></div><div class="detail-requirements"><div><span>Suggested stack</span><p>${escapeHtml(item.stack)}</p></div><div><span>Runtime</span><p>${escapeHtml(item.runtime || "Select a maintainable runtime based on the project requirements.")}</p></div><div><span>Visual direction</span><p>${escapeHtml(item.visual)}</p></div><div><span>Prerequisites</span><p>${escapeHtml((item.prerequisites || ["Review the package README and verify the target environment before implementation."]).join(" "))}</p></div><div><span>Declared runtime dependencies</span><p>${runnable ? escapeHtml(declaredDependencies) : "Confirm dependencies when implementing this concept."}</p></div>${runnable ? `<div><span>Data handling</span><p>${escapeHtml(dataHandling)}</p></div><div><span>Manifest schema</span><p>${escapeHtml(manifest?.schemaVersion || "Legacy manifest without explicit schemaVersion")}</p></div>` : ""}</div></section>
         <section class="detail-section" id="build-prompt"><div class="detail-section-heading"><span>BUILD PROMPT / REUSABLE SPECIFICATION</span><h2>Implementation prompt</h2></div><p>The prompt below describes the intended outcome, design direction, required capabilities and release checks. Adapt the variables to your own product before implementation.</p><details class="detail-prompt"><summary>View full implementation prompt <span>＋</span></summary><pre id="implementation-prompt">${escapeHtml(prompt)}</pre><button class="detail-button detail-button-secondary" type="button" data-copy-prompt>Copy full prompt <span>⧉</span></button></details></section>
+        ${promptEvidenceHtml}
         <section class="detail-section" id="package-contents"><div class="detail-section-heading"><span>SOURCE FILES / PACKAGE INVENTORY</span><h2>Package contents</h2></div>${docsHtml}</section>
       </div>
       <aside class="detail-sidebar">
         <nav class="detail-toc" aria-label="On this page">
           <span class="detail-side-kicker">ON THIS PAGE</span>
           <div class="detail-toc-links">
-            ${item.demoUrl ? '<a href="#live-demo">Live demo</a>' : ""}<a href="#brief">Overview</a>${item.buyerFit && item.notFor ? '<a href="#buyer-fit">Buyer fit</a>' : ""}<a href="#capabilities">What works</a><a href="#structure">Page map</a><a href="#demo-walkthrough">Demo walkthrough</a><a href="#technical-boundaries">Technical boundaries</a>${item.integrationCostDrivers?.length ? '<a href="#integration-cost-drivers">Integration cost drivers</a>' : ""}${item.productionHandoff?.length ? '<a href="#production-handoff">Production handoff</a>' : ""}${item.operationalOwnership ? '<a href="#operational-ownership">Ongoing ownership</a>' : ""}<a href="#implementation">Build requirements</a><a href="#quick-start">Quick start</a><a href="#build-prompt">Build prompt</a><a href="#package-contents">Package contents</a><a href="#questions">Questions</a>
+            ${item.demoUrl ? '<a href="#live-demo">Live demo</a>' : ""}<a href="#brief">Overview</a>${item.buyerFit && item.notFor ? '<a href="#buyer-fit">Buyer fit</a>' : ""}<a href="#capabilities">What works</a><a href="#structure">Page map</a><a href="#demo-walkthrough">Demo walkthrough</a><a href="#technical-boundaries">Technical boundaries</a>${item.integrationCostDrivers?.length ? '<a href="#integration-cost-drivers">Integration cost drivers</a>' : ""}${item.productionHandoff?.length ? '<a href="#production-handoff">Production handoff</a>' : ""}${item.operationalOwnership ? '<a href="#operational-ownership">Ongoing ownership</a>' : ""}<a href="#implementation">Build requirements</a><a href="#quick-start">Quick start</a><a href="#build-prompt">Build prompt</a>${runnable ? '<a href="#prompt-evidence">Prompt provenance</a>' : ""}<a href="#package-contents">Package contents</a><a href="#questions">Questions</a>
           </div>
         </nav>
         <section class="detail-side-card"><span class="detail-side-kicker">QUALITY EVIDENCE</span><h2>${escapeHtml(status)}</h2><p>${escapeHtml(item.evidenceNote || "This entry is a concept specification. No completed build, automated verification or real-user outcome is claimed.")}</p><p class="detail-rights-note">Automated checks do not establish human design review, production deployment or market demand.</p></section>
@@ -195,6 +216,7 @@ function renderPage(item) {
       <details><summary>Does automated verification mean real users have tested it?</summary><p>No. Automated browser checks establish only the tested behaviours and environments. They do not prove human review, production operation or real-world adoption.</p></details>
       <details><summary>Can I copy this source into a commercial or client project?</summary><p>${escapeHtml(rights)} The current repository licence governs unless a separate written licence explicitly grants the required rights.</p></details>
       <details><summary>How do I adapt the blueprint?</summary><p>Start with the build prompt, replace the project-specific variables, confirm the runtime and integrations, then run the documented acceptance checks. Do not invent customer proof, backend behaviour or production integrations.</p></details>
+      ${runnable ? `<details><summary>Was this demo generated from the published prompt?</summary><p>${generationEvidence?.status === "recorded" ? "A generation record is available above. Review its model/tool, clean-project and manual-change fields before comparing it with another build." : "The exact PROMPT.md file is fingerprinted, but the original model/provider, coding agent, clean-project conditions and manual edits were not recorded. The fingerprint does not prove that the published prompt generated this demo."}</p></details>` : ""}
       ${troubleshootingHtml}
     </section>
     ${relatedHtml}

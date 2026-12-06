@@ -11,7 +11,25 @@
     "automatedTests": "Dedicated Playwright Chromium acceptance verifies manifest/icon resources, Service Worker scope and control, install prompt handling, task CRUD, IndexedDB reload persistence, offline reload, data export, no remote requests and responsive layouts.",
     "browser": "Playwright Chromium",
     "humanReview": "Pending",
-    "userObserved": false
+    "userObserved": false,
+    "prompt": {
+      "path": "PROMPT.md",
+      "hashAlgorithm": "SHA-256",
+      "sha256": "4ae684542caad7d9cabeb2d8fab3c9c6c1cb394289aa9dadba05ce93ef34b2e5",
+      "role": "published-build-brief"
+    },
+    "generation": {
+      "status": "not-recorded",
+      "method": "not-recorded",
+      "freshProject": "not-recorded",
+      "modelProvider": "not-recorded",
+      "model": "not-recorded",
+      "modelVersion": "not-recorded",
+      "agentTool": "not-recorded",
+      "agentToolVersion": "not-recorded",
+      "manualChangesStatus": "not-recorded",
+      "note": "No contemporaneous generation record is retained for this package. The repository does not identify the model/provider or coding agent used, whether the build began in a clean project, or which manual edits followed. The PROMPT.md fingerprint proves the current published prompt file identity only; it does not prove that this prompt generated the current demo without manual changes."
+    }
   },
   "runtime": "Static HTML, CSS, native JavaScript, IndexedDB, Web App Manifest and Service Worker. Serve over HTTPS or localhost. No build step or backend.",
   "dependencies": [],

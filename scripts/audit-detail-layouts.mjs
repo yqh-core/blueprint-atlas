@@ -25,7 +25,7 @@ for (const id of ids) {
   const html = htmlById.get(id);
   if (!html.includes("detail-layout-" + id)) failures.push(id + ": product-specific layout class is missing");
   if (!html.includes("detail-theme-" + id)) failures.push(id + ": product-specific art-direction theme is missing");
-  if (!new RegExp("\\.detail-layout-" + id + "\\s*\\\\.detail-hero-grid").test(css)) failures.push(id + ": no dedicated hero composition rule exists");
+  if (!css.includes(".detail-layout-" + id + " .detail-hero-grid")) failures.push(id + ": no dedicated hero composition rule exists");
   if (!new RegExp("\\.detail-theme-" + id + "\\s*\\{").test(css)) failures.push(id + ": explicit theme token declaration is missing");
 }
 if (failures.length) {

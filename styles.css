@@ -1447,15 +1447,15 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .detail-page[class*="detail-theme-"] .detail-art-direction span { font:600 .58rem/1.4 var(--font-mono,monospace); letter-spacing:.13em; color:var(--detail-accent); }
 .detail-page[class*="detail-theme-"] .detail-art-direction strong { font-size:.72rem; font-weight:600; }
 .detail-page[class*="detail-theme-"] .detail-taxonomy span { border-color:var(--detail-line); color:var(--detail-muted); }
-.detail-theme-commerce-store { --detail-accent:#7b8660; --detail-paper:#f5f3eb; --detail-ink:#29352e; --detail-muted:#657064; --detail-panel:#e9ede4; --detail-line:#d5ddcf; --detail-display:Georgia,serif; }
-.detail-theme-creator-portfolio { --detail-accent:#a7664c; --detail-paper:#f7f0e7; --detail-ink:#3a2d2a; --detail-muted:#76665e; --detail-panel:#eee2d7; --detail-line:#dfcfc2; --detail-display:Georgia,serif; }
-.detail-theme-local-booking { --detail-accent:#667d68; --detail-paper:#f2f4ed; --detail-ink:#2d382f; --detail-muted:#697568; --detail-panel:#e6ece2; --detail-line:#d1dccd; --detail-display:Georgia,serif; }
+.detail-theme-commerce-store { --detail-accent:#7b8660; --detail-paper:#f5f3eb; --detail-ink:#29352e; --detail-muted:#526052; --detail-panel:#e9ede4; --detail-line:#d5ddcf; --detail-display:Georgia,serif; }
+.detail-theme-creator-portfolio { --detail-accent:#a7664c; --detail-paper:#f7f0e7; --detail-ink:#3a2d2a; --detail-muted:#5d4e47; --detail-panel:#eee2d7; --detail-line:#dfcfc2; --detail-display:Georgia,serif; }
+.detail-theme-local-booking { --detail-accent:#667d68; --detail-paper:#f2f4ed; --detail-ink:#2d382f; --detail-muted:#526254; --detail-panel:#e6ece2; --detail-line:#d1dccd; --detail-display:Georgia,serif; }
 .detail-theme-analytics-dashboard { --detail-accent:#58a7c8; --detail-paper:#101a26; --detail-ink:#e8f0f5; --detail-muted:#aab9c4; --detail-panel:#1b2b3b; --detail-line:#34495a; --detail-display:Arial,sans-serif; }
 .detail-theme-json-workbench { --detail-accent:#6aa5cf; --detail-paper:#111a22; --detail-ink:#e5edf2; --detail-muted:#a9bac6; --detail-panel:#1c2b36; --detail-line:#344653; --detail-display:monospace; }
 .detail-theme-devtool-launch-kit { --detail-accent:#b9dc4b; --detail-paper:#121a15; --detail-ink:#eff4e9; --detail-muted:#b2c0b0; --detail-panel:#202c24; --detail-line:#3a4a3c; --detail-display:monospace; }
-.detail-theme-micro-saas-marketing-kit { --detail-accent:#71977a; --detail-paper:#f0f4ec; --detail-ink:#26382d; --detail-muted:#68776b; --detail-panel:#e3ece3; --detail-line:#d0dfd2; --detail-display:Georgia,serif; }
-.detail-theme-service-agency-leadgen-kit { --detail-accent:#d17b51; --detail-paper:#f4eee5; --detail-ink:#202c39; --detail-muted:#6d7479; --detail-panel:#e9e2d8; --detail-line:#d8cec1; --detail-display:Georgia,serif; }
-.detail-theme-forma-modular-desk-configurator { --detail-accent:#b77b4e; --detail-paper:#eeebe4; --detail-ink:#292c2c; --detail-muted:#72736f; --detail-panel:#dfd9cf; --detail-line:#cec6ba; --detail-display:Arial,sans-serif; }
+.detail-theme-micro-saas-marketing-kit { --detail-accent:#71977a; --detail-paper:#f0f4ec; --detail-ink:#26382d; --detail-muted:#526052; --detail-panel:#e3ece3; --detail-line:#d0dfd2; --detail-display:Georgia,serif; }
+.detail-theme-service-agency-leadgen-kit { --detail-accent:#d17b51; --detail-paper:#f4eee5; --detail-ink:#202c39; --detail-muted:#535c63; --detail-panel:#e9e2d8; --detail-line:#d8cec1; --detail-display:Georgia,serif; }
+.detail-theme-forma-modular-desk-configurator { --detail-accent:#b77b4e; --detail-paper:#eeebe4; --detail-ink:#292c2c; --detail-muted:#545550; --detail-panel:#dfd9cf; --detail-line:#cec6ba; --detail-display:Arial,sans-serif; }
 .detail-theme-tracepath-api-lifecycle-explainer { --detail-accent:#64b7d4; --detail-paper:#101923; --detail-ink:#eaf1f5; --detail-muted:#aab9c4; --detail-panel:#1b2a38; --detail-line:#35495a; --detail-display:monospace; }
 .detail-page[class*="detail-theme-"] .detail-lede,.detail-page[class*="detail-theme-"] .detail-section>p,.detail-page[class*="detail-theme-"] .detail-requirements p { color:var(--detail-muted); }
 .detail-page[class*="detail-theme-"] .detail-primary-goal strong,.detail-page[class*="detail-theme-"] .detail-facts strong { color:var(--detail-ink); }
@@ -1572,7 +1572,7 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
   --detail-accent:#62836b;
   --detail-paper:#f0f4ec;
   --detail-ink:#26392d;
-  --detail-muted:#627266;
+  --detail-muted:#526254;
   --detail-panel:#e3ece2;
   --detail-line:#cbd8ca;
   --detail-display:Georgia,serif;

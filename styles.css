@@ -1655,3 +1655,15 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .detail-theme-commerce-store .detail-buyer-card p {
   color:#465246;
 }
+
+
+@media (max-width:760px) {
+  .detail-layout-fieldnote-pwa .detail-hero-grid {
+    grid-template-columns:minmax(0,1fr);
+    gap:1.25rem;
+  }
+  .detail-layout-fieldnote-pwa .detail-hero-copy,
+  .detail-layout-fieldnote-pwa .detail-hero-media {
+    min-width:0;
+  }
+}

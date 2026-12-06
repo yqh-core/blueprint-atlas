@@ -50,6 +50,18 @@ test("filters combine category and free-text query", () => {
   assert.equal(filterBlueprints(blueprints, { query: "not-a-real-query" }).length, 0);
 });
 
+test("multi-term search uses AND matching across catalogue fields", () => {
+  assert.deepEqual(
+    filterBlueprints(blueprints, { query: "offline IndexedDB", sort: "relevance" }).map(item => item.id),
+    ["fieldnote-pwa"]
+  );
+  assert.deepEqual(
+    filterBlueprints(blueprints, { query: "API SVG", sort: "relevance" }).map(item => item.id),
+    ["tracepath-api-lifecycle-explainer"]
+  );
+  assert.equal(filterBlueprints(blueprints, { query: "offline no-such-feature" }).length, 0);
+});
+
 test("quick tags are grounded in package metadata and combine with AND semantics", () => {
   for (const tag of quickTags) {
     assert.ok(blueprints.some(item => item.tags.includes(tag)), `quick tag ${tag} must exist on a real package`);

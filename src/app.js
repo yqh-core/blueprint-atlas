@@ -153,20 +153,34 @@ function renderCards() {
   const conceptCount = items.filter(item => !item.evidenceLevel || item.evidenceLevel === "concept").length;
   const verifiedCount = items.filter(item => item.evidenceLevel === "automated-verified").length;
   resultsStatus.textContent = `${conceptCount} concepts · ${verifiedCount} CI-verified`;
-  grid.innerHTML = items.map(item => `
+  grid.innerHTML = items.map(item => {
+    const audience = item.audience.length > 92
+      ? `${item.audience.slice(0, 89).trimEnd()}…`
+      : item.audience;
+    const demoAction = item.demoUrl
+      ? `<a class="card-demo-action" href="${escapeHTML(item.demoUrl)}" aria-label="Try live demo for ${escapeHTML(item.title)}">Try demo <span aria-hidden="true">↗</span></a>`
+      : '<span class="card-concept-action">Concept brief</span>';
+    return `
     <article class="blueprint-card" data-blueprint-card="${escapeHTML(item.id)}">
       ${renderCardPreview(item)}
       <div class="card-content">
         <div class="card-meta"><span>${escapeHTML(item.category)} · ${escapeHTML(item.complexity)}</span><span class="card-evidence${item.evidenceLevel === "automated-verified" ? " is-verified" : ""}">${escapeHTML(item.evidenceLabel || "Concept")}</span><span class="card-number">BA–${String(blueprints.indexOf(item) + 1).padStart(3, "0")}</span></div>
         <h3>${escapeHTML(item.title)}</h3>
         <p>${escapeHTML(item.description)}</p>
+        <div class="card-buyer-context" aria-label="Buyer fit and primary outcome">
+          <div class="card-context-row"><span>BEST FOR</span><p>${escapeHTML(audience)}</p></div>
+          <div class="card-context-row"><span>OUTCOME</span><p>${escapeHTML(item.goal)}</p></div>
+        </div>
         <div class="card-footer">
           <div class="card-tags">${item.tags.slice(0, 2).map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div>
-          <button class="card-open" type="button" data-open-blueprint="${escapeHTML(item.id)}" aria-label="Explore ${escapeHTML(item.title)}">↗</button>
+          <div class="card-actions">
+            ${demoAction}
+            <button class="card-open" type="button" data-open-blueprint="${escapeHTML(item.id)}" aria-label="View details for ${escapeHTML(item.title)}">Details <span aria-hidden="true">↗</span></button>
+          </div>
         </div>
       </div>
-    </article>
-  `).join("");
+    </article>`;
+  }).join("");
   emptyState.hidden = items.length > 0;
   grid.hidden = items.length === 0;
 }

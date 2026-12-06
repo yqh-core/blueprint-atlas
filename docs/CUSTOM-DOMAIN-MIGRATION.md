@@ -9,7 +9,7 @@
 - `wrangler.jsonc` declares `blueprint.digdevbox.com` as a Cloudflare Worker Custom Domain.
 - Build-time canonical URLs, Open Graph URLs, generated machine-readable catalogue links, sitemap and the production `robots.txt` Sitemap directive use the canonical hostname.
 - Production online smoke and Preview canonical-origin expectations use the canonical hostname.
-- The legacy `workers.dev` endpoint is intended as a rollback/diagnostic hostname, not the canonical hostname. Important: the PR #92 production configuration omitted `workers_dev`, and the user observed error 1042 from the old endpoint on 2026-12-06. The alias is not considered restored until an explicit `workers_dev: true` deployment is verified on that hostname.
+- The legacy `workers.dev` endpoint is enabled explicitly via `workers_dev: true` and has now passed post-build exact-source production acceptance. It is an operational rollback/diagnostic hostname, not the canonical hostname. The earlier PR #92 error 1042 is historical and was resolved by PR #94.
 
 ## Cloudflare activation prerequisites
 
@@ -66,3 +66,16 @@ The main custom hostname is canonical; the legacy `workers.dev` endpoint is reco
 2. `DEPLOY_SMOKE_MODE=alias PRODUCTION_ORIGIN=https://blueprint.digdevbox.com npm run smoke:deployed -- https://blueprint-atlas.yqhgry.workers.dev`
 
 Both stages enforce the exact deployed source SHA when the push changes runtime inputs, all expected routes and content types, canonical pages, sitemap, robots and same-origin demo policy. The alias stage additionally confirms the `workers.dev` hostname does not leak into canonical metadata.
+
+
+## 2026-12-06 — Final post-build dual-host acceptance
+
+- PR #94 merged as `20619980d59b309ffe6bbb880900bf9b000d0a7e` and applied `workers_dev: true` plus `preview_urls: true` through the Cloudflare Worker build.
+- PR #95 merged as `26d54ef1a34d4ba3eb6adf5b2b7ee8110218abf9` and added an independent alias Smoke mode, production dual-host workflow, exact SHA resolution and Preview-scope regression.
+- Cloudflare Workers Build for PR #95 main commit succeeded (Build UUID `875ffc56-cd98-472e-8db3-e19f973de60c`).
+- Online Deployment Acceptance Run `47659998913`, attempt 2, ran after that Build completed and passed on both production hosts.
+- Exact deployed source SHA on both hosts: `26d54ef1a34d4ba3eb6adf5b2b7ee8110218abf9`.
+- `https://blueprint.digdevbox.com`: 81/81 routes passed, with production canonical URLs, sitemap, crawlable robots policy, CSP/frame headers and Fieldnote extensionless URL / `.html` redirect.
+- `https://blueprint-atlas.yqhgry.workers.dev`: 81/81 routes passed against the same SHA; canonical pages and sitemap still point only to `https://blueprint.digdevbox.com`.
+- The legacy alias is restored and operational as a rollback/diagnostic hostname. Do not use it in canonical metadata, Sitemap URLs or Google Search Console as the canonical property.
+- No manual DNS change was required. No Search Console submission or indexing claim is made.

@@ -290,3 +290,17 @@ Batch discipline: do not create a commit per modified file. Prepare the whole co
 
 - Preview-scope audit found `scripts/deploy-smoke.mjs` was incorrectly classified as a deployed runtime input. PR #95 removes it from `RUNTIME_PATHS` and adds a regression asserting acceptance-tool-only changes do not trigger remote Preview.
 - Online deployment acceptance resolves one exact source SHA (the expected new runtime commit, or the current canonical host's BUILD-INFO for tooling-only pushes) and passes that same SHA to both canonical-host and workers.dev Smoke stages.
+
+
+## 2026-12-06 — Authoritative final domain and dual-host closeout (supersedes earlier pending alias notes)
+
+- PR #94 merged: `20619980d59b309ffe6bbb880900bf9b000d0a7e`; explicit Wrangler `workers_dev: true` and `preview_urls: true` were applied by Cloudflare Workers Build.
+- PR #95 merged: `26d54ef1a34d4ba3eb6adf5b2b7ee8110218abf9`; added alias-mode Smoke, production dual-host Online Acceptance, exact deployed SHA resolution for both hosts, and corrected Preview scope so acceptance-tool-only changes do not trigger remote Preview.
+- Exact-head PR #95 full CI Run `47659682109`: 37/37 effective steps passed, including all product Chromium checks, 11 detail-page desktop/mobile layouts, comparison interactions and browser evidence upload.
+- PR #95 Preview job Run `47659682061` succeeded by correctly skipping remote Preview because this batch changed only acceptance tooling/docs, not Worker runtime inputs. Remote Preview remains mandatory for any future runtime/build-affecting PR.
+- Cloudflare Workers Build for main SHA `26d54ef1a34d4ba3eb6adf5b2b7ee8110218abf9` succeeded (Build UUID `875ffc56-cd98-472e-8db3-e19f973de60c`).
+- Post-build dual-host Online Deployment Acceptance Run `47659998913`, attempt 2, passed both endpoints after the Workers Build completed. Both hosts reported the same deployed `BUILD-INFO.txt` SHA `26d54ef1a34d4ba3eb6adf5b2b7ee8110218abf9`.
+- Canonical host `https://blueprint.digdevbox.com`: 81/81 routes and production canonical, sitemap, robots, CSP/frame and Fieldnote clean-URL checks passed.
+- Legacy alias `https://blueprint-atlas.yqhgry.workers.dev`: 81/81 routes passed with canonical tags and sitemap URLs remaining on `https://blueprint.digdevbox.com`. The alias is now confirmed operational for rollback/diagnostics, never canonical.
+- No DNS records were manually edited. No Google Search Console sitemap submission or indexing claim is included.
+- Continue Blueprint Atlas only. Maintain batch-first development and rerun full exact-head CI for source changes; run remote Preview only when deployed runtime/build paths change; after every production build, verify both exact-source hosts through Online Deployment Acceptance.

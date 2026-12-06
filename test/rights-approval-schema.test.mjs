@@ -7,6 +7,8 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const schema=JSON.parse(await readFile(path.join(root,"schemas/rights-owner-approval.schema.v1.json"),"utf8"));
 const keyringSchema=JSON.parse(await readFile(path.join(root,"schemas/rights-approval-keyring.schema.v1.json"),"utf8"));
 const revocationSchema=JSON.parse(await readFile(path.join(root,"schemas/rights-approval-revocation.schema.v1.json"),"utf8"));
+const sourceInventory=JSON.parse(await readFile(path.join(root,"assets/package-source-manifest.json"),"utf8"));
+const packageDirectories=(await readdir(path.join(root,"blueprints"),{withFileTypes:true})).filter(entry=>entry.isDirectory()).map(entry=>entry.name).sort();
 test("rights approval schema requires signed versioned approvals and complete fingerprints",()=>{
  assert.equal(schema.$schema,"https://json-schema.org/draft/2020-12/schema");
  assert.equal(schema.additionalProperties,false);
@@ -22,6 +24,13 @@ test("rights approval schema requires signed versioned approvals and complete fi
  assert.equal(schema.properties.approvedPackageIds.items.pattern,"^[a-z0-9]+(?:-[a-z0-9]+)*$");
  assert.equal(schema.properties.packageLicenseGitBlobSha1.propertyNames.pattern,"^[a-z0-9]+(?:-[a-z0-9]+)*$");
  assert.equal(schema.properties.sharedAssetGitBlobSha1.minProperties,11);
+ const packageIds=Object.keys(sourceInventory.packageSummaries).sort();
+ assert.deepEqual(packageIds,packageDirectories);
+ assert.equal(packageIds.length,11);
+ assert.ok(packageIds.every(id=>new RegExp(schema.properties.approvedPackageIds.items.pattern).test(id)));
+ assert.equal(schema.properties.approvedPackageIds.maxItems,undefined);
+ assert.equal(schema.properties.packageLicenseGitBlobSha1.maxProperties,undefined);
+ assert.equal(schema.properties.packageEntitlements.maxProperties,undefined);
 });
 test("trust keyring supports explicit approve/revoke capabilities and emergency key revocation",()=>{
  assert.deepEqual(keyringSchema.properties.keys.items.properties.capabilities.items.enum,["approve","revoke"]);

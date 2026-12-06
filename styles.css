@@ -1629,3 +1629,23 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
   border-color:#b8c1b6;
 }
 .detail-theme-fieldnote-pwa .detail-button-text { color:#236f67; }
+
+
+/* Fieldnote PWA: a calm, field-journal composition with its own responsive hero layout. */
+.detail-layout-fieldnote-pwa .detail-hero-grid {
+  grid-template-columns:minmax(0,.92fr) minmax(340px,1.08fr);
+  align-items:center;
+  gap:clamp(1.8rem,4vw,4rem);
+}
+.detail-layout-fieldnote-pwa .detail-hero-copy { padding-block:.8rem; }
+.detail-layout-fieldnote-pwa .detail-hero-copy h1 { max-width:11ch; }
+.detail-layout-fieldnote-pwa .detail-hero-media {
+  padding:.65rem;
+  border:1px solid #cbd8ca;
+  border-radius:16px;
+  background:#e3ece2;
+}
+.detail-layout-fieldnote-pwa .detail-preview-wrap {
+  border-color:#cbd8ca;
+  background:#e3ece2;
+}

@@ -1,3 +1,55 @@
+# Current Blueprint Atlas handoff — 2026-12-06 (authoritative)
+
+**Repository:** yqh-core/blueprint-atlas  
+**Scope:** Blueprint Atlas only  
+**Main:** d7cc74b616080b82973cb262f321c54b304565e1  
+**Production:** https://blueprint-atlas.yqhgry.workers.dev  
+**Production product baseline:** PR #69 merge d203fad6bc8339661c4e669a7f6fb1cd8a60a921, online acceptance Run #47547295700, 81 routes. PR #80 changes commerce libraries/docs and did not deploy a new runtime.
+
+> This section is the current authority and supersedes older status snapshots below. Preserve older entries as history; do not use them as current state.
+
+## Current delivery status
+
+- PR #78 merged: D1 order/payment-event/grant persistence and atomic settlement contracts.
+- PR #80 merged as d7cc74b616080b82973cb262f321c54b304565e1. Exact PR head 7df1b194c118121d8ce17e6c7a06781f2da64993; CI #451 (Run #47613562353) passed; Preview #59 (Run #47613579707) completed with a deliberate non-runtime skip.
+- PR #80 adds tested owner-scoped order/grant/history access, trusted opaque licensee identity boundary, refund/dispute/chargeback transitions, append-only audit, lease-fenced outbox recovery, reconciliation, per-account rate limiting and R2 checksum/metadata stage/read adapters.
+- These are engineering contracts, not a live account or payment system. No production D1 migration/binding, R2 bucket binding, login/session provider, account UI/routes, checkout, payment processor/webhook, grant issuer or paid download route is enabled.
+- Production catalogue remains 15 entries: 11 runnable packages and 4 concept briefs. All 11 runnable packages remain All Rights Reserved; publisher authorship attestation and approved rights registry/keyring remain pending/empty. No external/commercial/client-delivery licence is granted.
+- No new runtime deployment was made by PR #80. Keep deployed PR #69 source and PR #80 main merge SHA distinct.
+
+## Competitor study conclusion
+
+The 2026-12-06 deep public-surface benchmark is recorded in [COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md](docs/COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md). VibeFather connects taxonomy-led discovery, live demos, detailed prompts/design specifications, model/case comparison, Skill/MCP/CLI, source delivery, paid rights and ongoing template supply. Its public snapshot displayed 423 template records, 1,034 source projects, 15 models and 161 Pro prompts; the homepage separately showed 1,034 live websites. These are distinct, volatile counters.
+
+Atlas has strong engineering foundations in reproducible packages, 18-dimension buyer comparison, provenance, automated package/browser evidence and fail-closed commercial contracts. It is not yet at competitive parity: 11 runnable packages is a material catalogue gap; product detail merchandising, model/case variants, MCP/CLI, buyer-facing source downloads and an activated rights/payment/account journey remain incomplete.
+
+## Next execution order
+
+1. Complete the benchmark/docs synchronisation: audit, roadmap, progress and handoff.
+2. Product batch A: homepage first impression, intent-led discovery and card merchandising; verify desktop/mobile with browser screenshots and automated assertions.
+3. Product batch B: review all 11 runnable detail pages individually. Each gets its own visual composition and concise, technically accurate buyer guidance: audience/outcome, demo scope, included files, stack/runtime/dependencies, setup, customization, data boundary, evidence, limitations, rights and next action.
+4. Product batch C: convert the four concepts into runnable packages or retire them explicitly; expand distinct buyer jobs toward 15, 25 and 40 runnable packages. Every new kit requires original visual direction, actual runnable demo, prompt, design spec, README, package schema/manifest, provenance, tests and responsive evidence.
+5. Product batch D: implement MCP and CLI adapters over the canonical Package Schema after search/get/version/rights contracts are stable across Skill, Registry, ZIP and Markdown.
+6. Commerce activation only after genuine rights-owner permission, seller entity/payout jurisdiction, tax/consumer/refund terms, privacy/retention and support obligations are resolved.
+
+## Engineering and CI rules
+
+- One coherent feature batch/PR, not a workflow per tiny change.
+- Keep the single sequential CI verify job, pinned Actions, caches and PR-branch concurrency cancellation. Do not add matrices or split jobs without measured runtime evidence.
+- Keep Preview separate and scope-aware: runtime/build changes need exact-SHA Preview; docs/schema/migration/library-only changes may correctly skip it.
+- One exact-head CI result is sufficient for a batch. Fix deterministic failures; rerun only the corrected head. Do not poll or manually dispatch duplicate runs.
+- Tests may automatically verify behavior and capture screenshots; they do not certify subjective art direction, ownership or commercial readiness.
+- Branch protection could not be read through the connected integration (403). Do not claim required checks are enforced or weaken protections until settings are independently verified.
+
+## Authoritative documents
+
+- [Commercial benchmark and execution plan](docs/COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md)
+- [Long-term commercial delivery roadmap](docs/COMMERCIAL-DELIVERY-ROADMAP-2026-12.md)
+- [Delivery efficiency and CI policy](docs/DELIVERY-EFFICIENCY.md)
+- [Progress log](docs/PROGRESS.md)
+- [README](README.md)
+
+---
 > **Current development checkpoint — 2026-12-06:** PR [#75](https://github.com/yqh-core/blueprint-atlas/pull/75), branch `feat/private-source-delivery-contract`, latest head pending final documentation sync. Adds a separate `sourceDownload` entitlement capability, versioned private source-artifact schema and fail-closed authorization helper. The helper verifies authenticated licensee identity, active server-issued grant, approved package rights, exact package/version/licence match and artifact availability; it returns only an opaque private object key plus SHA-256/size, never a public or signed URL. Automated tests cover unsafe/public URLs, path traversal, digest/key mismatch, unknown fields, schema boundary, licensee/version mismatches, missing permission and withdrawn/staged artifacts. Full CI is required; remote Preview should skip because no deployed runtime/build inputs change. No D1 binding, account/auth service, R2 bucket, signed URL, checkout, public source release or commercial grant is active.\n>\n\n> **Current development checkpoint — 2026-12-06:** PR [#75](https://github.com/yqh-core/blueprint-atlas/pull/75), branch `feat/private-source-delivery-contract`, latest head `3b14e1a0a781e5c8e5194e298f35c19a1239b98f`. Adds a separate `sourceDownload` entitlement capability, versioned private source-artifact schema and fail-closed authorization helper. The helper verifies authenticated licensee identity, active server-issued grant, approved package rights, exact package/version/licence match and artifact availability; it returns only an opaque private object key plus SHA-256/size, never a public or signed URL. Automated tests cover unsafe/public URLs, path traversal, digest/key mismatch, unknown fields, schema boundary, licensee/version mismatches, missing permission and withdrawn/staged artifacts. Exact-head CI has not yet been verified. No D1 binding, account/auth service, R2 bucket, signed URL, checkout, public source release or commercial grant is active.\n>\n\n> **Current development checkpoint — 2026-12-06:** Active batch `feat/private-source-delivery-contract` adds a separate `sourceDownload` entitlement capability, `schemas/source-artifact.schema.v1.json`, and a fail-closed `authorizeSourceDownload()` helper. The helper verifies authenticated licensee identity, package/version/licence, rights approval, grant status and artifact availability, then returns only an opaque private object key plus SHA-256/size; it never creates a URL or reads storage. Tests cover malformed metadata, path traversal, public URLs, digest mismatch, licensee/package/version mismatches, missing permission and unavailable/withdrawn artifacts. Exact-head CI has not yet run. No D1 binding, account/auth service, R2 bucket, signed URL, checkout, public source release or commercial grant is active.\n>\n\n> **Current verified checkpoint — 2026-12-06:** Production product source remains PR #69 merge `d203fad6bc8339661c4e669a7f6fb1cd8a60a921` (15 catalogue entries: 11 runnable + 4 concepts; production online acceptance Run #47547295700 passed 81 routes). Commercial hardening is merged: PR #71 `12d0db1f36572ae91a84c62fb13cfecf9353cdac` (inventory-driven signed rights gate, one public release workflow); PR #72 `b7f4d6e82776fd66f0396fed412fdd2179ae58f1` (licensee-bound entitlement grants and payment-event schema); PR #73 `2b63d6631292dab5af4387f63e36cc1b42fc1914` (unapplied D1 orders/events/grants migration). Exact-head CI passed for all three; PR #73 CI Run #47587895861 and Preview-scope Run #47587895867 passed. The D1 migration is not applied. All 11 packages remain All Rights Reserved; publisher attestation is pending; trust keyring and approval records are empty; no account, checkout, payment provider, paid grant or public stable source release is active.
 >
 

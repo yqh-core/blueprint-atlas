@@ -287,3 +287,27 @@ test("non-GET methods are rejected without invoking the session verifier", async
   assert.equal(verified, false);
   close();
 });
+
+
+test("delivery scope is resolved again before R2 read so a withdrawn artifact cannot use a stale snapshot", async () => {
+  const { db, close } = database();
+  const { order, grant, licensee } = await seedPaidDownloadOrder(db, "buyer-a", "withdrawal-recheck");
+  const bucket = fakeBucket();
+  let resolutionCount = 0;
+  const result = await handlePrivateSourceDownload(args(db, order, grant, {
+    bucket,
+    loadDeliveryScope: async () => {
+      resolutionCount++;
+      return resolutionCount === 1 ? { packageManifest, artifact } : null;
+    }
+  }));
+
+  assert.equal(result.status, 404);
+  assert.equal(resolutionCount, 2);
+  assert.equal(bucket.calls, 0);
+  const history = await listDownloadHistoryForLicensee({ db, authenticatedLicenseeId: licensee });
+  assert.ok(history.some(event => event.action === "denied"
+    && event.reason_code === "source_artifact_not_available"));
+  assert.equal(history.some(event => event.action === "authorized"), false);
+  close();
+});

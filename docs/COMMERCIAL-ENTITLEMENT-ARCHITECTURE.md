@@ -153,3 +153,12 @@ The registry is a separate, test-only migration plus a server-side repository. I
 Promotion re-verifies the signed approval through a trusted server-side adapter and requires all of the following: approval signature verified, approval not revoked, exact package included, exact commercial entitlement for the package/licence, out-of-band verification that the signer has legal authority, exact release/source-inventory linkage and an R2 metadata checksum recheck. The test-only callback is synthetic and must not be used as production evidence. All 11 current packages remain All Rights Reserved.
 
 The append-only registry event is the only way to change status. Database triggers allow `staged → available → withdrawn` and `staged → withdrawn`; withdrawal is terminal. There is no direct SQL status update path or registry delete path. The route-ready delivery handler remains unmounted and still needs a trusted artifact resolver backed by this registry, production identity, approved D1/R2 bindings, monitoring and operational rollout before any public endpoint can be introduced.
+
+
+## Registry-backed delivery scope resolution — 2026-12-06
+
+`lib/private-source-delivery-resolver.mjs` provides the server-side `loadDeliveryScope` adapter expected by `handlePrivateSourceDownload()`. It accepts only a database handle and a trusted `loadPackageManifest` callback; request data never becomes a filesystem path or manifest URL. The adapter queries the private artifact registry for the exact package ID, package version and licence version, and returns a scope only when the artifact is currently `available` and the trusted package manifest's identity and rights fields exactly match the registry record.
+
+The HTTP handler now invokes this resolver twice: once before quota/storage work and again after owner-scoped order/grant revalidation, immediately before the private R2 read. A withdrawn or otherwise unavailable artifact is denied without reading the bucket; a registry/manifest lookup failure returns service-unavailable and fails closed. This also prevents the handler from relying on a stale `available` snapshot after a registry withdrawal.
+
+The resolver is still an unmounted library adapter. `worker.js` does not import the handler or resolver. No D1 migration is applied, no production R2 binding exists, no real package is promoted, and no public route or download is enabled. Rights-verifier and storage tests use synthetic fixtures only; Issue #61 remains an external release gate.

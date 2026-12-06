@@ -1,3 +1,25 @@
+# Current authoritative handoff — 2026-12-06 commercial engineering batch
+
+- Repository: `yqh-core/blueprint-atlas`; main baseline before this batch: `708443d97f1293946357b0e88f955be3ccb9f4e9`.
+- Latest successful production online acceptance on that baseline: Run `47632732819`. There was no open PR when this batch began.
+- PR #78 and PR #80 are merged. Main already contains D1 commerce persistence, account-scoped repository contracts, atomic refund/dispute/chargeback processing, immutable audit/download history/outbox/reconciliation, private R2 object-store adapters and safe source response primitives. Older Issue #79 text describing PR #80 as draft/stacked is stale.
+- Current batch: provider-neutral payment webhook ingress and checkout identity binding. A pending order binds once to provider, account, test/live environment and checkout ID. Normalized events must match that identity. The ingress verifies exact raw-body signature proof, signed timestamp window, account and environment before normalization; maps by provider checkout rather than payload order ID; checks amount/currency against the immutable order; and persists SHA-256 plus normalized fields only.
+- The ingress acknowledges verified metadata in `received` state. It does not settle or grant, call a provider API, or add a Worker route. The synthetic HMAC test adapter validates the contract only, not a real provider integration.
+- The SQL migration is unapplied. No production D1/R2 binding, checkout endpoint, webhook route, account/login provider, payment processor, commercial licence or paid download is active.
+- All 11 runnable packages remain All Rights Reserved. Issue #61 publisher attestation, exact-scope licence approval, seller identity/jurisdiction, payout/tax/consumer/privacy/support readiness remain external gates.
+
+## Next sequence
+
+1. Run one exact-head CI for this complete implementation/test/docs batch. Since no Worker runtime route or production binding changes, no remote Preview/production deployment is expected.
+2. Link the PR to Issue #79 and refresh its stale checkpoint without closing the issue.
+3. Select/implement a real provider adapter only after seller jurisdiction, account ownership and supported payment method decisions are documented.
+4. Connect verified webhook events to existing atomic settlement after rights and seller gates pass.
+5. Only then implement authenticated Worker streaming, customer order/licence/download pages and operational alerts.
+
+Tests of a generic adapter boundary do not prove provider compatibility, production readiness, legal ownership, commercial permission, seller eligibility or customer demand.
+
+---
+
 
 > **Current branch handoff — 2026-12-04:** Main production baseline is 12 catalogue entries (8 runnable kits, 4 concept briefs). PR #53 asset/source audit is merged and production-verified: merge SHA 1dda0efd231b19e891f7e2a6f0915d3bd3c69825, exact-head CI Run 47152440336, online acceptance Run 47152991404 (54 routes). Current development branch feat/forma-modular-desk-configurator contains the ninth runnable package candidate, FORMA Modular Desk Configurator, and its catalogue, test, deployment-smoke and provenance integration. Candidate catalogue is 13 entries (9 runnable, 4 concepts). This branch is not yet merged or deployed; full CI, actual browser-capture previews and post-merge online smoke remain release gates. Rights remain All Rights Reserved; no external-use or commercial rights are granted.
 

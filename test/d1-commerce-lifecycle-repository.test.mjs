@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  createCommerceOrder, recordPaymentEvent, settleVerifiedPaidOrder,
+  createCommerceOrder, attachCommerceCheckoutSession, recordPaymentEvent, settleVerifiedPaidOrder,
   getCommerceOrder, getEntitlementGrant
 } from "../lib/d1-commerce-repository.mjs";
 import {
@@ -29,7 +29,7 @@ const order = {
   amountMinor: 2900, currency: "USD", createdAt: t0, updatedAt: t0
 };
 const paymentEvent = {
-  schemaVersion: "1.0.0", provider: "paddle", eventId: "evt-paid-001",
+  schemaVersion: "1.0.0", provider: "paddle", providerAccountId: "acct-test-paddle", environment: "test", eventId: "evt-paid-001",
   eventType: "payment.succeeded", orderId: order.orderId, occurredAt: t0,
   receivedAt: "2026-12-06T03:00:01Z", payloadSha256: "a".repeat(64),
   processingStatus: "received", amountMinor: order.amountMinor, currency: order.currency
@@ -97,6 +97,12 @@ function database() {
 async function seedPaidOrder(db) {
   const created = await createCommerceOrder({ db, order });
   assert.equal(created.created, true);
+  const checkout = await attachCommerceCheckoutSession({
+    db, orderId: order.orderId, provider: paymentEvent.provider,
+    providerAccountId: paymentEvent.providerAccountId, environment: paymentEvent.environment,
+    providerCheckoutId: "checkout-paid-001", attachedAt: t0
+  });
+  assert.equal(checkout.attached, true);
   const recorded = await recordPaymentEvent({ db, event: paymentEvent });
   assert.equal(recorded.recorded, true);
   const settled = await settleVerifiedPaidOrder({
@@ -111,7 +117,7 @@ async function recordLifecycleEvent(db, {
   eventId, eventType, occurredAt, receivedAt, refundAmountMinor
 }) {
   const event = {
-    schemaVersion: "1.0.0", provider: "paddle", eventId, eventType,
+    schemaVersion: "1.0.0", provider: "paddle", providerAccountId: "acct-test-paddle", environment: "test", eventId, eventType,
     orderId: order.orderId, occurredAt,
     receivedAt: receivedAt || occurredAt,
     payloadSha256: (eventId.charCodeAt(eventId.length - 1) % 15 + 1).toString(16).repeat(64),

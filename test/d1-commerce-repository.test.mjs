@@ -5,8 +5,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  createCommerceOrder, getCommerceOrder, getCommerceOrderForLicensee, listCommerceOrdersForLicensee,
-  recordPaymentEvent, finishPaymentEvent, transitionCommerceOrder, createEntitlementGrant,
+  createCommerceOrder, attachCommerceCheckoutSession, getCommerceOrderByProviderCheckout,
+  getCommerceOrder, getCommerceOrderForLicensee, listCommerceOrdersForLicensee,
+  recordPaymentEvent as recordPaymentEventRaw, finishPaymentEvent, transitionCommerceOrder, createEntitlementGrant,
   getEntitlementGrant, getEntitlementGrantForLicensee, listEntitlementGrantsForLicensee,
   transitionEntitlementGrant, settleVerifiedPaidOrder
 } from "../lib/d1-commerce-repository.mjs";
@@ -44,12 +45,22 @@ function d1({failBatchAt=-1,zeroBatchAt=-1}={}){
 const now="2026-12-06T03:00:00Z";
 const order={orderId:"order-001",licenseeId:"licensee-001",skuId:"single-project-sample-kit",
   packageId:"sample-kit",packageVersion:"1.2.3",licenseVersion:"1.0.0",amountMinor:2900,currency:"USD",createdAt:now,updatedAt:now};
-const event={schemaVersion:"1.0.0",provider:"paddle",eventId:"evt-001",eventType:"payment.succeeded",
+const event={schemaVersion:"1.0.0",provider:"paddle",providerAccountId:"acct-test-paddle",environment:"test",eventId:"evt-001",eventType:"payment.succeeded",
   orderId:order.orderId,occurredAt:now,receivedAt:now,payloadSha256:"a".repeat(64),processingStatus:"received",amountMinor:order.amountMinor,currency:order.currency};
 const grant={schemaVersion:"1.0.0",grantId:"grant-001",status:"active",packageId:order.packageId,
   packageVersion:order.packageVersion,licenseVersion:order.licenseVersion,licenseeId:order.licenseeId,
   permissions:{sourceDownload:true,commercialUse:true},issuedAt:now,orderId:order.orderId,
   paymentProvider:event.provider,paymentEventId:event.eventId};
+
+
+async function recordPaymentEvent({db,event}={}) {
+  const checkout=await attachCommerceCheckoutSession({
+    db,orderId:event.orderId,provider:event.provider,providerAccountId:event.providerAccountId,
+    environment:event.environment,providerCheckoutId:"checkout-test-"+event.orderId,attachedAt:now
+  });
+  if(!checkout.attached)return {recorded:false,reason:checkout.reason};
+  return recordPaymentEventRaw({db,event});
+}
 
 test("order repository creates and reads an immutable server-side order snapshot",async()=>{
  const db=d1(); const created=await createCommerceOrder({db,order});
@@ -204,5 +215,28 @@ test("settlement transaction rolls back order and event when grant insertion fai
  const eventRow=await db.prepare("SELECT processing_status FROM payment_events WHERE provider=? AND event_id=?").bind(event.provider,event.eventId).first();
  assert.equal(eventRow.processing_status,"received");
  assert.equal(await getEntitlementGrant({db,grantId:grant.grantId}),null);
+ db.close();
+});
+
+test("checkout binding is immutable, idempotent and scoped by provider account and environment",async()=>{
+ const db=d1();await createCommerceOrder({db,order});
+ const args={db,orderId:order.orderId,provider:event.provider,providerAccountId:event.providerAccountId,environment:"test",providerCheckoutId:"checkout-explicit",attachedAt:now};
+ const first=await attachCommerceCheckoutSession(args);
+ assert.equal(first.attached,true);assert.equal(first.duplicate,false);
+ const duplicate=await attachCommerceCheckoutSession(args);
+ assert.equal(duplicate.attached,true);assert.equal(duplicate.duplicate,true);
+ assert.equal((await getCommerceOrderByProviderCheckout(args)).orderId,order.orderId);
+ assert.equal(await getCommerceOrderByProviderCheckout({...args,providerAccountId:"acct-other"}),null);
+ assert.equal(await getCommerceOrderByProviderCheckout({...args,environment:"live"}),null);
+ assert.equal((await attachCommerceCheckoutSession({...args,providerCheckoutId:"checkout-replaced"})).reason,"checkout_session_identity_conflict");
+ await assert.rejects(()=>db.prepare("UPDATE commerce_orders SET provider_checkout_id=? WHERE order_id=?").bind("replacement",order.orderId).run(),/immutable/);
+ db.close();
+});
+
+test("raw normalized event persistence refuses missing or mismatched checkout binding",async()=>{
+ const db=d1();await createCommerceOrder({db,order});
+ assert.equal((await recordPaymentEventRaw({db,event})).reason,"payment_event_checkout_binding_mismatch");
+ await attachCommerceCheckoutSession({db,orderId:order.orderId,provider:event.provider,providerAccountId:event.providerAccountId,environment:"test",providerCheckoutId:"checkout-one",attachedAt:now});
+ assert.equal((await recordPaymentEventRaw({db,event:{...event,environment:"live"}})).reason,"payment_event_checkout_binding_mismatch");
  db.close();
 });

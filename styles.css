@@ -1649,3 +1649,9 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
   border-color:#cbd8ca;
   background:#e3ece2;
 }
+
+
+/* The commerce buyer-fit card copy sits on a light sage panel; deepen it to pass AA. */
+.detail-theme-commerce-store .detail-buyer-card p {
+  color:#465246;
+}

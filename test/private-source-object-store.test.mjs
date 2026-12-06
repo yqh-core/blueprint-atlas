@@ -134,3 +134,43 @@ test("private object adapter rejects size, digest and package metadata mismatche
     assert.ok(["private_source_object_metadata_mismatch", "private_source_object_body_missing"].includes(result.reason));
   }
 });
+
+
+test("staged-object metadata verification uses R2 HEAD and checks stored SHA-256 without reading the body", async () => {
+  const { verifyPrivateSourceObjectMetadata } = await import("../lib/private-source-object-store.mjs");
+  const bytes = new TextEncoder().encode("verified source bytes");
+  const digest = createHash("sha256").update(bytes).digest("hex");
+  const artifact = {
+    schemaVersion: "1.0.0", packageId: "sample-kit", packageVersion: "1.2.0",
+    licenseVersion: "1.0.0", sourceCommit: "a".repeat(40), sha256: digest,
+    objectKey: "private/blueprints/sample-kit/1.2.0/" + digest + ".zip",
+    bytes: bytes.byteLength, status: "staged"
+  };
+  let calls = 0;
+  const object = {
+    key: artifact.objectKey,
+    size: bytes.byteLength,
+    checksums: { sha256: Uint8Array.from(Buffer.from(digest, "hex")).buffer },
+    customMetadata: {
+      sha256: digest, packageId: artifact.packageId,
+      packageVersion: artifact.packageVersion, licenseVersion: artifact.licenseVersion,
+      sourceCommit: artifact.sourceCommit
+    }
+  };
+  const bucket = {
+    async head(key) { calls++; assert.equal(key, artifact.objectKey); return object; },
+    async get() { throw new Error("HEAD verification must not read archive bytes"); }
+  };
+  const result = await verifyPrivateSourceObjectMetadata({ bucket, artifact });
+  assert.equal(result.verified, true);
+  assert.equal(result.sha256, digest);
+  assert.equal(calls, 1);
+  assert.equal((await verifyPrivateSourceObjectMetadata({ bucket: { head: async () => null }, artifact })).reason,
+    "private_source_object_missing");
+  assert.equal((await verifyPrivateSourceObjectMetadata({
+    bucket: { head: async () => ({ ...object, checksums: {} }) }, artifact
+  })).reason, "private_source_object_checksum_missing");
+  assert.equal((await verifyPrivateSourceObjectMetadata({
+    bucket: { head: async () => ({ ...object, size: object.size + 1 }) }, artifact
+  })).reason, "private_source_object_metadata_mismatch");
+});

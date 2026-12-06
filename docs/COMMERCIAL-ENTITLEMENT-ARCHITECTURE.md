@@ -46,6 +46,8 @@ A payment does not widen a licence. A paid event for one SKU must not unlock a d
 
 Provider selection remains open until seller legal entity, supported payout country, tax treatment, consumer-law obligations, refund policy and operational fees are confirmed. Prefer evaluating a Merchant of Record where cross-border tax collection would otherwise become a major burden; compare total fees, payout availability, supported seller jurisdictions, refund/chargeback tooling and webhook reliability before selecting one.
 
+An initial provider-neutral event record is defined in `schemas/payment-event.schema.v1.json`. The persistence layer must enforce a unique key on `(provider, eventId)`, store only normalized metadata plus a payload digest, and keep raw webhook bodies and secrets out of the grant ledger.
+
 Required lifecycle:
 1. Create a server-side order from a fixed SKU-to-package/version/licence mapping.
 2. Create provider checkout from that order; never accept arbitrary price or permission fields from the browser.

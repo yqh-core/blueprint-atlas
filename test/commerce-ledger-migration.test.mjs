@@ -15,14 +15,14 @@ function database(){
 }
 function insertOrder(db,{orderId="order-001",licenseeId="licensee-001",packageId="sample-kit",packageVersion="1.2.3",licenseVersion="1.0.0",status="pending"}={}){
  db.prepare(`INSERT INTO commerce_orders
- (order_id,licensee_id,sku_id,package_id,package_version,license_version,amount_minor,currency,status,provider,provider_checkout_id,created_at,updated_at,paid_at)
- VALUES (?,?,?,?,?,?,1000,'USD',?,'paddle','checkout-001','2026-12-06T00:00:00Z','2026-12-06T00:00:00Z',?)`)
+ (order_id,licensee_id,sku_id,package_id,package_version,license_version,amount_minor,currency,status,provider,provider_account_id,provider_environment,provider_checkout_id,created_at,updated_at,paid_at)
+ VALUES (?,?,?,?,?,?,1000,'USD',?,'paddle','acct-migration-test','test','checkout-001','2026-12-06T00:00:00Z','2026-12-06T00:00:00Z',?)`)
  .run(orderId,licenseeId,"single-project-"+packageId,packageId,packageVersion,licenseVersion,status,status==="paid"?"2026-12-06T00:00:00Z":null);
 }
 function insertEvent(db,eventId="evt-001"){
  db.prepare(`INSERT INTO payment_events
- (provider,event_id,event_type,order_id,occurred_at,received_at,payload_sha256,amount_minor,currency,processing_status)
- VALUES ('paddle',?,'payment.succeeded','order-001','2026-12-06T00:00:00Z','2026-12-06T00:00:01Z',?,1000,'USD','received')`)
+ (provider,event_id,provider_account_id,environment,event_type,order_id,occurred_at,received_at,payload_sha256,amount_minor,currency,processing_status)
+ VALUES ('paddle',?,'acct-migration-test','test','payment.succeeded','order-001','2026-12-06T00:00:00Z','2026-12-06T00:00:01Z',?,1000,'USD','received')`)
  .run(eventId,"a".repeat(64));
 }
 function insertGrant(db,{grantId="grant-001",licenseeId="licensee-001",packageId="sample-kit",orderId="order-001"}={}){

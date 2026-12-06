@@ -28,7 +28,7 @@ function database() {
   sqlite.exec(MIGRATION);
   return {
     prepare(sql) {
-      let statement, values = [];
+      let statement = sqlite.prepare(sql), values = [];
       const prepared = {
         bind(...args) { statement = sqlite.prepare(sql); values = args; return prepared; },
         async first() { return statement.get(...values) ?? null; },

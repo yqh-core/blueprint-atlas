@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/yqh-core/blueprint-atlas/blob/main/schemas/payment-event.schema.v1.json",
   "title": "Blueprint Atlas Payment Provider Event Ledger Record",
-  "description": "Normalized provider webhook metadata only after raw-body signature, signed timestamp, provider account and environment verification. Never persist webhook secrets or raw payment payloads.",
+  "description": "Normalized provider webhook metadata only after raw-body signature, signed timestamp, provider account and environment verification. never persist webhook secrets or raw payment payloads.",
   "type": "object",
   "additionalProperties": false,
   "required": [

@@ -38,7 +38,7 @@ The package manifest remains the canonical product metadata. A grant must be bou
 - `issuedAt`, `validFrom`, optional `expiresAt`, status and immutable `grantId`;
 - source payment/order reference and provider event reference, stored server-side only.
 
-`lib/entitlements.mjs` is a pure, fail-closed evaluator. It does not issue grants, process payments, authenticate users or persist orders. Only a trusted server-side payment/administration service may create a grant after verifying the relevant event and approved package rights. Never trust a client-submitted grant object.
+`schemas/entitlement-grant.schema.v1.json` defines the versioned grant contract, and `validateEntitlementGrant()` in `lib/entitlements.mjs` performs fail-closed structural checks before `evaluateEntitlement()` accepts a grant. These checks do not authenticate the issuer. The module does not issue grants, process payments, authenticate users or persist orders. Only a trusted server-side payment/administration service may create a grant after verifying the relevant event and approved package rights. Never trust a client-submitted grant object.
 
 A payment does not widen a licence. A paid event for one SKU must not unlock a different package, package version, seat count or use case.
 

@@ -146,3 +146,14 @@ The dispatcher rechecks the persisted event's account/environment against truste
 Refund, dispute and chargeback events delegate to `applyVerifiedCommerceLifecycleEvent()`. Deterministic audit/outbox IDs derived from provider + event ID make retries idempotent. Already-processed paid events are acknowledged as duplicates only when the settlement receipt, event grant and grant/order link all agree.
 
 Missing settlement context, unapproved rights, provider-account mismatch, unsupported event types and invalid order state remain unprocessed. They are not converted into paid grants or silently marked complete. The dispatcher is not mounted as a Worker route and must not be passed browser-controlled grant/manifest data.
+
+
+## Route-ready private source delivery orchestration
+
+`lib/private-source-delivery-handler.mjs` composes the existing trust boundaries without mounting a Worker route. The handler derives the opaque account ID exclusively from `resolveLicenseeContext()`, then performs owner-scoped order and grant lookups. Foreign or mismatched IDs return the same not-found response. The order/grant/package/version/licence tuple must match before the package manifest and artifact are loaded from the injected server-side resolver.
+
+Each request rechecks paid order state, active grant, package rights, artifact availability and the account's fixed-window quota before reading private R2. It never accepts an account ID, price, object key, bucket URL or manifest from the browser. The R2 read still validates the stored checksum and exact package metadata. The response uses the existing non-cacheable ZIP attachment boundary.
+
+Download audit now follows the actual stream lifecycle: `requested → authorized → streamed → completed`, or a terminal `failed` event for storage errors, short/oversized streams or client cancellation. Completion is recorded only when the delivered byte count equals the immutable artifact size. The stream wrapper preserves pull-based backpressure and does not pre-buffer the archive.
+
+This remains a route-ready library, not a production endpoint. It is deliberately not imported by `worker.js`. Production session verification, identity secret, D1/R2 bindings, approved package rights, artifact registry and operational rate-limit settings remain separate release gates.

@@ -137,3 +137,10 @@ The design has advanced from interfaces into tested code boundaries, but product
 
 ### Current hard boundary
 All 11 runnable packages remain All Rights Reserved, the publisher attestation and trusted rights approval remain pending, and no commercial/external-use licence is granted. These engineering adapters do not establish authorship or legal authority. Do not choose a payment processor or enable checkout until seller entity, payout jurisdiction, tax handling, refund/consumer terms, privacy and package-specific rights have been verified independently.
+
+
+## Private delivery orchestration boundary — 2026-12-06
+
+The route-ready `handlePrivateSourceDownload()` service composes the identity, owner-scoped order/grant repositories, rights-aware source authorization, account quota, private R2 checksum read and safe HTTP attachment response. It uses server-injected session verification and a server-side package/artifact resolver; client-supplied licensee IDs, URLs, object keys, prices and rights are ignored. A download is re-authorized on every request.
+
+The response body is pull-streamed with backpressure and audited. The service records request, authorization and stream-start events before returning bytes; it records completion only after the byte count equals the artifact's immutable size, and records failure for storage errors, size mismatches and client cancellation. The Worker entry point is unchanged and does not expose this handler. It remains unmounted until a real identity provider, production bindings, rights approval and operational review are complete.

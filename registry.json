@@ -475,6 +475,11 @@
       },
       "files": [
         {
+          "path": "blueprints/json-workbench/app.js",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/app.js"
+        },
+        {
           "path": "blueprints/json-workbench/browser-check.py",
           "type": "registry:file",
           "target": "blueprints/json-workbench/browser-check.py"
@@ -513,6 +518,11 @@
           "path": "blueprints/json-workbench/README.md",
           "type": "registry:file",
           "target": "blueprints/json-workbench/README.md"
+        },
+        {
+          "path": "blueprints/json-workbench/styles.css",
+          "type": "registry:file",
+          "target": "blueprints/json-workbench/styles.css"
         },
         {
           "path": "blueprints/json-workbench/TESTING.md",

@@ -28,7 +28,7 @@ test("compares the exact base and head commits without shell interpolation",()=>
   assert.equal(command,"git");
   assert.deepEqual(args,["diff","--name-only",base,head]);
   assert.equal(options.encoding,"utf8");
-  return "README.md\\nsrc/app.js\\n";
+  return "README.md\nsrc/app.js\n";
  });
  assert.deepEqual(files,["README.md","src/app.js"]);
 });

@@ -143,3 +143,5 @@ Runnable detail pages place the guided first-run section directly after the real
 - The catalogue validator fails the build when a runnable action has no specific expected result.
 - Desktop/mobile Chromium acceptance checks step structure, readable labels, visible content and placement before long-form implementation details.
 - Keep product-specific art direction in existing per-package hero themes; the shared guided-step component provides reading rhythm, not a forced visual rebrand.
+
+- The guided first-run heading must remain readable on both light and dark product themes. Use a deliberate local surface or theme-aware foreground; desktop/mobile browser checks include the heading, explanatory copy and kicker in the contrast audit.

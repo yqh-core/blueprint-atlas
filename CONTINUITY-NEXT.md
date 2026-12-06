@@ -31,7 +31,7 @@
 - Branch: feat/detail-page-guided-first-run-2026-12-06
 - Scope: all 11 runnable tutorials pair each action with its observable expected result, and move guided first run directly after the demo.
 - Each runnable catalogue item owns task-specific expected-result text; generator and catalogue validator enforce one result per action.
-- Desktop/mobile browser acceptance checks rendered step structure and hierarchy.
+- Desktop/mobile browser acceptance checks rendered step structure and hierarchy. Screenshot review caught insufficient contrast on the guided heading for dark product themes; the heading now uses its own readable surface and its heading/copy/kicker are included in contrast assertions.
 - Existing unique product art direction, demo embeds, rights boundaries and 18-dimension comparison remain intact.
 - CI remains one sequential verify job with separate Preview and production online acceptance. No matrix or duplicate manual dispatch without measured reason.
 

@@ -1,3 +1,11 @@
+## 2026-12-06 — Visual screenshot review: guided-heading contrast correction
+
+- Inspected the real PR #86 CI screenshot artifact, including the JSON Workbench mobile page. The step cards were readable, but the guided-first-run heading inherited a dark-theme surface with a dark foreground and did not meet the visual contrast standard.
+- Corrected the heading area into a dedicated neutral reading panel that remains legible across dark and light product art directions.
+- Extended desktop/mobile contrast assertions to include the guided heading, explanatory paragraph and kicker; these were omitted from the first test pass.
+- The prior exact-head CI and Preview had passed, but this screenshot-led correction changes the final candidate. The updated head must receive fresh exact-head CI and Preview before merge.
+- Evidence artifact from the prior candidate is archived as Actions artifact 15978577683 for run 47629122308; it expires 2026-12-20.
+
 ## 2026-12-06 — Guided first-run tutorials across all 11 runnable product pages
 
 - Started from merged PR #85 main SHA 59bf94ddf5d49ff9f156e013ef543fe9139089a1; PR #85 exact-head CI Run 47628286997 and exact-SHA Preview Run 47628286932 both passed.

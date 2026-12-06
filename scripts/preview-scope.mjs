@@ -15,7 +15,8 @@ const RUNTIME_PATHS = [
   /^assets\//,
   /^public\//,
   /^functions\//,
-  /^scripts\/(?:build|generate-blueprint-pages|generate-comparison-page|generate-registry|serve)\.mjs$/
+  // These helpers define the Preview gate itself; changes must exercise that gate.
+  /^scripts\/(?:build|generate-blueprint-pages|generate-comparison-page|generate-registry|serve|preview-scope|resolve-cloudflare-preview)\.mjs$/
 ];
 
 export function requiresRemotePreview(files) {

@@ -8,6 +8,10 @@ test("runs exact-SHA remote Preview for deployed runtime and build inputs",()=>{
  }
 });
 
+test("requires Preview acceptance when the Preview gate helpers themselves change",()=>{
+ for(const file of ["scripts/preview-scope.mjs","scripts/resolve-cloudflare-preview.mjs"]) assert.equal(requiresRemotePreview([file]),true,file);
+});
+
 test("skips remote Preview for documentation, rights, test and non-runtime tooling changes",()=>{
  for(const file of ["README.md","docs/COMMERCIAL-ENTITLEMENT-ARCHITECTURE.md","lib/entitlements.mjs","schemas/entitlement-grant.schema.v1.json","rights/approvals/README.md","test/entitlements.test.js","scripts/validate-release-authorization.mjs","scripts/deploy-smoke.mjs",".github/workflows/preview-smoke.yml"]) {
   assert.equal(requiresRemotePreview([file]),false,file);

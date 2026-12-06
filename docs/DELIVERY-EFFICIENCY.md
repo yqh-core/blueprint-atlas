@@ -18,6 +18,23 @@ Optimise for completed, useful product increments—not commit count, workflow c
 8. Inspect one exact-head result after completion. Fix root causes, then run one new full validation for the changed head.
 9. Merge only when the latest PR head has green required checks. Record exact SHA, run URL and outcome.
 
+## One-push Git Data staging for multi-file batches
+
+For a coupled batch spanning code, styles, manifests, schemas, tests, generated registries and progress documents, do not call the Contents API `create_file` / `update_file` once per file. Each operation creates a commit and triggers a PR synchronize event, which cancels obsolete CI/Preview heads and spends runner time without adding final acceptance evidence.
+
+Use one atomic Git Data update:
+
+1. Freeze the entire change set and read the exact current branch head and its base tree SHA.
+2. Create one Git blob for each changed file. Record each blob SHA and preserve its path/mode (`100644` for regular files).
+3. Create one tree based on the current base tree, containing every changed path/blob.
+4. Create one commit with that tree and the exact previous branch head as its parent.
+5. Advance the existing PR branch once using a non-force update with `expected_sha` as a lease. If the expected head no longer matches, re-read and reconcile; never force-push over unseen work.
+6. Verify the new branch head equals the created commit, then let the normal PR synchronize trigger one exact-head CI and one scope-aware Preview.
+
+Use the Contents API only for genuinely isolated one-file corrections where a complete batch is not practical. Never manually dispatch a duplicate run while the same exact head is queued/running.
+
+PR #83 exposed the cost of per-file commit churn during a multi-file visual/CSP repair. The preferred method is now Git Data staging, not a workflow per file.
+
 ## CI topology decisions
 
 - Keep one Ubuntu 24.04 verify job for now. The measured full run is about 1–2 minutes; splitting short sequential suites into a matrix would add runner startup, queue and artifact coordination overhead without evidence that it improves end-to-end time.

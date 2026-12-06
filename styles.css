@@ -1849,3 +1849,17 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .detail-page[class*="detail-theme-"] .detail-prompt-evidence.detail-section > p.detail-prompt-evidence-note {
   color: #514c44;
 }
+
+
+/* Prompt disclosure follows each product theme and remains a clear touch target. */
+.detail-page[class*="detail-theme-"] .detail-prompt summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .8rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--detail-line);
+  border-radius: 6px;
+  background: var(--detail-panel);
+  color: var(--detail-ink);
+}

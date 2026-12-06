@@ -1,3 +1,10 @@
+## 2026-12-06 — Theme-aware prompt disclosure control
+
+- Screenshot inspection of the final Prompt evidence panel found the adjacent “View full implementation prompt” disclosure still inherited a pale foreground from dark product theme tokens over a light surface.
+- Changed the disclosure summary to use each product's paired `--detail-panel` background and `--detail-ink` foreground, with its theme border and a minimum 44px touch target.
+- Added the disclosure summary to desktop/mobile contrast assertions so the prompt control cannot regress on dark or light product themes.
+- This fix is isolated to the shared detail-page prompt control; each runnable blueprint retains its own theme palette and composition. Final exact-head CI/Preview are pending.
+
 ## 2026-12-06 — Prompt evidence note contrast correction
 
 - The previous final-head CI run passed the full site and all prompt audit/smoke checks, then the detail layout contrast audit found that `.detail-prompt-evidence-note` is also a direct `.detail-section > p` child.

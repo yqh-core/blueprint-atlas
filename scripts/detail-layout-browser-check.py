@@ -48,6 +48,7 @@ def assert_readable_content(page, package_id: str, viewport_name: str) -> None:
         ".detail-quick-start-step strong",
         ".detail-prompt-evidence .detail-section-heading>p",
         ".detail-prompt-evidence .detail-section-heading > span",
+        ".detail-prompt summary",
         ".detail-prompt-evidence-grid dt",
         ".detail-prompt-evidence-grid dd",
         ".detail-prompt-evidence-note",

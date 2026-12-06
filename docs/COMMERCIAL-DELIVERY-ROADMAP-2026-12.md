@@ -1,5 +1,8 @@
 # Blueprint Atlas — long-term commercial delivery roadmap
 
+**Current override — 2026-12-06 after PR #80 merge:** PR #78 and PR #80 are merged. PR #80 merge SHA: d7cc74b616080b82973cb262f321c54b304565e1; exact-head CI #451 passed and Preview #59 completed with the expected non-runtime skip. The account/refund/R2 changes are tested engineering contracts only. All 11 runnable packages remain All Rights Reserved; no production login, checkout, D1/R2 binding or paid delivery is active. The current competitive audit and product sequence are in [the dated VibeFather benchmark](COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md). Older historical status in this document must not override this checkpoint.
+
+
 **Version:** 1.0  
 **Snapshot:** 2026-12-06  
 **Scope:** yqh-core/blueprint-atlas only  
@@ -37,9 +40,10 @@ Atlas currently has 15 catalogue entries (11 runnable + 4 concepts). This early 
 - Third-party asset and rights inventory, release approval and revocation scaffolding.
 
 ### Commerce engineering
-- **PR #78** — D1 order/payment-event/entitlement persistence and atomic paid settlement. Latest exact head at this checkpoint: bca487ddfea15f4a6146f006ed1b28f480bb5e13; CI #438 and Preview #53 passed on that head. It still needs current-main freshness check/rebase and final merge.
-- **PR #80** — draft stacked follow-up for owner-scoped account reads, lifecycle state transitions, audit/outbox, download history, R2 object integrity and trusted identity contract. Its initial exact-head CI #439 is the full validation gate; do not mark merged or production-enabled until its latest head and base are revalidated.
-- **Issue #79** tracks account ownership, refund recovery and private delivery audit boundaries.
+- **PR #78** — merged D1 order/payment-event/entitlement persistence and atomic settlement on 2026-12-06. The migration remains unapplied in production.
+- **PR #80** — merged as d7cc74b616080b82973cb262f321c54b304565e1 on 2026-12-06. Exact PR head 7df1b194c118121d8ce17e6c7a06781f2da64993 passed CI Run #47613562353 (CI #451); Preview Run #47613579707 (Preview #59) completed successfully with the expected non-runtime scope skip. The merge adds owner-scoped reads, a trusted opaque licensee identity contract, refund/dispute/chargeback transitions, audit/outbox recovery, download history and R2 integrity adapters. These remain tested engineering contracts only.
+- **Issue #79** tracks the wider activation work; do not close it merely because PR #80's library boundaries merged.
+- No production identity provider, login/account routes, D1/R2 binding, checkout, payment provider, webhook endpoint or paid download route is active.
 - All 11 runnable packages remain **All Rights Reserved**. Publisher attestation is pending, trusted rights keyring/approval is empty, and no external-use/commercial-use licence is granted.
 - No login provider, production identity key, production D1/R2 binding, checkout, payment provider, or public/private paid download route is active.
 
@@ -236,10 +240,11 @@ Maintain a truthful record for route/package counts, CI durations, Preview/produ
 
 ## 7. Current next sequence
 
-1. Finalize PR #78, rebase onto current main, exact-head CI/Preview, resolve review notes and merge.
-2. Finish PR #80's exact-head CI, resolve defects and cross-account/refund/R2 review; rebase onto merged PR #78/main and merge only when checks pass.
-3. Update authoritative docs and close Issue #79 only when every engineering acceptance is met.
-4. Continue buyer experience and package provenance batches from remaining roadmap; do not redo completed product work.
-5. Keep rights/seller/tax/customer policy as explicit external gates; do not enable payment or downloads ahead of them.
+1. Complete the current VibeFather detail-level benchmark and synchronise the audit, roadmap, progress log and continuity handoff.
+2. Start the next product-code batch with homepage/catalogue first-impression UX, then an individual 11-detail conversion pass; each page may have its own visual direction while retaining shared accessibility/navigation primitives.
+3. Grow runnable inventory by converting the four concepts or retiring them, then add distinct buyer jobs toward 15 → 25 → 40 runnable packages. Every new kit requires a real demo, design specification, source manifest, docs, tests, responsive evidence and provenance.
+4. Add MCP and CLI as adapters over the canonical Package Schema after stable search/get/version/rights contracts are tested across Skill, Registry, ZIP and Markdown.
+5. Continue production account/payment/private-delivery activation only after rights-owner approval and seller/tax/consumer/privacy/support readiness. PR #78 and #80 are engineering foundations, not activation.
+6. Preserve one exact-head CI per coherent batch; Preview only for runtime/build changes; do not rerun merely to watch progress or treat non-runtime Preview skips as remote deployment acceptance.
 
 **Non-negotiable:** a green pipeline means tested code behaved as asserted. It does not prove legal ownership, commercial permission, seller eligibility, customer demand or production readiness.

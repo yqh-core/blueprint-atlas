@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const releaseScript=fileURLToPath(new URL("../scripts/validate-release-authorization.mjs",import.meta.url));
-const packageIds=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio","forma-modular-desk-configurator","tracepath-api-lifecycle-explainer"];
+const packageIds=["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio","forma-modular-desk-configurator","tracepath-api-lifecycle-explainer","fieldnote-pwa"];
 const approvalRef="rights/approvals/fixture-owner-approval-001.json";
 const version="1.0.0";
 function blobHash(content){const b=Buffer.isBuffer(content)?content:Buffer.from(content);return createHash("sha1").update("blob "+b.length+String.fromCharCode(0)).update(b).digest("hex");}
@@ -95,8 +95,8 @@ test("rejects an approval present in the signed revocation registry",async()=>{ 
 test("binds approval to the exact current source inventory",async()=>{
  await rejects({inventoryMatch:false},/sourceInventory.sourceCommit|sourceInventory.filesSha256/);
 });
-test("binds approval to the exact ten runnable package IDs",async()=>{
- await rejects({allIds:false},/exact ten runnable package IDs/);
+test("binds approval to the exact canonical runnable package IDs",async()=>{
+ await rejects({allIds:false},/exact package IDs in the canonical source inventory/);
 });
 test("binds approval to the root and every package/shared asset fingerprint",async()=>{
  await rejects({rootMatch:false},/root licence hash/);
@@ -116,7 +116,7 @@ test("rejects package manifests that are not explicitly confirmed and licensed",
 });
 test("accepts only a complete internally consistent ten-package fixture",async()=>{
  const r=await runFixture();assert.equal(r.status,0,out(r));const data=JSON.parse(r.stdout);
- assert.equal(data.approvedPackageIds.length,10);assert.equal(data.licenceVersion,version);
+ assert.equal(data.approvedPackageIds.length,packageIds.length);assert.equal(data.licenceVersion,version);
  assert.equal(data.approvalReference,approvalRef);assert.equal(data.approvalId,"fixture-owner-approval-001");
  assert.equal(data.rightsOwner,"Fixture Rights Owner Ltd");assert.match(data.sourceTreeSha,/^[a-f0-9]{40}$/);
  assert.equal(data.signingKeyId,"fixture-owner-key");

@@ -919,3 +919,5 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Added `schemas/payment-event.schema.v1.json` for normalized provider event metadata, payload digests and processing status. Future persistence must enforce a unique `(provider, eventId)` key and must not store webhook secrets or raw payment payloads in the grant record.
 - Added tests for malformed grants, unsupported schema versions, permission boundaries, project/seat scope consistency, payment reference tuple and the schema contracts.
 - PR #72 is the active implementation batch; no account, checkout, payment provider, public source release or paid entitlement has been activated.
+
+- Optimized PR Preview acceptance with a tested runtime-input classifier: exact-SHA Cloudflare Preview smoke is required when site/blueprint/asset/Worker/build inputs change; docs, rights governance, tests and other non-runtime PRs skip remote Preview while retaining full CI. This prevents a non-deployable documentation/tooling batch from failing solely because Cloudflare did not publish a Preview URL.

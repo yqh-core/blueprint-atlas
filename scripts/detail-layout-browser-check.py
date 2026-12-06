@@ -27,6 +27,8 @@ class StaticHandler(SimpleHTTPRequestHandler):
 
 def assert_readable_content(page, package_id: str, viewport_name: str) -> None:
     selectors = [
+        ".detail-hero-copy h1",
+        ".detail-lede",
         ".detail-section-heading h2",
         ".detail-section-heading>p",
         ".detail-section>p",
@@ -34,6 +36,8 @@ def assert_readable_content(page, package_id: str, viewport_name: str) -> None:
         ".detail-buyer-decision-heading h2",
         ".detail-buyer-decision-heading p",
         ".detail-buyer-card p",
+        ".detail-primary-goal strong",
+        ".detail-facts strong",
         ".detail-callout p",
         ".detail-requirements p",
         ".detail-page-map li strong",

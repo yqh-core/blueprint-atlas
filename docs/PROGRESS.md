@@ -921,3 +921,13 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - PR #72 is the active implementation batch; no account, checkout, payment provider, public source release or paid entitlement has been activated.
 
 - Optimized PR Preview acceptance with a tested runtime-input classifier: exact-SHA Cloudflare Preview smoke is required when site/blueprint/asset/Worker/build inputs change; docs, rights governance, tests and other non-runtime PRs skip remote Preview while retaining full CI. This prevents a non-deployable documentation/tooling batch from failing solely because Cloudflare did not publish a Preview URL.
+
+
+## 2026-12-06 — D1 commerce ledger preparation
+
+- PR #72 merged as `b7f4d6e82776fd66f0396fed412fdd2179ae58f1`; exact-head CI Run #47587528923 passed 91 Node tests, build/HTTP smoke, Worker dry-run, ZIP/SHA verification, clean Registry/Skill consumer installs, all 11 package Chromium suites, homepage, responsive detail compositions and comparison acceptance. Preview Run #47587448851 succeeded with an explicit non-runtime skip.
+- Added `migrations/0001_commerce_ledger.sql` as an unapplied Cloudflare D1 migration for orders, normalized payment events and entitlement grants.
+- Database constraints enforce unique provider/event IDs, immutable order price/package snapshots, immutable grant scope, and a grant-to-paid-order match on licensee/package/version/licence.
+- Added in-memory SQLite migration tests for idempotency, paid-order prerequisites, scope mismatch, immutable snapshots, event digest and invalid order state.
+- The migration is not applied; no D1 binding, account service, payment provider, checkout or paid download endpoint is active. All 11 packages remain All Rights Reserved pending rights-owner attestation.
+- PR #73 is the active migration-review batch; exact-head CI is required. Remote Preview is scoped out because this migration and its tests do not change deployed Worker/build inputs.

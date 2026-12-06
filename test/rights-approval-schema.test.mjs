@@ -13,6 +13,9 @@ test("rights approval schema requires signed versioned approvals and complete fi
  assert.equal(schema.$schema,"https://json-schema.org/draft/2020-12/schema");
  assert.equal(schema.additionalProperties,false);
  assert.equal(schema.properties.schemaVersion.const,"1.1.0");
+ assert.ok(new RegExp(schema.properties.licenseVersion.pattern).test("1.0.0"));
+ assert.ok(new RegExp(schema.properties.licenseVersion.pattern).test("1.2.3-beta.1"));
+ assert.equal(new RegExp(schema.properties.licenseVersion.pattern).test("1x0x0"),false);
  assert.deepEqual(schema.properties.status.enum,["pending","approved","revoked"]);
  assert.ok(schema.required.includes("signature"));
  assert.equal(schema.properties.signature.properties.algorithm.const,"Ed25519");

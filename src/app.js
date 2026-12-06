@@ -1,8 +1,9 @@
-import { blueprints, categories, taxonomyGroups, filterBlueprints, buildBlueprintPrompt, buildProjectArtifacts } from "./catalog.mjs";
+import { blueprints, categories, taxonomyGroups, buyerIntentPaths, filterBlueprints, buildBlueprintPrompt, buildProjectArtifacts } from "./catalog.mjs";
 
 const grid = document.querySelector("#blueprint-grid");
 const filterRow = document.querySelector("#filter-row");
 const tagFilterRow = document.querySelector("#tag-filter-row");
+const buyerIntentPathsRow = document.querySelector("#buyer-intent-paths");
 const searchInput = document.querySelector("#search-input");
 const sortSelect = document.querySelector("#sort-select");
 const evidenceSelect = document.querySelector("#evidence-select");
@@ -99,6 +100,21 @@ function renderCardPreview(item) {
   return previewMarkup(item.preview);
 }
 
+function renderBuyerIntentPaths() {
+  buyerIntentPathsRow.innerHTML = buyerIntentPaths.map((path, index) => {
+    const count = filterBlueprints(blueprints, { tags: [path.tag] }).length;
+    const active = activeTags.has(path.tag);
+    return `<button class="buyer-intent-card${active ? " active" : ""}" type="button"
+      data-intent-tag="${escapeHTML(path.tag)}" data-match-count="${count}"
+      aria-pressed="${active}" ${count === 0 ? "disabled" : ""}>
+      <span class="buyer-intent-index">${String(index + 1).padStart(2, "0")}</span>
+      <strong>${escapeHTML(path.label)}</strong>
+      <span class="buyer-intent-description">${escapeHTML(path.description)}</span>
+      <span class="buyer-intent-meta"><small>${count} matching ${count === 1 ? "blueprint" : "blueprints"}</small><b aria-hidden="true">↗</b></span>
+    </button>`;
+  }).join("");
+}
+
 function renderFilters() {
   const baseFilters = {
     query: searchInput.value,
@@ -143,6 +159,7 @@ function renderFilters() {
   clearFiltersInline.hidden = activeFilterCount === 0;
   clearFiltersInline.textContent = activeFilterCount ? `Clear all (${activeFilterCount})` : "Clear all";
   clearSearchButton.hidden = !searchInput.value.trim();
+  renderBuyerIntentPaths();
 }
 
 function renderCards() {
@@ -164,6 +181,8 @@ function renderCards() {
     const demoAction = item.demoUrl
       ? `<a class="card-demo-action" href="${escapeHTML(item.demoUrl)}" aria-label="Try live demo for ${escapeHTML(item.title)}">Try demo <span aria-hidden="true">↗</span></a>`
       : '<span class="card-concept-action">Concept brief</span>';
+    const stackLabel = item.stack.split(/[·;]/, 1)[0].trim();
+    const stackHeading = item.evidenceLevel === "automated-verified" ? "BUILD BASE" : "PROPOSED STACK";
     return `
     <article class="blueprint-card" data-blueprint-card="${escapeHTML(item.id)}">
       ${renderCardPreview(item)}
@@ -175,6 +194,7 @@ function renderCards() {
           <div class="card-context-row"><span>BEST FOR</span><p>${escapeHTML(audience)}</p></div>
           <div class="card-context-row"><span>OUTCOME</span><p>${escapeHTML(item.goal)}</p></div>
         </div>
+        <div class="card-build-base"><span>${stackHeading}</span><strong title="${escapeHTML(item.stack)}">${escapeHTML(stackLabel)}</strong></div>
         <div class="card-footer">
           <div class="card-tags">${item.tags.slice(0, 2).map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div>
           <div class="card-actions">
@@ -233,6 +253,28 @@ function openBlueprint(id) {
     </div>`;
   dialog.showModal();
 }
+
+buyerIntentPathsRow.addEventListener("click", event => {
+  const button = event.target.closest("[data-intent-tag]");
+  if (!button) return;
+  activeCategory = "All";
+  activeTags = new Set([button.dataset.intentTag]);
+  searchInput.value = "";
+  sortSelect.value = "relevance";
+  evidenceSelect.value = "All";
+  renderLibrary();
+  document.querySelector(".results-line").scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "start"
+  });
+});
+document.querySelector("#browse-all-intents").addEventListener("click", () => {
+  clearFilters();
+  document.querySelector("#library-toolbar").scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "start"
+  });
+});
 
 filterRow.addEventListener("click", event => {
   const button = event.target.closest("[data-category]");

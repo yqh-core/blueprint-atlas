@@ -31,7 +31,7 @@ const requiredStrings = [
 ];
 const requiredArrays = [
   "features", "sections", "risks", "variables", "packageFiles", "integrationCostDrivers",
-  "quickStartSteps", "demoWalkthrough", "technicalBoundaries", "troubleshooting",
+  "quickStartSteps", "quickStartResults", "demoWalkthrough", "technicalBoundaries", "troubleshooting",
   "prerequisites", "productionHandoff"
 ];
 const requiredPackageFiles = [
@@ -68,6 +68,8 @@ for (const item of runnable) {
   }
   if (item.previewMode === "live-embed") assert.ok(item.demoUrl?.startsWith("/blueprints/"), `${item.id}: live preview must point to its runnable package route`);
   assert.ok(item.quickStartSteps.length >= 3, `${item.id}: add at least three task-oriented quick-start steps`);
+  assert.equal(item.quickStartResults.length, item.quickStartSteps.length, `${item.id}: every quick-start action needs one expected result`);
+  assert.ok(item.quickStartResults.every(result => typeof result === "string" && result.trim().length >= 35), `${item.id}: expected results must be useful, specific guidance`);
   assert.ok(item.demoWalkthrough.length >= 3, `${item.id}: add a guided demo walkthrough`);
   assert.ok(item.technicalBoundaries.length >= 2, `${item.id}: explain what is and is not implemented`);
   assert.ok(item.troubleshooting.length >= 2, `${item.id}: add practical troubleshooting guidance`);

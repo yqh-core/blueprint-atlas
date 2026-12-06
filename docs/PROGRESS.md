@@ -1,3 +1,13 @@
+## 2026-12-06 — Guided first-run tutorials across all 11 runnable product pages
+
+- Started from merged PR #85 main SHA 59bf94ddf5d49ff9f156e013ef543fe9139089a1; PR #85 exact-head CI Run 47628286997 and exact-SHA Preview Run 47628286932 both passed.
+- Added product-specific quickStartResults to all 11 runnable catalogue entries. Every quick-start action now has a paired observable expected result, including local-only, sample-data, offline, checkout, booking and telemetry boundaries.
+- Reworked generated detail pages to present a guided first run directly after buyer fit and the real demo, before long-form technical documentation. Each step separates ACTION from EXPECTED RESULT.
+- Added responsive step cards while preserving distinct product art direction.
+- Strengthened the catalogue quality validator and added unit plus desktop/mobile browser assertions for result parity, readability and placement.
+- Updated docs/DETAIL-PAGE-SYSTEM.md and the authoritative continuity handoff. CI/Preview are pending; no production deployment is claimed.
+- Rights remain unchanged: All Rights Reserved; no public downloads or commercial-use permissions.
+
 ## 2026-12-06 — VibeFather parity audit and buyer-discovery/search batch
 
 - Resumed from main c9834905c9d9259b172e26830746bf951dbdfc45; production runtime remains PR #83 source 45397a0dd5b92241d6f4a1929f6499f1c017650b, with Online Deployment Acceptance Run 47622070398 confirming 81 routes.

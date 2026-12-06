@@ -1755,3 +1755,21 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
   .card-footer { align-items: flex-start; }
   .card-actions { width: 100%; justify-content: flex-start; margin-left: 0; }
 }
+
+
+/* Guided first run: pair each action with the observable result for buyers. */
+.detail-quick-start-shell{display:grid;grid-template-columns:minmax(190px,.62fr) minmax(0,1.38fr);gap:clamp(1.5rem,4vw,3.5rem);padding-block:2.6rem 2.9rem;border-bottom:1px solid #d8d1c5}
+.detail-quick-start-heading{align-self:start}
+.detail-quick-start-heading>span{color:#9a543f;font:600 .63rem/1.4 var(--font-mono,monospace);letter-spacing:.12em}
+.detail-quick-start-heading h2{margin:.65rem 0 .7rem;color:#34312c;font:500 clamp(1.8rem,3vw,2.7rem)/1.08 var(--font-display,Georgia,serif);letter-spacing:-.04em}
+.detail-quick-start-heading p{max-width:27rem;margin:0;color:#70695f;font-size:.83rem;line-height:1.7}
+.detail-quick-start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;padding:0;margin:0;list-style:none}
+.detail-quick-start-step{min-width:0;display:grid;grid-template-columns:48px minmax(0,1fr);gap:.8rem;padding:1rem;background:#f1ede4;border:1px solid #ded6c9}
+.detail-quick-start-index{padding-top:.15rem;color:#9a543f;font:600 .62rem/1.4 var(--font-mono,monospace);letter-spacing:.06em}
+.detail-quick-start-step>div{min-width:0}
+.detail-quick-start-step strong{display:block;color:#6f6557;font:600 .58rem/1.4 var(--font-mono,monospace);letter-spacing:.1em}
+.detail-quick-start-step p{margin:.25rem 0 .75rem;color:#514c44;font-size:.78rem;line-height:1.62;overflow-wrap:anywhere}
+.detail-quick-start-step p:last-child{margin-bottom:0;color:#283d32}
+#quick-start{scroll-margin-top:104px}
+@media(max-width:900px){.detail-quick-start-shell{grid-template-columns:1fr;gap:1.2rem}.detail-quick-start-heading p{max-width:48rem}}
+@media(max-width:560px){.detail-quick-start-shell{padding-block:1.8rem 2rem}.detail-quick-start{grid-template-columns:1fr;gap:.55rem}.detail-quick-start-step{grid-template-columns:43px minmax(0,1fr);gap:.65rem;padding:.85rem}.detail-quick-start-step p{font-size:.76rem}}

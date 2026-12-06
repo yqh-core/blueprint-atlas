@@ -1894,3 +1894,44 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
     object-fit: contain;
   }
 }
+
+
+/* Buyer-job discovery: short, metadata-backed routes into the canonical catalogue. */
+.buyer-intent-panel{margin:25px 0;padding:18px 19px 19px;border:1px solid #dedbd1;border-radius:8px;background:#f2f0e9}
+.buyer-intent-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:13px}
+.buyer-intent-heading>div>span{color:#9a543f;font:8px var(--mono);letter-spacing:.12em}
+.buyer-intent-heading p{margin:5px 0 0;color:#727d82;font-size:10px;line-height:1.55}
+.buyer-intent-reset{flex:0 0 auto;border:0;padding:5px 0 5px 8px;background:transparent;color:var(--coral-dark);font:8px var(--mono);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.buyer-intent-reset:hover{color:var(--ink)}
+.buyer-intent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.buyer-intent-card{display:grid;min-width:0;grid-template-columns:27px minmax(0,1fr);grid-template-rows:auto auto auto;gap:4px 9px;padding:12px 13px 11px;border:1px solid #ddd9ce;border-radius:6px;background:#faf9f4;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease}
+.buyer-intent-card:hover{transform:translateY(-2px);border-color:#b9b1a2;box-shadow:0 7px 15px rgba(29,43,59,.06)}
+.buyer-intent-card:focus-visible,.buyer-intent-reset:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.buyer-intent-index{grid-column:1;grid-row:1/4;padding-top:1px;color:#ae735f;font:9px var(--mono)}
+.buyer-intent-card>strong{min-width:0;color:#26394a;font-size:10px;line-height:1.35;font-weight:720}
+.buyer-intent-description{display:-webkit-box;min-width:0;overflow:hidden;color:#77818a;font-size:8px;line-height:1.5;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.buyer-intent-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px;color:#7f8c84}
+.buyer-intent-meta small{color:#849087;font:7px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.buyer-intent-meta b{color:var(--coral-dark);font-size:12px;font-weight:500}
+.buyer-intent-card.active{border-color:var(--ink);background:#e8e9e1;box-shadow:inset 0 0 0 1px rgba(34,53,69,.12)}
+.buyer-intent-card.active .buyer-intent-meta small{color:#435d4d}
+.buyer-intent-card:disabled{opacity:.45;cursor:not-allowed}
+.card-build-base{display:flex;align-items:baseline;gap:9px;min-width:0;margin-top:12px;padding-top:9px;border-top:1px solid #eceae2}
+.card-build-base>span{flex:0 0 auto;color:#9a8e7d;font:7px var(--mono);letter-spacing:.08em}
+.card-build-base>strong{display:block;min-width:0;overflow:hidden;color:#5c6d78;font-size:8px;font-weight:650;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){
+  .buyer-intent-panel{margin:18px 0 22px;padding:15px 13px}
+  .buyer-intent-heading{align-items:flex-start;flex-direction:column;gap:7px}
+  .buyer-intent-reset{padding-left:0}
+  .buyer-intent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .buyer-intent-card{grid-template-columns:22px minmax(0,1fr);gap:4px 7px;padding:11px 10px}
+  .buyer-intent-card>strong{font-size:9px}
+  .buyer-intent-description{font-size:7px}
+  .card-build-base{gap:6px}
+  .card-build-base>span{font-size:6px}
+  .card-build-base>strong{font-size:7px}
+}
+@media(max-width:390px){
+  .buyer-intent-grid{grid-template-columns:1fr}
+  .buyer-intent-card{grid-template-columns:27px minmax(0,1fr)}
+}

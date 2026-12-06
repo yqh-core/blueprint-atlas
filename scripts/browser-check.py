@@ -58,10 +58,12 @@ def source_bundle() -> tuple[str, str, str, str]:
         preview_data[slug] = f"data:image/webp;base64,{image}"
         html = html.replace(f"/assets/previews/{slug}-desktop.webp", preview_data[slug])
         mobile_image = base64.b64encode((ROOT / "assets" / "previews" / f"{slug}-mobile.webp").read_bytes()).decode("ascii")
-        html = html.replace(f"/assets/previews/{slug}-mobile.webp", f"data:image/webp;base64,{mobile_image}")
+        mobile_preview_data = f"data:image/webp;base64,{mobile_image}"
+        html = html.replace(f"/assets/previews/{slug}-mobile.webp", mobile_preview_data)
         catalog_path = f"/assets/previews/{slug}-desktop.webp"
+        mobile_catalog_path = f"/assets/previews/{slug}-mobile.webp"
         catalog = (ROOT / "src" / "catalog.mjs").read_text(encoding="utf-8") if "catalog" not in locals() else catalog
-        catalog = catalog.replace(catalog_path, preview_data[slug])
+        catalog = catalog.replace(catalog_path, preview_data[slug]).replace(mobile_catalog_path, mobile_preview_data)
     app = (ROOT / "src" / "app.js").read_text(encoding="utf-8")
 
     html = html.replace('<link rel="stylesheet" href="/styles.css">', "")
@@ -179,7 +181,7 @@ def main() -> None:
             page.add_script_tag(content=script)
 
             assert page.title() == "Blueprint Atlas — Build from a better starting point"
-            assert re.sub(r"\s+", " ", page.locator("h1").inner_text()).strip() == "Build a better website. Start with a real blueprint."
+            assert re.sub(r"\s+", " ", page.locator("h1").inner_text()).strip() == "Build around the job. Start with a real blueprint."
             assert page.locator("body").get_attribute("class") == "home-page"
             hero_theme = page.locator(".hero").evaluate("""element => ({
                 backdrop: getComputedStyle(element, "::before").backgroundImage,
@@ -197,6 +199,13 @@ def main() -> None:
             assert page.locator("#search-input").get_attribute("aria-describedby") == "search-help"
             assert "All search terms must match" in page.locator("#search-help").inner_text()
             assert page.locator("#blueprint-grid .card-demo-action").count() == runnable_total
+            assert page.locator("#blueprint-grid .card-build-base").count() == catalogue_total
+            assert page.locator("#blueprint-grid .card-build-base > span").evaluate_all(
+                "labels => labels.every(label => label.textContent === 'BUILD BASE' || label.textContent === 'PROPOSED STACK')"
+            )
+            assert page.locator("#blueprint-grid .card-build-base > span").evaluate_all(
+                "labels => [...labels].filter(label => label.textContent === 'BUILD BASE').length === 11"
+            )
             fieldnote_card = page.locator('[data-blueprint-card="fieldnote-pwa"]')
             assert fieldnote_card.locator(".card-context-row").count() == 2
             assert "BEST FOR" in fieldnote_card.locator(".card-context-row").nth(0).inner_text()
@@ -222,23 +231,41 @@ def main() -> None:
                 "/blueprint/service-agency-leadgen-kit/",
             ]
             assert page.locator(".hero-preview-image").count() == 4
-            workflow_shortcuts = page.locator(".workflow-shortcut")
-            assert workflow_shortcuts.count() == 4
-            assert [workflow_shortcuts.nth(index).get_attribute("href") for index in range(4)] == [
-                "/blueprint/commerce-store/",
-                "/blueprint/analytics-dashboard/",
-                "/blueprint/local-booking/",
-                "/blueprint/creator-portfolio/",
+            buyer_intents = page.locator("#buyer-intent-paths [data-intent-tag]")
+            expected_intent_tags = [
+                "Product launch", "Lead generation", "Sell online",
+                "Book appointments", "Explain a workflow", "Work offline"
             ]
-            assert [workflow_shortcuts.nth(index).locator("strong").inner_text() for index in range(4)] == [
-                "Sell online", "Run operations", "Take bookings", "Show your work"
-            ]
-            for index, slug in enumerate(["commerce-storefront", "operations-dashboard", "appointment-booking", "creative-portfolio"]):
-                preview_image = workflow_shortcuts.nth(index).locator("img.workflow-shortcut-preview")
-                assert preview_image.count() == 1
-                assert preview_image.get_attribute("alt") and "real browser capture" in preview_image.get_attribute("alt").lower()
-                assert preview_image.evaluate("image => image.complete && image.naturalWidth > 0"), f"{slug} homepage screenshot must load"
-                assert preview_image.get_attribute("src").startswith("data:image/webp;base64,"), f"{slug} screenshot should be embedded in the isolated browser fixture"
+            assert buyer_intents.count() == len(expected_intent_tags)
+            assert [buyer_intents.nth(index).get_attribute("data-intent-tag") for index in range(len(expected_intent_tags))] == expected_intent_tags
+            for tag in expected_intent_tags:
+                intent_button = page.locator(f'#buyer-intent-paths [data-intent-tag="{tag}"]')
+                expected_count = tag_filter_count(page, tag)
+                assert intent_button.get_attribute("data-match-count") == str(expected_count), f"{tag} count must derive from the catalogue"
+                intent_button.click()
+                assert page.locator(".blueprint-card").count() == expected_count, f"{tag} must show its real catalogue matches"
+                assert page.locator(f'#tag-filter-row [data-tag="{tag}"]').get_attribute("aria-pressed") == "true"
+                page.locator("#browse-all-intents").click()
+                assert page.locator(".blueprint-card").count() == catalogue_total
+            for asset_slug, blueprint_id in [
+                ("commerce-storefront", "commerce-store"),
+                ("operations-dashboard", "analytics-dashboard"),
+                ("appointment-booking", "local-booking"),
+                ("creative-portfolio", "creator-portfolio"),
+            ]:
+                preview_image = page.locator(f'[data-blueprint-card="{blueprint_id}"] .preview-capture-picture img.preview-asset')
+                assert preview_image.count() == 1, f"{asset_slug} must retain a real browser capture on its catalogue card"
+                preview_image.scroll_into_view_if_needed()
+                assert preview_image.get_attribute("alt") and "browser-captured" in preview_image.get_attribute("alt").lower()
+                preview_image.evaluate("image => image.loading = 'eager'")
+                preview_image.evaluate("image => image.decode()")
+                assert preview_image.evaluate("image => image.complete && image.naturalWidth > 0"), f"{asset_slug} desktop capture must load"
+                assert preview_image.get_attribute("src").startswith("data:image/webp;base64,"), f"{asset_slug} desktop capture must be embedded in the isolated browser fixture"
+                mobile_source = preview_image.locator("xpath=../source")
+                assert mobile_source.count() == 1, f"{asset_slug} must retain a matched mobile capture"
+                assert mobile_source.get_attribute("media") == "(max-width: 760px)", f"{asset_slug} mobile capture media query must be explicit"
+                assert mobile_source.get_attribute("srcset").startswith("data:image/webp;base64,"), f"{asset_slug} mobile capture must be embedded in the isolated browser fixture"
+                assert preview_image.evaluate("image => image.currentSrc === image.src"), f"{asset_slug} desktop viewport must select its desktop capture"
             for position in ["json-workbench", "devtool-launch-kit", "micro-saas-marketing-kit", "service-agency-leadgen-kit"]:
                 preview = page.locator(f".preview-sprite.sprite-{position}")
                 assert preview.count() == 1
@@ -465,8 +492,15 @@ def main() -> None:
 
             page.set_viewport_size({"width": 390, "height": 844})
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-            assert page.locator(".workflow-shortcut-preview").count() == 4
-            assert page.locator(".workflow-shortcut-preview").evaluate_all("images => images.every(image => image.complete && image.naturalWidth > 0 && image.getBoundingClientRect().width <= window.innerWidth)")
+            assert page.locator("#buyer-intent-paths [data-intent-tag]").count() == 6
+            assert page.locator("#buyer-intent-paths").evaluate("element => element.getBoundingClientRect().width <= window.innerWidth && element.scrollWidth <= element.clientWidth")
+            page.locator(".preview-capture-picture img.preview-asset").evaluate_all("images => images.forEach(image => image.loading = 'eager')")
+            for index in range(page.locator(".preview-capture-picture img.preview-asset").count()):
+                image = page.locator(".preview-capture-picture img.preview-asset").nth(index)
+                image.scroll_into_view_if_needed()
+                image.evaluate("image => image.decode()")
+            assert page.locator(".preview-capture-picture img.preview-asset").evaluate_all("images => images.every(image => { const source = image.parentElement.querySelector('source'); return source && window.matchMedia(source.media).matches && source.srcset.startsWith('data:image/webp;base64,') && image.currentSrc === source.srcset && image.complete && image.naturalWidth > 0 && image.getBoundingClientRect().width <= window.innerWidth; })")
+            page.evaluate("window.scrollTo(0, 0)")
             page.locator(".mobile-nav-toggle").click()
             assert page.locator(".mobile-nav-toggle").get_attribute("aria-expanded") == "true"
             page.locator(".mobile-nav-toggle").click()

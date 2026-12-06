@@ -535,6 +535,15 @@ export const taxonomyGroups = [
  {id:"stack",label:"Stack",hint:"Which implementation foundation does it use?",collapsed:true,tags:["Static HTML & CSS","Browser JavaScript","Vite","TypeScript","SVG","Markdown","Service Worker","IndexedDB","Web App Manifest","Vanilla JavaScript"]}
 ];
 
+export const buyerIntentPaths = [
+  { id: "launch", label: "Launch a product", description: "Explain the offer and guide visitors toward a meaningful first action.", tag: "Product launch" },
+  { id: "leads", label: "Generate qualified leads", description: "Show expertise, clarify fit and prepare a useful project enquiry.", tag: "Lead generation" },
+  { id: "commerce", label: "Sell online", description: "Present products, guide choices and prepare a clear local cart flow.", tag: "Sell online" },
+  { id: "booking", label: "Take bookings", description: "Help guests choose a service and prepare an appointment request.", tag: "Book appointments" },
+  { id: "explain", label: "Explain a workflow", description: "Make a technical process or product journey easier to inspect.", tag: "Explain a workflow" },
+  { id: "offline", label: "Work offline", description: "Capture field activity when a reliable network is not guaranteed.", tag: "Work offline" }
+];
+
 
 
 export function filterBlueprints(items, { query = "", category = "All", sort = "featured", tags = [], evidence = "All" } = {}) {

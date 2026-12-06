@@ -42,8 +42,8 @@
     <section class="hero shell" id="top">
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-dot"></span> Website blueprints for AI builders <span class="eyebrow-line"></span> <span class="eyebrow-index">BUILD SYSTEMS / 001</span></div>
-        <h1>Build a better website.<br><em>Start with a real blueprint.</em></h1>
-        <p class="hero-lede">Browse original website patterns, open working demos and inspect the source before you build. Then give your coding agent a clear brief, a maintainable starting point and concrete release checks.</p>
+        <h1>Build around the job.<br><em>Start with a real blueprint.</em></h1>
+        <p class="hero-lede">Choose by the outcome you need, not a visual trend. Try runnable examples, inspect each package's audience, build base and known limits, then adapt a clear brief for your coding agent.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#library">Browse blueprints <span aria-hidden="true">↗</span></a>
           <a class="button button-quiet" href="/blueprints/json-workbench/">Open a live demo <span aria-hidden="true">↗</span></a>
@@ -93,43 +93,19 @@
     <section class="section shell library-section" id="library">
       <div class="section-heading">
         <div><div class="eyebrow eyebrow-dark">THE LIBRARY <span class="eyebrow-index">01 / DISCOVER</span></div><h2>Find a pattern.<br><em>Make it yours.</em></h2></div>
-        <p>Each blueprint starts with a business outcome, not a trendy visual. Browse a pattern, inspect its build brief and adapt the prompt to your product.</p>
+        <p>Start with the result you need. Choose a buyer job to narrow the catalogue, then inspect the matching demos, implementation bases, evidence and known limits.</p>
       </div>
-      <div class="workflow-shortcuts-heading">
-        <span>MORE RUNNABLE STARTING POINTS</span>
-        <p>Explore four complete examples for commerce, operations, booking and portfolio workflows.</p>
+      <div class="buyer-intent-panel">
+        <div class="buyer-intent-heading">
+          <div>
+            <span>START WITH THE JOB</span>
+            <p>Pick the closest outcome. Each path filters the live catalogue using its actual package metadata.</p>
+          </div>
+          <button class="buyer-intent-reset" id="browse-all-intents" type="button">Browse all blueprints <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="buyer-intent-grid" id="buyer-intent-paths" role="group" aria-label="Choose a buyer job"></div>
       </div>
-      <nav class="workflow-shortcuts" aria-label="Explore four featured runnable kits">
-        <a class="workflow-shortcut" href="/blueprint/commerce-store/">
-          <span class="workflow-shortcut-index">05 / COMMERCE</span>
-          <picture class="workflow-shortcut-media"><source media="(max-width: 600px)" srcset="/assets/previews/commerce-storefront-mobile.webp"><img class="workflow-shortcut-preview" src="/assets/previews/commerce-storefront-desktop.webp" alt="FORMA Objects commerce storefront — real browser capture" width="1440" height="1000" loading="lazy" decoding="async"></picture>
-          <strong>Sell online</strong>
-          <span>Explore collections, product variants and a local cart flow.</span>
-          <b>Open FORMA Objects <i aria-hidden="true">↗</i></b>
-        </a>
-        <a class="workflow-shortcut" href="/blueprint/analytics-dashboard/">
-          <span class="workflow-shortcut-index">06 / OPERATIONS</span>
-          <picture class="workflow-shortcut-media"><source media="(max-width: 600px)" srcset="/assets/previews/operations-dashboard-mobile.webp"><img class="workflow-shortcut-preview" src="/assets/previews/operations-dashboard-desktop.webp" alt="Northstar operations dashboard — real browser capture" width="1440" height="1000" loading="lazy" decoding="async"></picture>
-          <strong>Run operations</strong>
-          <span>Review service health, triage incidents and export reports.</span>
-          <b>Open Northstar Ops <i aria-hidden="true">↗</i></b>
-        </a>
-        <a class="workflow-shortcut" href="/blueprint/local-booking/">
-          <span class="workflow-shortcut-index">07 / BOOKING</span>
-          <picture class="workflow-shortcut-media"><source media="(max-width: 600px)" srcset="/assets/previews/appointment-booking-mobile.webp"><img class="workflow-shortcut-preview" src="/assets/previews/appointment-booking-desktop.webp" alt="Stillpoint Studio appointment booking — real browser capture" width="1440" height="1000" loading="lazy" decoding="async"></picture>
-          <strong>Take bookings</strong>
-          <span>Choose a service and time, then preview an appointment request.</span>
-          <b>Open Stillpoint Studio <i aria-hidden="true">↗</i></b>
-        </a>
-        <a class="workflow-shortcut" href="/blueprint/creator-portfolio/">
-          <span class="workflow-shortcut-index">08 / PORTFOLIO</span>
-          <picture class="workflow-shortcut-media"><source media="(max-width: 600px)" srcset="/assets/previews/creative-portfolio-mobile.webp"><img class="workflow-shortcut-preview" src="/assets/previews/creative-portfolio-desktop.webp" alt="Aster Studio creative portfolio — real browser capture" width="1440" height="1000" loading="lazy" decoding="async"></picture>
-          <strong>Show your work</strong>
-          <span>Filter case studies, explain your process and prepare an enquiry.</span>
-          <b>Open Aster Studio <i aria-hidden="true">↗</i></b>
-        </a>
-      </nav>
-      <div class="library-toolbar">
+      <div class="library-toolbar" id="library-toolbar">
         <label class="search-box"><span class="sr-only">Search blueprints</span><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search by task, audience, feature or stack…" aria-describedby="search-help" autocomplete="off"><span class="sr-only" id="search-help">All search terms must match. Terms can match across a blueprint title, audience, goal, features, tags or technical stack.</span><button class="search-clear" id="clear-search" type="button" aria-label="Clear search" hidden>×</button><kbd>/</kbd></label>
         <label class="sort-control"><span>Sort</span><select id="sort-select"><option value="relevance" selected>Best match</option><option value="featured">Featured</option><option value="alpha">Name A–Z</option><option value="newest">Recently added</option></select></label>
         <label class="evidence-control"><span>Evidence</span><select id="evidence-select"><option value="All">All evidence</option><option value="concept">Concept</option><option value="built">Built</option><option value="automated-verified">Automated checks</option></select></label>

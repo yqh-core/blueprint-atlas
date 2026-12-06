@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { blueprints, categories, quickTags, taxonomyGroups, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "../src/catalog.mjs";
+import { blueprints, categories, quickTags, taxonomyGroups, buyerIntentPaths, filterBlueprints, buildBlueprintPrompt, buildCustomBrief } from "../src/catalog.mjs";
 
 test("catalog has unique, complete blueprint records", () => {
   const ids = blueprints.map(item => item.id);
@@ -114,6 +114,20 @@ test("custom brief applies safe defaults and includes release gates", () => {
   assert.match(prompt, /Report automated results separately/);
 });
 
+
+test("buyer-intent entry paths use distinct, grounded use-case tags with real catalogue matches", () => {
+  const useCases = taxonomyGroups.find(group => group.id === "use-case");
+  assert.ok(useCases);
+  assert.equal(buyerIntentPaths.length, 6);
+  assert.equal(new Set(buyerIntentPaths.map(path => path.id)).size, buyerIntentPaths.length);
+  assert.equal(new Set(buyerIntentPaths.map(path => path.tag)).size, buyerIntentPaths.length);
+  for (const path of buyerIntentPaths) {
+    assert.ok(path.label.trim(), `${path.id}: buyer intent needs a clear label`);
+    assert.ok(path.description.length >= 45, `${path.id}: buyer intent needs useful context`);
+    assert.ok(useCases.tags.includes(path.tag), `${path.id}: tag must belong to the canonical Use case taxonomy`);
+    assert.ok(filterBlueprints(blueprints, { tags: [path.tag] }).length > 0, `${path.id}: every path needs real catalogue matches`);
+  }
+});
 
 test("buyer-task taxonomy is grouped, grounded and filterable", () => {
   assert.deepEqual(taxonomyGroups.map(group => group.label), ["Type","Use case","Audience","Style","Interaction","Industry","Stack"]);

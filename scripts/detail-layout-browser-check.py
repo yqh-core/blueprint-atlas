@@ -67,7 +67,9 @@ def assert_readable_content(page, package_id: str, viewport_name: str) -> None:
                 return .2126 * linear(rgb[0]) + .7152 * linear(rgb[1]) + .0722 * linear(rgb[2]);
               }
               let backdrop = [255,255,255,1];
-              for (let node = el; node; node = node.parentElement) {
+              const ancestors = [];
+              for (let node = el; node; node = node.parentElement) ancestors.push(node);
+              for (const node of ancestors.reverse()) {
                 const layer = parse(getComputedStyle(node).backgroundColor);
                 if (layer && layer[3] > 0) backdrop = over(layer, backdrop);
               }

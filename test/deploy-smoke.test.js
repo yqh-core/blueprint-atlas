@@ -125,6 +125,23 @@ test("deployment smoke verifies runnable kits, Fieldnote clean URLs, canonical U
   };
   const preview=await verifyDeployment(siteUrl,previewFetch,{mode:"preview",productionOrigin});
   assert.deepEqual(preview, deploymentRoutePaths);
+  const aliasFetch=async(url,init)=>{
+   const response=await fetch(url,init);
+   const pathname=new URL(url).pathname;
+   const headers=new Headers(response.headers);
+   headers.delete("content-length");
+   if(pathname==="/sitemap.xml"){
+    const body=(await response.text()).replaceAll(localOrigin,productionOrigin);
+    return new Response(body,{status:response.status,headers});
+   }
+   if((headers.get("content-type")||"").includes("text/html")){
+    const body=(await response.text()).replaceAll(localOrigin,productionOrigin);
+    return new Response(body,{status:response.status,headers});
+   }
+   return response;
+  };
+  const alias=await verifyDeployment(siteUrl,aliasFetch,{mode:"alias",productionOrigin});
+  assert.deepEqual(alias, deploymentRoutePaths);
  });
 });
 

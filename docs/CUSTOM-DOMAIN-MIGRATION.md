@@ -57,3 +57,12 @@ A merged Wrangler declaration is not proof that DNS, TLS, deployment or indexing
 - PR #94's first exact-head Cloudflare Build succeeded, but the Cloudflare GitHub comment reported `No Preview URL was reported` and `Preview URL unavailable`. The remote Preview Smoke therefore had no URL to test.
 - Cloudflare documents the production `workers.dev` route and Preview URLs as separate settings. This Worker now sets both top-level `workers_dev: true` and `preview_urls: true`; the latter explicitly enables the `workers.dev` Preview URLs used by the PR Preview workflow.
 - The 150-second exact-SHA bot-comment fallback addresses late comments only. It does not substitute for an enabled Preview host. Acceptance still requires Cloudflare to report a safe HTTPS Preview URL and the remote smoke to pass.
+
+## 2026-12-06 — Automated dual-host acceptance
+
+The main custom hostname is canonical; the legacy `workers.dev` endpoint is recovery-only and must emit canonical tags and Sitemap URLs pointing to the custom hostname. The production online Smoke now has two independent stages:
+
+1. `DEPLOY_SMOKE_MODE=production npm run smoke:deployed -- https://blueprint.digdevbox.com`
+2. `DEPLOY_SMOKE_MODE=alias PRODUCTION_ORIGIN=https://blueprint.digdevbox.com npm run smoke:deployed -- https://blueprint-atlas.yqhgry.workers.dev`
+
+Both stages enforce the exact deployed source SHA when the push changes runtime inputs, all expected routes and content types, canonical pages, sitemap, robots and same-origin demo policy. The alias stage additionally confirms the `workers.dev` hostname does not leak into canonical metadata.

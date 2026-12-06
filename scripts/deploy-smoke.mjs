@@ -79,9 +79,9 @@ async function waitForExpectedBuild(base,fetchImpl,expectedCommit){
 export async function verifyDeployment(siteUrl,fetchImpl=fetch,options={}){
  const base=new URL(siteUrl);
  const mode=options.mode||process.env.DEPLOY_SMOKE_MODE||"production";
- assert.ok(["production","preview"].includes(mode),"unsupported deployment smoke mode: "+mode);
+ assert.ok(["production","preview","alias"].includes(mode),"unsupported deployment smoke mode: "+mode);
  const productionOrigin=new URL(options.productionOrigin||process.env.PRODUCTION_ORIGIN||"https://blueprint.digdevbox.com").origin;
- const canonicalOrigin=mode==="preview"?productionOrigin:base.origin;
+ const canonicalOrigin=mode==="preview"||mode==="alias"?productionOrigin:base.origin;
  assert.ok(["https:","http:"].includes(base.protocol),"site URL must use HTTP or HTTPS");
  assert.ok(base.protocol==="https:"||["localhost","127.0.0.1"].includes(base.hostname),"non-local deployment URLs must use HTTPS");
  await waitForExpectedBuild(base,fetchImpl,process.env.EXPECTED_DEPLOY_COMMIT);
@@ -100,7 +100,7 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch,options={}){
    if(route.path==="/BUILD-INFO.txt")console.log(`Deployed build metadata:\n${body.trim()}`);
    if(route.path==="/robots.txt"&&mode==="preview"){
     assert.ok(/^Disallow:\s*\/\s*$/im.test(body)&&!/^Allow:\s*\/\s*$/im.test(body),"Preview robots.txt must block indexing with Disallow: /");
-   }else if(route.path==="/robots.txt"&&mode==="production"){
+   }else if(route.path==="/robots.txt"&&(mode==="production"||mode==="alias")){
     assert.ok(/^Allow:\s*\/\s*$/im.test(body)&&!/^Disallow:\s*\/\s*$/im.test(body),"Production robots.txt must allow crawling and must not block the site");
    }else assert.ok(route.validate(body),route.path+" failed its content/evidence assertion");
    if(route.path.startsWith("/blueprints/")&&route.path.endsWith("/")){
@@ -134,7 +134,7 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch,options={}){
    const body=await response.text();
    if(!body.includes(`rel="canonical" href="${canonicalOrigin}${route}"`))failures.push(route+": canonical URL does not match expected "+mode+" canonical origin ("+canonicalOrigin+")");
    if(mode==="preview"&&!/<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["']noindex,follow["'])[^>]*>/i.test(body))failures.push(route+": Preview page must declare meta robots noindex,follow");
-   if(mode==="production"&&/<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["']noindex[^>]*>)[^>]*>/i.test(body))failures.push(route+": production page must not be marked noindex");
+   if((mode==="production"||mode==="alias")&&/<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["']noindex[^>]*>)[^>]*>/i.test(body))failures.push(route+": production page must not be marked noindex");
   }catch(error){failures.push(`${route} canonical check: ${error.message}`);}
  }
  try{
@@ -168,7 +168,7 @@ if(import.meta.url===invokedPath){
  if(!siteUrl){console.error("Usage: DEPLOY_SMOKE_MODE=preview|production npm run smoke:deployed -- https://deployment-host");process.exit(2);}
  try{
   const mode=process.env.DEPLOY_SMOKE_MODE||"production";
-  const canonicalOrigin=mode==="preview"?(process.env.PRODUCTION_ORIGIN||"https://blueprint.digdevbox.com"):new URL(siteUrl).origin;
+  const canonicalOrigin=(mode==="preview"||mode==="alias")?(process.env.PRODUCTION_ORIGIN||"https://blueprint.digdevbox.com"):new URL(siteUrl).origin;
   const checked=await verifyDeployment(siteUrl);
   console.log(`Deployed smoke passed: ${checked.length} routes plus ${mode} canonical, sitemap, robots and frame policy at ${new URL(siteUrl).origin} (canonical origin: ${canonicalOrigin})`);
  }

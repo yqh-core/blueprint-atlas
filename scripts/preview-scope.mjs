@@ -15,7 +15,7 @@ const RUNTIME_PATHS = [
   /^assets\//,
   /^public\//,
   /^functions\//,
-  /^scripts\/(?:build|generate-blueprint-pages|generate-comparison-page|generate-registry|serve|deploy-smoke)\.mjs$/
+  /^scripts\/(?:build|generate-blueprint-pages|generate-comparison-page|generate-registry|serve)\.mjs$/
 ];
 
 export function requiresRemotePreview(files) {

@@ -4,7 +4,7 @@ A runnable, dependency-free JSON formatting utility. It is the first concrete Bl
 
 ## Run
 
-Open `index.html` in a modern browser. No build step, server, account, API key or package installation is required.
+Open `index.html` in a modern browser, or serve the package folder over local HTTP. The browser runtime is split into `index.html`, `styles.css` and `app.js` so it works under a strict same-origin Content Security Policy. No build step, account, API key or package installation is required.
 
 ## Included
 

@@ -1447,15 +1447,15 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .detail-page[class*="detail-theme-"] .detail-art-direction span { font:600 .58rem/1.4 var(--font-mono,monospace); letter-spacing:.13em; color:var(--detail-accent); }
 .detail-page[class*="detail-theme-"] .detail-art-direction strong { font-size:.72rem; font-weight:600; }
 .detail-page[class*="detail-theme-"] .detail-taxonomy span { border-color:var(--detail-line); color:var(--detail-muted); }
-.detail-theme-commerce-store { --detail-accent:#7b8660; --detail-paper:#f5f3eb; --detail-ink:#29352e; --detail-muted:#657064; --detail-panel:#e9ede4; --detail-line:#d5ddcf; --detail-display:Georgia,serif; }
-.detail-theme-creator-portfolio { --detail-accent:#a7664c; --detail-paper:#f7f0e7; --detail-ink:#3a2d2a; --detail-muted:#76665e; --detail-panel:#eee2d7; --detail-line:#dfcfc2; --detail-display:Georgia,serif; }
-.detail-theme-local-booking { --detail-accent:#667d68; --detail-paper:#f2f4ed; --detail-ink:#2d382f; --detail-muted:#697568; --detail-panel:#e6ece2; --detail-line:#d1dccd; --detail-display:Georgia,serif; }
+.detail-theme-commerce-store { --detail-accent:#7b8660; --detail-paper:#f5f3eb; --detail-ink:#29352e; --detail-muted:#526052; --detail-panel:#e9ede4; --detail-line:#d5ddcf; --detail-display:Georgia,serif; }
+.detail-theme-creator-portfolio { --detail-accent:#a7664c; --detail-paper:#f7f0e7; --detail-ink:#3a2d2a; --detail-muted:#5d4e47; --detail-panel:#eee2d7; --detail-line:#dfcfc2; --detail-display:Georgia,serif; }
+.detail-theme-local-booking { --detail-accent:#667d68; --detail-paper:#f2f4ed; --detail-ink:#2d382f; --detail-muted:#526254; --detail-panel:#e6ece2; --detail-line:#d1dccd; --detail-display:Georgia,serif; }
 .detail-theme-analytics-dashboard { --detail-accent:#58a7c8; --detail-paper:#101a26; --detail-ink:#e8f0f5; --detail-muted:#aab9c4; --detail-panel:#1b2b3b; --detail-line:#34495a; --detail-display:Arial,sans-serif; }
 .detail-theme-json-workbench { --detail-accent:#6aa5cf; --detail-paper:#111a22; --detail-ink:#e5edf2; --detail-muted:#a9bac6; --detail-panel:#1c2b36; --detail-line:#344653; --detail-display:monospace; }
 .detail-theme-devtool-launch-kit { --detail-accent:#b9dc4b; --detail-paper:#121a15; --detail-ink:#eff4e9; --detail-muted:#b2c0b0; --detail-panel:#202c24; --detail-line:#3a4a3c; --detail-display:monospace; }
-.detail-theme-micro-saas-marketing-kit { --detail-accent:#71977a; --detail-paper:#f0f4ec; --detail-ink:#26382d; --detail-muted:#68776b; --detail-panel:#e3ece3; --detail-line:#d0dfd2; --detail-display:Georgia,serif; }
-.detail-theme-service-agency-leadgen-kit { --detail-accent:#d17b51; --detail-paper:#f4eee5; --detail-ink:#202c39; --detail-muted:#6d7479; --detail-panel:#e9e2d8; --detail-line:#d8cec1; --detail-display:Georgia,serif; }
-.detail-theme-forma-modular-desk-configurator { --detail-accent:#b77b4e; --detail-paper:#eeebe4; --detail-ink:#292c2c; --detail-muted:#72736f; --detail-panel:#dfd9cf; --detail-line:#cec6ba; --detail-display:Arial,sans-serif; }
+.detail-theme-micro-saas-marketing-kit { --detail-accent:#71977a; --detail-paper:#f0f4ec; --detail-ink:#26382d; --detail-muted:#526052; --detail-panel:#e3ece3; --detail-line:#d0dfd2; --detail-display:Georgia,serif; }
+.detail-theme-service-agency-leadgen-kit { --detail-accent:#d17b51; --detail-paper:#f4eee5; --detail-ink:#202c39; --detail-muted:#535c63; --detail-panel:#e9e2d8; --detail-line:#d8cec1; --detail-display:Georgia,serif; }
+.detail-theme-forma-modular-desk-configurator { --detail-accent:#b77b4e; --detail-paper:#eeebe4; --detail-ink:#292c2c; --detail-muted:#545550; --detail-panel:#dfd9cf; --detail-line:#cec6ba; --detail-display:Arial,sans-serif; }
 .detail-theme-tracepath-api-lifecycle-explainer { --detail-accent:#64b7d4; --detail-paper:#101923; --detail-ink:#eaf1f5; --detail-muted:#aab9c4; --detail-panel:#1b2a38; --detail-line:#35495a; --detail-display:monospace; }
 .detail-page[class*="detail-theme-"] .detail-lede,.detail-page[class*="detail-theme-"] .detail-section>p,.detail-page[class*="detail-theme-"] .detail-requirements p { color:var(--detail-muted); }
 .detail-page[class*="detail-theme-"] .detail-primary-goal strong,.detail-page[class*="detail-theme-"] .detail-facts strong { color:var(--detail-ink); }
@@ -1565,3 +1565,105 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .taxonomy-group-advanced[open] .taxonomy-group-state:after{content:"−"}
 .taxonomy-group-advanced .taxonomy-group-options{padding:0 14px 13px}
 @media(max-width:760px){.taxonomy-group-summary{padding:11px 12px}.taxonomy-group-state{gap:8px}}
+
+
+/* Detail-page contrast repair: preserve each package theme, but keep reading surfaces legible. */
+.detail-theme-fieldnote-pwa {
+  --detail-accent:#62836b;
+  --detail-paper:#f0f4ec;
+  --detail-ink:#26392d;
+  --detail-muted:#526254;
+  --detail-panel:#e3ece2;
+  --detail-line:#cbd8ca;
+  --detail-display:Georgia,serif;
+}
+.detail-page[class*="detail-theme-"] .detail-section-heading h2,
+.detail-page[class*="detail-theme-"] .detail-buyer-decision-heading h2,
+.detail-page[class*="detail-theme-"] .detail-page-map li strong,
+.detail-page[class*="detail-theme-"] .detail-primary-goal strong,
+.detail-page[class*="detail-theme-"] .detail-facts strong {
+  color:var(--detail-ink);
+}
+.detail-page[class*="detail-theme-"] .detail-section-heading>p,
+.detail-page[class*="detail-theme-"] .detail-section>p,
+.detail-page[class*="detail-theme-"] .detail-section>ol,
+.detail-page[class*="detail-theme-"] .detail-callout p,
+.detail-page[class*="detail-theme-"] .detail-feature-list li,
+.detail-page[class*="detail-theme-"] .detail-buyer-decision-heading p,
+.detail-page[class*="detail-theme-"] .detail-buyer-card p,
+.detail-page[class*="detail-theme-"] .detail-handoff-list p,
+.detail-page[class*="detail-theme-"] .detail-requirements p,
+.detail-page[class*="detail-theme-"] .detail-side-card p,
+.detail-page[class*="detail-theme-"] .detail-page-map li p {
+  color:var(--detail-muted);
+}
+.detail-page[class*="detail-theme-"] .detail-section-heading>span,
+.detail-page[class*="detail-theme-"] .detail-side-kicker,
+.detail-page[class*="detail-theme-"] .detail-buyer-card>span,
+.detail-page[class*="detail-theme-"] .detail-facts span,
+.detail-page[class*="detail-theme-"] .detail-primary-goal span,
+.detail-page[class*="detail-theme-"] .detail-callout>span,
+.detail-page[class*="detail-theme-"] .detail-requirements span,
+.detail-page[class*="detail-theme-"] .detail-handoff-list li>span {
+  color:var(--detail-accent);
+}
+.detail-page[class*="detail-theme-"] .detail-buyer-card,
+.detail-page[class*="detail-theme-"] .detail-toc,
+.detail-page[class*="detail-theme-"] .detail-side-card {
+  background:var(--detail-panel);
+  border-color:var(--detail-line);
+}
+.detail-page[class*="detail-theme-"] .detail-toc-links a,
+.detail-page[class*="detail-theme-"] .detail-file-list a,
+.detail-page[class*="detail-theme-"] .detail-prompt summary {
+  color:var(--detail-ink);
+}
+.detail-theme-fieldnote-pwa .detail-status.is-verified {
+  color:#355c43;
+  border-color:#adc5af;
+  background:#e7eee4;
+}
+.detail-theme-fieldnote-pwa .detail-button-secondary {
+  color:#263b35;
+  background:rgba(255,255,255,.76);
+  border-color:#b8c1b6;
+}
+.detail-theme-fieldnote-pwa .detail-button-text { color:#236f67; }
+
+
+/* Fieldnote PWA: a calm, field-journal composition with its own responsive hero layout. */
+.detail-layout-fieldnote-pwa .detail-hero-grid {
+  grid-template-columns:minmax(0,.92fr) minmax(340px,1.08fr);
+  align-items:center;
+  gap:clamp(1.8rem,4vw,4rem);
+}
+.detail-layout-fieldnote-pwa .detail-hero-copy { padding-block:.8rem; }
+.detail-layout-fieldnote-pwa .detail-hero-copy h1 { max-width:11ch; }
+.detail-layout-fieldnote-pwa .detail-hero-media {
+  padding:.65rem;
+  border:1px solid #cbd8ca;
+  border-radius:16px;
+  background:#e3ece2;
+}
+.detail-layout-fieldnote-pwa .detail-preview-wrap {
+  border-color:#cbd8ca;
+  background:#e3ece2;
+}
+
+
+/* The commerce buyer-fit card copy sits on a light sage panel; deepen it to pass AA. */
+.detail-theme-commerce-store .detail-buyer-card p {
+  color:#465246;
+}
+
+
+@media (max-width:760px) {
+  .detail-layout-fieldnote-pwa .detail-hero-grid {
+    grid-template-columns:minmax(0,1fr);
+    gap:1.25rem;
+  }
+  .detail-layout-fieldnote-pwa .detail-hero-copy,
+  .detail-layout-fieldnote-pwa .detail-hero-media {
+    min-width:0;
+  }
+}

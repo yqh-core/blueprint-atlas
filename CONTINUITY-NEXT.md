@@ -1,5 +1,7 @@
 # Current Blueprint Atlas handoff — 2026-12-06 (authoritative)
 
+**Active batch — 2026-12-06:** Issue #82 is being implemented on `fix/detail-theme-csp-demo-2026-12-06`. Confirmed defects are low-contrast detail sections, missing Fieldnote theme tokens and JSON Workbench inline CSS/JS blocked by strict CSP. The repair externalizes the demo's CSS/JS without weakening CSP, adds computed contrast plus embedded-iframe interaction tests and refreshes the package source inventory. Implementation is staged but has not yet passed CI/Preview or been deployed; keep this explicit until exact-SHA validation and release acceptance finish.
+
 **Repository:** yqh-core/blueprint-atlas  
 **Scope:** Blueprint Atlas only  
 **Main:** d7cc74b616080b82973cb262f321c54b304565e1  

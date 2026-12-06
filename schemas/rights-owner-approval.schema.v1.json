@@ -72,22 +72,11 @@
     },
     "approvedPackageIds": {
       "type": "array",
-      "minItems": 10,
-      "maxItems": 10,
+      "minItems": 1,
       "uniqueItems": true,
       "items": {
-        "enum": [
-          "json-workbench",
-          "devtool-launch-kit",
-          "micro-saas-marketing-kit",
-          "service-agency-leadgen-kit",
-          "commerce-storefront",
-          "operations-dashboard",
-          "appointment-booking",
-          "creative-portfolio",
-          "forma-modular-desk-configurator",
-          "tracepath-api-lifecycle-explainer"
-        ]
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
       }
     },
     "sourceInventory": {
@@ -123,21 +112,9 @@
     },
     "packageLicenseGitBlobSha1": {
       "type": "object",
-      "minProperties": 10,
-      "maxProperties": 10,
+      "minProperties": 1,
       "propertyNames": {
-        "enum": [
-          "json-workbench",
-          "devtool-launch-kit",
-          "micro-saas-marketing-kit",
-          "service-agency-leadgen-kit",
-          "commerce-storefront",
-          "operations-dashboard",
-          "appointment-booking",
-          "creative-portfolio",
-          "forma-modular-desk-configurator",
-          "tracepath-api-lifecycle-explainer"
-        ]
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
       },
       "additionalProperties": {
         "type": "string",
@@ -146,21 +123,9 @@
     },
     "packageEntitlements": {
       "type": "object",
-      "minProperties": 10,
-      "maxProperties": 10,
+      "minProperties": 1,
       "propertyNames": {
-        "enum": [
-          "json-workbench",
-          "devtool-launch-kit",
-          "micro-saas-marketing-kit",
-          "service-agency-leadgen-kit",
-          "commerce-storefront",
-          "operations-dashboard",
-          "appointment-booking",
-          "creative-portfolio",
-          "forma-modular-desk-configurator",
-          "tracepath-api-lifecycle-explainer"
-        ]
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
       },
       "additionalProperties": {
         "type": "object",

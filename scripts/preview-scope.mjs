@@ -4,18 +4,18 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const RUNTIME_PATHS = [
-  /^index\\.html$/,
-  /^styles\\.css$/,
-  /^worker\\.js$/,
-  /^wrangler\\.jsonc$/,
-  /^registry\\.json$/,
-  /^package(?:-lock)?\\.json$/,
-  /^src\\//,
-  /^blueprints\\//,
-  /^assets\\//,
-  /^public\\//,
-  /^functions\\//,
-  /^scripts\\/(?:build|generate-blueprint-pages|generate-comparison-page|generate-registry|serve|deploy-smoke)\\.mjs$/
+  /^index\.html$/,
+  /^styles\.css$/,
+  /^worker\.js$/,
+  /^wrangler\.jsonc$/,
+  /^registry\.json$/,
+  /^package(?:-lock)?\.json$/,
+  /^src\//,
+  /^blueprints\//,
+  /^assets\//,
+  /^public\//,
+  /^functions\//,
+  /^scripts\/(?:build|generate-blueprint-pages|generate-comparison-page|generate-registry|serve|deploy-smoke)\.mjs$/
 ];
 
 export function requiresRemotePreview(files) {
@@ -27,7 +27,7 @@ export function changedFilesBetween(baseSha, headSha, exec = execFileSync) {
     throw new Error("Preview scope requires exact 40-character base and head SHAs.");
   }
   return exec("git", ["diff", "--name-only", baseSha, headSha], { encoding: "utf8" })
-    .split(/\\r?\\n/).map(file => file.trim()).filter(Boolean);
+    .split(/\r?\n/).map(file => file.trim()).filter(Boolean);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
@@ -38,7 +38,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     console.log(required
       ? "Runtime/build inputs changed; exact-SHA remote Preview acceptance is required."
       : "No deployed runtime/build inputs changed; remote Preview acceptance is not applicable to this PR.");
-    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, "required=" + String(required) + "\\n");
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, "required=" + String(required) + "\n");
     else console.log("REQUIRES_REMOTE_PREVIEW=" + String(required));
   } catch (error) {
     console.error(error.message);

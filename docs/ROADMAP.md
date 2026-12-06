@@ -1,3 +1,5 @@
+> **2026-12-06 commercial engineering sequence:** PR #71 and PR #72 are merged. PR #73 prepares an unapplied D1 ledger for immutable orders, idempotent provider events and paid-order-bound grants. After CI, the next decision is whether to connect D1 and authenticated private R2 delivery; do not wire checkout until seller jurisdiction, provider, refund policy and rights-owner approval are resolved. No recurring or lifetime offer at the current 11-package scale.
+>
 > **2026-12-06 commercial sequence:** PR #71 merged and verified. The next implementation batch is PR #72: versioned entitlement grant validation and provider-neutral payment-event ledger contracts. After that, proceed to a server-side order/grant persistence design and private R2 delivery adapter, but keep checkout disabled until the rights-owner gate and seller/payment-provider requirements are resolved. No subscription or lifetime offer should be launched at the current 11-package scale.
 >
 

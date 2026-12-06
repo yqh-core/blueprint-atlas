@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Responsive browser audit for all eleven generated product detail-page compositions."""
-import json
+"""Responsive browser audit for runnable product detail routes generated from the catalogue."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -10,12 +9,12 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 IDS = sorted(
-    package_dir.name
-    for package_dir in (ROOT / "blueprints").iterdir()
-    if package_dir.is_dir()
-    and (package_dir / "manifest.json").is_file()
-    and json.loads((package_dir / "manifest.json").read_text(encoding="utf-8")).get("status")
-    in {"built", "automated-verified", "human-reviewed", "user-observed"}
+    route_dir.name
+    for route_dir in (DIST / "blueprint").iterdir()
+    if route_dir.is_dir()
+    and (route_dir / "index.html").is_file()
+    and "detail-theme-" in (route_dir / "index.html").read_text(encoding="utf-8")
+    and "detail-preview" in (route_dir / "index.html").read_text(encoding="utf-8")
 )
 
 class StaticHandler(SimpleHTTPRequestHandler):

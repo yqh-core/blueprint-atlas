@@ -1,12 +1,12 @@
 # Blueprint Atlas — long-term commercial delivery roadmap
 
-**Current checkpoint — 2026-12-06 after PR #91 merge:** Main is aa91c1640e60f3e4cf107d1a06614cbcdcfae9ec. PR #91 added an immutable private source artifact registry, R2 metadata-only integrity checks and append-only staged/available/withdrawn lifecycle guards. Exact-head CI Run #478 (47644426691) passed; the Preview run passed; post-merge online acceptance Run 47644835365 succeeded and verified the 81-route baseline. The registry migration remains unapplied; no production R2/identity binding, public/private download route, checkout or payment is active. All 11 runnable packages remain All Rights Reserved.
+**Current checkpoint — 2026-12-06 after PR #93 merge:** Latest main includes a docs-only final continuity update (no runtime asset changes). The deployed production Worker source remains `b3fa6bb9aae7e3215edc5d8227a24fccf9875281`, merged through PR #93. PR #93's exact-head CI #481 (`47646526454`) and Preview #89 (`47646526528`) passed. Cloudflare production Workers Build passed. Online Deployment Acceptance #46 (`47646759969`) confirmed the exact deployed source SHA and passed 81 routes plus canonical, sitemap, robots and frame policy at `https://blueprint-atlas.yqhgry.workers.dev`.
 
-**Active product batch:** feat/real-demo-previews-benchmark-refresh-2026-12-06 adds responsive mobile source selection to four screenshot-led catalogue/detail previews, corrects screenshot-versus-live-demo labels, strengthens preview evidence checks, and records the 2026-12-06 VibeFather competitive benchmark plus a reusable one-batch method. Its exact-head CI and Preview are still pending. No paid delivery or rights status changes are part of this batch.
+**Completed product batch:** PR #93 added responsive mobile source selection to four screenshot-led product cards and detail pages, corrected browser-capture versus live-interactive labels, strengthened catalogue evidence validation, and recorded the 2026-12-06 VibeFather competitor audit and reusable one-batch engineering method. The catalogue remains 15 records: 11 runnable packages plus 4 concepts.
 
-**Commercial boundary:** no external-use or commercial-use grant is active; seller/legal readiness and Issue #61 remain open. Do not expose source delivery, run production migrations or enable payment until exact publisher authority, package rights, identity, settlement, refund/dispute, entitlement and revocation gates are complete.
+**Next product milestone:** grow to 20 genuinely runnable packages by adding nine differentiated verticals. Each package requires a distinct visual direction, meaningful workflow, real runnable demo, buyer-facing detail/documentation, responsive evidence, automated tests and rights/provenance review. Concept cards and recolours do not count.
 
-
+**Commercial boundary:** all 11 currently runnable packages remain All Rights Reserved. No approved external-use/commercial grant, paid source download, live checkout, production account or production D1/R2 activation exists. Revenue/customer claims are not made. Private source artifact registry migration 0002 remains unapplied; Issue #61 rights attestation and seller/legal readiness remain open.
 ---
 
 ## Historical checkpoint — 2026-12-06 after PR #90 merge

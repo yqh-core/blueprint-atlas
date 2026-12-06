@@ -1,30 +1,32 @@
 # Progress — VibeFather parity audit and responsive product evidence
 
 **Date:** 2026-12-06  
-**Repository:** yqh-core/blueprint-atlas  
-**Main base:** aa91c1640e60f3e4cf107d1a06614cbcdcfae9ec (PR #91 merged)  
-**Working branch:** feat/real-demo-previews-benchmark-refresh-2026-12-06
+**Repository:** `yqh-core/blueprint-atlas`  
+**Latest main:** includes a docs-only final continuity update; no runtime assets changed.  
+**Deployed production Worker source SHA:** `b3fa6bb9aae7e3215edc5d8227a24fccf9875281`  
+**PR:** [#93](https://github.com/yqh-core/blueprint-atlas/pull/93) — merged; one consolidated development commit; 11 files.
 
-## Delivered in this batch
+## Delivered
 
-- Added responsive source selection to the four screenshot-led product previews that already have provenance-pinned desktop/mobile browser captures:
-  - Commerce Storefront
-  - Creative Portfolio
-  - Appointment Booking
-  - Operations Dashboard
-- The homepage product cards now use the mobile capture at a viewport width of 760px or below. Generated detail pages use the matching mobile capture and natural image ratio.
-- Static capture labels now say “BROWSER CAPTURE”. The three true interactive iframe demos retain the “INTERACTIVE DEMO” label and existing sandbox/permissions.
-- Strengthened catalogue validation: paired desktop/mobile assets, local asset existence and screenshot-position CSS rules are checked.
-- Added the dated competitor audit, a supply-expansion sequence, rights-aware commercial model and one-batch engineering discipline to repository documentation.
+- Four screenshot-led packages now have paired desktop/mobile real browser-capture metadata: Commerce Storefront, Creative Portfolio, Appointment Booking and Operations Dashboard.
+- Homepage cards and generated detail pages use the matching mobile screenshot at viewports up to 760px; desktop images remain the default at wider widths.
+- Static image evidence is labelled “BROWSER CAPTURE”; the three iframe-backed packages remain labelled “INTERACTIVE DEMO”.
+- Catalogue validation checks exact responsive-pair count, local asset existence, distinct desktop/mobile paths and corresponding screenshot CSS rules.
+- Added the dated VibeFather public benchmark, gap analysis, staged business-model recommendation, first supply expansion target and reusable one-batch CI/evidence methodology.
 
-## Evidence and current baseline
+## Final verification and deployment
 
-- Main PR #91 merge SHA: aa91c1640e60f3e4cf107d1a06614cbcdcfae9ec.
-- PR #91 exact-head CI Run #478 (47644426691) succeeded.
-- Preview for PR #91 succeeded; post-merge acceptance Run 47644835365 succeeded and verified the deployed 81-route baseline.
-- Atlas catalogue remains 15 entries: 11 runnable + 4 concepts. This batch does not inflate the catalogue.
-- Four screenshot-led products select responsive desktop/mobile evidence; four additional products retain their existing real browser-capture sprite; three retain live interactive previews.
-- No API route, Worker business logic, production binding, database migration activation, account, checkout or licence grant is added by this batch.
+- Initial CI #480 / Run `47646431014` failed due an over-escaped regular expression in `scripts/validate-catalog-quality.mjs`; corrected the regex and updated the same PR's single commit. Do not report that initial attempt as successful.
+- Final exact-head CI #481 / Run `47646526454`: **success**. Chromium checks passed for all 11 runnable packages, homepage/site, 11 desktop/mobile product detail compositions and comparison interactions.
+- Exact-head PR Preview #89 / Run `47646526528`: **success**, including remote route/build/CSP/SEO-isolation smoke.
+- Cloudflare production Workers Build for `b3fa6bb`: **success**.
+- Post-merge Online Deployment Acceptance #46 / Run `47646759969`: **success**. Exact deployed source SHA confirmed as `b3fa6bb9aae7e3215edc5d8227a24fccf9875281`; 81 routes and canonical/sitemap/robots/frame policy passed at https://blueprint-atlas.yqhgry.workers.dev.
+- Catalogue remains 15 entries: 11 runnable packages + 4 concept briefs. No inflated inventory claims.
+- No Worker business route, production D1/R2 migration activation, account, checkout, payment, paid entitlement or commercial-use rights were enabled.
+
+## Competitive position
+
+VibeFather's 2026-12-06 public snapshot displays 423 templates, 1,034 source/live projects, 161 Pro prompts and 15 AI models (different inventory measures), with Free/Pro/Lifetime tiers and Skill/MCP/CLI surfaces. Atlas remains materially behind in inventory breadth, model/build variants, agent-native surfaces and active commercial entitlements. Atlas's package schema, comparison, Skill, shadcn registry and evidence workflow are useful foundations, not proof of parity, customers or revenue.
 
 ## Competitor facts and honest positioning
 

@@ -51,7 +51,7 @@ const script = [
 '  const summary = document.querySelector("#compare-summary-grid");',
 '  const empty = document.querySelector("#compare-empty");',
 '  const differencesOnly = document.querySelector("#compare-differences-only");',
-'  const differenceStatus = document.querySelector("#compare-difference-status");
+'  const differenceStatus = document.querySelector("#compare-difference-status");',
 '  const max = 3;',
 '  const selectedIds = () => [...grid.querySelectorAll("input[data-kit]:checked")].map(input => input.dataset.kit);',
 '  function addCell(parent, tag, text, className) { const node = document.createElement(tag); if (className) node.className = className; node.textContent = text; parent.append(node); return node; }',
@@ -172,7 +172,8 @@ canonical,
 '<div class="compare-trustline"><span>01</span> Evidence-led comparison <span>·</span> No invented ratings, cost estimates or implementation hours</div></section>',
 '<section class="compare-workspace shell" aria-labelledby="compare-select-title">',
 '<div class="compare-select-head"><div><span class="compare-kicker">STEP 01 / SELECT</span><h2 id="compare-select-title">Choose up to ' + MAX_COMPARISON_ITEMS + ' kits</h2><p>Pick two or three products that could solve the same buyer task.</p></div>',
-'<div class="compare-count" aria-live="polite"><strong id="compare-count">' + defaults.length + '</strong><span>/ ' + MAX_COMPARISON_ITEMS + ' selected</span></div></div>',
+'<div class="compare-count" aria-live="polite"><strong id="compare-count">' + defaults.length + '</strong><span>/ ' + MAX_COMPARISON_ITEMS + ' selected · ' + packages.length + ' available</span></div>',
+
 '<div class="compare-kit-grid" id="compare-kit-grid">' + options + '</div>',
 '<p class="compare-selection-status" id="compare-selection-status" role="status" aria-live="polite">Select two products that could solve the same task; add a third only when it is a genuine alternative.</p></section>',
 '<section class="compare-results shell" aria-labelledby="compare-results-title">',

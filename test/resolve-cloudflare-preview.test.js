@@ -51,7 +51,7 @@ test("extracts account ID and Build UUID only from Cloudflare Build details link
   assert.deepEqual(parseCloudflareBuildReference(detailsUrl), { accountId, buildUuid, workerName: "blueprint-atlas", previewName: "test-branch" });
   assert.equal(deriveWorkersPreviewUrl(detailsUrl), "https://test-branch-blueprint-atlas.yqhgry.workers.dev");
   assert.throws(() => deriveWorkersPreviewUrl(detailsUrl.replace("/view/blueprint-atlas/", "/view/unexpected-worker/")), /unexpected Worker/);
-  assert.throws(() => deriveWorkersPreviewUrl(detailsUrl.replace("/previews/test-branch/", "/previews/")), /Preview name/);
+  assert.throws(() => deriveWorkersPreviewUrl(detailsUrl.replace("/previews/test-branch/", "/previews/")), /Worker Preview build path/);
   assert.throws(() => parseCloudflareBuildReference("https://example.com/builds/" + buildUuid), /dash.cloudflare.com/);
 });
 
@@ -229,5 +229,5 @@ test("does not derive a Preview host when exact-SHA Workers Build details are no
       if (url.includes("/issues/101/comments")) return response([]);
       throw new Error("Unexpected API route: " + url);
     }
-  }), /Preview name/);
+  }), /Worker Preview build path/);
 });

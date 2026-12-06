@@ -135,3 +135,14 @@ The event ledger includes provider account and environment in its immutable idem
 The ingress only acknowledges verified metadata with the event left in `received`. It does not settle an order, create a grant, call a payment API or expose a webhook Worker route. A separate atomic settlement/lifecycle processor remains responsible for paid/refund/dispute state transitions. The synthetic HMAC test adapter validates this contract; it is not a production provider integration.
 
 **Not implemented/enabled:** real provider SDK/signature protocol, provider account secrets, checkout session creation API, public Worker webhook route, production D1 migration/bindings, payment settlement endpoint or live entitlement issuance. The D1 migration remains unapplied.
+
+
+## Received-event processing boundary
+
+`lib/commerce-event-processor.mjs` is the provider-neutral dispatcher between persisted verified webhook metadata and the atomic commerce repositories. It does not verify signatures itself: the event must already have been accepted by `ingestVerifiedPaymentWebhook()`, which checked raw-body signature proof, timestamp, provider account, environment and checkout binding.
+
+The dispatcher rechecks the persisted event's account/environment against trusted server configuration and the linked immutable order. A canonical `payment.succeeded` event is eligible only when its amount and currency match the immutable order; the server-provided SKU/rights resolver must return a grant and package manifest matching that exact order. It then delegates to `settleVerifiedPaidOrder()`, which enforces publisher attestation and explicit external/commercial permission inside the atomic settlement boundary.
+
+Refund, dispute and chargeback events delegate to `applyVerifiedCommerceLifecycleEvent()`. Deterministic audit/outbox IDs derived from provider + event ID make retries idempotent. Already-processed paid events are acknowledged as duplicates only when the settlement receipt, event grant and grant/order link all agree.
+
+Missing settlement context, unapproved rights, provider-account mismatch, unsupported event types and invalid order state remain unprocessed. They are not converted into paid grants or silently marked complete. The dispatcher is not mounted as a Worker route and must not be passed browser-controlled grant/manifest data.

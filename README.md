@@ -56,6 +56,7 @@ docs/                   Strategy, research, roadmap and continuity notes
 
 - [Project charter](docs/PROJECT-CHARTER.md)
 - [Competitive research](docs/COMPETITIVE-RESEARCH.md)
+- [Commercial benchmark and execution plan (2026-12-06)](docs/COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md)
 - [Competitive research addendum](docs/COMPETITIVE-RESEARCH-ADDENDUM.md)
 - [Competitive gap and execution plan](docs/COMPETITIVE-GAP-AND-EXECUTION-PLAN.md)
 - [Structured build pack builder](docs/BUILD-PACK-BUILDER.md)

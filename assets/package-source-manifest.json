@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "inventoryType": "tracked-package-file-content-inventory",
-  "sourceCommit": "68536c4c43634dd27574f03454cab54fb59371b4",
-  "sourceTreeSha": "cf1ede3ed0b597440da128d36d9349e9ec6f3e04",
+  "sourceCommit": "289553c3c98df56430457b1199526cfd9ba90b4a",
+  "sourceTreeSha": "208a70d7f9f639b18a4587e9f1b6cb9eef7afb35",
   "capturedAt": "2026-12-06",
   "repository": "https://github.com/yqh-core/blueprint-atlas",
   "scope": "All tracked regular files under blueprints/ for the eleven runnable packages, including source, HTML/CSS, manifests, documentation, browser tests and package licence files.",
@@ -34,8 +34,8 @@
       "totalBytes": 61077
     },
     "json-workbench": {
-      "fileCount": 9,
-      "totalBytes": 22904
+      "fileCount": 11,
+      "totalBytes": 25471
     },
     "micro-saas-marketing-kit": {
       "fileCount": 15,
@@ -54,8 +54,8 @@
       "totalBytes": 23533
     }
   },
-  "fileCount": 139,
-  "totalBytes": 486497,
+  "fileCount": 141,
+  "totalBytes": 489064,
   "files": [
     {
       "path": "blueprints/appointment-booking/app.js",
@@ -583,11 +583,18 @@
       "gitBlobSha1": "8ba70721bddf4a5946fe7e52abc30a4adeea470f"
     },
     {
+      "path": "blueprints/json-workbench/app.js",
+      "packageId": "json-workbench",
+      "mode": "100644",
+      "bytes": 2415,
+      "gitBlobSha1": "3123e8339b604d6a2d355aa67417ba44328ff531"
+    },
+    {
       "path": "blueprints/json-workbench/browser-check.py",
       "packageId": "json-workbench",
       "mode": "100644",
-      "bytes": 6117,
-      "gitBlobSha1": "39ef6da35e1d991a8641f3da3ab2ecbd4e16e11d"
+      "bytes": 8307,
+      "gitBlobSha1": "a9e571819fd9b231888d11913265cb08ecf26e49"
     },
     {
       "path": "blueprints/json-workbench/CHANGELOG.md",
@@ -607,8 +614,8 @@
       "path": "blueprints/json-workbench/index.html",
       "packageId": "json-workbench",
       "mode": "100644",
-      "bytes": 7373,
-      "gitBlobSha1": "01cec7ceba77f7d3be074dea23810f1a6440a34c"
+      "bytes": 2362,
+      "gitBlobSha1": "2c1a76d71b1448c0691bf1ff24ca3af57b2333f0"
     },
     {
       "path": "blueprints/json-workbench/LICENSE.md",
@@ -635,15 +642,22 @@
       "path": "blueprints/json-workbench/README.md",
       "packageId": "json-workbench",
       "mode": "100644",
-      "bytes": 1352,
-      "gitBlobSha1": "f7d6b2c60e439ccffe6d0b220c45c1e017a5abd2"
+      "bytes": 1527,
+      "gitBlobSha1": "9dfb5721e10858fc3c13f8f593359eb5665f3df9"
+    },
+    {
+      "path": "blueprints/json-workbench/styles.css",
+      "packageId": "json-workbench",
+      "mode": "100644",
+      "bytes": 2631,
+      "gitBlobSha1": "1fb0a18c695b7cd1a7de91224ce6615f076af326"
     },
     {
       "path": "blueprints/json-workbench/TESTING.md",
       "packageId": "json-workbench",
       "mode": "100644",
-      "bytes": 928,
-      "gitBlobSha1": "af8c391a0786a972096c4e694fb4b9db1d65b3ac"
+      "bytes": 1095,
+      "gitBlobSha1": "df34efebbd1c1849f5ba3ade014a243618c122a8"
     },
     {
       "path": "blueprints/micro-saas-marketing-kit/app.js",

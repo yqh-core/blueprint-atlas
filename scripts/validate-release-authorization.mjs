@@ -80,11 +80,28 @@ if (provenance.packageSourceInventory?.sourceCommit !== sourceManifest.sourceCom
   fail("Central provenance packageSourceInventory does not match package-source-manifest.json.");
 }
 
-const expectedIds = ["json-workbench","devtool-launch-kit","micro-saas-marketing-kit","service-agency-leadgen-kit","commerce-storefront","operations-dashboard","appointment-booking","creative-portfolio","forma-modular-desk-configurator","tracepath-api-lifecycle-explainer"].sort();
+const expectedIds = Object.keys(sourceManifest.packageSummaries || {}).sort();
+if (!expectedIds.length || expectedIds.some(id => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))) {
+  fail("Canonical source inventory must declare at least one valid runnable package ID.");
+}
+const inventoryIds = new Set(expectedIds);
+if (sourceManifest.files.some(record => !inventoryIds.has(record.packageId)
+  || typeof record.path !== "string"
+  || !record.path.startsWith("blueprints/" + record.packageId + "/"))) {
+  fail("Package source inventory contains a file outside its canonical package summaries.");
+}
+for (const id of expectedIds) {
+  const records = sourceManifest.files.filter(record => record.packageId === id);
+  const summary = sourceManifest.packageSummaries[id];
+  if (!summary || records.length !== summary.fileCount
+    || records.reduce((total, record) => total + record.bytes, 0) !== summary.totalBytes) {
+    fail(id + ": package source inventory summary is inconsistent.");
+  }
+}
 const directories = (await readdir(path.resolve(root, "blueprints"), {withFileTypes: true})).filter(x => x.isDirectory()).map(x => x.name).sort();
-if (JSON.stringify(directories) !== JSON.stringify(expectedIds)) fail("Runnable package folder set differs from the ten approved package IDs.");
+if (JSON.stringify(directories) !== JSON.stringify(expectedIds)) fail("Runnable package folder set differs from canonical package-source-manifest.json packageSummaries.");
 if (!Array.isArray(approval.approvedPackageIds) || JSON.stringify([...approval.approvedPackageIds].sort()) !== JSON.stringify(expectedIds)) {
-  fail("Approval record must explicitly approve the exact ten runnable package IDs.");
+  fail("Approval record must explicitly approve the exact package IDs in the canonical source inventory.");
 }
 
 const rootLicenseRecord = provenance.repositoryLicense;
@@ -115,7 +132,7 @@ for (const id of expectedIds) {
   expectedPackageLicenseHashes[id] = licenseHash;
   expectedEntitlements[id] = {externalUse: manifest.provenance.rights.externalUse, commercialLicense: manifest.commercial.commercialLicense};
 }
-if (!sameStringMap(approval.packageLicenseGitBlobSha1, expectedPackageLicenseHashes)) fail("Approval package licence fingerprints do not match the ten current package licences.");
+if (!sameStringMap(approval.packageLicenseGitBlobSha1, expectedPackageLicenseHashes)) fail("Approval package licence fingerprints do not match the current package licences.");
 if (!sameEntitlements(approval.packageEntitlements, expectedEntitlements)) fail("Approval packageEntitlements do not exactly match the current package manifests.");
 
 const expectedSharedAssetHashes = {};

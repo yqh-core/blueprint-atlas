@@ -1828,3 +1828,18 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
   .detail-prompt-evidence-hash { grid-column: 1 / -1; }
   .detail-prompt-hash { font-size: .63rem; }
 }
+
+
+/* Keep the provenance reading surface legible against dark product theme overrides. */
+.detail-page[class*="detail-theme-"] .detail-prompt-evidence .detail-section-heading h2,
+.detail-page[class*="detail-theme-"] .detail-prompt-evidence-grid dd {
+  color: #34312c;
+}
+.detail-page[class*="detail-theme-"] .detail-prompt-evidence .detail-section-heading > p,
+.detail-page[class*="detail-theme-"] .detail-prompt-evidence-note {
+  color: #514c44;
+}
+.detail-page[class*="detail-theme-"] .detail-prompt-evidence .detail-section-heading > span,
+.detail-page[class*="detail-theme-"] .detail-prompt-evidence-grid dt {
+  color: #8d503d;
+}

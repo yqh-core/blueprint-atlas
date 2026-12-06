@@ -1,3 +1,10 @@
+## 2026-12-06 — Prompt provenance panel dark-theme contrast fix
+
+- The final PR #87 candidate passed the full-site browser test after its section-driven TOC correction. The 11-detail responsive audit then found that the analytics dark-theme rule had higher specificity than the prompt-evidence panel's initial foreground styles.
+- Added theme-aware high-specificity overrides for the provenance heading, explanatory text, kicker and metadata values, preserving the panel's neutral reading surface.
+- Added the prompt-evidence kicker to the 4.5:1 text contrast audit alongside heading, explanatory copy, hash, labels and status.
+- The exact-SHA Preview already passed; the corrected final head must receive new full CI and Preview before merge.
+
 ## 2026-12-06 — Buyer detail navigation made inventory/section driven
 
 - PR #87 initial exact-head CI Run 47630869070 passed package/schema/prompt audit, Registry, Skill and all 11 product Chromium suites; exact-SHA Preview Run 47630869069 passed.

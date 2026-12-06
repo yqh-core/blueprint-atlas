@@ -115,3 +115,22 @@ Do not optimise for pageviews, template count or AI model leaderboard activity a
 - No giant template count target.
 - No lifetime offer.
 - No copied assets, prompts or protected visual layouts from competitors.
+
+
+## 9. Dated competitive gap update — 2026-12-06
+
+The public VibeFather snapshot has 423 template records, 1,034 source/demo projects, 161 Pro prompts and a 15-model comparison/discovery surface. It also exposes Skill, MCP, CLI and machine-readable LLM entry points. Its paid offer joins source code, prompts and commercial/client-work permission to a plan, with account, quota, refund and revocation rules.
+
+Atlas is currently at 15 records (11 runnable + 4 concepts). Its seven taxonomy groups, detailed package schema, three live interactive previews, eight screenshot-led previews, 18-dimension comparison, Agent Skill and shadcn registry are meaningful foundations. They do not close the supply, model-variant, MCP/CLI, account/entitlement, commercial-rights or demand-evidence gaps.
+
+### Revised priority
+
+1. Finish proof-first responsive previews and keep screenshot/live-demo labels exact.
+2. Add a guided buyer brief that returns a small shortlist with grounded reasons and explicit trade-offs.
+3. Expand from 11 to 20 runnable packages across missing business verticals; reject superficial recolors and concepts counted as templates.
+4. Build package-version/model/build comparison and provenance into the shared manifest.
+5. Add MCP as an adapter over the existing catalogue and permissions; follow with CLI and machine-readable docs.
+6. Complete rights clearance and seller/commerce production gates before enabling payment or download.
+
+The first inventory milestone is 20 runnable products, not 423 at any cost. Every item needs distinct visual direction, runnable demo, buyer-specific detail page, source manifest, mobile state, automated acceptance and verified rights status.
+

@@ -11,8 +11,11 @@ const concepts = blueprints.filter(item => item.evidenceLevel !== "automated-ver
 assert.equal(blueprints.length, 15, "Catalogue count changed: update the public count and its browser assertions in the same batch.");
 assert.equal(runnable.length, 11, "Expected eleven runnable packages with automated verification evidence.");
 assert.equal(concepts.length, 4, "Concept entries must remain distinct from runnable packages.");
+assert.equal(runnable.filter(item => item.previewAsset && item.previewMobileAsset).length, 4, "The four screenshot-led packages must provide a matched desktop/mobile capture pair.");
+assert.equal(runnable.filter(item => item.previewMode === "live-embed").length, 3, "Keep live interactive demos distinct from static browser captures.");
 
 const homepage = readFileSync(resolve(ROOT, "index.html"), "utf8");
+const previewStyles = readFileSync(resolve(ROOT, "styles.css"), "utf8");
 const homepageInventorySignals = [
   `${runnable.length} runnable kits with Chromium checks`,
   `from ${runnable.length} runnable Blueprint Atlas kits`,
@@ -61,10 +64,18 @@ for (const item of runnable) {
   }
   const hasRealPreview = Boolean(item.previewAsset || item.previewImage || item.previewMode === "live-embed");
   assert.ok(hasRealPreview, `${item.id}: runnable packages need a real browser capture or live interactive preview; CSS-only preview art is not product evidence`);
-  if (item.previewAsset) assert.ok(existsSync(resolve(ROOT, item.previewAsset.replace(/^\//, ""))), `${item.id}: preview asset must exist in the repository`);
+  if (item.previewAsset) {
+    assert.ok(existsSync(resolve(ROOT, item.previewAsset.replace(/^\//, ""))), `${item.id}: desktop preview asset must exist in the repository`);
+  }
+  if (item.previewMobileAsset) {
+    assert.ok(item.previewAsset, `${item.id}: mobile preview must be paired with a desktop browser capture`);
+    assert.ok(existsSync(resolve(ROOT, item.previewMobileAsset.replace(/^\//, ""))), `${item.id}: mobile preview asset must exist in the repository`);
+    assert.notEqual(item.previewMobileAsset, item.previewAsset, `${item.id}: desktop and mobile captures must be distinct files`);
+  }
   if (item.previewImage) {
     assert.ok(item.previewPosition, `${item.id}: screenshot sprite requires a position`);
-    assert.ok(existsSync(resolve(ROOT, "assets/previews/runnable-kits.svg")), `${item.id}: screenshot sprite asset must exist`);
+    assert.ok(existsSync(resolve(ROOT, item.previewImage.replace(/^\//, ""))), `${item.id}: screenshot sprite asset must exist`);
+    assert.ok(previewStyles.includes(`.sprite-${item.previewPosition}`), `${item.id}: screenshot position needs a corresponding CSS rule`);
   }
   if (item.previewMode === "live-embed") assert.ok(item.demoUrl?.startsWith("/blueprints/"), `${item.id}: live preview must point to its runnable package route`);
   assert.ok(item.quickStartSteps.length >= 3, `${item.id}: add at least three task-oriented quick-start steps`);

@@ -1,28 +1,24 @@
-# Current authoritative handoff — 2026-12-06 private source artifact registry
+# Current authoritative handoff — 2026-12-06 VibeFather parity and responsive preview batch
 
-- Repository: `yqh-core/blueprint-atlas`.
-- Main baseline: `93ee7aced036a72548fb6ffec03ddb6c3d014940` (PR #90 merged).
-- PR #90 exact-head CI Run `47642649554`: success. Exact-head Preview Run `47642649530`, Attempt 2: success. Post-merge Online Deployment Acceptance Run `47643087687`: success; deployed SHA `93ee7aced036a72548fb6ffec03ddb6c3d014940`, 81 routes plus canonical/sitemap/robots/frame checks.
-- PR #90 added `lib/private-source-delivery-handler.mjs`, a route-ready but deliberately unmounted handler. `worker.js` remains unchanged; no public download endpoint exists.
-- Current development branch: `feat/private-source-artifact-registry-2026-12-06`. It adds unapplied migration `migrations/0002_private_source_artifact_registry.sql`, `lib/private-source-artifact-registry.mjs`, R2 metadata-only HEAD verification, a registry schema and SQLite/D1 lifecycle tests.
-- Registration binds exact release-manifest bytes, package archive digest/size, and top-level/per-package source inventory fingerprints. It rechecks R2 key, size, stored SHA-256 and package/version/licence/source metadata; it always creates `staged` and never grants download access.
-- Promotion is separate and must revalidate the same manifest/R2 object. A trusted server-side rights verifier must confirm the Ed25519 signature, non-revocation, exact package approval, commercial/client/agency/custom entitlement and independently verified signer authority. Personal-only permission cannot be promoted for a paid commercial source offer.
-- SQL event triggers enforce only `staged → available → withdrawn` or `staged → withdrawn`; withdrawn is terminal. Events are append-only; direct status changes, identity mutation and deletion are blocked.
-- Migration 0002 is test-only and has **not** been applied to production D1. No production R2 bucket/binding, identity provider, real available artifact or download route is active.
-- All 11 runnable packages remain All Rights Reserved. Issue #61 publisher attestation/exact-scope approval and seller entity/jurisdiction/payout/tax/refund/privacy/support gates remain external evidence required. No payment provider, checkout, commercial grant or paid download is active.
-- Issue #79 and Issue #9 remain open; Issue #61 remains open.
+- Repository/scope: yqh-core/blueprint-atlas only.
+- Main base: aa91c1640e60f3e4cf107d1a06614cbcdcfae9ec (PR #91 merge).
+- PR #91 exact-head CI Run #478: 47644426691 success; Preview succeeded; post-merge online acceptance 47644835365 succeeded and verified the 81-route baseline.
+- Current feature branch: feat/real-demo-previews-benchmark-refresh-2026-12-06, created from that exact main SHA.
+- Batch implementation: four screenshot-led packages now carry paired desktop/mobile capture references; homepage cards and generated details use the mobile image source at widths up to 760px. Screenshot labels say “browser capture”; the three iframe-backed products remain labelled interactive demos. The catalogue audit now validates local paired assets and preview CSS mapping.
+- Added the dated 2026-12-06 VibeFather research, supply-gap response, staged monetization recommendations and reusable one-batch CI method to repository docs.
+- Catalogue count remains 15 entries (11 runnable + 4 concepts); no count inflation and no new production runtime/service endpoint.
+- Main CI remains one bounded verification job with branch-level concurrency cancellation and dependency/browser caching. This batch should be one consolidated commit/PR, one exact-head CI run, applicable Preview, then post-merge deployment acceptance.
+- Private source registry migration 0002 remains unapplied. No production D1/R2 identity binding, checkout, payment, public download or paid entitlement is active. All 11 runnable packages remain All Rights Reserved; Issue #61 rights approval and seller readiness remain open.
 
-## Next sequence
+## Next concrete action
 
-1. Complete exact-head CI and applicable Preview for this registry batch; merge only if all required checks pass.
-2. Later connect the unmounted handler's server-side `loadDeliveryScope` resolver to `getAvailablePrivateSourceArtifact()` after migration rollout planning and genuine rights approval; keep `worker.js` unchanged until identity and production D1/R2 are reviewed.
-3. Add withdrawal/revocation runbook, integrity rechecks and operational alerts before production activation.
-4. Choose a real payment provider only after seller legal entity, payout jurisdiction/account ownership, payment methods, tax and consumer/refund obligations are documented.
-5. Keep all source distribution closed until genuine publisher authority and exact package licence scope are approved.
+Complete the code, preview evidence checks and docs in the current branch as one commit. Create one PR, wait for the exact-head CI and required Preview. On failure, fix only a demonstrated cause and rerun only the affected job when the head is unchanged. Merge only when all exact-head checks pass, then verify the deployed SHA and 81-route acceptance and update this handoff with final PR/run/deploy references.
 
 ---
 
-# Historical continuity records
+## Historical continuity records
+
+
 
 # Current authoritative handoff — 2026-12-06 verified commerce event processing
 

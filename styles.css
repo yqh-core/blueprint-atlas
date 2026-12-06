@@ -1667,3 +1667,91 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
     min-width:0;
   }
 }
+
+
+/* Buyer-first catalogue cards: make fit, outcome and next action scannable. */
+.card-content > p { min-height: 0; }
+.card-buyer-context {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #eceae2;
+}
+.card-context-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 9px;
+  align-items: start;
+}
+.card-context-row > span {
+  padding-top: 2px;
+  color: #9a8e7d;
+  font: 7px/1.45 var(--mono);
+  letter-spacing: .09em;
+}
+.card-context-row > p {
+  display: -webkit-box;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #536574;
+  font-size: 9px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.card-context-row:last-child > p { color: #273b4d; font-weight: 620; }
+.card-footer { flex-wrap: wrap; align-items: center; }
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.card-demo-action,
+.card-concept-action {
+  display: inline-flex;
+  min-height: 29px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px;
+  border: 1px solid #d8ddd6;
+  border-radius: 999px;
+  color: #435b4d;
+  background: #f6f7f1;
+  font-size: 8px;
+  font-weight: 720;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.card-demo-action:hover {
+  border-color: #82988a;
+  background: #e9eee7;
+  color: #243f32;
+}
+.card-concept-action {
+  border-style: dashed;
+  color: #897f70;
+  background: #f5f2eb;
+  font-weight: 600;
+}
+.card-open {
+  display: inline-flex;
+  width: auto;
+  min-height: 29px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--coral-dark);
+  font-size: 8px;
+  font-weight: 720;
+  white-space: nowrap;
+}
+.card-open:hover { transform: none; background: var(--coral); border-color: var(--coral); color: #fff; }
+@media (max-width: 420px) {
+  .card-footer { align-items: flex-start; }
+  .card-actions { width: 100%; justify-content: flex-start; margin-left: 0; }
+}

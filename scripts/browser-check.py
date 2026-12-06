@@ -194,6 +194,25 @@ def main() -> None:
             assert_accessible_semantics(page, "homepage")
             assert not page_errors, f"Homepage JavaScript errors: {page_errors}"
             catalogue_total, runnable_total, concept_total = assert_catalogue_inventory(page)
+            assert page.locator("#search-input").get_attribute("aria-describedby") == "search-help"
+            assert "All search terms must match" in page.locator("#search-help").inner_text()
+            assert page.locator("#blueprint-grid .card-demo-action").count() == runnable_total
+            fieldnote_card = page.locator('[data-blueprint-card="fieldnote-pwa"]')
+            assert fieldnote_card.locator(".card-context-row").count() == 2
+            assert "BEST FOR" in fieldnote_card.locator(".card-context-row").nth(0).inner_text()
+            assert "OUTCOME" in fieldnote_card.locator(".card-context-row").nth(1).inner_text()
+            assert fieldnote_card.locator(".card-demo-action").get_attribute("href") == "/blueprints/fieldnote-pwa/"
+            concept_card = page.locator('[data-blueprint-card="ai-product-waitlist"]')
+            assert concept_card.locator(".card-demo-action").count() == 0
+            assert concept_card.locator(".card-concept-action").inner_text() == "Concept brief"
+            page.locator("#search-input").fill("offline IndexedDB")
+            assert page.locator(".blueprint-card").count() == 1
+            assert page.locator(".blueprint-card").first.get_attribute("data-blueprint-card") == "fieldnote-pwa"
+            page.locator("#clear-search").click()
+            page.locator("#search-input").fill("API SVG")
+            assert page.locator(".blueprint-card").count() == 1
+            assert page.locator(".blueprint-card").first.get_attribute("data-blueprint-card") == "tracepath-api-lifecycle-explainer"
+            page.locator("#clear-search").click()
             hero_tiles = page.locator(".hero-preview-tile")
             assert hero_tiles.count() == 4
             assert [hero_tiles.nth(index).get_attribute("href") for index in range(4)] == [

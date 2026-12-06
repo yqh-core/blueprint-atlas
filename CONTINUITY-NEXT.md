@@ -1,55 +1,69 @@
 # Current Blueprint Atlas handoff — 2026-12-06 (authoritative)
 
-**Latest completed release — 2026-12-06:** PR [#83](https://github.com/yqh-core/blueprint-atlas/pull/83) merged as `45397a0dd5b92241d6f4a1929f6499f1c017650b`. Exact-head CI #460 passed, Preview #68 passed and Online Deployment Acceptance #38 confirmed that exact SHA is live at the production Worker. Issue [#82](https://github.com/yqh-core/blueprint-atlas/issues/82) is closed. The release fixes detail-theme contrast, Fieldnote mobile overflow and the JSON Workbench strict-CSP iframe without weakening CSP. No payment, login or commercial-rights gate was opened.
-
 **Repository:** yqh-core/blueprint-atlas  
 **Scope:** Blueprint Atlas only  
-**Main:** 45397a0dd5b92241d6f4a1929f6499f1c017650b  
+**Main at start of this batch:** c9834905c9d9259b172e26830746bf951dbdfc45  
 **Production:** https://blueprint-atlas.yqhgry.workers.dev  
-**Production product baseline:** PR #83 merge `45397a0dd5b92241d6f4a1929f6499f1c017650b`; Online Deployment Acceptance #38 / Run #47622070398 confirmed exact SHA, 81 routes plus canonical, sitemap, robots and frame policy. Production Worker: https://blueprint-atlas.yqhgry.workers.dev.
+**Production runtime source:** PR #83 merge 45397a0dd5b92241d6f4a1929f6499f1c017650b  
+**Production acceptance:** Online Deployment Acceptance Run 47622070398 verified the exact PR #83 source, 81 routes, canonical URLs, sitemap, robots and framing policy.
 
-> This section is the current authority and supersedes older status snapshots below. Preserve older entries as history; do not use them as current state.
+> This block is the current authority. Older checkpoint paragraphs below are preserved as history and must not override the status above.
 
-## Current delivery status
+## Current baseline
 
-- PR #78 merged: D1 order/payment-event/grant persistence and atomic settlement contracts.
-- PR #80 merged as d7cc74b616080b82973cb262f321c54b304565e1. Exact PR head 7df1b194c118121d8ce17e6c7a06781f2da64993; CI #451 (Run #47613562353) passed; Preview #59 (Run #47613579707) completed with a deliberate non-runtime skip.
-- PR #80 adds tested owner-scoped order/grant/history access, trusted opaque licensee identity boundary, refund/dispute/chargeback transitions, append-only audit, lease-fenced outbox recovery, reconciliation, per-account rate limiting and R2 checksum/metadata stage/read adapters.
-- PR #83 (latest runtime): exact-head CI #460 and Preview #68 passed; production Online Acceptance #38 passed. It repaired detail-theme contrast, Fieldnote mobile layout and JSON Workbench strict-CSP iframe via external same-origin CSS/JS. All 11 detail pages passed desktop/mobile contrast and overflow checks; 81 production routes passed online smoke.
-- These are engineering contracts, not a live account or payment system. No production D1 migration/binding, R2 bucket binding, login/session provider, account UI/routes, checkout, payment processor/webhook, grant issuer or paid download route is enabled.
-- Production catalogue remains 15 entries: 11 runnable packages and 4 concept briefs. All 11 runnable packages remain All Rights Reserved; publisher authorship attestation and approved rights registry/keyring remain pending/empty. No external/commercial/client-delivery licence is granted.
-- PR #80 is a commerce-library contract merge and did not itself deploy a runtime. PR #83 is the latest runtime release and is confirmed deployed at exact SHA `45397a0dd5b92241d6f4a1929f6499f1c017650b`.
+- Main contains the PR #83 production-verified runtime plus subsequent documentation/continuity updates. Main SHA at the start of this development batch was c9834905c9d9259b172e26830746bf951dbdfc45.
+- Catalogue: 15 entries = 11 runnable packages and 4 concept briefs.
+- Discovery: free-text search, sorting, category filters and seven grounded taxonomy groups (Type, Use case, Audience, Style, Interaction, Industry and Stack). Tag selections use AND semantics.
+- Buyer evaluation: dedicated blueprint detail routes, real runnable demos, source manifests, technical limits, prerequisites, quick starts, troubleshooting, production handoff and 18-dimension comparison workspace.
+- Distribution: Package Manifest Schema v1.0.0, generated Markdown catalogues, shadcn Registry, ZIP/SHA-256 pipeline and one Agent Skill. MCP and standalone CLI are not shipped.
+- Reliability: 11 package-specific Chromium suites, full-site browser checks, mobile detail-layout checks, source/rights/workflow audits, one sequential CI verify job, separate exact-SHA Preview smoke and production online acceptance.
+- Commercial rights: all 11 packages are All Rights Reserved. Publisher attestation and package-specific rights approval are pending. No commercial/client-work permission, public source download, checkout, production login, D1/R2 binding or paid delivery is active.
 
-## Competitor study conclusion
+## Competitive position — VibeFather, reviewed 2026-12-06
 
-The 2026-12-06 deep public-surface benchmark is recorded in [COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md](docs/COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md). VibeFather connects taxonomy-led discovery, live demos, detailed prompts/design specifications, model/case comparison, Skill/MCP/CLI, source delivery, paid rights and ongoing template supply. Its public snapshot displayed 423 template records, 1,034 source projects, 15 models and 161 Pro prompts; the homepage separately showed 1,034 live websites. These are distinct, volatile counters.
+The current public snapshot separates 1,034 live websites from 423 template records and lists 15 AI models. Its comparison surface reports 78 head-to-head model comparisons and 89 templates built by three or more models. Its process says the same published prompt is used in a clean project, with alternate cases using changed variables; builds are checked for desktop/mobile behavior, console errors, external requests, dependency/font licences and visual quality, followed by human review when needed.
 
-Atlas has strong engineering foundations in reproducible packages, 18-dimension buyer comparison, provenance, automated package/browser evidence and fail-closed commercial contracts. It is not yet at competitive parity: 11 runnable packages is a material catalogue gap; product detail merchandising, model/case variants, MCP/CLI, buyer-facing source downloads and an activated rights/payment/account journey remain incomplete.
+VibeFather also joins search and multi-axis taxonomy, live demos, prompt/DESIGN.md, model/tool attribution, Skill/MCP/CLI/API, source ZIPs, free personal use and paid commercial/client-work rights. Its public pricing page on the review date displayed Pro at USD 9/month and Lifetime at USD 199, alongside regional payment methods. These are dated public offers, not evidence of sales or recommended Atlas prices.
+
+Atlas has stronger emphasis on implementation boundaries, package manifests, reproducible source checks, buyer comparison and fail-closed rights controls. It is not at feature or inventory parity: 11 runnable packages versus a 423-template public directory; no same-prompt model/case comparison; Skill only (no MCP/CLI); and no rights-cleared buyer source downloads, account-bound paid access or activated commercial licensing.
+
+See [VibeFather detailed benchmark and parity playbook](docs/VIBEFATHER-PARITY-PLAYBOOK-2026-12-06.md).
+
+## Current development batch
+
+- Branch: feat/buyer-discovery-search-parity-2026-12-06
+- Status: consolidated implementation and documentation batch prepared; exact-head CI and Preview checks must be inspected on the PR before merge.
+- Buyer-facing changes: cards expose best-fit audience and primary outcome, runnable products have an explicit Try demo action, concepts are labelled Concept brief, and Details is an explicit action.
+- Search changes: every query token must match somewhere in the indexed catalogue fields, allowing terms to match across title, audience, goal, features, tags or stack; relevance ranking scores each matched term.
+- Automated acceptance: unit and full-site browser assertions cover multi-term AND search, runnable demo links, concept boundaries, buyer-context labels and existing filter/detail journeys.
+- CI topology was reviewed and intentionally left intact: single sequential verify job; PR/ref concurrency cancels superseded heads; Preview is separate and scope-aware; online smoke verifies production. No matrix or extra runner was justified by the measured 1–2 minute verify duration.
 
 ## Next execution order
 
-1. **Homepage first impression and discovery:** sharpen the first-screen promise, entry points by buyer job, search and category routes; improve cards with outcome, audience, real preview, stack and direct demo action.
-2. **11 product detail conversion pass:** review each page individually rather than applying one repeated layout. Make audience/outcome, exact live-demo scope, included files, stack/runtime, dependencies, setup, customization, data boundary, verification evidence, limitations, rights and next action immediately understandable. Use concise professional wording and task → action → expected result → troubleshooting tutorials.
-3. **Catalogue supply:** convert the four concept briefs into genuine runnable packages or explicitly retire them; expand by distinct buyer jobs toward 15 → 25 → 40 runnable packages. Require original art direction, real demo, prompt, design spec, README, manifest, provenance, tests and desktop/mobile evidence for each new package.
-4. **Same-prompt comparison and proof:** add model/case variants only where the exact prompt, inputs, viewport and outputs are reproducible; label real variation and provenance. Do not present changed content values as separate source implementations.
-5. **Agent activation:** add MCP and CLI adapters over the canonical Package Schema after stable search/get/version/rights contracts are tested consistently across Skill, Registry, Markdown and ZIP.
-6. **Commercial activation only after external gates:** complete publisher attestation and package-specific rights approval, seller/payout jurisdiction, tax, consumer/refund terms, privacy/retention and support readiness. Start with a clear single-package named-project licence; separate client handoff permission. Keep production account, payment and paid delivery disabled until these gates are evidenced.
-## Engineering and CI rules
+1. **Finish the buyer discovery slice:** inspect exact-head CI and Preview; merge only if both required gates pass and deployment scope is correctly resolved. Confirm production source SHA and online acceptance after merge.
+2. **Eleven detail-page editorial and visual pass:** review each page individually against its actual demo. Improve first-screen proof, prompt-to-demo fidelity, setup language, screenshots, feature states and mobile hierarchy; never substitute simulated preview artwork for a runnable demo.
+3. **Template supply:** turn the four concept briefs into real runnable packages or retire them. Expand from 11 toward 15, 25 and 40 runnable packages by distinct buyer jobs. Prioritise interactive toy/game, slide deck, hospitality/event, directory/marketplace and mobile/PWA gaps; each package needs original art direction, complete source, prompt, DESIGN, manifest, provenance, tests and clean consumer install.
+4. **Prompt-to-output evidence:** add exact prompt, tool/model, source SHA, run metadata, desktop/mobile captures and alternate-variable cases. Model comparisons must keep prompt/input/build conditions constant; don't invent scores or imply causal model rankings from different prompts.
+5. **Agent interfaces:** stabilise Package Schema operations for list/search/get/version/rights, then ship read-only MCP and dependency-light CLI adapters with contract tests against Skill, Registry, Markdown and ZIP.
+6. **Commercial activation only after external rights gates:** owner attestation, package-specific licences, jurisdiction/tax/refund/privacy/support readiness. Begin with a bounded single-project licence; separate client/agency delivery. Subscription and Lifetime are later models only when catalogue cadence and ongoing value justify them.
 
-- One coherent feature batch/PR, not a workflow per tiny change.
-- Keep the single sequential CI verify job, pinned Actions, caches and PR-branch concurrency cancellation. Do not add matrices or split jobs without measured runtime evidence.
-- Keep Preview separate and scope-aware: runtime/build changes need exact-SHA Preview; docs/schema/migration/library-only changes may correctly skip it.
-- One exact-head CI result is sufficient for a batch. Fix deterministic failures; rerun only the corrected head. Do not poll or manually dispatch duplicate runs.
-- Tests may automatically verify behavior and capture screenshots; they do not certify subjective art direction, ownership or commercial readiness.
-- Branch protection could not be read through the connected integration (403). Do not claim required checks are enforced or weaken protections until settings are independently verified.
+## Engineering and release discipline
+
+- Complete one coherent batch, including code, tests, content and handoff documentation, then update the PR branch once using Git Data.
+- Let one PR synchronize event start CI and scope-aware Preview. Do not manually dispatch a duplicate run.
+- Keep the one-job CI topology until measured wall-clock/runner data proves a split helps. Do not weaken browser checks.
+- Merge only the latest exact PR SHA after CI and remote Preview pass. Then verify the deployed Worker build metadata and production online smoke against the merge SHA.
+- Automated tests can verify behavior and responsive constraints; they cannot certify art direction, rights ownership, seller eligibility or market demand.
+- No commercial rights, public paid downloads, account login, checkout or private paid delivery may be enabled by this batch.
 
 ## Authoritative documents
 
+- [VibeFather parity playbook](docs/VIBEFATHER-PARITY-PLAYBOOK-2026-12-06.md)
 - [Commercial benchmark and execution plan](docs/COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md)
-- [Long-term commercial delivery roadmap](docs/COMMERCIAL-DELIVERY-ROADMAP-2026-12.md)
+- [Competitor-led design playbook](docs/COMPETITOR-LED-DESIGN-PLAYBOOK.md)
 - [Delivery efficiency and CI policy](docs/DELIVERY-EFFICIENCY.md)
+- [Commercial delivery roadmap](docs/COMMERCIAL-DELIVERY-ROADMAP-2026-12.md)
 - [Progress log](docs/PROGRESS.md)
-- [README](README.md)
 
 ---
 > **Current development checkpoint — 2026-12-06:** PR [#75](https://github.com/yqh-core/blueprint-atlas/pull/75), branch `feat/private-source-delivery-contract`, latest head pending final documentation sync. Adds a separate `sourceDownload` entitlement capability, versioned private source-artifact schema and fail-closed authorization helper. The helper verifies authenticated licensee identity, active server-issued grant, approved package rights, exact package/version/licence match and artifact availability; it returns only an opaque private object key plus SHA-256/size, never a public or signed URL. Automated tests cover unsafe/public URLs, path traversal, digest/key mismatch, unknown fields, schema boundary, licensee/version mismatches, missing permission and withdrawn/staged artifacts. Full CI is required; remote Preview should skip because no deployed runtime/build inputs change. No D1 binding, account/auth service, R2 bucket, signed URL, checkout, public source release or commercial grant is active.\n>\n\n> **Current development checkpoint — 2026-12-06:** PR [#75](https://github.com/yqh-core/blueprint-atlas/pull/75), branch `feat/private-source-delivery-contract`, latest head `3b14e1a0a781e5c8e5194e298f35c19a1239b98f`. Adds a separate `sourceDownload` entitlement capability, versioned private source-artifact schema and fail-closed authorization helper. The helper verifies authenticated licensee identity, active server-issued grant, approved package rights, exact package/version/licence match and artifact availability; it returns only an opaque private object key plus SHA-256/size, never a public or signed URL. Automated tests cover unsafe/public URLs, path traversal, digest/key mismatch, unknown fields, schema boundary, licensee/version mismatches, missing permission and withdrawn/staged artifacts. Exact-head CI has not yet been verified. No D1 binding, account/auth service, R2 bucket, signed URL, checkout, public source release or commercial grant is active.\n>\n\n> **Current development checkpoint — 2026-12-06:** Active batch `feat/private-source-delivery-contract` adds a separate `sourceDownload` entitlement capability, `schemas/source-artifact.schema.v1.json`, and a fail-closed `authorizeSourceDownload()` helper. The helper verifies authenticated licensee identity, package/version/licence, rights approval, grant status and artifact availability, then returns only an opaque private object key plus SHA-256/size; it never creates a URL or reads storage. Tests cover malformed metadata, path traversal, public URLs, digest mismatch, licensee/package/version mismatches, missing permission and unavailable/withdrawn artifacts. Exact-head CI has not yet run. No D1 binding, account/auth service, R2 bucket, signed URL, checkout, public source release or commercial grant is active.\n>\n\n> **Current verified checkpoint — 2026-12-06:** Production product source remains PR #69 merge `d203fad6bc8339661c4e669a7f6fb1cd8a60a921` (15 catalogue entries: 11 runnable + 4 concepts; production online acceptance Run #47547295700 passed 81 routes). Commercial hardening is merged: PR #71 `12d0db1f36572ae91a84c62fb13cfecf9353cdac` (inventory-driven signed rights gate, one public release workflow); PR #72 `b7f4d6e82776fd66f0396fed412fdd2179ae58f1` (licensee-bound entitlement grants and payment-event schema); PR #73 `2b63d6631292dab5af4387f63e36cc1b42fc1914` (unapplied D1 orders/events/grants migration). Exact-head CI passed for all three; PR #73 CI Run #47587895861 and Preview-scope Run #47587895867 passed. The D1 migration is not applied. All 11 packages remain All Rights Reserved; publisher attestation is pending; trust keyring and approval records are empty; no account, checkout, payment provider, paid grant or public stable source release is active.

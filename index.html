@@ -130,14 +130,14 @@
         </a>
       </nav>
       <div class="library-toolbar">
-        <label class="search-box"><span class="sr-only">Search blueprints</span><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search by site type, goal, audience or feature…" autocomplete="off"><button class="search-clear" id="clear-search" type="button" aria-label="Clear search" hidden>×</button><kbd>/</kbd></label>
+        <label class="search-box"><span class="sr-only">Search blueprints</span><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search by task, audience, feature or stack…" aria-describedby="search-help" autocomplete="off"><span class="sr-only" id="search-help">All search terms must match. Terms can match across a blueprint title, audience, goal, features, tags or technical stack.</span><button class="search-clear" id="clear-search" type="button" aria-label="Clear search" hidden>×</button><kbd>/</kbd></label>
         <label class="sort-control"><span>Sort</span><select id="sort-select"><option value="relevance" selected>Best match</option><option value="featured">Featured</option><option value="alpha">Name A–Z</option><option value="newest">Recently added</option></select></label>
         <label class="evidence-control"><span>Evidence</span><select id="evidence-select"><option value="All">All evidence</option><option value="concept">Concept</option><option value="built">Built</option><option value="automated-verified">Automated checks</option></select></label>
       </div>
       <div class="filter-row" id="filter-row" aria-label="Filter blueprints by category">
-        <button class="filter-chip active" type="button" data-category="All" aria-pressed="true">All patterns <span>12</span></button>
+        <button class="filter-chip active" type="button" data-category="All" aria-pressed="true">All patterns</button>
       </div>
-      <div class="tag-filter-row" id="tag-filter-row" aria-label="Browse by type, use case, audience, style and interaction"></div>
+      <div class="tag-filter-row" id="tag-filter-row" aria-label="Browse by type, use case, audience, style, interaction, industry and stack"></div>
       <div class="results-line"><span id="results-count">Showing 15 of 15 blueprints</span><span id="results-status">4 concepts · 11 automated checks</span><button class="clear-filters-inline" id="clear-filters-inline" type="button" hidden>Clear all</button></div>
       <div class="blueprint-grid" id="blueprint-grid" aria-live="polite"></div>
       <div class="empty-state" id="empty-state" hidden><div class="empty-icon">⌕</div><h3>No matching blueprint</h3><p>Try another keyword or remove a filter to see more blueprints.</p><button class="text-button" id="clear-filters" type="button">Clear filters ↗</button></div>

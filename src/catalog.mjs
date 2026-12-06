@@ -524,31 +524,43 @@ export const taxonomyGroups = [
 
 export function filterBlueprints(items, { query = "", category = "All", sort = "featured", tags = [], evidence = "All" } = {}) {
   const normalizedQuery = query.trim().toLowerCase();
+  const queryTokens = normalizedQuery.split(/\s+/).filter(Boolean);
   const result = items.filter(item => {
     const categoryMatch = category === "All" || item.category === category;
     const tagsMatch = tags.every(tag => item.tags.includes(tag));
     const evidenceMatch = evidence === "All" || (item.evidenceLevel || "concept") === evidence;
-    const haystack = [item.title, item.description, item.audience, item.goal, item.revenue, item.category, item.stack, item.visual, ...item.tags, ...item.features].join(" ").toLowerCase();
-    return categoryMatch && tagsMatch && evidenceMatch && (!normalizedQuery || haystack.includes(normalizedQuery));
+    const haystack = [
+      item.title, item.description, item.audience, item.goal, item.revenue,
+      item.category, item.stack, item.visual, ...item.tags, ...item.features
+    ].join(" ").toLowerCase();
+    const queryMatch = queryTokens.every(token => haystack.includes(token));
+    return categoryMatch && tagsMatch && evidenceMatch && queryMatch;
   });
-  if (sort === "relevance" && normalizedQuery) {
+  if (sort === "relevance" && queryTokens.length) {
     const score = item => {
-      const title = item.title.toLowerCase();
-      const categoryText = item.category.toLowerCase();
-      const tagsText = item.tags.join(" ").toLowerCase();
-      const audience = item.audience.toLowerCase();
-      const goal = item.goal.toLowerCase();
-      const description = item.description.toLowerCase();
-      const features = item.features.join(" ").toLowerCase();
-      return (title === normalizedQuery ? 1000 : 0)
-        + (title.startsWith(normalizedQuery) ? 600 : 0)
-        + (title.includes(normalizedQuery) ? 400 : 0)
-        + (categoryText.includes(normalizedQuery) ? 260 : 0)
-        + (tagsText.includes(normalizedQuery) ? 220 : 0)
-        + (audience.includes(normalizedQuery) ? 180 : 0)
-        + (goal.includes(normalizedQuery) ? 160 : 0)
-        + (description.includes(normalizedQuery) ? 120 : 0)
-        + (features.includes(normalizedQuery) ? 90 : 0);
+      const fields = {
+        title: item.title.toLowerCase(),
+        category: item.category.toLowerCase(),
+        tags: item.tags.join(" ").toLowerCase(),
+        audience: item.audience.toLowerCase(),
+        goal: item.goal.toLowerCase(),
+        description: item.description.toLowerCase(),
+        features: item.features.join(" ").toLowerCase(),
+        stack: item.stack.toLowerCase(),
+        visual: item.visual.toLowerCase()
+      };
+      return queryTokens.reduce((total, token) => total
+        + (fields.title === token ? 1000 : 0)
+        + (fields.title.startsWith(token) ? 600 : 0)
+        + (fields.title.includes(token) ? 400 : 0)
+        + (fields.category.includes(token) ? 260 : 0)
+        + (fields.tags.includes(token) ? 220 : 0)
+        + (fields.audience.includes(token) ? 180 : 0)
+        + (fields.goal.includes(token) ? 160 : 0)
+        + (fields.description.includes(token) ? 120 : 0)
+        + (fields.features.includes(token) ? 90 : 0)
+        + (fields.stack.includes(token) ? 70 : 0)
+        + (fields.visual.includes(token) ? 50 : 0), 0);
     };
     result.sort((a, b) => score(b) - score(a) || a.featured - b.featured || a.title.localeCompare(b.title));
   } else if (sort === "alpha") result.sort((a, b) => a.title.localeCompare(b.title));

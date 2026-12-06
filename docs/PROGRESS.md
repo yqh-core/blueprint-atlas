@@ -1,3 +1,16 @@
+## 2026-12-06 — VibeFather parity audit and buyer-discovery/search batch
+
+- Resumed from main c9834905c9d9259b172e26830746bf951dbdfc45; production runtime remains PR #83 source 45397a0dd5b92241d6f4a1929f6499f1c017650b, with Online Deployment Acceptance Run 47622070398 confirming 81 routes.
+- Completed a fresh public-surface review of VibeFather homepage, directory taxonomy, stats, model-comparison page, AI/Skill/MCP/CLI, pricing and its published creation methodology. The current public snapshot distinguishes 1,034 live websites from 423 template records and lists 15 AI models; it also reports 78 head-to-head comparisons and 89 templates built by 3+ models. These are volatile public claims, not verified sales/revenue.
+- Added the durable parity playbook at docs/VIBEFATHER-PARITY-PLAYBOOK-2026-12-06.md: current evidence, competitive gap matrix, visual/copy principles, open-source template candidates and licence intake, commercial model sequencing, package growth milestones and software lifecycle policy.
+- Search implementation updated so all query words must match across indexed catalogue fields; relevance ranking scores each token. This enables queries such as “offline IndexedDB” where terms live in different metadata fields.
+- Catalogue cards now state best-fit audience and primary outcome, show a clear Try demo action only for runnable packages, identify concepts as Concept brief and use an explicit Details action. Updated CSS preserves the Atlas palette and supports narrow layouts.
+- Updated search help text, removed the stale static category count and expanded the taxonomy label to include Industry and Stack.
+- Added unit/browser assertions for cross-field multi-term search, buyer context, runnable demo URLs and concept boundaries. Full CI and applicable Preview are pending on the resulting PR; no production deployment is claimed.
+- CI topology was intentionally retained: one sequential verify job plus separate exact-SHA Preview and production smoke. No measured runner bottleneck justified a matrix or duplicate full suite.
+- Rights remain unchanged: all 11 packages are All Rights Reserved; no public source download, commercial-use licence, checkout, account or production D1/R2 activation is enabled.
+- Next: finish exact-head automated gates, then continue the individual 11-detail-page visual/editorial pass and prompt-to-demo reproducibility evidence. Do not add catalogue items until they are complete runnable packages.
+
 ## 2026-12-06 — Browser inventory helper handles visual text transformation
 
 - CI Run [47546529928](https://github.com/yqh-core/blueprint-atlas/actions/runs/47546529928) on head `7fac8af9c70d7f258517fba4a26598423d28787c` passed 76 Node tests, build/HTTP smoke, source/registry/skill checks and all 11 individual product browser suites, then failed at the new inventory helper because `inner_text()` correctly returned the CSS-transformed uppercase label `SHOWING 15 OF 15 BLUEPRINTS`. The parser expected title case. This is a test helper parsing defect, not a page or catalogue defect.

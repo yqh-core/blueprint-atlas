@@ -1,4 +1,5 @@
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { authorizeSourceDownload, validateSourceArtifact } from "../lib/source-delivery.mjs";
 
@@ -70,4 +71,14 @@ test("download authorization fails closed for missing rights, unapproved package
 test("download authorization rejects malformed grants and mismatched artifact licence versions", () => {
   assert.equal(authorizeSourceDownload({ grant: { ...grant, paymentEventId: undefined }, packageManifest, artifact, licenseeId: "licensee:sample" }).reason, "grant_malformed");
   assert.equal(authorizeSourceDownload({ grant, packageManifest, artifact: { ...artifact, licenseVersion: "2.0.0" }, licenseeId: "licensee:sample" }).reason, "source_artifact_version_mismatch");
+});
+ 
+test("source artifact and entitlement schemas preserve the private-download boundary", async () => {
+  const sourceSchema = JSON.parse(await readFile(new URL("../schemas/source-artifact.schema.v1.json", import.meta.url), "utf8"));
+  const grantSchema = JSON.parse(await readFile(new URL("../schemas/entitlement-grant.schema.v1.json", import.meta.url), "utf8"));
+  assert.equal(sourceSchema.additionalProperties, false);
+  assert.equal(sourceSchema.properties.objectKey.type, "string");
+  assert.equal("url" in sourceSchema.properties, false);
+  assert.equal("signedUrl" in sourceSchema.properties, false);
+  assert.equal(grantSchema.properties.permissions.properties.sourceDownload.type, "boolean");
 });

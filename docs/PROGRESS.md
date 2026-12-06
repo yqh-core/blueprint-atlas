@@ -931,3 +931,11 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Added in-memory SQLite migration tests for idempotency, paid-order prerequisites, scope mismatch, immutable snapshots, event digest and invalid order state.
 - The migration is not applied; no D1 binding, account service, payment provider, checkout or paid download endpoint is active. All 11 packages remain All Rights Reserved pending rights-owner attestation.
 - PR #73 is the active migration-review batch; exact-head CI is required. Remote Preview is scoped out because this migration and its tests do not change deployed Worker/build inputs.
+
+
+## 2026-12-06 — D1 ledger migration merged
+
+- PR #73 merged as `2b63d6631292dab5af4387f63e36cc1b42fc1914` after exact-head CI Run #47587895861 passed. The in-memory SQLite tests verified event idempotency, immutable order snapshots, paid-order grant binding, immutable grant scope and database constraints.
+- PR Preview Run #47587895867 passed with a deliberate non-runtime skip; the migration does not change deployed Worker/build inputs.
+- The migration remains unapplied. No D1 database/binding, account service, payment provider, checkout, grant issuer or paid download endpoint is active.
+- Current hard blockers are genuine rights-owner attestation and seller/payment operations decisions (legal entity, supported payout jurisdiction, tax/refund obligations and provider). Engineering must not bypass these gates.

@@ -117,7 +117,7 @@ def main() -> None:
             assert first_cell.get_attribute("data-factor")
             assert first_cell.get_attribute("aria-label")
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Comparison page must not overflow horizontally at 390px."
-            assert page.locator("#compare-summary-links a").count() == 6
+            assert page.locator(".compare-summary-links a").count() == 6
 
             # The actual renderer must handle zero differences with an accessible empty state.
             page.unroute("**/compare/comparison.json")

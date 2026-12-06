@@ -50,8 +50,8 @@ const script = [
 '  const tableWrap = document.querySelector("#compare-table-wrap");',
 '  const summary = document.querySelector("#compare-summary-grid");',
 '  const empty = document.querySelector("#compare-empty");',
-'  const differencesOnly = document.querySelector("#compare-differences-only");
-  const differenceStatus = document.querySelector("#compare-difference-status");',
+'  const differencesOnly = document.querySelector("#compare-differences-only");',
+'  const differenceStatus = document.querySelector("#compare-difference-status");
 '  const max = 3;',
 '  const selectedIds = () => [...grid.querySelectorAll("input[data-kit]:checked")].map(input => input.dataset.kit);',
 '  function addCell(parent, tag, text, className) { const node = document.createElement(tag); if (className) node.className = className; node.textContent = text; parent.append(node); return node; }',

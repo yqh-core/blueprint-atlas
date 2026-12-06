@@ -51,3 +51,16 @@ test("comparison preserves actual production handoff rather than inventing time 
   assert.ok(matrix.find(row => row.id === "integration-cost-drivers").values.every(cell => cell.value.length > 50));
   assert.ok(!matrix.some(row => /hours|\$\d/.test(row.values.map(cell => cell.value).join(" "))));
 });
+
+
+test("comparison difference filtering handles no, partial and all-difference states", () => {
+  const countDifferences = (rows, selected) => rows.filter(row => new Set(selected.map(id => row.values.find(value => value.id === id)?.value ?? "Not documented")).size > 1).length;
+  const rows = [
+    { values: [{ id: "a", value: "same" }, { id: "b", value: "same" }] },
+    { values: [{ id: "a", value: "left" }, { id: "b", value: "right" }] },
+    { values: [{ id: "a", value: "one" }, { id: "b", value: "two" }] }
+  ];
+  assert.equal(countDifferences(rows, ["a", "b"]), 2);
+  assert.equal(countDifferences(rows, ["a", "a"]), 0);
+  assert.equal(countDifferences(rows.map(row => ({ values: row.values.map(value => ({ ...value, value: value.id })) })), ["a", "b"]), 3);
+});

@@ -1,3 +1,12 @@
+## 2026-12-06 — Stage 3 underway: comparison workspace buyer decision flow
+
+- Opened [Issue #102](https://github.com/yqh-core/blueprint-atlas/issues/102) after production acceptance of Stage 2.
+- Audited comparison generator, catalogue data, 18 comparison dimensions, package manifests, desktop/mobile CSS and existing Chromium coverage.
+- Confirmed stale literal “ten” copy although comparison data contains 11 runnable packages; confirmed the first three catalogue entries are auto-selected without checking whether they are meaningful alternatives.
+- Implementation direction: no arbitrary default selection; show 11-package inventory; expose outcome, best-fit buyer, not-fit context, package contents and demo/source links; distinguish declared runtime dependencies from buyer prerequisites; disclose integration drivers, production handoff and ongoing operator ownership separately.
+- Difference-only state gains a live accessible count and explicit zero-difference message. Table cells retain factor/product context; desktop sticky header/row labels and mobile reading flow remain tested.
+- Issue #102 remains OPEN pending exact-head CI, exact-SHA Preview, merge and production dual-host acceptance. Commercial boundary unchanged.
+
 ## 2026-12-06 — Stage 2 COMPLETE: eleven product-specific buyer-decision journeys
 
 - Opened [Issue #100](https://github.com/yqh-core/blueprint-atlas/issues/100) after Stage 1 homepage buyer-job discovery merged in PR #99.

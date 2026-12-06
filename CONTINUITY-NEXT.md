@@ -1,7 +1,7 @@
-# Current authoritative handoff — 2026-12-06, Stage 2 production accepted
+# Current authoritative handoff — 2026-12-06, Stage 3 comparison workspace in development
 
 - Repository/scope: `yqh-core/blueprint-atlas` only.
-- Latest main: `90450ff81603f5d13cfebc2180850598600b7d56` (PR [#101](https://github.com/yqh-core/blueprint-atlas/pull/101) squash-merged).
+- Latest main docs checkpoint: `067abddbd2941c845c97f2fab9f2eae6f9c2270d` (Stage 2 docs-only sync). Production runtime source remains `90450ff81603f5d13cfebc2180850598600b7d56`.
 - Production source: `90450ff81603f5d13cfebc2180850598600b7d56`. Online Deployment Acceptance [Run 47670748780](https://github.com/yqh-core/blueprint-atlas/actions/runs/47670748780) confirmed exact `BUILD-INFO.txt` source SHA and passed **81 routes** on both [https://blueprint.digdevbox.com](https://blueprint.digdevbox.com) (canonical) and [https://blueprint-atlas.yqhgry.workers.dev](https://blueprint-atlas.yqhgry.workers.dev) (rollback/diagnostic alias). Canonical, sitemap, robots and frame policy passed on both.
 - Stage 1 homepage buyer discovery is complete: [Issue #98](https://github.com/yqh-core/blueprint-atlas/issues/98) closed; [PR #99](https://github.com/yqh-core/blueprint-atlas/pull/99) merged as `dbee79cf449e321b067cd98c53380190ecc67471`. Six buyer-job entry paths, catalogue-derived result counts, clear-filter behavior, build-base labels and genuine demo/capture paths are live. Exact CI [47665602250](https://github.com/yqh-core/blueprint-atlas/actions/runs/47665602250), Preview [47665602236](https://github.com/yqh-core/blueprint-atlas/actions/runs/47665602236), production acceptance [47665952868](https://github.com/yqh-core/blueprint-atlas/actions/runs/47665952868).
 - Stage 2 11 product detail decision work is complete: [Issue #100](https://github.com/yqh-core/blueprint-atlas/issues/100) closed; [PR #101](https://github.com/yqh-core/blueprint-atlas/pull/101) merged. Final PR head `df0b3a2bae6c57808c978abf3b9409c958dbed67`; exact-head CI [47670342814](https://github.com/yqh-core/blueprint-atlas/actions/runs/47670342814) and exact-SHA Preview [47670342825](https://github.com/yqh-core/blueprint-atlas/actions/runs/47670342825) passed. Eleven unique buyer-decision models are sourced from catalogue data; product-level Chromium suites 11/11, all 11 detail routes desktop/mobile, whole-site Chromium, comparison interaction regression and screenshot evidence passed. See [detail decision record](docs/PROGRESS-2026-12-06-DETAIL-DECISIONS.md).
@@ -15,7 +15,7 @@
 
 ## Next actions
 
-1. Create the Stage 3 comparison-workspace issue after a fresh main/issue/PR and current comparison-route audit.
-2. Plan one focused comparison batch around buyer scanability, responsive comparison and grounded delivery/integration/operations distinctions.
-3. Implement, test and document the whole batch before its single PR and exact-SHA CI/Preview.
-4. Keep Issue #79 and #61 separate from the comparison UI and keep commercial rights/fulfilment disabled.
+1. Complete the Stage 3 comparison-workspace batch from Issue #102; test zero/2/3 selection and all/partial/no differences.
+2. Open one PR for the complete batch; exact-head CI and exact-SHA Preview must pass before merge.
+3. After merge, verify deployed SHA plus all public routes on both canonical and rollback hosts; then close Issue #102.
+4. Keep Issue #79 and #61 separate from comparison UI and keep commercial rights/fulfilment disabled.

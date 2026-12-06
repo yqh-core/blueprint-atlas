@@ -2005,3 +2005,44 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
  .detail-decision-path-heading p,.detail-decision-path-note{font-size:11px}
  .detail-decision-stage dd{font-size:10px}
 }
+
+
+/* Stage 3 — comparison as a buyer decision instrument */
+.compare-summary-label{display:block;margin-top:14px;color:#687b73;font:600 9px/1.45 var(--mono);letter-spacing:.11em}
+.compare-summary-card .compare-summary-outcome{margin:5px 0 4px;color:var(--ink);font-size:13px;font-weight:650;line-height:1.55}
+.compare-summary-card .compare-summary-caveat{margin-top:16px}
+.compare-summary-artifacts,.compare-summary-drivers,.compare-summary-handoff{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.compare-summary-artifacts summary,.compare-summary-drivers summary,.compare-summary-handoff summary{cursor:pointer;color:var(--ink);font-size:11px;font-weight:750;line-height:1.5}
+.compare-summary-artifacts ul,.compare-summary-drivers ul,.compare-summary-handoff ul{display:grid;gap:7px;margin:10px 0 0;padding-left:18px}
+.compare-summary-artifacts li,.compare-summary-drivers li,.compare-summary-handoff li{color:var(--muted);font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.compare-summary-links{display:flex;flex-wrap:wrap;gap:9px 15px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.compare-summary-links a{color:var(--coral-dark);font-size:10px;font-weight:750}
+.compare-difference-status{min-height:20px;margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.5}
+.compare-zero-differences td{padding:24px!important;background:#f3f1e9;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
+.compare-group-row th{padding-top:13px!important;padding-bottom:13px!important}
+.compare-table-wrap{border-radius:10px}
+.compare-table thead th{border-bottom:1px solid #c9c7bd}
+.compare-table tbody th{min-width:148px}
+.compare-cell-details summary{display:block;max-width:100%;color:var(--ink-2);cursor:pointer;font-weight:650;line-height:1.55;overflow-wrap:anywhere}
+.compare-cell-details p{margin-top:8px!important}
+@media(min-width:761px){
+ .compare-table-wrap{max-height:min(76vh,840px);overflow:auto;border:1px solid var(--line);background:var(--cream);overscroll-behavior:contain}
+ .compare-table{min-width:900px}
+ .compare-table thead th{position:sticky;top:0;z-index:4}
+ .compare-table thead th:first-child{left:0;z-index:6}
+ .compare-table tbody th{position:sticky;left:0;z-index:3;background:#f5f3ec}
+ .compare-table tbody .compare-group-row th{position:static}
+}
+@media(max-width:760px){
+ .compare-difference-status{margin-bottom:10px}
+ .compare-matrix-heading{gap:12px}
+ .compare-difference-toggle{min-height:42px}
+ .compare-table-wrap{overflow:visible}
+ .compare-table{min-width:0}
+ .compare-table tbody tr[data-dimension]>th{position:static}
+ .compare-table tbody tr[data-dimension]>td{grid-template-columns:minmax(112px,.34fr) minmax(0,1fr);align-items:start}
+ .compare-table tbody tr[data-dimension]>td:before{content:attr(data-product);display:block;color:var(--ink);font-size:10px;font-weight:750;line-height:1.45;overflow-wrap:anywhere}
+ .compare-table tbody tr[data-dimension]>td p,.compare-table tbody tr[data-dimension]>td details{min-width:0}
+ .compare-summary-links{gap:12px}
+ .compare-zero-differences td{display:block!important}
+}

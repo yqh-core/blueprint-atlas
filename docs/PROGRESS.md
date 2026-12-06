@@ -1,3 +1,9 @@
+## 2026-12-06 — Prompt evidence note contrast correction
+
+- The previous final-head CI run passed the full site and all prompt audit/smoke checks, then the detail layout contrast audit found that `.detail-prompt-evidence-note` is also a direct `.detail-section > p` child.
+- The dark theme's general direct-section paragraph rule had greater specificity than the initial local note color. Added a targeted high-specificity override for this evidence note while leaving the global contrast audit enabled.
+- The note remains explicitly readable on the pale provenance panel; no test is skipped or relaxed. Re-run full CI and Preview on the corrected exact SHA.
+
 ## 2026-12-06 — Prompt provenance panel dark-theme contrast fix
 
 - The final PR #87 candidate passed the full-site browser test after its section-driven TOC correction. The 11-detail responsive audit then found that the analytics dark-theme rule had higher specificity than the prompt-evidence panel's initial foreground styles.

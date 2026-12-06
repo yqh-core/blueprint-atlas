@@ -1843,3 +1843,9 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
 .detail-page[class*="detail-theme-"] .detail-prompt-evidence-grid dt {
   color: #8d503d;
 }
+
+
+/* The note is a direct .detail-section paragraph; outrank generic dark-theme section text. */
+.detail-page[class*="detail-theme-"] .detail-prompt-evidence.detail-section > p.detail-prompt-evidence-note {
+  color: #514c44;
+}

@@ -1,12 +1,12 @@
 # Current Blueprint Atlas handoff — 2026-12-06 (authoritative)
 
-**Active batch — 2026-12-06:** Issue #82 is being implemented on `fix/detail-theme-csp-demo-2026-12-06`. Confirmed defects are low-contrast detail sections, missing Fieldnote theme tokens and JSON Workbench inline CSS/JS blocked by strict CSP. The repair externalizes the demo's CSS/JS without weakening CSP, adds computed contrast plus embedded-iframe interaction tests and refreshes the package source inventory. Implementation is staged but has not yet passed CI/Preview or been deployed; keep this explicit until exact-SHA validation and release acceptance finish.
+**Latest completed release — 2026-12-06:** PR [#83](https://github.com/yqh-core/blueprint-atlas/pull/83) merged as `45397a0dd5b92241d6f4a1929f6499f1c017650b`. Exact-head CI #460 passed, Preview #68 passed and Online Deployment Acceptance #38 confirmed that exact SHA is live at the production Worker. Issue [#82](https://github.com/yqh-core/blueprint-atlas/issues/82) is closed. The release fixes detail-theme contrast, Fieldnote mobile overflow and the JSON Workbench strict-CSP iframe without weakening CSP. No payment, login or commercial-rights gate was opened.
 
 **Repository:** yqh-core/blueprint-atlas  
 **Scope:** Blueprint Atlas only  
-**Main:** d7cc74b616080b82973cb262f321c54b304565e1  
+**Main:** 45397a0dd5b92241d6f4a1929f6499f1c017650b  
 **Production:** https://blueprint-atlas.yqhgry.workers.dev  
-**Production product baseline:** PR #69 merge d203fad6bc8339661c4e669a7f6fb1cd8a60a921, online acceptance Run #47547295700, 81 routes. PR #80 changes commerce libraries/docs and did not deploy a new runtime.
+**Production product baseline:** PR #83 merge `45397a0dd5b92241d6f4a1929f6499f1c017650b`; Online Deployment Acceptance #38 / Run #47622070398 confirmed exact SHA, 81 routes plus canonical, sitemap, robots and frame policy. Production Worker: https://blueprint-atlas.yqhgry.workers.dev.
 
 > This section is the current authority and supersedes older status snapshots below. Preserve older entries as history; do not use them as current state.
 
@@ -15,9 +15,10 @@
 - PR #78 merged: D1 order/payment-event/grant persistence and atomic settlement contracts.
 - PR #80 merged as d7cc74b616080b82973cb262f321c54b304565e1. Exact PR head 7df1b194c118121d8ce17e6c7a06781f2da64993; CI #451 (Run #47613562353) passed; Preview #59 (Run #47613579707) completed with a deliberate non-runtime skip.
 - PR #80 adds tested owner-scoped order/grant/history access, trusted opaque licensee identity boundary, refund/dispute/chargeback transitions, append-only audit, lease-fenced outbox recovery, reconciliation, per-account rate limiting and R2 checksum/metadata stage/read adapters.
+- PR #83 (latest runtime): exact-head CI #460 and Preview #68 passed; production Online Acceptance #38 passed. It repaired detail-theme contrast, Fieldnote mobile layout and JSON Workbench strict-CSP iframe via external same-origin CSS/JS. All 11 detail pages passed desktop/mobile contrast and overflow checks; 81 production routes passed online smoke.
 - These are engineering contracts, not a live account or payment system. No production D1 migration/binding, R2 bucket binding, login/session provider, account UI/routes, checkout, payment processor/webhook, grant issuer or paid download route is enabled.
 - Production catalogue remains 15 entries: 11 runnable packages and 4 concept briefs. All 11 runnable packages remain All Rights Reserved; publisher authorship attestation and approved rights registry/keyring remain pending/empty. No external/commercial/client-delivery licence is granted.
-- No new runtime deployment was made by PR #80. Keep deployed PR #69 source and PR #80 main merge SHA distinct.
+- PR #80 is a commerce-library contract merge and did not itself deploy a runtime. PR #83 is the latest runtime release and is confirmed deployed at exact SHA `45397a0dd5b92241d6f4a1929f6499f1c017650b`.
 
 ## Competitor study conclusion
 
@@ -27,13 +28,12 @@ Atlas has strong engineering foundations in reproducible packages, 18-dimension 
 
 ## Next execution order
 
-1. Complete the benchmark/docs synchronisation: audit, roadmap, progress and handoff.
-2. Product batch A: homepage first impression, intent-led discovery and card merchandising; verify desktop/mobile with browser screenshots and automated assertions.
-3. Product batch B: review all 11 runnable detail pages individually. Each gets its own visual composition and concise, technically accurate buyer guidance: audience/outcome, demo scope, included files, stack/runtime/dependencies, setup, customization, data boundary, evidence, limitations, rights and next action.
-4. Product batch C: convert the four concepts into runnable packages or retire them explicitly; expand distinct buyer jobs toward 15, 25 and 40 runnable packages. Every new kit requires original visual direction, actual runnable demo, prompt, design spec, README, package schema/manifest, provenance, tests and responsive evidence.
-5. Product batch D: implement MCP and CLI adapters over the canonical Package Schema after search/get/version/rights contracts are stable across Skill, Registry, ZIP and Markdown.
-6. Commerce activation only after genuine rights-owner permission, seller entity/payout jurisdiction, tax/consumer/refund terms, privacy/retention and support obligations are resolved.
-
+1. **Homepage first impression and discovery:** sharpen the first-screen promise, entry points by buyer job, search and category routes; improve cards with outcome, audience, real preview, stack and direct demo action.
+2. **11 product detail conversion pass:** review each page individually rather than applying one repeated layout. Make audience/outcome, exact live-demo scope, included files, stack/runtime, dependencies, setup, customization, data boundary, verification evidence, limitations, rights and next action immediately understandable. Use concise professional wording and task → action → expected result → troubleshooting tutorials.
+3. **Catalogue supply:** convert the four concept briefs into genuine runnable packages or explicitly retire them; expand by distinct buyer jobs toward 15 → 25 → 40 runnable packages. Require original art direction, real demo, prompt, design spec, README, manifest, provenance, tests and desktop/mobile evidence for each new package.
+4. **Same-prompt comparison and proof:** add model/case variants only where the exact prompt, inputs, viewport and outputs are reproducible; label real variation and provenance. Do not present changed content values as separate source implementations.
+5. **Agent activation:** add MCP and CLI adapters over the canonical Package Schema after stable search/get/version/rights contracts are tested consistently across Skill, Registry, Markdown and ZIP.
+6. **Commercial activation only after external gates:** complete publisher attestation and package-specific rights approval, seller/payout jurisdiction, tax, consumer/refund terms, privacy/retention and support readiness. Start with a clear single-package named-project licence; separate client handoff permission. Keep production account, payment and paid delivery disabled until these gates are evidenced.
 ## Engineering and CI rules
 
 - One coherent feature batch/PR, not a workflow per tiny change.

@@ -4,7 +4,7 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> **Last verified production product release:** 14 catalogue entries (10 runnable kits, 4 concept briefs). Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. PR #67 product merge `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f` passed exact-head CI Run `47325297482`; production acceptance Run `47325603095` verified 70 routes against that deployed product SHA. Current `main` is `5663b9dfada0e62646c991adc0f1761d053eb6e8`. PR #69 remains open and unmerged; its candidate branch now contains 15 catalogue entries (11 runnable packages + 4 concepts), including the Fieldnote offline-first PWA and an 18-dimension buyer comparison. The candidate is not production until exact-head CI, Cloudflare Preview acceptance, merge and deployed-SHA verification all pass. All package rights remain All Rights Reserved; no external-use or commercial licence is granted. See [continuity handoff](CONTINUITY-NEXT.md).
+> **Last verified production product release — 2026-12-06:** 15 catalogue entries (11 runnable packages, 4 concept briefs). PR #69 merged as `d203fad6bc8339661c4e669a7f6fb1cd8a60a921`; production online acceptance Run [47547295700](https://github.com/yqh-core/blueprint-atlas/actions/runs/47547295700) verified the exact deployed source SHA across 81 routes plus canonical URLs, sitemap, robots and frame policy. Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. The 11th runnable package, Fieldnote PWA, is included in the current catalogue. All packages remain All Rights Reserved; publisher attestation is pending; no external-use or commercial licence is granted. No account, checkout or paid download service is active. See [continuity handoff](CONTINUITY-NEXT.md).
 
 ## Current product
 
@@ -13,8 +13,8 @@ Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-ass
 - The buyer comparison workspace at `/compare/` compares two or three runnable kits across 18 grounded dimensions, including buyer fit, setup, deliverables, production handoff and ongoing operational ownership, alongside manifest-backed dependencies, data handling, verification evidence and rights. A differences-only control helps buyers focus on meaningful trade-offs.
 - The source and third-party asset audit is recorded in [ASSET-PROVENANCE.md](docs/ASSET-PROVENANCE.md) and assets/provenance.json; CI checks manifests, dependencies, fonts, icons, images, local references, remote runtime calls, rights notices and screenshot evidence.
 - JSON Workbench is published at the static route /blueprints/json-workbench/ with source, manifest, documentation and browser acceptance test.
-- Research, commercial strategy, quality gates and long-term operating method stored in this repository.
-- No account system, database, AI inference, payment checkout or paid download entitlement. One Agent Skill and generated text-first catalogue endpoints are available; MCP and CLI are not yet shipped.
+- Research, commercial strategy, quality gates and long-term operating method stored in this repository, including the [commercial entitlement and private-delivery architecture](docs/COMMERCIAL-ENTITLEMENT-ARCHITECTURE.md) and [licensing matrix](docs/LICENSING-MATRIX.md).
+- No account system, database, AI inference, payment checkout or paid download entitlement. One Agent Skill and generated text-first catalogue endpoints are available; MCP and CLI are not yet shipped. The fail-closed entitlement evaluator is architecture/test code only; it does not process payments or issue grants.
 
 ## Machine-readable catalogue
 

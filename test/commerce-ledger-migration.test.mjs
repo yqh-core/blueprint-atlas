@@ -84,7 +84,8 @@ test("settlement receipt trigger requires exact paid order, processed event and 
  db.prepare("UPDATE payment_events SET processing_status='processed',processed_at='2026-12-06T00:01:00Z',grant_id='grant-001' WHERE provider='paddle' AND event_id='evt-001'").run();
  const sql="INSERT INTO commerce_settlement_receipts(provider,event_id,order_id,grant_id,settled_at) VALUES('paddle','evt-001','order-001','grant-001','2026-12-06T00:01:00Z')";
  assert.throws(()=>db.prepare(sql).run(),/exact paid order, processed event and matching grant/);
- db.prepare("INSERT INTO entitlement_grants(grant_id,licensee_id,package_id,package_version,license_version,permissions_json,issued_at,status,order_id,payment_provider,payment_event_id) VALUES('grant-001','licensee-001','sample-kit','1.2.3','1.0.0','{"commercialUse":true}','2026-12-06T00:00:00Z','active','order-001','paddle','evt-001')").run();
+ db.prepare("INSERT INTO entitlement_grants(grant_id,licensee_id,package_id,package_version,license_version,permissions_json,issued_at,status,order_id,payment_provider,payment_event_id) VALUES(?,?,?,?,?,?,?,?,?,?,?)")
+   .run("grant-001","licensee-001","sample-kit","1.2.3","1.0.0",JSON.stringify({commercialUse:true}),"2026-12-06T00:00:00Z","active","order-001","paddle","evt-001");
  db.prepare(sql).run();
  assert.equal(db.prepare("SELECT count(*) AS n FROM commerce_settlement_receipts").get().n,1);
  assert.throws(()=>db.prepare("UPDATE commerce_settlement_receipts SET settled_at='2026-12-07T00:00:00Z' WHERE provider='paddle' AND event_id='evt-001'").run(),/append-only/);

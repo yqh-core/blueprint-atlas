@@ -728,3 +728,18 @@ PR #69 is the active consolidated batch after PR #67. Its exact head passed full
 ## 2026-12-05 — Release manifest fixture correction
 
 Run #378 found and localized a declaration-order bug in the approved-rights manifest branch. The source-inventory package ID list is now initialized before either the approval or archive-count logic uses it. No release gate has been relaxed; verify on the next exact head.
+
+
+## 2026-12-06 — Stage-gated commercial and private delivery program
+
+The current authoritative long-term plan is `docs/COMMERCIAL-DELIVERY-ROADMAP-2026-12.md`. It supersedes older high-level sequencing where it conflicts with the latest commerce implementation.
+
+Current sequence:
+1. Rebase and finalize PR #78 atomic D1 payment/order/grant settlement against current main, then exact-head CI/Preview and merge.
+2. Complete PR #80 account-owned reads, trusted session-to-licensee contract, refund/dispute/chargeback recovery, audit/outbox, download-history and R2 integrity adapters. Require a new exact-head run after the suspended-grant schema/validator alignment.
+3. Rebase PR #80 onto merged PR #78/main; resolve comments and only then merge.
+4. Keep all production routes/bindings/checkout/download closed until publisher rights, seller entity, settlement country, tax, consumer/refund terms, privacy and support are independently verified.
+5. Then implement provider-specific session/webhook adapter and authenticated private R2 Worker delivery; keep payment-provider selection after seller/payout/tax review.
+6. Continue package buyer-decision refinement and provenance/asset clearance from existing package roadmap; do not redo already-completed work.
+
+Evidence distinction remains mandatory: CI validates code, not legal ownership or commercial permission. The absence of legal facts is an explicit external gate, not a reason to stop independent engineering.

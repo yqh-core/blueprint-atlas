@@ -1,44 +1,124 @@
-# D1 commerce repository boundary
+# Blueprint Atlas — commerce, account and private delivery boundaries
 
-**Status:** isolated persistence adapter; no production D1 binding or commerce route is configured.  
-**Migration:** `migrations/0001_commerce_ledger.sql` (still unapplied in production).
+**Status:** tested provider-neutral persistence and storage adapters; no production D1/R2 binding, account route, checkout or paid download route is enabled.  
+**Updated:** 2026-12-06  
+**Base migration:** `migrations/0001_commerce_ledger.sql` (not applied in production).
 
-## Responsibilities
+## Architecture
 
-`lib/d1-commerce-repository.mjs` is a provider-neutral persistence boundary over the Cloudflare D1 prepared-statement API. It provides:
+The commerce path is deliberately separated into five trust boundaries:
 
-- immutable, server-priced order snapshots and order lookup;
-- idempotent normalized payment-event insertion keyed by provider/event ID, with digest/identity collision detection;
-- one-way payment-event finalization (processed, ignored or failed);
-- explicit order lifecycle transitions, including refund and dispute handling;
-- entitlement grant persistence only when the supplied package manifest matches the grant and carries confirmed publisher attestation, granted external-use rights and the exact licence version;
-- a second database-level guard requiring a paid order with matching licensee/package/version/licence scope;
-- a third database-level guard requiring any persisted payment reference to identify a processed event for that same order;
-- grant status suspension, reactivation and revocation without mutating the immutable grant scope.
+1. **Identity:** a provider-specific session verifier validates the incoming secure session; `lib/licensee-auth-context.mjs` derives an opaque, versioned HMAC licensee ID. The browser never chooses the account ID.
+2. **Order and payment ledger:** `lib/d1-commerce-repository.mjs` stores an immutable server-priced SKU/package/version/licence snapshot and normalized provider event identity/digest.
+3. **Lifecycle orchestration:** `lib/d1-commerce-lifecycle-repository.mjs` handles refunds, disputes, chargebacks, immutable audit, retryable outbox and reconciliation.
+4. **Entitlement:** a grant is bound to exactly one licensee, package/version, licence version, permission set, order and source event. Provider-controlled changes are applied only through atomic verified-event transactions.
+5. **Private source delivery:** `lib/private-source-object-store.mjs` stages immutable content-addressed ZIPs in a private R2-compatible bucket and reads only after the caller has independently authorized the download. No public or signed URL is returned by this adapter.
 
-The migration also enforces legal state transitions with SQLite triggers so callers cannot bypass the repository helper and silently reopen terminal payment events or revoked grants.
+## Account identity and owner-scoped queries
 
-## Trust boundaries
+`resolveLicenseeContext()` requires a server-injected session verifier, expected issuer/audience and a secret identity key of at least 256 bits. It validates issuer, audience, expiry and not-before claims, then derives `licensee_v1_<HMAC-SHA256>` from issuer + subject. It does not read a licensee ID from request JSON, query parameters, headers or browser storage, and it does not return the provider subject or email.
 
-The adapter does **not**:
-- verify a payment-provider webhook signature or replay window;
-- create checkout sessions or determine a price/SKU from browser input;
-- authenticate a user or establish the licensee ID;
-- establish that a publisher attestation is legally genuine;
-- select or call a payment provider;
-- enable a production D1 binding, R2 bucket, Worker route or paid download.
+The injected verifier remains responsible for provider signature/MAC validation, algorithm allow-listing, secure cookie/session transport, revocation, nonce/session checks and session rotation. The helper is a trust adapter, not a login provider or full account-management UI. No provider, production identity key or login route is configured.
 
-A future webhook handler must verify the provider signature over the raw request body before calling the normalized event persistence functions. The raw body and secrets must not be persisted. Order creation must use a server-controlled SKU/price map. Grant creation must load the canonical package manifest and independently re-check the signed rights approval before supplying it to the repository.
+Use only these owner-scoped read APIs in request handlers:
+- `getCommerceOrderForLicensee()` and `listCommerceOrdersForLicensee()`;
+- `getEntitlementGrantForLicensee()` and `listEntitlementGrantsForLicensee()`;
+- `listDownloadHistoryForLicensee()`.
 
-## Validation
+The raw ID-only getters are internal repository primitives and must not be exposed as user-facing handlers. Pass `authenticatedLicenseeId` only from the verified server context. A request-supplied owner ID must never override it. A foreign record ID returns the same result as a missing record to avoid IDOR disclosure.
 
-The Node test suite exercises the repository against an in-memory SQLite database using the same migration and D1-compatible prepared-statement contract. It covers duplicate events, event identity collisions, invalid snapshots, state transitions, paid-order grant constraints, rights approval gating, processed-event linkage and grant revocation.
+## Paid settlement
 
-The migration remains unapplied in production until the seller/legal and rights-owner gates are independently resolved. No checkout, customer grant, source artifact or paid entitlement is active.
+`settleVerifiedPaidOrder()` is the only successful payment finalization path. It requires:
+- a canonical normalized `payment.succeeded` event;
+- provider event ID, order ID, exact licensee/package/package version/licence version match;
+- verified captured amount and ISO currency equal to the immutable server-priced order;
+- a server-created grant bound to that exact order/event;
+- confirmed publisher attestation, explicit `externalUse: granted` and explicit `commercialLicense: granted`.
+
+One D1 `batch()` performs the guarded order transition, event finalization and grant insert. Each subsequent statement is gated by the exact prior database state. SQL exceptions roll back the batch; zero-row guard failures return a precondition failure and do not issue a grant. Duplicate delivery is idempotent. `receivedAt` is the first observed delivery timestamp, not payment-event identity; a redelivery with the same immutable provider event identity but a later received timestamp is accepted.
+
+The legacy `finishPaymentEvent(status='processed')` path is blocked. A browser success redirect is never payment proof. The caller must verify the provider signature over the raw body, timestamp/replay window and provider account/environment before persisting normalized fields. Raw bodies, secrets and unnecessary personal data are not stored.
+
+## Refund, dispute and chargeback state machine
+
+`applyVerifiedCommerceLifecycleEvent()` handles normalized:
+- `payment.refund.partial` and `payment.refund.full` (incremental refund amounts in minor currency units);
+- `payment.dispute.opened`, `payment.dispute.won`, `payment.dispute.lost`;
+- `payment.chargeback`.
+
+The order, payment-event finalization, grant state, append-only audit record and outbox event are issued in one D1 batch. Provider event ordering is compared using UTC epoch milliseconds rather than locale-formatted timestamps; strictly stale/equal events fail closed and remain visible to reconciliation.
+
+| Verified provider outcome | Order state | Grant state |
+|---|---|---|
+| Partial refund, remaining balance positive | `partially_refunded` | Remains active unless cumulative refund closes the order |
+| Cumulative refund reaches full order amount | `refunded` | Revoked |
+| Dispute opened | `disputed` | Suspended with `payment_dispute_open` reason |
+| Dispute won | `paid` or `partially_refunded` | Reactivated only when suspended by that dispute |
+| Dispute lost / chargeback | `chargeback` | Revoked terminally |
+
+Refund totals cannot exceed the order amount. A provider's `payment.refund.full` event must equal the remaining amount; a partial event that cumulatively closes the order also revokes access. Admin/manual suspension requires an explicit reason. Revoked grants cannot be reactivated.
+
+Unmatched or out-of-order provider events do not partially update the order/grant. They remain in the received-event reconciliation queue for controlled recovery rather than being silently discarded.
+
+## Audit, outbox and recovery
+
+The migration adds:
+- `commerce_audit_events`: append-only lifecycle outcomes tied to account/order/grant/provider event; no raw webhook body or payment secret;
+- `commerce_outbox`: immutable event payload identity, dedupe key, lease token/expiry, attempt count, retry/dead-letter state;
+- `download_attempt_events`: append-only request/authorization/stream/completion/failure events; no URL, token or R2 object key;
+- `download_rate_buckets`: atomic per-account fixed-window attempt counts.
+
+Outbox workers must claim with a lease token, acknowledge/fail only with the active token, back off between retries, and send exhausted or orphaned expired leases to dead letter. `listCommerceReconciliationFindings()` exposes only identifiers/reason codes for paid-without-grant, stale received event and dead outbox cases. It is an operator read model, not a public endpoint.
+
+## Private R2 object lifecycle and download audit
+
+`stagePrivateSourceObject()`:
+- accepts only a schema-valid `staged` artifact and exact byte buffer;
+- computes SHA-256 over the bytes and checks digest, size and content-addressed object key;
+- passes the digest to R2's `put()` integrity option;
+- uses a create-only conditional write so an existing object key is never overwritten;
+- verifies R2's returned size, stored checksum and package/version/licence/source-commit metadata;
+- returns the opaque object key and digest only, never a URL.
+
+`authorizeSourceDownload()` still runs separately against the authenticated licensee ID, trusted server-loaded grant, manifest and an artifact whose status is `available`. `readAuthorizedSourceObject()` requires the R2-stored SHA-256 checksum, byte size and package/version/licence metadata to match the authorization. The adapter returns a stream and metadata only after that check.
+
+`appendDownloadAttemptEvent()` receives the owner ID separately from event JSON, scoped to trusted server authentication. Successful authorization/stream/completion events require an active grant and paid/partially-refunded matching order. Duplicate writes are idempotent; conflicting event identity is rejected. History queries are account-scoped. Per-account rate limiting is atomic.
+
+**Not implemented/enabled:** production R2 bucket/binding, artifact registry promotion, authenticated Worker route, HTTP streaming/range/abort handling, production rate-limit configuration, customer-facing download history page, monitoring/alert destinations. No signed URL is minted. Staging an object does not set its artifact status to `available`.
+
+## Tests and workflow
+
+The repository uses the same migration against in-memory SQLite in Node tests. Coverage includes:
+- order immutability, canonical payment event, amount/currency mismatch and duplicate webhook delivery;
+- atomic paid order/event/grant settlement, rollback and zero-row guard failure;
+- account-scoped order/grant lookups and pagination/IDOR rejection;
+- cumulative partial/full refund, over-refund rejection, dispute suspend/win/loss and chargeback;
+- stale event rejection and recovery visibility;
+- audit/download append-only constraints, download retries, owner scope and rate-limit isolation;
+- outbox lease fencing, retry, dead-letter and expired-lease reaping;
+- R2 no-overwrite staging, exact byte hash, stored checksum, metadata and object read integrity;
+- trusted session claim validation and opaque licensee ID derivation.
+
+CI remains one sequential `verify` job with version-keyed caches and exact-head acceptance. Keep Preview and production smoke as separate gates. No matrix, manual duplicate dispatch or test deletion is justified without measured evidence. A coherent implementation batch should trigger one full exact-head validation.
+
+## Operational/legal gates
+
+The D1 migration remains unapplied and no production D1/R2 binding exists. No account provider, production session key, checkout, payment provider or paid download endpoint is active. All 11 runnable packages remain All Rights Reserved; publisher attestation, trusted rights signer and commercial approval remain pending. Technical adapter tests do not authorize commercial distribution or establish legal ownership.
+
+
+## Entitlement suspension contract
+
+A suspended grant must carry a machine-readable `suspensionReason` (for example `payment_dispute_open` or an explicitly supplied administrative reason). The versioned entitlement schema and `validateEntitlementGrant()` enforce:
+- `status = suspended` requires a valid reason code.
+- `active` and `revoked` grants must not carry a suspension reason.
+- Reactivation clears the reason; revocation clears the reason and remains terminal.
+
+This keeps the D1 row, repository read model and authorization evaluator on one contract. The code/tests for this rule are included in PR #80 and require exact-head CI validation.
+
+Long-term stage gates and Definition of Done are in `docs/COMMERCIAL-DELIVERY-ROADMAP-2026-12.md`.
 
 
 ## Database-enforced settlement commit receipt
 
-A D1 batch transaction does not roll back merely because a guarded statement affects zero rows. The atomic settlement batch therefore ends with an insert into `commerce_settlement_receipts`. Its `BEFORE INSERT` trigger requires the exact paid order, processed provider event and matching immutable grant, including provider/event reference and package/licence scope. If the grant insert returned zero rows or any earlier guard failed, receipt insertion raises a SQL error and the complete D1 batch rolls back. The receipt is unique by provider/event and order, references the immutable grant, and is append-only.
-
-The duplicate-settlement path now requires the receipt and compares the entire immutable grant scope—not only grant/order/account IDs—before reporting an idempotent success. A replay that tries to alter permissions, project/seat scope, versions or expiry cannot be reported as a successful duplicate.
+A D1 batch transaction does not roll back merely because a guarded statement affects zero rows. The settlement batch ends with a receipt insert whose database trigger requires the exact paid order, processed provider event and matching immutable grant. If the grant insert is a no-op, receipt insertion raises a SQL error and rolls back the complete batch. Receipt identity is unique and append-only. Duplicate settlement checks the processed event, exact receipt and full immutable grant scope before returning success.

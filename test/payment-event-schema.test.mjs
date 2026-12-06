@@ -13,4 +13,7 @@ test("payment event ledger is provider-neutral and idempotency-ready",()=>{
  assert.ok(schema.allOf.some(rule=>rule.if?.properties?.processingStatus?.const==="processed"&&rule.then?.required?.includes("processedAt")));
  assert.ok(schema.allOf.some(rule=>rule.if?.properties?.processingStatus?.const==="failed"&&rule.then?.required?.includes("failureCode")));
  assert.match(schema.description,/never persist webhook secrets or raw payment payloads/);
+ assert.ok(schema.properties.refundAmountMinor.minimum > 0);
+ assert.ok(schema.allOf.some(rule => rule.if?.properties?.eventType?.enum?.includes("payment.refund.partial") && rule.if?.properties?.eventType?.enum?.includes("payment.refund.full") && rule.then?.required?.includes("refundAmountMinor")));
+ assert.ok(schema.allOf.some(rule => rule.if?.properties?.eventType?.enum?.includes("payment.dispute.opened") && rule.if?.properties?.eventType?.enum?.includes("payment.chargeback") && rule.then?.required?.includes("currency")));
 });

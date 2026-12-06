@@ -23,7 +23,7 @@ test("entitlement grant schema couples project, seat and payment provenance scop
  assert.ok(conditions.some(rule=>rule.if?.required?.includes("maxSeats")&&rule.then?.required?.includes("seatIds")));
  assert.ok(conditions.some(rule=>rule.if?.anyOf&&rule.then?.required?.includes("paymentEventId")));
  assert.equal(schema.properties.permissions.additionalProperties,false);
- assert.deepEqual(Object.keys(schema.properties.permissions.properties).sort(),["agencyUse","clientDelivery","commercialUse","personalUse","resale","saasEmbedding","sourceRedistribution"].sort());
+ assert.deepEqual(Object.keys(schema.properties.permissions.properties).sort(),["agencyUse","clientDelivery","commercialUse","personalUse","resale","saasEmbedding","sourceDownload","sourceRedistribution"].sort());
  assert.match(schema.properties.licenseeId.description,/Opaque account/);
 });
 

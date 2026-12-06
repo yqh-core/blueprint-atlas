@@ -30,6 +30,7 @@ Do not launch a lifetime plan until perpetual access, future updates, support du
 ## 2. Licence and entitlement model
 
 The package manifest remains the canonical product metadata. A grant must be bound to:
+- a separate `sourceDownload` capability (permission to retrieve the immutable archive; it does not itself grant personal or commercial use);
 - `packageId` and exact `packageVersion`;
 - exact `licenseVersion`;
 - licensee/account identifier;
@@ -41,6 +42,10 @@ The package manifest remains the canonical product metadata. A grant must be bou
 `schemas/entitlement-grant.schema.v1.json` defines the versioned grant contract, and `validateEntitlementGrant()` in `lib/entitlements.mjs` performs fail-closed structural checks before `evaluateEntitlement()` accepts a grant. These checks do not authenticate the issuer. The module does not issue grants, process payments, authenticate users or persist orders. Only a trusted server-side payment/administration service may create a grant after verifying the relevant event and approved package rights. Never trust a client-submitted grant object.
 
 A payment does not widen a licence. A paid event for one SKU must not unlock a different package, package version, seat count or use case. The evaluator requires the authenticated server-side licensee ID to match the grant's opaque licensee ID; email addresses and other direct personal data do not belong in the grant record.
+
+### Private source artifact and download authorization
+
+`schemas/source-artifact.schema.v1.json` defines immutable metadata for a versioned archive: package/version/licence, source commit, SHA-256, byte size, availability state and an opaque private object key. It intentionally has no public URL or signed URL field. `validateSourceArtifact()` rejects public URLs, unsafe keys, digest/key mismatches, unknown fields and invalid metadata. `authorizeSourceDownload()` requires an authenticated licensee ID, a trusted server-loaded grant, the matching package manifest and an available artifact; it checks the distinct `sourceDownload` permission and the existing rights/use-case gate. On success it returns only the private object key and integrity metadata. It does not mint a signed URL, stream bytes, query R2, authenticate users or issue grants. A future delivery adapter must perform authorization server-side, read from a private bucket, issue the shortest practical single-object signed URL (or stream through the Worker), set safe download headers, rate-limit and audit the request, and never expose bucket credentials or stable public object URLs.
 
 ## 3. Checkout and payment event lifecycle
 

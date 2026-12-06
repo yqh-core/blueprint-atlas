@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yqh-core/blueprint-atlas/blob/main/schemas/source-artifact.schema.v1.json",
+  "title": "Blueprint Atlas Private Source Artifact",
+  "description": "Server-side object metadata for one immutable package archive. This contract intentionally contains no public URL or signed download URL.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "packageId", "packageVersion", "licenseVersion", "sourceCommit", "objectKey", "sha256", "bytes", "status"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "packageId": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "packageVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$" },
+    "licenseVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$" },
+    "sourceCommit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "objectKey": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 512,
+      "pattern": "^private/blueprints/[a-z0-9]+(?:-[a-z0-9]+)*/[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?/[a-f0-9]{64}\\.zip$",
+      "description": "Opaque private object key, never a URL. Key is content-addressed by the archive SHA-256."
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "bytes": { "type": "integer", "minimum": 1 },
+    "status": { "enum": ["staged", "available", "withdrawn"] },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "withdrawnAt": { "type": "string", "format": "date-time" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "withdrawn" } }, "required": ["status"] },
+      "then": { "required": ["withdrawnAt"] }
+    }
+  ]
+}

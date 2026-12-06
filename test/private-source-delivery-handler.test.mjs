@@ -207,6 +207,7 @@ test("a query-string licensee ID cannot override trusted session ownership", asy
     request: new Request("https://atlas.example/api/private-download?licenseeId=forged-owner", { headers: { "x-test-subject": "buyer-a" } })
   }));
   assert.equal(response.status, 200);
+  await response.arrayBuffer();
   const history = await listDownloadHistoryForLicensee({ db, authenticatedLicenseeId: licensee });
   assert.equal(history.length, 4);
   assert.ok(history.every(x => x.action !== "denied"));

@@ -55,7 +55,7 @@ test("grants require a matching paid order and immutable package/license scope",
  db.prepare("UPDATE commerce_orders SET status='paid',paid_at='2026-12-06T00:01:00Z',updated_at='2026-12-06T00:01:00Z' WHERE order_id='order-001'").run();
  insertGrant(db);
  assert.throws(()=>insertGrant(db,{grantId:"grant-002",licenseeId:"other-licensee"}),/must match a paid order/);
- assert.throws(()=>db.prepare("UPDATE entitlement_grants SET permissions_json='{"resale":true}' WHERE grant_id='grant-001'").run(),/grant scope is immutable/);
+ assert.throws(()=>db.prepare("UPDATE entitlement_grants SET permissions_json=? WHERE grant_id='grant-001'").run('{"resale":true}'),/grant scope is immutable/);
  db.close();
 });
 

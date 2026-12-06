@@ -8,7 +8,7 @@ python -m playwright install chromium
 python blueprints/json-workbench/browser-check.py
 ```
 
-The test opens the standalone HTML in Chromium and checks sample loading, formatting, minification, syntax validation, invalid/empty input, clipboard feedback, clear, keyboard focus, a 390px mobile viewport, external network requests and JavaScript page errors.
+The test serves the actual three-file package over loopback HTTP with the same strict same-origin Content Security Policy used by the site. It checks that the external stylesheet and script load, then verifies sample loading, formatting, minification, syntax validation, invalid/empty input, clipboard feedback, clear, keyboard focus, a 390px mobile viewport, external network requests, HTTP failures and JavaScript page errors.
 
 The test stubs clipboard writing so the test does not depend on browser permissions or a real operating-system clipboard. It does not upload or persist input. Browser automation is not a substitute for a human visual review or real-user evidence.
 

@@ -138,6 +138,29 @@ test("falls back to the exact-SHA PR comment when Cloudflare API token is not co
   assert.equal(commentCalls, 1);
 });
 
+test("waits long enough for a delayed exact-SHA Cloudflare bot comment", async () => {
+  const body = comment([{ commit_hash: sha, status: "Deployed", deployment_urls: [previewUrl] }]);
+  let commentCalls = 0;
+  const result = await resolvePreview({
+    repository: "yqh-core/blueprint-atlas",
+    prNumber: 94,
+    expectedCommit: sha,
+    token: "github-test",
+    buildAttempts: 1,
+    commentIntervalMs: 0,
+    fetchImpl: async url => {
+      if (url.includes("/check-runs?per_page=100")) return response({ check_runs: [buildCheck()] });
+      if (url.includes("/issues/94/comments")) {
+        commentCalls++;
+        return response(commentCalls <= 20 ? [] : [body]);
+      }
+      throw new Error("Unexpected API route: " + url);
+    }
+  });
+  assert.equal(result, previewUrl);
+  assert.equal(commentCalls, 21);
+});
+
 test("fails closed when the exact-SHA Workers Build fails", async () => {
   let commentCalls = 0;
   await assert.rejects(resolvePreview({

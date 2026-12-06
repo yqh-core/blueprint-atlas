@@ -42,7 +42,7 @@ const routes = [
   {path:"/blueprints/fieldnote-pwa/sw.js",contentType:"text/javascript",validate:body=>body.includes("CACHE_NAME")&&body.includes("cache.addAll(SHELL_FILES)")&&body.includes("self.clients.claim()")&&body.includes('request.mode==="navigate"')&&body.includes("offline.html")&&body.includes("SKIP_WAITING")},
   {path:"/blueprints/fieldnote-pwa/app.js",contentType:"text/javascript",validate:body=>body.includes("indexedDB.open")&&body.includes("beforeinstallprompt")&&body.includes("exportData")},
   {path:"/blueprints/fieldnote-pwa/styles.css",contentType:"text/css",validate:body=>body.includes("prefers-reduced-motion")&&body.includes("@media(max-width:700px)")},
-  {path:"/blueprints/fieldnote-pwa/offline.html",contentType:"text/html",validate:body=>body.includes("No signal.")&&body.includes("Return to Fieldnote")},
+  {path:"/blueprints/fieldnote-pwa/offline",contentType:"text/html",validate:body=>body.includes("No signal.")&&body.includes("Return to Fieldnote")},
   {path:"/blueprints/fieldnote-pwa/icons/icon-192.svg",contentType:"image/svg+xml",validate:body=>body.includes("<svg")&&body.includes('viewBox="0 0 192 192"')},
   {path:"/blueprints/fieldnote-pwa/icons/icon-512.svg",contentType:"image/svg+xml",validate:body=>body.includes("<svg")&&body.includes('viewBox="0 0 512 512"')},
   {path:"/llms.txt",contentType:"text/plain",validate:body=>body.includes("Runnable packages — automated-verified")&&body.includes("Concept briefs — not runnable")},
@@ -118,6 +118,14 @@ export async function verifyDeployment(siteUrl,fetchImpl=fetch,options={}){
    failures.push(`/methodology.html: expected 307/308 redirect to /methodology (received HTTP ${legacyResponse.status}, location: ${location||"missing"})`);
   }
  }catch(error){failures.push(`/methodology.html redirect check: ${error.message}`);}
+ try{
+  const offlineResponse=await fetchImpl(new URL("/blueprints/fieldnote-pwa/offline.html",base),{signal:AbortSignal.timeout(10000),redirect:"manual"});
+  const offlineLocation=(offlineResponse.headers.get("location")||"").trim();
+  const offlineTarget=offlineLocation?new URL(offlineLocation,base):null;
+  if(![307,308].includes(offlineResponse.status)||!offlineTarget||offlineTarget.origin!==base.origin||offlineTarget.pathname!=="/blueprints/fieldnote-pwa/offline"){
+   failures.push(`/blueprints/fieldnote-pwa/offline.html: expected same-origin 307/308 redirect to /blueprints/fieldnote-pwa/offline (received HTTP ${offlineResponse.status}, location: ${offlineLocation||"missing"})`);
+  }
+ }catch(error){failures.push(`/blueprints/fieldnote-pwa/offline.html redirect check: ${error.message}`);}
  const canonicalPaths=["/","/methodology","/compare/",...deploymentPackages.map(item=>`/blueprint/${item.detailId||item.id}/`)];
  for(const route of canonicalPaths){
   try{

@@ -2,7 +2,7 @@
 
 - Canonical production hostname selected: `https://blueprint.digdevbox.com`.
 - Worker custom-domain binding is declared in `wrangler.jsonc` using Cloudflare Custom Domains; canonical URLs, sitemap, robots Sitemap directive and production/Preview smoke expectations are aligned to this hostname.
-- The former `workers.dev` endpoint is retained temporarily as a rollback/diagnostic endpoint. Do not remove it until the custom hostname has passed exact-source production acceptance and Search Console/Sitemap checks are updated.
+- The former `workers.dev` endpoint was intended to remain temporarily as a rollback/diagnostic endpoint, but the PR #92 production configuration omitted `workers_dev`; Cloudflare therefore disabled the alias, and the user observed error 1042 on 2026-12-06. The current repair batch explicitly sets `workers_dev: true`. Do not describe the rollback endpoint as restored until the merged production deployment serves the exact deployed SHA on both hostnames.
 - DNS and certificate provisioning require the `digdevbox.com` zone to be active in the Cloudflare account and the hostname to have no conflicting CNAME. The user has confirmed both conditions and same-account Worker ownership on 2026-12-06.
 - This document records the domain decision and release gates; the hostname is not considered live until DNS/TLS and exact-source production acceptance pass.
 
@@ -259,3 +259,21 @@ The current portfolio baseline is 15 entries (11 runnable + 4 concepts); older n
 - Seller entity, payout jurisdiction, tax, consumer digital-goods/refund terms, privacy/retention and support are external evidence required; processor selection follows those reviews, not precedes them.
 
 Batch discipline: do not create a commit per modified file. Prepare the whole cohesive source/schema/test/docs batch, commit once, then one exact-head CI/Preview. Cancelled superseded runs are not acceptance evidence.
+
+
+## 2026-12-06 — PR #92 production closeout and rollback-alias repair
+
+- PR #92 merged by squash as `1cff9484a7dc3deb9589611370fc45cec6258e34`; `main` is based on that exact commit before this follow-up batch.
+- The user verified `https://blueprint.digdevbox.com` is Active with HTTPS and that production `BUILD-INFO.txt` reports the exact PR #92 merge SHA, branch `main`, build time `2026-12-06T12:30:53Z`.
+- Production functional acceptance: 80/81 route checks passed; canonical metadata across 13 pages, 13 sitemap entries, robots allow/Sitemap directive, methodology 307, same-origin iframe/CSP and product/demo routes passed. The only discrepancy was `offline.html` returning the expected 307 to the extensionless `/blueprints/fieldnote-pwa/offline`, which returns 200. This is a Smoke assertion mismatch, not a Fieldnote page failure.
+- The deployed Wrangler configuration had a Custom Domain route but omitted `workers_dev`. The user confirmed Cloudflare's inferred `workers_dev: false` behavior and observed `https://blueprint-atlas.yqhgry.workers.dev` returning error 1042. The legacy alias was therefore not an available rollback endpoint after PR #92.
+- This repair batch explicitly sets `workers_dev: true` while retaining the `blueprint.digdevbox.com` Custom Domain. It also makes the extensionless Fieldnote URL the 200 route and separately asserts the `.html` URL returns a same-origin 307/308 to that path. It additionally sets `preview_urls: true`: the first PR #94 Cloudflare build reported no Preview URL, and restoring the production workers.dev route alone does not guarantee the separately disabled Preview URL host is re-enabled.
+- Acceptance gates for this batch: exact-head CI (including Wrangler dry-run and the Smoke fixture), Preview canonical/noindex isolation, then after merge/deployment, verify exact `BUILD-INFO.txt` SHA and HTTPS/expected routes on both custom-domain and `workers.dev` endpoints. A successful config build alone is not proof the alias has been restored.
+- No manual DNS change, Google Search Console submission or indexing claim is part of this batch. The new custom domain remains canonical; `workers.dev` is a recovery/diagnostic hostname only.
+
+
+## 2026-12-06 — Preview host diagnosis
+
+- PR #94 Head `d2f7b821a8d524d287092cbc649b20c277bdc124` produced a successful Cloudflare Workers Build, but its bot comment said `No Preview URL was reported` and `Preview URL unavailable`; remote Preview route checks were not run.
+- Cloudflare's Preview URL host is distinct from the production `workers.dev` route. The repair now explicitly enables top-level `preview_urls: true` in addition to `workers_dev: true`. The Preview workflow must still resolve a Cloudflare-reported exact-SHA HTTPS URL and pass the remote smoke before merge.
+- The Preview URL resolver now waits up to 150 seconds for a late exact-SHA bot comment when the Cloudflare API token is absent. A regression test delays the comment beyond the former 50-second window. This fixes URL-discovery timing but does not replace the Preview host configuration.

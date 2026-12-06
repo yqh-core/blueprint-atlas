@@ -9,13 +9,13 @@
 - `wrangler.jsonc` declares `blueprint.digdevbox.com` as a Cloudflare Worker Custom Domain.
 - Build-time canonical URLs, Open Graph URLs, generated machine-readable catalogue links, sitemap and the production `robots.txt` Sitemap directive use the canonical hostname.
 - Production online smoke and Preview canonical-origin expectations use the canonical hostname.
-- The legacy `workers.dev` endpoint is intentionally retained during the migration window for rollback and diagnosis. It is not the canonical hostname and should not be submitted as the preferred sitemap property.
+- The legacy `workers.dev` endpoint is intended as a rollback/diagnostic hostname, not the canonical hostname. Important: the PR #92 production configuration omitted `workers_dev`, and the user observed error 1042 from the old endpoint on 2026-12-06. The alias is not considered restored until an explicit `workers_dev: true` deployment is verified on that hostname.
 
 ## Cloudflare activation prerequisites
 
 1. Confirm `digdevbox.com` is an **Active** Cloudflare zone in the same account used by the `blueprint-atlas` Worker deployment.
 2. In DNS, check that `blueprint.digdevbox.com` does not already have a conflicting CNAME or an unrelated Worker/Route binding. Do not delete an existing record until its owner and purpose are understood.
-3. Cloudflare Custom Domains require an active zone and a Worker. Wrangler's `routes[].custom_domain=true` declaration lets `wrangler deploy` create the DNS record and certificate. Do not create a placeholder CNAME or manually guess a target.
+3. Cloudflare Custom Domains require an active zone and a Worker. Wrangler's `routes[].custom_domain=true` declaration lets `wrangler deploy` create the DNS record and certificate. To retain the `workers.dev` alias at the same time, set the top-level `workers_dev: true` explicitly; with `routes` present and the setting omitted, Wrangler infers `false`. Do not create a placeholder CNAME or manually guess a target. To publish Git PR Preview URLs on `workers.dev` as well, set top-level `preview_urls: true` explicitly. Preview URLs are a separate toggle from the production `workers.dev` route; omitting this field does not necessarily re-enable a previously disabled Preview URL setting. Confirm that the Worker has at least one Preview host enabled.
 4. Deploy the merged main revision using the repository's established Cloudflare Worker deployment path, or run the pinned Wrangler version from an authenticated environment with the correct Cloudflare account selected.
 5. Wait for the Custom Domain and TLS certificate to become Active before announcing the hostname.
 
@@ -30,7 +30,7 @@ Run the existing online deployment acceptance against the exact deployed main SH
 - Canonical tags and sitemap `<loc>` entries use only `https://blueprint.digdevbox.com`.
 - `robots.txt` allows production crawling and advertises `https://blueprint.digdevbox.com/sitemap.xml`.
 - Same-origin demo iframe and CSP/frame headers remain valid.
-- The old workers.dev endpoint still serves the same source during the rollback window, but it is not emitted in canonical metadata or the sitemap.
+- The old `workers.dev` endpoint must return HTTPS successfully and its `BUILD-INFO.txt` must match the same deployed source SHA. Verify its expected routes before declaring the rollback endpoint restored; it must not be emitted in canonical metadata or the sitemap.
 
 Then add the canonical URL as a Domain property in Google Search Console (or verify the existing DNS-based domain property), submit `https://blueprint.digdevbox.com/sitemap.xml`, and monitor indexing/canonical selection. Do not use Google's Change of Address tool: this is a hostname move within the same registered domain family, not a move to a new domain property requiring that tool.
 
@@ -41,3 +41,19 @@ If the custom hostname fails production acceptance, restore the prior `workers.d
 ## Status discipline
 
 A merged Wrangler declaration is not proof that DNS, TLS, deployment or indexing has completed. Record the exact merged SHA, Cloudflare deployment status, custom-domain status, live smoke run and Search Console sitemap submission separately. Never describe the hostname as live until HTTPS and exact-source production smoke pass.
+
+
+## 2026-12-06 — Post-PR #92 observed status
+
+- Canonical custom domain: `https://blueprint.digdevbox.com`; user-confirmed Active with HTTPS.
+- Production source revision: `1cff9484a7dc3deb9589611370fc45cec6258e34`, exact match in `BUILD-INFO.txt`.
+- Production Smoke recorded 80/81 routes. The only mismatch was Cloudflare clean-URL handling of Fieldnote's `.html` path: HTTP 307 to the extensionless path, which returns HTTP 200. The page itself is available; the prior Smoke route table incorrectly expected HTTP 200 from the `.html` URL.
+- Legacy `workers.dev`: user observed error 1042 after the PR #92 deployment. The Wrangler config had `routes[].custom_domain=true` but omitted `workers_dev`; this runbook does not claim that alias is currently usable.
+- The follow-up repair keeps the canonical Custom Domain and explicitly enables `workers_dev: true`. Production restoration remains pending until exact-source Smoke passes on both hostnames.
+
+
+## 2026-12-06 — Explicit Preview URL configuration
+
+- PR #94's first exact-head Cloudflare Build succeeded, but the Cloudflare GitHub comment reported `No Preview URL was reported` and `Preview URL unavailable`. The remote Preview Smoke therefore had no URL to test.
+- Cloudflare documents the production `workers.dev` route and Preview URLs as separate settings. This Worker now sets both top-level `workers_dev: true` and `preview_urls: true`; the latter explicitly enables the `workers.dev` Preview URLs used by the PR Preview workflow.
+- The 150-second exact-SHA bot-comment fallback addresses late comments only. It does not substitute for an enabled Preview host. Acceptance still requires Cloudflare to report a safe HTTPS Preview URL and the remote smoke to pass.

@@ -10,6 +10,7 @@ const html=(title,body="")=>`<!doctype html><html><head><title>${title}</title>$
 const ids = deploymentPackages.map(item => item.id);
 const detailIds = deploymentPackages.map(item => item.detailId || item.id);
 const sourceManifest = JSON.parse(await readFile(new URL("../assets/package-source-manifest.json", import.meta.url), "utf8"));
+const wranglerConfig = JSON.parse(await readFile(new URL("../wrangler.jsonc", import.meta.url), "utf8"));
 const configuratorAssetRoutes = {
   "/blueprints/forma-modular-desk-configurator/core.js": ["text/javascript; charset=utf-8", "export function calculatePrice(){} export function validateConfiguration(){}"],
   "/blueprints/forma-modular-desk-configurator/app.js": ["text/javascript; charset=utf-8", "document.getElementById('save-config'); document.getElementById('export-json');"],
@@ -34,7 +35,7 @@ const fieldnotePwaRoutes = {
   "/blueprints/fieldnote-pwa/sw.js": ["text/javascript; charset=utf-8", "const CACHE_NAME='fieldnote-shell-v1'; const SHELL_FILES=['./','./index.html','./offline.html']; self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(SHELL_FILES)))); self.clients.claim(); self.skipWaiting(); self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting()}); self.addEventListener('fetch',event=>{if(event.request.mode===\"navigate\")return caches.match(event.request)||caches.match('./offline.html')});"],
   "/blueprints/fieldnote-pwa/app.js": ["text/javascript; charset=utf-8", "indexedDB.open('fieldnote'); addEventListener('beforeinstallprompt',()=>{}); function exportData(){}"],
   "/blueprints/fieldnote-pwa/styles.css": ["text/css; charset=utf-8", "@media(max-width:700px){} @media(prefers-reduced-motion:reduce){}"],
-  "/blueprints/fieldnote-pwa/offline.html": ["text/html; charset=utf-8", html("Offline — Fieldnote", "No signal. No problem. Return to Fieldnote")],
+  "/blueprints/fieldnote-pwa/offline": ["text/html; charset=utf-8", html("Offline — Fieldnote", "No signal. No problem. Return to Fieldnote")],
   "/blueprints/fieldnote-pwa/icons/icon-192.svg": ["image/svg+xml; charset=utf-8", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"></svg>'],
   "/blueprints/fieldnote-pwa/icons/icon-512.svg": ["image/svg+xml; charset=utf-8", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"></svg>']
 };
@@ -54,9 +55,20 @@ async function withServer(handler,callback){
 test("deployment package inventory matches the source manifest and route definitions are unique", () => {
   assert.deepEqual(ids.slice().sort(), Object.keys(sourceManifest.packageSummaries).sort());
   assert.equal(deploymentRoutePaths.length, new Set(deploymentRoutePaths).size);
+  assert.ok(deploymentRoutePaths.includes("/blueprints/fieldnote-pwa/offline"));
+  assert.ok(!deploymentRoutePaths.includes("/blueprints/fieldnote-pwa/offline.html"));
 });
 
-test("deployment smoke verifies every runnable kit, canonical URLs, sitemap and frame policy",async()=>{
+test("Worker keeps the canonical custom domain, workers.dev rollback and Preview URL hosts enabled", () => {
+  assert.equal(wranglerConfig.workers_dev, true);
+  assert.equal(wranglerConfig.preview_urls, true);
+  assert.deepEqual(
+    wranglerConfig.routes.filter(route => route.custom_domain).map(route => route.pattern),
+    ["blueprint.digdevbox.com"]
+  );
+});
+
+test("deployment smoke verifies runnable kits, Fieldnote clean URLs, canonical URLs, sitemap and frame policy",async()=>{
  await withServer((request,response)=>{
   const origin=`http://${request.headers.host}`,canonical=path=>`<link rel="canonical" href="${origin}${path}">`;
   const publicPaths=["/","/methodology","/compare/",...detailIds.map(id=>`/blueprint/${id}/`)];
@@ -87,6 +99,7 @@ test("deployment smoke verifies every runnable kit, canonical URLs, sitemap and 
    routes[`/blueprint/${detailId}/`]=["text/html; charset=utf-8",html(`${escapeHtml(title)} — Blueprint Atlas`,canonical(`/blueprint/${detailId}/`)+'<section id="buyer-fit"></section><section id="production-handoff"></section>')];
   });
    if(request.url==="/methodology.html"){response.writeHead(307,{"location":"/methodology"});response.end();return;}
+   if(request.url==="/blueprints/fieldnote-pwa/offline.html"){response.writeHead(307,{"location":"/blueprints/fieldnote-pwa/offline"});response.end();return;}
    const route=routes[request.url];if(!route){response.writeHead(404);response.end("not found");return;}
    response.writeHead(200,{"content-type":route[0],...(route[2]||{})});response.end(route[1]);
  },async siteUrl=>{

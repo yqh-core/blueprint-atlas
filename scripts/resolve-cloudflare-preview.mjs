@@ -132,7 +132,7 @@ export async function resolvePreview({
   buildIntervalMs = 10000,
   apiAttempts = 18,
   apiIntervalMs = 5000,
-  commentAttempts = 10,
+  commentAttempts = 30,
   commentIntervalMs = 5000
 }) {
   if (!/^[^/]+\/[^/]+$/.test(repository || "")) throw new Error("Invalid GITHUB_REPOSITORY.");

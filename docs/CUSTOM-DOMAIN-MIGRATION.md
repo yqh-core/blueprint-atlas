@@ -15,7 +15,7 @@
 
 1. Confirm `digdevbox.com` is an **Active** Cloudflare zone in the same account used by the `blueprint-atlas` Worker deployment.
 2. In DNS, check that `blueprint.digdevbox.com` does not already have a conflicting CNAME or an unrelated Worker/Route binding. Do not delete an existing record until its owner and purpose are understood.
-3. Cloudflare Custom Domains require an active zone and a Worker. Wrangler's `routes[].custom_domain=true` declaration lets `wrangler deploy` create the DNS record and certificate. To retain the `workers.dev` alias at the same time, set the top-level `workers_dev: true` explicitly; with `routes` present and the setting omitted, Wrangler infers `false`. Do not create a placeholder CNAME or manually guess a target.
+3. Cloudflare Custom Domains require an active zone and a Worker. Wrangler's `routes[].custom_domain=true` declaration lets `wrangler deploy` create the DNS record and certificate. To retain the `workers.dev` alias at the same time, set the top-level `workers_dev: true` explicitly; with `routes` present and the setting omitted, Wrangler infers `false`. Do not create a placeholder CNAME or manually guess a target. To publish Git PR Preview URLs on `workers.dev` as well, set top-level `preview_urls: true` explicitly. Preview URLs are a separate toggle from the production `workers.dev` route; omitting this field does not necessarily re-enable a previously disabled Preview URL setting. Confirm that the Worker has at least one Preview host enabled.
 4. Deploy the merged main revision using the repository's established Cloudflare Worker deployment path, or run the pinned Wrangler version from an authenticated environment with the correct Cloudflare account selected.
 5. Wait for the Custom Domain and TLS certificate to become Active before announcing the hostname.
 
@@ -50,3 +50,10 @@ A merged Wrangler declaration is not proof that DNS, TLS, deployment or indexing
 - Production Smoke recorded 80/81 routes. The only mismatch was Cloudflare clean-URL handling of Fieldnote's `.html` path: HTTP 307 to the extensionless path, which returns HTTP 200. The page itself is available; the prior Smoke route table incorrectly expected HTTP 200 from the `.html` URL.
 - Legacy `workers.dev`: user observed error 1042 after the PR #92 deployment. The Wrangler config had `routes[].custom_domain=true` but omitted `workers_dev`; this runbook does not claim that alias is currently usable.
 - The follow-up repair keeps the canonical Custom Domain and explicitly enables `workers_dev: true`. Production restoration remains pending until exact-source Smoke passes on both hostnames.
+
+
+## 2026-12-06 — Explicit Preview URL configuration
+
+- PR #94's first exact-head Cloudflare Build succeeded, but the Cloudflare GitHub comment reported `No Preview URL was reported` and `Preview URL unavailable`. The remote Preview Smoke therefore had no URL to test.
+- Cloudflare documents the production `workers.dev` route and Preview URLs as separate settings. This Worker now sets both top-level `workers_dev: true` and `preview_urls: true`; the latter explicitly enables the `workers.dev` Preview URLs used by the PR Preview workflow.
+- The 150-second exact-SHA bot-comment fallback addresses late comments only. It does not substitute for an enabled Preview host. Acceptance still requires Cloudflare to report a safe HTTPS Preview URL and the remote smoke to pass.

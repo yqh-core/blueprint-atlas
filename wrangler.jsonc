@@ -2,6 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "blueprint-atlas",
   "workers_dev": true,
+  "preview_urls": true,
   "main": "./worker.js",
   "compatibility_date": "2026-12-03",
   "assets": {

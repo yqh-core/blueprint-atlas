@@ -10,6 +10,7 @@ const html=(title,body="")=>`<!doctype html><html><head><title>${title}</title>$
 const ids = deploymentPackages.map(item => item.id);
 const detailIds = deploymentPackages.map(item => item.detailId || item.id);
 const sourceManifest = JSON.parse(await readFile(new URL("../assets/package-source-manifest.json", import.meta.url), "utf8"));
+const wranglerConfig = JSON.parse(await readFile(new URL("../wrangler.jsonc", import.meta.url), "utf8"));
 const configuratorAssetRoutes = {
   "/blueprints/forma-modular-desk-configurator/core.js": ["text/javascript; charset=utf-8", "export function calculatePrice(){} export function validateConfiguration(){}"],
   "/blueprints/forma-modular-desk-configurator/app.js": ["text/javascript; charset=utf-8", "document.getElementById('save-config'); document.getElementById('export-json');"],
@@ -56,6 +57,15 @@ test("deployment package inventory matches the source manifest and route definit
   assert.equal(deploymentRoutePaths.length, new Set(deploymentRoutePaths).size);
   assert.ok(deploymentRoutePaths.includes("/blueprints/fieldnote-pwa/offline"));
   assert.ok(!deploymentRoutePaths.includes("/blueprints/fieldnote-pwa/offline.html"));
+});
+
+test("Worker keeps the canonical custom domain, workers.dev rollback and Preview URL hosts enabled", () => {
+  assert.equal(wranglerConfig.workers_dev, true);
+  assert.equal(wranglerConfig.preview_urls, true);
+  assert.deepEqual(
+    wranglerConfig.routes.filter(route => route.custom_domain).map(route => route.pattern),
+    ["blueprint.digdevbox.com"]
+  );
 });
 
 test("deployment smoke verifies runnable kits, Fieldnote clean URLs, canonical URLs, sitemap and frame policy",async()=>{

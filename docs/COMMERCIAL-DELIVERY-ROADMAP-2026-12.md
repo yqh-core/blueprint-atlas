@@ -248,3 +248,19 @@ Maintain a truthful record for route/package counts, CI durations, Preview/produ
 6. Preserve one exact-head CI per coherent batch; Preview only for runtime/build changes; do not rerun merely to watch progress or treat non-runtime Preview skips as remote deployment acceptance.
 
 **Non-negotiable:** a green pipeline means tested code behaved as asserted. It does not prove legal ownership, commercial permission, seller eligibility, customer demand or production readiness.
+
+
+### Stage E implementation checkpoint — provider-neutral webhook ingress (2026-12-06)
+
+Implemented in this engineering batch:
+- One-time server-side binding between pending order, provider checkout ID, provider account and test/live environment.
+- Immutable checkout identity and a database guard requiring every normalized event to match the server-side binding.
+- A provider-neutral ingress contract that bounds request bytes, verifies exact raw request bytes through an injected adapter, enforces signed timestamp replay tolerance and checks account/environment before normalization.
+- Internal order resolution uses verified provider checkout identity, not payload-supplied order ID.
+- Captured amount/currency are checked against the immutable order snapshot.
+- Only raw-body SHA-256 and normalized event metadata are persisted; raw bodies, signatures and secrets are not stored.
+- Duplicate delivery is idempotent; changed event identity is rejected.
+
+This is an adapter interface and deterministic contract test, not a provider SDK, live webhook route or selected gateway. It does not settle orders or issue grants. The migration remains unapplied; no production D1/R2, checkout, payment, webhook, account or download route is enabled.
+
+Remaining Stage E blockers: select a provider only after seller jurisdiction, account ownership and supported payment methods are known; implement that provider's documented signature protocol; add sandbox replay/invalid-signature/late-event tests; connect verified events to the existing atomic lifecycle only after rights and seller gates pass.

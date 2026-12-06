@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/yqh-core/blueprint-atlas/blob/main/schemas/payment-event.schema.v1.json",
   "title": "Blueprint Atlas Payment Provider Event Ledger Record",
-  "description": "Normalized metadata for a verified provider webhook event. Store one record per provider/eventId; never persist webhook secrets or raw payment payloads in this record.",
+  "description": "Normalized provider webhook metadata only after raw-body signature, signed timestamp, provider account and environment verification. Never persist webhook secrets or raw payment payloads.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -14,7 +14,9 @@
     "occurredAt",
     "receivedAt",
     "payloadSha256",
-    "processingStatus"
+    "processingStatus",
+    "providerAccountId",
+    "environment"
   ],
   "properties": {
     "schemaVersion": {
@@ -82,35 +84,81 @@
     "failureCode": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9._-]{1,95}$"
+    },
+    "providerAccountId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$",
+      "description": "Provider account identity resolved only after signature verification."
+    },
+    "environment": {
+      "enum": [
+        "test",
+        "live"
+      ],
+      "description": "Provider environment verified against server configuration."
     }
   },
   "allOf": [
     {
       "if": {
-        "properties": { "eventType": { "const": "payment.succeeded" } },
-        "required": ["eventType"]
-      },
-      "then": { "required": ["amountMinor", "currency"] }
-    },
-    {
-      "if": {
         "properties": {
-          "eventType": { "enum": ["payment.refund.partial", "payment.refund.full"] }
+          "eventType": {
+            "const": "payment.succeeded"
+          }
         },
-        "required": ["eventType"]
+        "required": [
+          "eventType"
+        ]
       },
-      "then": { "required": ["refundAmountMinor", "currency"] }
+      "then": {
+        "required": [
+          "amountMinor",
+          "currency"
+        ]
+      }
     },
     {
       "if": {
         "properties": {
           "eventType": {
-            "enum": ["payment.dispute.opened", "payment.dispute.won", "payment.dispute.lost", "payment.chargeback"]
+            "enum": [
+              "payment.refund.partial",
+              "payment.refund.full"
+            ]
           }
         },
-        "required": ["eventType"]
+        "required": [
+          "eventType"
+        ]
       },
-      "then": { "required": ["currency"] }
+      "then": {
+        "required": [
+          "refundAmountMinor",
+          "currency"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "enum": [
+              "payment.dispute.opened",
+              "payment.dispute.won",
+              "payment.dispute.lost",
+              "payment.chargeback"
+            ]
+          }
+        },
+        "required": [
+          "eventType"
+        ]
+      },
+      "then": {
+        "required": [
+          "currency"
+        ]
+      }
     },
     {
       "if": {

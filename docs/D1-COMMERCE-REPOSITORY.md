@@ -122,3 +122,16 @@ Long-term stage gates and Definition of Done are in `docs/COMMERCIAL-DELIVERY-RO
 ## Database-enforced settlement commit receipt
 
 A D1 batch transaction does not roll back merely because a guarded statement affects zero rows. The settlement batch ends with a receipt insert whose database trigger requires the exact paid order, processed provider event and matching immutable grant. If the grant insert is a no-op, receipt insertion raises a SQL error and rolls back the complete batch. Receipt identity is unique and append-only. Duplicate settlement checks the processed event, exact receipt and full immutable grant scope before returning success.
+
+
+## Provider webhook ingress and checkout binding
+
+A pending order is bound once to provider, provider-account ID, test/live environment and provider checkout ID through `attachCommerceCheckoutSession()`. The conditional update, paired-null database constraints and immutability trigger prevent a later webhook or client from replacing that identity. `getCommerceOrderByProviderCheckout()` resolves a verified checkout identity to the internal order; the provider payload's internal order ID is never used to select the order or owner.
+
+`ingestVerifiedPaymentWebhook()` is a provider-neutral ingress contract. An injected provider adapter must verify the signature over the exact raw request bytes and any provider-signed timestamp/header material. Only a successful proof may supply signed timestamp, provider account identity and environment. The ingress enforces a bounded replay window and exact account/environment match against server configuration before calling the normalizer. It then resolves the checkout, checks legal order state and immutable amount/currency, calculates a SHA-256 digest of raw bytes, and stores normalized metadata only.
+
+The event ledger includes provider account and environment in its immutable idempotency identity. A database insert trigger requires each event to match an existing server-bound checkout. Raw request bodies, signatures and secrets are never persisted.
+
+The ingress only acknowledges verified metadata with the event left in `received`. It does not settle an order, create a grant, call a payment API or expose a webhook Worker route. A separate atomic settlement/lifecycle processor remains responsible for paid/refund/dispute state transitions. The synthetic HMAC test adapter validates this contract; it is not a production provider integration.
+
+**Not implemented/enabled:** real provider SDK/signature protocol, provider account secrets, checkout session creation API, public Worker webhook route, production D1 migration/bindings, payment settlement endpoint or live entitlement issuance. The D1 migration remains unapplied.

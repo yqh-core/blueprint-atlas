@@ -11,6 +11,8 @@ CREATE TABLE IF NOT EXISTS commerce_orders (
   currency TEXT NOT NULL CHECK (currency GLOB '[A-Z][A-Z][A-Z]'),
   status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'paid', 'partially_refunded', 'failed', 'canceled', 'refunded', 'disputed', 'chargeback')),
   provider TEXT,
+  provider_account_id TEXT,
+  provider_environment TEXT CHECK (provider_environment IS NULL OR provider_environment IN ('test','live')),
   provider_checkout_id TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
@@ -22,18 +24,22 @@ CREATE TABLE IF NOT EXISTS commerce_orders (
   last_provider_event_at INTEGER,
   last_provider_event_id TEXT,
   CHECK ((provider IS NULL) = (provider_checkout_id IS NULL)),
+  CHECK ((provider IS NULL) = (provider_account_id IS NULL)),
+  CHECK ((provider IS NULL) = (provider_environment IS NULL)),
   CHECK ((last_provider_event_at IS NULL) = (last_provider_event_id IS NULL)),
   CHECK (status NOT IN ('paid','partially_refunded','refunded','disputed','chargeback') OR paid_at IS NOT NULL),
   CHECK (status != 'partially_refunded' OR (refunded_amount_minor > 0 AND refunded_amount_minor < amount_minor)),
   CHECK (status != 'refunded' OR (refunded_at IS NOT NULL AND refunded_amount_minor = amount_minor)),
   CHECK (status != 'disputed' OR disputed_at IS NOT NULL),
   CHECK (status != 'chargeback' OR chargeback_at IS NOT NULL),
-  UNIQUE (provider, provider_checkout_id)
+  UNIQUE (provider, provider_account_id, provider_environment, provider_checkout_id)
 ) STRICT;
 
 CREATE TABLE IF NOT EXISTS payment_events (
   provider TEXT NOT NULL,
   event_id TEXT NOT NULL,
+  provider_account_id TEXT NOT NULL CHECK (length(provider_account_id) BETWEEN 3 AND 128),
+  environment TEXT NOT NULL CHECK (environment IN ('test','live')),
   event_type TEXT NOT NULL,
   order_id TEXT NOT NULL REFERENCES commerce_orders(order_id),
   occurred_at TEXT NOT NULL,
@@ -207,6 +213,14 @@ CREATE INDEX IF NOT EXISTS idx_payment_events_order_received
 CREATE INDEX IF NOT EXISTS idx_entitlement_grants_licensee_status
   ON entitlement_grants (licensee_id, status);
 
+CREATE TRIGGER IF NOT EXISTS commerce_order_checkout_identity_immutable
+BEFORE UPDATE OF provider, provider_account_id, provider_environment, provider_checkout_id ON commerce_orders
+WHEN OLD.provider IS NOT NULL AND (
+  NEW.provider IS NOT OLD.provider OR NEW.provider_account_id IS NOT OLD.provider_account_id
+  OR NEW.provider_environment IS NOT OLD.provider_environment OR NEW.provider_checkout_id IS NOT OLD.provider_checkout_id
+)
+BEGIN SELECT RAISE(ABORT, 'provider checkout identity is immutable once attached'); END;
+
 CREATE TRIGGER IF NOT EXISTS commerce_order_snapshot_immutable
 BEFORE UPDATE OF licensee_id, sku_id, package_id, package_version, license_version, amount_minor, currency
 ON commerce_orders
@@ -214,8 +228,17 @@ BEGIN
   SELECT RAISE(ABORT, 'commercial order snapshot is immutable');
 END;
 
+CREATE TRIGGER IF NOT EXISTS payment_event_checkout_binding_guard
+BEFORE INSERT ON payment_events
+WHEN NOT EXISTS (
+  SELECT 1 FROM commerce_orders WHERE order_id=NEW.order_id AND provider=NEW.provider
+    AND provider_account_id=NEW.provider_account_id AND provider_environment=NEW.environment
+    AND provider_checkout_id IS NOT NULL
+)
+BEGIN SELECT RAISE(ABORT, 'payment event must match a server-bound provider checkout'); END;
+
 CREATE TRIGGER IF NOT EXISTS payment_event_identity_immutable
-BEFORE UPDATE OF provider, event_id, event_type, order_id, occurred_at, received_at, payload_sha256, amount_minor, refund_amount_minor, currency
+BEFORE UPDATE OF provider, event_id, provider_account_id, environment, event_type, order_id, occurred_at, received_at, payload_sha256, amount_minor, refund_amount_minor, currency
 ON payment_events
 BEGIN
   SELECT RAISE(ABORT, 'payment event identity and digest are immutable');

@@ -52,3 +52,13 @@ Static tests require eleven unique decision model IDs, exactly three stages per 
 ## Out of scope
 
 No new catalogue entry; no concept counted as runnable; no new runtime service; no comparison-workspace redesign; no MCP/CLI work; no account, payment, private download or commercial authorisation activation. Stage 3 comparison workspace follows after this issue is accepted.
+
+
+## Final merge and production acceptance
+
+- PR [#101](https://github.com/yqh-core/blueprint-atlas/pull/101) merged to `main` on 2026-12-06. Merge commit: `90450ff81603f5d13cfebc2180850598600b7d56`; final PR head: `df0b3a2bae6c57808c978abf3b9409c958dbed67`.
+- Exact-head full CI: [Run 47670342814](https://github.com/yqh-core/blueprint-atlas/actions/runs/47670342814) — success. Includes 191 Node tests, all eleven product-specific Chromium suites, whole-site Chromium, all eleven detail routes at desktop/mobile, comparison interaction regression and uploaded screenshots.
+- Exact-SHA Cloudflare Preview: [Run 47670342825](https://github.com/yqh-core/blueprint-atlas/actions/runs/47670342825) — success. The Preview resolver now reads the exact successful Workers Build details route and derives a candidate under Cloudflare's documented Workers Preview hostname convention; the remote smoke then verifies exact `BUILD-INFO.txt` source SHA, routes, CSP and Preview SEO isolation. Preview gate helper changes themselves are included in remote-preview scope.
+- Production online acceptance: [Run 47670748780](https://github.com/yqh-core/blueprint-atlas/actions/runs/47670748780) — success. Main and deployed build source both equal `90450ff81603f5d13cfebc2180850598600b7d56`. Canonical host `https://blueprint.digdevbox.com`: 81 routes passed plus canonical/sitemap/robots/frame policy. Rollback alias `https://blueprint-atlas.yqhgry.workers.dev`: same 81 routes passed with canonical origin set to the custom domain.
+- [Issue #100](https://github.com/yqh-core/blueprint-atlas/issues/100) is closed as completed. Stage 3 comparison-workspace refinement is next.
+- Commercial boundaries unchanged: 11 runnable packages remain All Rights Reserved; Issue #61 is not resolved; Issue #79 remains open. No production D1/R2, login, checkout, payment, entitlement or paid downloads were activated.

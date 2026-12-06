@@ -1,4 +1,4 @@
-## 2026-12-06 — Stage 2: individual buyer-decision journeys for all eleven runnable products
+## 2026-12-06 — Stage 2 COMPLETE: eleven product-specific buyer-decision journeys
 
 - Opened [Issue #100](https://github.com/yqh-core/blueprint-atlas/issues/100) after Stage 1 homepage buyer-job discovery merged in PR #99.
 - Audited all eleven runnable catalogue records, package READMEs/manifests, actual demo behaviour and the detail generator. Existing pages had different hero themes/layouts and real demos, but a common long-page narrative still made different buyer jobs feel too similar.
@@ -6,7 +6,7 @@
 - The generator renders these data-backed paths; eleven dedicated CSS compositions and responsive rules distinguish the decision layouts. Static and Chromium tests enforce unique model IDs and complete stage evidence.
 - Product-specific demo limits are preserved: sample prices/cart, local-only forms, no live calendar or slot reservations, fictional telemetry and case studies, simulated webhooks, browser-only JSON syntax transforms, no hosted SaaS billing, and Fieldnote's local IndexedDB/no-sync boundary.
 - No unsupported customer, revenue, adoption, human-review or production-service claims. Stage 3 comparison redesign is separate. Catalogue remains 15 entries (11 runnable + 4 concepts); all runnables remain All Rights Reserved; account/payment/private download/rights-gate activation remains disabled.
-- Implementation and acceptance status is tracked in [Issue #100](https://github.com/yqh-core/blueprint-atlas/issues/100) and [the dated progress record](PROGRESS-2026-12-06-DETAIL-DECISIONS.md).
+- Final acceptance: PR [#101](https://github.com/yqh-core/blueprint-atlas/pull/101) merged as `90450ff81603f5d13cfebc2180850598600b7d56`; exact-head CI [47670342814](https://github.com/yqh-core/blueprint-atlas/actions/runs/47670342814), Preview [47670342825](https://github.com/yqh-core/blueprint-atlas/actions/runs/47670342825), and production dual-host acceptance [47670748780](https://github.com/yqh-core/blueprint-atlas/actions/runs/47670748780) all passed. Production verified 81 routes on both hosts. Issue #100 closed as completed; Stage 3 comparison workspace is next. Full details: [dated Stage 2 progress record](PROGRESS-2026-12-06-DETAIL-DECISIONS.md).
 
 ## 2026-12-06 — Theme-aware prompt disclosure control
 

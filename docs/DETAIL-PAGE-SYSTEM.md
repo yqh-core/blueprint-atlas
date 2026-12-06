@@ -1,6 +1,6 @@
 # Blueprint Atlas — Dedicated Detail Page System
 
-Updated: 2026-12-02
+Updated: 2026-12-06
 
 ## Purpose
 

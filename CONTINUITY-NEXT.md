@@ -1,3 +1,24 @@
+# Current authoritative handoff — 2026-12-06 verified commerce event processing
+
+- Repository: `yqh-core/blueprint-atlas`; main baseline: `40f7c677304c70f05bcacd62acd19bd41551be6a`.
+- PR #88 is merged. Its provider-neutral ingress verifies injected raw-body signature proof, timestamp/replay window, account and test/live environment, resolves the immutable checkout binding and persists a normalized event as `received`.
+- Current branch: `feat/verified-commerce-event-dispatch-2026-12-06`. It adds `lib/commerce-event-processor.mjs`, a server-side dispatcher from persisted verified events into the existing atomic settlement or refund/dispute lifecycle repositories. It rechecks trusted provider context and order binding; successful payments require a server-resolved grant/manifest matching the immutable order and the existing rights gate; refunds/disputes use deterministic audit/outbox IDs.
+- No public webhook Worker route is added. The production D1 migration remains unapplied; no production D1/R2 bindings, login provider, payment SDK/secrets, checkout, paid grants or private download endpoint are activated.
+- All 11 runnable packages remain All Rights Reserved. Issue #61 still requires genuine publisher authorship/authority attestation, exact-scope approval and seller/legal readiness.
+- Open PRs were zero when this batch started. Issue #79 remains open for commercial engineering activation; Issue #61 remains open for external rights and seller evidence.
+- This branch is awaiting one exact-head CI run. Do not record it as accepted or merge it until the final head is green. Remote Preview/production deployment is not in scope because no runtime entry point or deployed binding changed.
+
+## Next sequence
+
+1. Complete exact-head CI for the event dispatcher and tests; inspect failures once and rerun only after a deterministic correction.
+2. Keep the event processor unmounted until seller jurisdiction/account ownership/payment method and real provider signature protocol are documented.
+3. After external rights and seller approval, add a server-owned SKU/rights resolver and real provider adapter/sandbox suite; only then plan production D1 migration, identity and private R2 Worker route.
+4. Do not claim customer demand, legal rights, payment provider compatibility or revenue from synthetic SQLite contract tests.
+
+---
+
+# Historical continuity records
+
 # Current Blueprint Atlas handoff — 2026-12-06 (authoritative)
 
 **Repository:** yqh-core/blueprint-atlas  
@@ -159,3 +180,4 @@ No production D1 migration, R2 binding, account/login route, checkout, payment p
 - Keep one sequential verify job, current caches, action SHA pinning and concurrency cancellation. Do not create a matrix or manually dispatch duplicate runs without measured benefit.
 - Keep Preview and production acceptance separate and exact-SHA.
 - The new entitlement suspension-reason change specifically needs exact-head CI before PR #80 is accepted.
+

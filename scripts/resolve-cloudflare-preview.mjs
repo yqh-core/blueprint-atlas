@@ -53,7 +53,7 @@ export function parseCloudflareBuildReference(detailsUrl) {
   }
   const viewIndex = parts.indexOf("view");
   const previewIndex = parts.indexOf("previews");
-  if (viewIndex < 0 || previewIndex <= viewIndex || buildsIndex <= previewIndex) {
+  if (viewIndex < 0 || previewIndex <= viewIndex || buildsIndex <= previewIndex + 1) {
     throw new Error("Cloudflare Build details URL is not a Worker Preview build path.");
   }
   const workerName = parts[viewIndex + 1] || "";
@@ -164,7 +164,7 @@ export async function resolvePreview({
   buildIntervalMs = 10000,
   apiAttempts = 18,
   apiIntervalMs = 5000,
-  commentAttempts = 30,
+  commentAttempts = 1,
   commentIntervalMs = 5000
 }) {
   if (!/^[^/]+\/[^/]+$/.test(repository || "")) throw new Error("Invalid GITHUB_REPOSITORY.");

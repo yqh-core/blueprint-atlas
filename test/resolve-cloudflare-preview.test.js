@@ -151,6 +151,7 @@ test("waits long enough for a delayed exact-SHA Cloudflare bot comment", async (
     expectedCommit: sha,
     token: "github-test",
     buildAttempts: 1,
+    commentAttempts: 30,
     commentIntervalMs: 0,
     fetchImpl: async url => {
       if (url.includes("/check-runs?per_page=100")) return response({ check_runs: [buildCheck()] });

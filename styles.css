@@ -1935,3 +1935,73 @@ body.home-page .mobile-nav-toggle span { background:#e5effa; }
   .buyer-intent-grid{grid-template-columns:1fr}
   .buyer-intent-card{grid-template-columns:27px minmax(0,1fr)}
 }
+
+
+
+/* Product-specific buyer-decision journeys: shared semantics, distinct decision layouts. */
+.detail-page .detail-decision-path{display:grid;grid-template-columns:minmax(190px,.62fr) minmax(0,1.38fr);gap:18px 28px;margin:2.2rem auto;padding:clamp(18px,2.4vw,30px);border:1px solid #d8d5cb;border-radius:10px;background:#f2f0e9;color:#26394a}
+.detail-decision-path-heading{align-self:start;min-width:0}
+.detail-decision-path-heading>span{display:block;margin-bottom:9px;color:#754632;font:600 9px/1.45 var(--mono,monospace);letter-spacing:.1em}
+.detail-decision-path-heading h2{margin:0 0 10px;color:#26394a;font:500 clamp(1.5rem,2.5vw,2.25rem)/1.12 var(--display,Georgia,serif);letter-spacing:-.035em}
+.detail-decision-path-heading p,.detail-decision-path-note{margin:0;color:#40525d;font-size:12px;line-height:1.65}
+.detail-decision-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;min-width:0;margin:0;padding:0;list-style:none}
+.detail-decision-stage{display:grid;align-content:start;gap:8px;min-width:0;padding:13px 12px;border:1px solid #d9d7cf;border-radius:7px;background:#faf9f4}
+.detail-decision-stage-index{color:#76523b;font:600 8px/1.4 var(--mono,monospace);letter-spacing:.08em}
+.detail-decision-stage h3{margin:0;color:#26394a;font-size:12px;line-height:1.35}
+.detail-decision-stage dl{display:grid;gap:9px;margin:0}
+.detail-decision-stage dl>div{min-width:0}
+.detail-decision-stage dt{margin:0 0 3px;color:#6c5748;font:600 7px/1.45 var(--mono,monospace);letter-spacing:.08em}
+.detail-decision-stage dd{margin:0;color:#40525d;font-size:10px;line-height:1.55;overflow-wrap:anywhere}
+.detail-decision-stage dl>div:last-child dd{color:#314e40}
+.detail-decision-path-note{grid-column:2;align-self:start;padding:10px 12px;border-left:2px solid #8a684e;background:rgba(255,255,255,.55);font-size:10px}
+.detail-decision-path-commerce-order-path .detail-decision-stage{border-top:3px solid #8a684e}
+.detail-decision-path-creator-proof-chain{background:#f3eee8}
+.detail-decision-path-creator-proof-chain .detail-decision-stages{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.detail-decision-path-creator-proof-chain .detail-decision-stage:first-child{grid-row:span 2;align-content:center;min-height:100%}
+.detail-decision-path-creator-proof-chain .detail-decision-stage:not(:first-child){background:#fffdfa}
+.detail-decision-path-booking-integrity-rail .detail-decision-stages{grid-template-columns:1fr;gap:7px}
+.detail-decision-path-booking-integrity-rail .detail-decision-stage{grid-template-columns:62px minmax(0,1fr);align-items:start;border-radius:3px}
+.detail-decision-path-booking-integrity-rail .detail-decision-stage-index{grid-row:1/3;padding-top:4px}
+.detail-decision-path-booking-integrity-rail .detail-decision-stage h3{grid-column:2}
+.detail-decision-path-booking-integrity-rail .detail-decision-stage dl{grid-column:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.detail-decision-path-operations-control-plane{background:#e9edf0;border-color:#c7d0d6}
+.detail-decision-path-operations-control-plane .detail-decision-stage{background:#f8fafb;border-color:#cbd4da;border-radius:3px}
+.detail-decision-path-operations-control-plane .detail-decision-stage-index{color:#365f70}
+.detail-decision-path-json-transform-pipeline .detail-decision-stage{border-radius:3px;background:#f8fafb}
+.detail-decision-path-json-transform-pipeline .detail-decision-stage:nth-child(2){background:#e6edf0;border-color:#9eafb6}
+.detail-decision-path-developer-activation-ladder .detail-decision-stage:nth-child(2){margin-top:15px}
+.detail-decision-path-developer-activation-ladder .detail-decision-stage:nth-child(3){margin-top:30px}
+.detail-decision-path-subscription-fit{background:#f0eee7}
+.detail-decision-path-subscription-fit .detail-decision-stage{border-radius:2px}
+.detail-decision-path-subscription-fit .detail-decision-stage:nth-child(2){transform:translateY(-7px);border-color:#a8b6a8;background:#f8faf5}
+.detail-decision-path-agency-qualification-funnel .detail-decision-stages{grid-template-columns:1fr;justify-items:center}
+.detail-decision-path-agency-qualification-funnel .detail-decision-stage{width:100%;max-width:100%;border-radius:3px}
+.detail-decision-path-agency-qualification-funnel .detail-decision-stage:nth-child(2){width:91%}
+.detail-decision-path-agency-qualification-funnel .detail-decision-stage:nth-child(3){width:82%}
+.detail-decision-path-configurator-constraint-map .detail-decision-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+.detail-decision-path-configurator-constraint-map .detail-decision-stage{border:1px dashed #9c9b91;background:#faf9f5}
+.detail-decision-path-configurator-constraint-map .detail-decision-stage:nth-child(3){grid-column:1/-1}
+.detail-decision-path-api-trace-path .detail-decision-stage{border-radius:0 8px 8px 0;border-left:3px solid #537b88;background:#edf2f3}
+.detail-decision-path-offline-first-lifecycle{background:#edf1e9;border-color:#cad6c8}
+.detail-decision-path-offline-first-lifecycle .detail-decision-stage{background:#f8faf5;border-color:#cbd6c8;border-radius:14px 3px 14px 3px}
+.detail-decision-path-offline-first-lifecycle .detail-decision-stage-index{color:#365f3b}
+@media(max-width:900px){
+ .detail-page .detail-decision-path{grid-template-columns:1fr;gap:14px}
+ .detail-decision-path-note{grid-column:1}
+ .detail-decision-path-creator-proof-chain .detail-decision-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .detail-decision-path-creator-proof-chain .detail-decision-stage:first-child{grid-row:auto;grid-column:1/-1;min-height:0}
+}
+@media(max-width:650px){
+ .detail-page .detail-decision-path{margin:1.5rem auto;padding:15px 12px}
+ .detail-decision-stages,.detail-decision-path-creator-proof-chain .detail-decision-stages,.detail-decision-path-operations-control-plane .detail-decision-stages,.detail-decision-path-json-transform-pipeline .detail-decision-stages,.detail-decision-path-developer-activation-ladder .detail-decision-stages,.detail-decision-path-subscription-fit .detail-decision-stages,.detail-decision-path-configurator-constraint-map .detail-decision-stages,.detail-decision-path-api-trace-path .detail-decision-stages,.detail-decision-path-offline-first-lifecycle .detail-decision-stages{grid-template-columns:1fr}
+ .detail-decision-path-booking-integrity-rail .detail-decision-stage{grid-template-columns:45px minmax(0,1fr)}
+ .detail-decision-path-booking-integrity-rail .detail-decision-stage dl{grid-template-columns:1fr}
+ .detail-decision-path-developer-activation-ladder .detail-decision-stage:nth-child(2),.detail-decision-path-developer-activation-ladder .detail-decision-stage:nth-child(3){margin-top:0}
+ .detail-decision-path-subscription-fit .detail-decision-stage:nth-child(2){transform:none}
+ .detail-decision-path-configurator-constraint-map .detail-decision-stage:nth-child(3){grid-column:auto}
+ .detail-decision-path-agency-qualification-funnel .detail-decision-stage:nth-child(2),.detail-decision-path-agency-qualification-funnel .detail-decision-stage:nth-child(3){width:100%}
+ .detail-decision-stage{padding:12px}
+ .detail-decision-path-heading h2{font-size:1.7rem}
+ .detail-decision-path-heading p,.detail-decision-path-note{font-size:11px}
+ .detail-decision-stage dd{font-size:10px}
+}

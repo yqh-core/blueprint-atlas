@@ -157,3 +157,31 @@ Runnable detail pages expose the package's current published `PROMPT.md` SHA-256
 - Do not invent model/provider, coding agent/version, clean-project execution or manual-edit history.
 - The same manifest fields travel with source ZIPs and shadcn Registry items; the Agent Skill is instructed to preserve this distinction.
 - Desktop/mobile detail acceptance checks the visible hash, status, disclaimer and text contrast.
+
+
+## Product-specific buyer decision journeys — 2026-12-06
+
+Every runnable package record in `src/catalog.mjs` owns a canonical `decisionPath` model. The static generator renders it in the crawlable detail route. It is intentionally not a generic marketing checklist: every model names the real buyer decision and separates current demo proof from the production integration required.
+
+| Runnable package | Decision model | Decision focus |
+|---|---|---|
+| `commerce-store` | `commerce-order-path` | Product/SKU truth, server-authoritative cart and hosted checkout/fulfilment |
+| `creator-portfolio` | `creator-proof-chain` | Relevant approved work, contribution/service fit and reliable enquiry delivery |
+| `local-booking` | `booking-integrity-rail` | Service rules, timezone-safe conflict prevention and confirmation/change lifecycle |
+| `analytics-dashboard` | `operations-control-plane` | Signal freshness/meaning, authorised incident action and governed reporting |
+| `json-workbench` | `json-transform-pipeline` | Browser-local input, syntax transformation and explicit schema-validation boundary |
+| `devtool-launch-kit` | `developer-activation-ladder` | Technical trust, integration clarity and activation/service boundary |
+| `micro-saas-marketing-kit` | `subscription-fit` | Product value, illustrative plan fit and absent billing/service implementation |
+| `service-agency-leadgen-kit` | `agency-qualification-funnel` | Verified work evidence, engagement scope and qualified enquiry handoff |
+| `forma-modular-desk-configurator` | `configurator-constraint-map` | Option compatibility, authoritative price/inventory boundary and specification handoff |
+| `tracepath-api-lifecycle-explainer` | `api-trace-path` | Scenario, request/policy explanation and fixture-only trace export |
+| `fieldnote-pwa` | `offline-first-lifecycle` | Install/cache readiness, IndexedDB local work and offline recovery/team-sync boundary |
+
+Each model has three stages with four required facts: the buyer's check, what the current demo actually demonstrates, what production would still require, and the stage title. A product-specific note restates the most important limit. The CSS composes these differently (commerce cards, portfolio proof hierarchy, booking rail, operations console, JSON pipeline, activation ladder, subscription-fit panel, agency funnel, configurator matrix, API trace path and offline lifecycle).
+
+Acceptance is enforced at three levels:
+- Catalogue quality validation requires eleven distinct model IDs, three complete stages and non-empty decision context for every runnable package.
+- Static route audit confirms the generated route carries its matching model ID, exactly three stages, a dedicated composition rule, and a unique model across all eleven runnable routes.
+- Desktop/mobile Chromium checks verify the rendered model identity, stage labels/content, navigation anchor, contrast and no horizontal overflow.
+
+The demo/production split must remain factual. Fixture prices, fictional case studies, browser-local forms, sample telemetry, simulated webhook events and local booking requests are never described as production integrations. Automated verification remains distinct from human review and market evidence.

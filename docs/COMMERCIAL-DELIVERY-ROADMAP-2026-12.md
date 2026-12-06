@@ -1,13 +1,11 @@
 # Blueprint Atlas — long-term commercial delivery roadmap
 
-**Current checkpoint — 2026-12-06 after PR #93 merge:** Latest main includes a docs-only final continuity update (no runtime asset changes). The deployed production Worker source remains `b3fa6bb9aae7e3215edc5d8227a24fccf9875281`, merged through PR #93. PR #93's exact-head CI #481 (`47646526454`) and Preview #89 (`47646526528`) passed. Cloudflare production Workers Build passed. Online Deployment Acceptance #46 (`47646759969`) confirmed the exact deployed source SHA and passed 81 routes plus canonical, sitemap, robots and frame policy at `https://blueprint-atlas.yqhgry.workers.dev`.
+**Current checkpoint — 2026-12-06 after PR #99 merge:** Main is `dbee79cf449e321b067cd98c53380190ecc67471`. Homepage buyer-intent Stage 1 is complete: six metadata-backed buyer jobs, catalogue-derived result counts, reset-safe filters, build-base labels and real demo/capture paths. Exact-head CI Run [47665602250](https://github.com/yqh-core/blueprint-atlas/actions/runs/47665602250) passed 34 verification steps; Preview Run [47665602236](https://github.com/yqh-core/blueprint-atlas/actions/runs/47665602236) passed; Online Deployment Acceptance Run [47665952868](https://github.com/yqh-core/blueprint-atlas/actions/runs/47665952868) confirmed the exact deployed SHA and 81 routes on both the canonical and rollback hosts.
 
-**Completed product batch:** PR #93 added responsive mobile source selection to four screenshot-led product cards and detail pages, corrected browser-capture versus live-interactive labels, strengthened catalogue evidence validation, and recorded the 2026-12-06 VibeFather competitor audit and reusable one-batch engineering method. The catalogue remains 15 records: 11 runnable packages plus 4 concepts.
+**Current product stage:** [Issue #100](https://github.com/yqh-core/blueprint-atlas/issues/100) tracks the individual 11-detail buyer-decision pass. Its models reflect each package's actual workflow and limits rather than one repeated marketing template. The catalogue remains 15 entries: 11 runnable packages and 4 concepts. The next public UX stage after details is the comparison workspace.
 
-**Next product milestone:** grow to 20 genuinely runnable packages by adding nine differentiated verticals. Each package requires a distinct visual direction, meaningful workflow, real runnable demo, buyer-facing detail/documentation, responsive evidence, automated tests and rights/provenance review. Concept cards and recolours do not count.
+**Commercial boundary:** all 11 runnable packages remain All Rights Reserved. Issue [#61](https://github.com/yqh-core/blueprint-atlas/issues/61) publisher authority, per-package rights approval, seller identity/jurisdiction, tax, consumer/refund, privacy and support readiness remain external gates. Issue [#79](https://github.com/yqh-core/blueprint-atlas/issues/79) remains open for account ownership, refund recovery and private-delivery engineering/activation boundaries. No production D1/R2 migration or binding, login, checkout, live webhook, paid entitlement or paid download is enabled.
 
-**Commercial boundary:** all 11 currently runnable packages remain All Rights Reserved. No approved external-use/commercial grant, paid source download, live checkout, production account or production D1/R2 activation exists. Revenue/customer claims are not made. Private source artifact registry migration 0002 remains unapplied; Issue #61 rights attestation and seller/legal readiness remain open.
----
 
 ## Historical checkpoint — 2026-12-06 after PR #90 merge
 
@@ -253,14 +251,14 @@ Maintain a truthful record for route/package counts, CI durations, Preview/produ
 
 ## 7. Current next sequence
 
-1. Complete the current VibeFather detail-level benchmark and synchronise the audit, roadmap, progress log and continuity handoff.
-2. Start the next product-code batch with homepage/catalogue first-impression UX, then an individual 11-detail conversion pass; each page may have its own visual direction while retaining shared accessibility/navigation primitives.
-3. Grow runnable inventory by converting the four concepts or retiring them, then add distinct buyer jobs toward 15 → 25 → 40 runnable packages. Every new kit requires a real demo, design specification, source manifest, docs, tests, responsive evidence and provenance.
-4. Add MCP and CLI as adapters over the canonical Package Schema after stable search/get/version/rights contracts are tested across Skill, Registry, ZIP and Markdown.
-5. Continue production account/payment/private-delivery activation only after rights-owner approval and seller/tax/consumer/privacy/support readiness. PR #78 and #80 are engineering foundations, not activation.
-6. Preserve one exact-head CI per coherent batch; Preview only for runtime/build changes; do not rerun merely to watch progress or treat non-runtime Preview skips as remote deployment acceptance.
+1. Complete [Stage 2 / Issue #100](https://github.com/yqh-core/blueprint-atlas/issues/100): eleven unique buyer-decision models grounded in each package's real demo, README, manifest and production boundary. Keep desktop/mobile, contrast and unique-model browser gates.
+2. Stage 3: refine the comparison workspace's reading hierarchy, mobile comparison behaviour, implementation/delivery differences, integration prerequisites, effort drivers and operational ownership. Do not invent hours, price estimates, ratings or a universal winner.
+3. Stage 4: maintain Package Schema as the canonical source, keep Agent Skill and Registry/ZIP consumers compatible, then implement MCP and CLI adapters with contract checks against the same package facts.
+4. Grow runnable supply only with distinct, fully implemented buyer jobs; concepts and recolours do not increase the runnable count.
+5. Keep account, payment, private source fulfilment and commercial licensing behind Issue #61's genuine rights-owner evidence and seller/tax/consumer/privacy/support readiness. Issue #79 engineering foundations are not production activation.
+6. Preserve one consolidated implementation/documentation/test batch and one exact-head CI run; exact-SHA Preview for runtime/build changes; online production acceptance only after deployed runtime inputs merge. Do not manually duplicate workflows for progress watching.
 
-**Non-negotiable:** a green pipeline means tested code behaved as asserted. It does not prove legal ownership, commercial permission, seller eligibility, customer demand or production readiness.
+**Non-negotiable:** a green pipeline verifies tested behaviour. It does not establish legal ownership, commercial permission, seller eligibility, customer demand or market success.
 
 
 ### Stage E implementation checkpoint — provider-neutral webhook ingress (2026-12-06)

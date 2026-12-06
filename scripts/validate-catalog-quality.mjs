@@ -44,6 +44,7 @@ const requiredPackageFiles = [
 
 const ids = new Set();
 const runnableVisualDirections = new Set();
+const runnableDecisionModels = new Set();
 for (const item of blueprints) {
   assert.ok(item.id && !ids.has(item.id), `Blueprint IDs must be unique: ${item.id}`);
   ids.add(item.id);
@@ -84,6 +85,15 @@ for (const item of runnable) {
   assert.ok(item.demoWalkthrough.length >= 3, `${item.id}: add a guided demo walkthrough`);
   assert.ok(item.technicalBoundaries.length >= 2, `${item.id}: explain what is and is not implemented`);
   assert.ok(item.troubleshooting.length >= 2, `${item.id}: add practical troubleshooting guidance`);
+
+  assert.ok(item.decisionPath && typeof item.decisionPath === "object", `${item.id}: add a product-specific buyer decision path`);
+  assert.match(item.decisionPath.model || "", /^[a-z0-9-]+$/, `${item.id}: decision path needs a stable model id`);
+  assert.ok(!runnableDecisionModels.has(item.decisionPath.model), `${item.id}: decision model must be unique across runnable products`);
+  runnableDecisionModels.add(item.decisionPath.model);
+  assert.ok(item.decisionPath.heading?.trim() && item.decisionPath.eyebrow?.trim() && item.decisionPath.intro?.length >= 45, `${item.id}: decision path needs a buyer-facing heading and rationale`);
+  assert.equal(item.decisionPath.stages?.length, 3, `${item.id}: decision path must explain three product-specific buying checks`);
+  assert.ok(item.decisionPath.stages.every(stage => ["title", "check", "demo", "production"].every(key => typeof stage[key] === "string" && stage[key].trim().length >= 35)), `${item.id}: each decision stage needs a buyer check, observed demo proof and production requirement`);
+  assert.ok(item.decisionPath.note?.length >= 45, `${item.id}: add a product-specific decision boundary note`);
   assert.ok(typeof item.buyerFit === "string" && item.buyerFit.length >= 40, `${item.id}: add a specific best-fit buyer description`);
   assert.ok(typeof item.notFor === "string" && item.notFor.length >= 40, `${item.id}: state when the package is not a fit`);
   assert.ok(item.prerequisites.length >= 1, `${item.id}: document prerequisites`);
@@ -100,5 +110,7 @@ for (const item of concepts) {
   assert.equal(item.sourceUrl, undefined, `${item.id}: concept entries must not advertise a source package`);
   assert.equal(item.packageFiles, undefined, `${item.id}: concept entries must not imply a complete source package`);
 }
+
+assert.equal(runnableDecisionModels.size, 11, "Every runnable package must have its own decision model.");
 
 console.log(`Catalogue quality OK: ${blueprints.length} entries, ${runnable.length} runnable packages, ${concepts.length} concepts; required guidance, evidence and rights fields are present.`);

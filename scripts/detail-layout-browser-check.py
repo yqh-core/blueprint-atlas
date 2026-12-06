@@ -54,6 +54,13 @@ def assert_readable_content(page, package_id: str, viewport_name: str) -> None:
         ".detail-prompt-evidence-note",
         ".detail-prompt-hash",
         ".detail-handoff-list p",
+        ".detail-decision-path-heading h2",
+        ".detail-decision-path-heading p",
+        ".detail-decision-path-heading > span",
+        ".detail-decision-stage h3",
+        ".detail-decision-stage dt",
+        ".detail-decision-stage dd",
+        ".detail-decision-path-note",
     ]
     for selector in selectors:
         for element in page.locator(selector).all():
@@ -117,6 +124,7 @@ def main() -> None:
             desktop.on("pageerror", lambda error: errors.append(str(error)))
             mobile.on("pageerror", lambda error: errors.append(str(error)))
             layouts = set()
+            decision_models = set()
             for package_id in IDS:
                 url = base + "/blueprint/" + package_id + "/"
                 response = desktop.goto(url, wait_until="networkidle")
@@ -126,6 +134,22 @@ def main() -> None:
                 assert decision.locator(".detail-buyer-card").count() == 2, package_id + ": fit/non-fit decision pair incomplete"
                 assert decision.locator("h2").inner_text() == "Is this the right starting point?", package_id + ": buyer decision heading missing"
                 assert decision.evaluate("(el) => el.nextElementSibling !== null"), package_id + ": buyer decision snapshot must be rendered in the page flow"
+
+                decision_path = desktop.locator("#decision-path")
+                assert decision_path.count() == 1, package_id + ": product-specific decision path missing"
+                model = decision_path.get_attribute("data-decision-model")
+                decision_class = decision_path.get_attribute("class") or ""
+                assert model and "detail-decision-path-" + model in decision_class, package_id + ": decision model identity is inconsistent"
+                assert model not in decision_models, package_id + ": decision model is duplicated"
+                decision_models.add(model)
+                stages = decision_path.locator(".detail-decision-stage")
+                assert stages.count() == 3, package_id + ": decision path must contain three buyer checks"
+                for stage in stages.all():
+                    assert stage.locator("h3").inner_text().strip(), package_id + ": decision stage title missing"
+                    assert stage.locator("dt").all_inner_texts() == ["BUYER CHECK", "DEMO PROOF", "PRODUCTION NEED"]
+                    assert all(value.strip() for value in stage.locator("dd").all_inner_texts()), package_id + ": decision stage evidence is incomplete"
+                assert desktop.locator('.detail-toc a[href="#decision-path"]').count() == 1, package_id + ": decision path anchor missing"
+
                 quick_start = desktop.locator("#quick-start")
                 assert quick_start.count() == 1, package_id + ": guided first-run section missing"
                 steps = quick_start.locator(".detail-quick-start-step")
@@ -208,12 +232,14 @@ def main() -> None:
                 assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), package_id + ": mobile horizontal overflow"
                 assert mobile.locator(".detail-hero-grid").count() == 1
                 assert mobile.locator("#quick-start .detail-quick-start-step").count() >= 3, package_id + ": mobile guided first-run missing"
+                assert mobile.locator("#decision-path .detail-decision-stage").count() == 3, package_id + ": mobile buyer decision path missing"
                 assert mobile.locator("#prompt-evidence .detail-prompt-hash").count() == 1, package_id + ": mobile prompt fingerprint missing"
                 assert mobile.locator(".detail-preview-wrap").first.bounding_box()["height"] > 120
                 mobile.screenshot(path="/tmp/blueprint-detail-layout-evidence/" + package_id + "-mobile.png", full_page=True)
             assert len(layouts) >= 7, "Expected materially different desktop hero grid compositions, got " + str(len(layouts))
+            assert len(decision_models) == 11, "Expected eleven unique buyer decision models, got " + str(len(decision_models))
             assert not errors, "; ".join(errors)
-            print("Detail layout browser audit OK: " + str(len(IDS)) + " inventory-derived product identities, " + str(len(layouts)) + " computed desktop grid compositions, readable content at desktop/mobile and screenshot evidence generated.")
+            print("Detail layout browser audit OK: " + str(len(IDS)) + " inventory-derived product identities, " + str(len(layouts)) + " desktop hero grid compositions, " + str(len(decision_models)) + " unique buyer decision models, readable content at desktop/mobile and screenshot evidence generated.")
         finally:
             browser.close()
             server.shutdown()

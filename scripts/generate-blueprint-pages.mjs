@@ -122,6 +122,13 @@ function renderPage(item) {
   const buyerDecisionHtml = item.buyerFit && item.notFor
     ? `<section class="detail-buyer-decision-wrap shell" id="buyer-fit" aria-labelledby="buyer-decision-title"><div class="detail-buyer-decision-heading"><span>BUYER DECISION / FIT CHECK</span><h2 id="buyer-decision-title">Is this the right starting point?</h2><p>Check the intended buyer and the production boundary before investing time in the implementation.</p></div><div class="detail-buyer-decision"><article class="detail-buyer-card is-fit"><span>GOOD FIT</span><p>${escapeHtml(item.buyerFit)}</p></article><article class="detail-buyer-card is-not-fit"><span>NOT THE RIGHT FIT WHEN</span><p>${escapeHtml(item.notFor)}</p></article></div></section>`
     : "";
+  const decisionPathHtml = runnable && item.decisionPath
+    ? `<section class="detail-decision-path detail-decision-path-${escapeHtml(item.decisionPath.model)}" id="decision-path" data-decision-model="${escapeHtml(item.decisionPath.model)}" aria-labelledby="decision-path-title">
+        <div class="detail-decision-path-heading"><span>${escapeHtml(item.decisionPath.eyebrow)}</span><h2 id="decision-path-title">${escapeHtml(item.decisionPath.heading)}</h2><p>${escapeHtml(item.decisionPath.intro)}</p></div>
+        <ol class="detail-decision-stages">${item.decisionPath.stages.map((stage,index) => `<li class="detail-decision-stage"><span class="detail-decision-stage-index">CHECK ${String(index+1).padStart(2,"0")}</span><h3>${escapeHtml(stage.title)}</h3><dl><div><dt>BUYER CHECK</dt><dd>${escapeHtml(stage.check)}</dd></div><div><dt>DEMO PROOF</dt><dd>${escapeHtml(stage.demo)}</dd></div><div><dt>PRODUCTION NEED</dt><dd>${escapeHtml(stage.production)}</dd></div></dl></li>`).join("")}</ol>
+        <p class="detail-decision-path-note">${escapeHtml(item.decisionPath.note)}</p>
+      </section>`
+    : "";
   const integrationCostDriversHtml = item.integrationCostDrivers?.length
     ? '<section class="detail-section" id="integration-cost-drivers"><div class="detail-section-heading"><span>BUYER COST DRIVERS / PRODUCTION SCOPE</span><h2>What drives integration effort?</h2><p>These are scope drivers to price against your existing systems—not implementation-hour estimates, vendor quotes or included services.</p></div><ul class="detail-feature-list">' + list(item.integrationCostDrivers) + '</ul></section>'
     : "";
@@ -180,6 +187,7 @@ function renderPage(item) {
       <div class="detail-facts"><div><span>AUDIENCE</span><strong>${escapeHtml(item.audience)}</strong></div><div><span>TARGET REVENUE MODEL</span><strong>${escapeHtml(item.revenue)}</strong></div><div><span>TECHNICAL FOUNDATION</span><strong>${escapeHtml(item.stack)}</strong></div><div><span>EVIDENCE</span><strong>${escapeHtml(item.evidenceLabel || "Concept specification")}</strong></div></div>
     </section>
     ${buyerDecisionHtml}
+    ${decisionPathHtml}
     ${liveDemoHtml}
     ${quickStartHtml}
     <section class="detail-content shell">
@@ -201,7 +209,7 @@ function renderPage(item) {
         <nav class="detail-toc" aria-label="On this page">
           <span class="detail-side-kicker">ON THIS PAGE</span>
           <div class="detail-toc-links">
-            ${item.demoUrl ? '<a href="#live-demo">Live demo</a>' : ""}<a href="#brief">Overview</a>${item.buyerFit && item.notFor ? '<a href="#buyer-fit">Buyer fit</a>' : ""}<a href="#capabilities">What works</a><a href="#structure">Page map</a><a href="#demo-walkthrough">Demo walkthrough</a><a href="#technical-boundaries">Technical boundaries</a>${item.integrationCostDrivers?.length ? '<a href="#integration-cost-drivers">Integration cost drivers</a>' : ""}${item.productionHandoff?.length ? '<a href="#production-handoff">Production handoff</a>' : ""}${item.operationalOwnership ? '<a href="#operational-ownership">Ongoing ownership</a>' : ""}<a href="#implementation">Build requirements</a><a href="#quick-start">Quick start</a><a href="#build-prompt">Build prompt</a>${runnable ? '<a href="#prompt-evidence">Prompt provenance</a>' : ""}<a href="#package-contents">Package contents</a><a href="#questions">Questions</a>
+            ${item.demoUrl ? '<a href="#live-demo">Live demo</a>' : ""}<a href="#brief">Overview</a>${runnable ? '<a href="#decision-path">Decision path</a>' : ""}${item.buyerFit && item.notFor ? '<a href="#buyer-fit">Buyer fit</a>' : ""}<a href="#capabilities">What works</a><a href="#structure">Page map</a><a href="#demo-walkthrough">Demo walkthrough</a><a href="#technical-boundaries">Technical boundaries</a>${item.integrationCostDrivers?.length ? '<a href="#integration-cost-drivers">Integration cost drivers</a>' : ""}${item.productionHandoff?.length ? '<a href="#production-handoff">Production handoff</a>' : ""}${item.operationalOwnership ? '<a href="#operational-ownership">Ongoing ownership</a>' : ""}<a href="#implementation">Build requirements</a><a href="#quick-start">Quick start</a><a href="#build-prompt">Build prompt</a>${runnable ? '<a href="#prompt-evidence">Prompt provenance</a>' : ""}<a href="#package-contents">Package contents</a><a href="#questions">Questions</a>
           </div>
         </nav>
         <section class="detail-side-card"><span class="detail-side-kicker">QUALITY EVIDENCE</span><h2>${escapeHtml(status)}</h2><p>${escapeHtml(item.evidenceNote || "This entry is a concept specification. No completed build, automated verification or real-user outcome is claimed.")}</p><p class="detail-rights-note">Automated checks do not establish human design review, production deployment or market demand.</p></section>

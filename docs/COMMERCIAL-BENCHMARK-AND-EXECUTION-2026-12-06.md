@@ -35,16 +35,51 @@ The strategic lesson is not “make more cards”. It is to shorten the path fro
 
 ## Atlas baseline verified from repository main
 
-At the time this note was prepared, README identifies main as `5663b9dfada0e62646c991adc0f1761d053eb6e8`, production as the PR #67 release, and PR #69 as a separate unmerged candidate. The candidate inventory is 15 entries (11 runnable packages and 4 concepts); production is 14 entries (10 runnable packages and 4 concepts). Do not describe candidate features as production features.
+**Current verified state — 2026-12-06:** PR #69 merged as `d203fad6bc8339661c4e669a7f6fb1cd8a60a921`. Production online acceptance Run [47547295700](https://github.com/yqh-core/blueprint-atlas/actions/runs/47547295700) verified that exact deployed source SHA across 81 routes plus canonical URLs, sitemap, robots and frame policy. Production contains 15 catalogue entries (11 runnable packages and 4 concepts). The eleventh runnable package is Fieldnote PWA. Do not use the older PR #67 / ten-package production snapshot below as current status.
 
-Already present in the repository:
+Already present in production:
 - Multi-axis discovery with query, facets, evidence filters, sorting and contextual counts.
 - Dedicated detail journeys, embedded real demos, prompt/brief composition and related-kit discovery.
 - An 18-dimension comparison workspace separating package dependencies, buyer prerequisites and production integration.
-- Package Schema v1, Agent Skill, generated Markdown catalogue endpoints and shadcn-compatible Registry prototype.
+- Package Schema v1.0.0, Agent Skill, generated Markdown catalogue endpoints and shadcn-compatible Registry.
 - ZIP/SHA-256 packaging, clean Registry consumer checks, per-package Chromium tests and asset/rights audits.
-- Rights governance and signed approval scaffolding; trusted signer registry remains empty and no package commercial rights are granted.
+- Ed25519 rights approval and revocation scaffolding; trusted signer registry remains empty and no package commercial rights are granted.
 - Exact-head CI and independent Cloudflare Preview/production acceptance gates.
+
+The original baseline recorded when this document was first drafted was 14 catalogue entries (10 runnable + 4 concepts) on PR #67. That historical snapshot is retained only to explain the sequence of the work; current release claims must use the verified 15-entry main state above.
+
+## Current VibeFather commercial offer snapshot
+
+Official public pages reviewed on 2026-12-06:
+- [English pricing](https://vibefather.ai/pricing)
+- [Chinese pricing](https://vibefather.ai/zh/pricing)
+- [Terms of Service](https://vibefather.ai/terms)
+- [How templates are made](https://vibefather.ai/how-we-make-templates)
+
+The offer is more than a paid download:
+- **Free:** live demos, DESIGN.md, free-template prompts, one source download, Agent Skill/MCP/CLI access, personal/non-commercial use.
+- **Pro:** all Pro prompts and demo source, commercial and client-work permissions, plus new templates while subscribed.
+- **Lifetime:** Pro access and future templates for a one-time payment.
+- **Risk reversal:** a 7-day refund policy with a limit on source downloads.
+- **Licence boundary:** free materials are non-commercial; Pro permits business/client use but prohibits reselling or redistributing the reusable source kits. Sites launched while the subscription is active remain usable after expiry.
+
+The English pricing surface displayed $99 billed yearly ($8.25/month equivalent) and a $199 founding lifetime offer. The Chinese pricing surface displayed different annual and localized one-time prices. The homepage, English pricing and Chinese pricing also showed different catalogue/source-project counts. These are dated competitor snapshots, not stable pricing recommendations or evidence of Atlas demand. Never copy their price or claim their volume as Atlas's target without a cost/value model.
+
+VibeFather's template methodology is a useful quality benchmark: the demo is built from the published prompt in a clean project; it checks desktop/mobile behavior, console errors, external requests, dependency/font licences and visual quality, with human review when automated output falls short. Atlas should implement equivalent evidence discipline using original briefs and assets, not copy competitor code, copy, imagery, logos or signature compositions.
+
+## Commercial model recommendation for Atlas
+
+With 11 runnable packages, Atlas should **not** imitate an all-access subscription or lifetime promise yet. The current catalogue does not support a credible "every new template forever" value proposition or a durable release cadence.
+
+Recommended sequence:
+1. Keep discovery, comparison and live demos free.
+2. After rights clearance, offer a clearly scoped single-package commercial licence for one named production project.
+3. Offer client delivery as an explicit separate permission, not an ambiguous checkbox.
+4. Consider one free source download for personal/non-commercial evaluation only if the rights owner approves those exact terms and the distribution path can enforce the limit.
+5. Introduce an all-access subscription only after a materially larger catalogue and a reliable new-package/update cadence exist.
+6. Introduce Lifetime only after perpetual updates, support, business continuity and long-term liability are economically modelled.
+
+Do not set prices until package rights, delivery costs, support burden, update cadence, refund exposure and payment fees are understood. A low subscription price is not inherently competitive if the catalogue and ongoing supply are much smaller.
 
 ## Gap assessment and decisions
 
@@ -60,6 +95,15 @@ Already present in the repository:
 | Monetization | Competitor model researched; Atlas has no checkout/accounts | Validate rights and delivery first; only then implement entitlement, checkout, cancellation/refund and audit trail |
 | Reliability | CI, package browser checks, Preview and production gates | Keep CI and remote deployment acceptance separate; exact-SHA preview must fail closed |
 
+## Payment and private delivery provider notes
+
+- Lemon Squeezy's official documentation currently states that it is no longer accepting new sign-ups and will shut down on 2027-03-31; exclude it from new-build provider selection.
+- Paddle is a candidate Merchant of Record to evaluate, not a selected provider. Its webhook documentation specifies at-least-once delivery and recommends idempotency keyed by `event_id`; Atlas must persist and deduplicate events before issuing grants.
+- Cloudflare R2 supports S3-compatible presigned GET URLs for time-limited object access. A presigned URL is a bearer token; use short expiry and never treat an unguessable URL as account authorization.
+- Final provider selection depends on seller legal entity, supported payout jurisdiction, tax/consumer-law requirements, fees, refunds, dispute handling and data-processing terms. Do not create a checkout integration before those facts are confirmed.
+
+References: [Paddle webhook delivery](https://developer.paddle.com/webhooks/about/how-webhooks-work/), [Lemon Squeezy shutdown notice](https://docs.lemonsqueezy.com/), [Cloudflare R2 presigned URLs](https://developers.cloudflare.com/r2/api/s3/presigned-urls/).
+
 ## Open-source reference intake policy
 
 Use upstream repositories as **reference candidates**, not as assets to copy or automatically ingest. A reference enters Atlas only after checking repository activity, release/commit pin, exact licence text, notices, dependency graph, security posture, demo availability, responsive behavior, accessibility and whether its use is compatible with the package's intended distribution.
@@ -74,12 +118,12 @@ Do not bulk import a template directory. Create a reference register with fields
 
 ## Product execution sequence
 
-### Batch A — close current candidate accurately
-1. Reconcile PR #69's exact head, latest CI result and exact-SHA Cloudflare Preview result.
-2. Fix browser assertions to derive counts from rendered/canonical inventory rather than hard-coded catalogue totals.
-3. Treat a missing Preview URL as a blocked remote acceptance gate, not as a successful deploy and not as a product regression.
-4. Merge/deploy only after exact-head CI and exact-SHA Preview smoke pass; verify deployed BUILD-INFO source SHA and production routes.
-5. Update README, roadmap and progress with one authoritative state block; remove stale conflicting status only when preserving historical notes.
+### Batch A — commercial release contract (PR #71)
+1. Derive approved package IDs from `assets/package-source-manifest.json`; compare exactly with package directories and source summaries.
+2. Remove fixed ten-package assumptions from rights approval schemas, validators and tests.
+3. Keep one canonical manual-only, main-only, signed-rights-gated public release workflow.
+4. Preserve a hard distinction between public rights-approved GitHub Release assets and private paid source delivery.
+5. Merge only after exact-head CI passes; this batch changes no product runtime or deployed site behavior.
 
 ### Batch B — buyer experience
 1. Review every runnable detail page against the same buyer task: intended audience, outcome, what works in demo, what is included, prerequisites, integration work, data handling, verification evidence, limitations, licence and next action.

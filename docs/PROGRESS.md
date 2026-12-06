@@ -897,3 +897,15 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Rights approval moves to schema 1.1.0 with Ed25519 signatures, an explicit trusted public-key registry, signed approval-specific revocation records and emergency signer-key revocation. The keyring and registry remain empty; no real approval or private key is committed.
 - Ten runnable products receive product-specific integration cost drivers; the comparison matrix moves from 17 to 18 dimensions. No hours, dollar costs, demand or customer results are fabricated.
 - The new exact PR HEAD must pass full CI before this batch is considered verified. PR #69 remains open/unmerged and production unchanged.
+
+
+## 2026-12-06 — Commercial release contract hardening
+
+- PR #69 merged to main as `d203fad6bc8339661c4e669a7f6fb1cd8a60a921`; production online acceptance Run #47547295700 verified the exact deployed SHA across 81 routes, canonical URLs, sitemap, robots and frame policy. Production catalogue is 15 entries (11 runnable packages + 4 concepts).
+- Commercial release review found stale ten-package assumptions in the Ed25519 approval validator, approval JSON Schema and tests after Fieldnote PWA became package eleven. Reworked approval validation to derive the exact package ID set from `assets/package-source-manifest.json`, compare it to the `blueprints/` directory, and verify every package summary/file path/byte count before checking approval fingerprints and entitlements.
+- Relaxed the approval JSON Schema from a fixed ten-ID enum/count to generic package-slug validation. Runtime authorization still binds the signed approval to the exact current inventory; schema flexibility does not grant new package rights.
+- Updated the authorization fixture to eleven packages and added contract tests that assert inventory parity and a single canonical, manual-only, main-only, rights-gated public release workflow.
+- Removed the duplicate `release-blueprints.yml` publisher workflow. `release-packages.yml` is now the only workflow that can create public GitHub Release assets.
+- Added Fieldnote to the licensing matrix and clarified that the earlier provenance review is a historical ten-package snapshot; the current package-source manifest is authoritative.
+- Added `docs/COMMERCIAL-ENTITLEMENT-ARCHITECTURE.md`: staged monetization model, package/version-bound entitlements, webhook/idempotency requirements, refunds/revocation, and private paid delivery. Public GitHub Release assets are not suitable as paid-download access control.
+- No package rights were granted, no key was registered, no public release was created, and no payment/account/download service was enabled. All 11 packages remain All Rights Reserved; publisher attestation is pending.

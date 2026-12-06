@@ -107,6 +107,9 @@ for (const dir of dirs) {
   for (const name of ["manifest.json", "README.md", "PROMPT.md", "DESIGN.md", "TESTING.md", "LICENSE.md", "CHANGELOG.md", "index.html", "browser-check.py"]) {
     await readFile(path.join(folder, name));
   }
+  if (slug === "json-workbench") {
+    for (const name of ["styles.css", "app.js"]) await readFile(path.join(folder, name));
+  }
   const packageLicense = await readFile(path.join(folder, "LICENSE.md"), "utf8");
   if (!packageLicense.includes(rootLicense)) throw new Error("Package LICENSE.md must bundle the root repository licence: " + slug);
 

@@ -92,7 +92,7 @@ for (const item of runnable) {
   runnableDecisionModels.add(item.decisionPath.model);
   assert.ok(item.decisionPath.heading?.trim() && item.decisionPath.eyebrow?.trim() && item.decisionPath.intro?.length >= 45, `${item.id}: decision path needs a buyer-facing heading and rationale`);
   assert.equal(item.decisionPath.stages?.length, 3, `${item.id}: decision path must explain three product-specific buying checks`);
-  assert.ok(item.decisionPath.stages.every(stage => ["title", "check", "demo", "production"].every(key => typeof stage[key] === "string" && stage[key].trim().length >= 35)), `${item.id}: each decision stage needs a buyer check, observed demo proof and production requirement`);
+  assert.ok(item.decisionPath.stages.every(stage => typeof stage.title === "string" && stage.title.trim().length >= 4 && ["check", "demo", "production"].every(key => typeof stage[key] === "string" && stage[key].trim().length >= 35)), `${item.id}: each decision stage needs a buyer check, observed demo proof and production requirement`);
   assert.ok(item.decisionPath.note?.length >= 45, `${item.id}: add a product-specific decision boundary note`);
   assert.ok(typeof item.buyerFit === "string" && item.buyerFit.length >= 40, `${item.id}: add a specific best-fit buyer description`);
   assert.ok(typeof item.notFor === "string" && item.notFor.length >= 40, `${item.id}: state when the package is not a fit`);

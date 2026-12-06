@@ -42,7 +42,7 @@
 - Hash all 11 actual `PROMPT.md` files with SHA-256; the manifest stores file path, hash algorithm, digest and role.
 - Current generation status is intentionally `not-recorded`, because the repository has no contemporaneous model/provider, Agent tool/version, clean-project condition or manual-edit record for these existing outputs.
 - Generator displays the prompt fingerprint and generation status on each runnable product detail page. Concept pages do not display runnable prompt-provenance claims. It explicitly says a fingerprint does not prove prompt-to-demo causality.
-- The audit hashes the packaged PROMPT.md bytes and fails on drift. Unit/browser checks verify manifest, visible page and mobile behavior.
+- The audit hashes the packaged PROMPT.md bytes and fails on drift. Unit/browser checks verify manifest, visible page and mobile behavior. The first CI run exposed an old fixed 15-link TOC assertion; it is being replaced with unique-target and real-section validation so the new provenance section and future valid sections remain covered.
 - Package-source inventory is refreshed to the exact snapshot commit/tree containing the changed package manifests, with file blob hashes and byte counts synchronized.
 
 ## Next execution order

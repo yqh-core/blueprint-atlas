@@ -1,3 +1,10 @@
+## 2026-12-06 — Buyer detail navigation made inventory/section driven
+
+- PR #87 initial exact-head CI Run 47630869070 passed package/schema/prompt audit, Registry, Skill and all 11 product Chromium suites; exact-SHA Preview Run 47630869069 passed.
+- Full-site Chromium then found one stale fixed-count assertion: the JSON Workbench detail TOC gained the new Prompt provenance link, while the browser test still required exactly 15 links.
+- Updated the browser test to validate that TOC hrefs are unique and each resolves to exactly one real section, with explicit assertions for the Prompt provenance link, 64-character SHA-256 and `Not recorded` state. This is stronger than changing 15 to 16 and supports future valid detail sections.
+- No product bug or evidence-hash mismatch was reported in the preceding run. The corrected final head must receive a new complete CI/Preview pair.
+
 ## 2026-12-06 — Prompt evidence page boundary and historical inventory correction
 
 - Restricted the prompt-generation FAQ and fingerprint section to runnable packages only; concept briefs have no packaged `PROMPT.md` and must not imply a runnable generation record.

@@ -16,6 +16,15 @@ test("catalog has unique, complete blueprint records", () => {
   }
 });
 
+test("every runnable package has a task-specific first-run result for each quick-start action", () => {
+  const runnable = blueprints.filter(item => item.evidenceLevel === "automated-verified");
+  assert.equal(runnable.length, 11);
+  for (const item of runnable) {
+    assert.equal(item.quickStartResults.length, item.quickStartSteps.length, `${item.id}: each action must have one expected result`);
+    assert.ok(item.quickStartResults.every(result => result.trim().length >= 35), `${item.id}: expected result must explain what the user should observe`);
+  }
+});
+
 test("JSON Workbench is linked to a real automated-verified package", () => {
   const item = blueprints.find(blueprint => blueprint.id === "json-workbench");
   assert.ok(item, "JSON Workbench should be in the catalogue");

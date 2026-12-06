@@ -85,7 +85,14 @@ function renderPage(item) {
   const quickStartSteps = item.quickStartSteps || (runnable
     ? ["Open the live demo and test the primary workflow.", "Read the package README and DESIGN.md before adapting it.", "Replace the documented variables with your real brand and product data.", "Run the package checks and review every integration boundary."]
     : ["Use the brief to confirm the audience, goal and conversion path.", "Generate an implementation prompt and review the assumptions.", "Build an original implementation; this concept is not a downloadable product.", "Verify the result on desktop and mobile before release."]);
-  const quickStart = `<ol>${quickStartSteps.map(step => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`;
+  const quickStartResults = item.quickStartResults || [];
+  if (runnable && quickStartResults.length !== quickStartSteps.length) {
+    throw new Error(`${item.id}: quickStartResults must provide one expected result for every quick-start action.`);
+  }
+  const quickStart = runnable
+    ? `<ol class="detail-quick-start">${quickStartSteps.map((step, index) => `<li class="detail-quick-start-step"><span class="detail-quick-start-index">STEP ${String(index + 1).padStart(2, "0")}</span><div><strong>ACTION</strong><p>${escapeHtml(step)}</p><strong>EXPECTED RESULT</strong><p>${escapeHtml(quickStartResults[index])}</p></div></li>`).join("")}</ol>`
+    : `<ol>${quickStartSteps.map(step => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`;
+  const quickStartHtml = `<section class="detail-quick-start-shell shell" id="quick-start"><div class="detail-quick-start-heading"><span>GET STARTED / GUIDED FIRST RUN</span><h2>Try it in a few steps</h2><p>Follow the action, then check the expected result before moving on. The notes describe this demo's actual behavior and limits.</p></div>${quickStart}</section>`;
   const walkthroughHtml = item.demoWalkthrough
     ? `<section class="detail-section" id="demo-walkthrough"><div class="detail-section-heading"><span>04 / TRY THE WORKFLOW</span><h2>Walk through the demo</h2></div><ol class="detail-page-map">${item.demoWalkthrough.map((step, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><strong>${escapeHtml(step)}</strong></li>`).join("")}</ol></section>`
     : "";
@@ -154,6 +161,7 @@ function renderPage(item) {
     </section>
     ${buyerDecisionHtml}
     ${liveDemoHtml}
+    ${quickStartHtml}
     <section class="detail-content shell">
       <div class="detail-main-column">
         <section class="detail-section" id="brief"><div class="detail-section-heading"><span>01 / THE BRIEF</span><h2>The job this blueprint solves</h2></div><p>${escapeHtml(item.description)}</p><div class="detail-callout"><span>CONVERSION PATH</span><p>${escapeHtml(item.conversionPath)}</p></div></section>
@@ -165,7 +173,6 @@ function renderPage(item) {
         ${productionHandoffHtml}
         ${operationalOwnershipHtml}
         <section class="detail-section" id="implementation"><div class="detail-section-heading"><span>IMPLEMENTATION / BUILD REQUIREMENTS</span><h2>Build requirements</h2></div><div class="detail-requirements"><div><span>Suggested stack</span><p>${escapeHtml(item.stack)}</p></div><div><span>Runtime</span><p>${escapeHtml(item.runtime || "Select a maintainable runtime based on the project requirements.")}</p></div><div><span>Visual direction</span><p>${escapeHtml(item.visual)}</p></div><div><span>Prerequisites</span><p>${escapeHtml((item.prerequisites || ["Review the package README and verify the target environment before implementation."]).join(" "))}</p></div><div><span>Declared runtime dependencies</span><p>${runnable ? escapeHtml(declaredDependencies) : "Confirm dependencies when implementing this concept."}</p></div>${runnable ? `<div><span>Data handling</span><p>${escapeHtml(dataHandling)}</p></div><div><span>Manifest schema</span><p>${escapeHtml(manifest?.schemaVersion || "Legacy manifest without explicit schemaVersion")}</p></div>` : ""}</div></section>
-        <section class="detail-section" id="quick-start"><div class="detail-section-heading"><span>GET STARTED / QUICK START</span><h2>Quick start</h2></div>${quickStart}</section>
         <section class="detail-section" id="build-prompt"><div class="detail-section-heading"><span>BUILD PROMPT / REUSABLE SPECIFICATION</span><h2>Implementation prompt</h2></div><p>The prompt below describes the intended outcome, design direction, required capabilities and release checks. Adapt the variables to your own product before implementation.</p><details class="detail-prompt"><summary>View full implementation prompt <span>＋</span></summary><pre id="implementation-prompt">${escapeHtml(prompt)}</pre><button class="detail-button detail-button-secondary" type="button" data-copy-prompt>Copy full prompt <span>⧉</span></button></details></section>
         <section class="detail-section" id="package-contents"><div class="detail-section-heading"><span>SOURCE FILES / PACKAGE INVENTORY</span><h2>Package contents</h2></div>${docsHtml}</section>
       </div>

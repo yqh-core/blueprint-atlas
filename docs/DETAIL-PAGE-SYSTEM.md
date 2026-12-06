@@ -130,3 +130,18 @@ Requirements:
 - Use a descriptive iframe title, same-origin package route, sandboxed permissions, lazy loading on cards and an explicit open-in-new-tab link.
 - Test that the embedded heading comes from the real package page, not placeholder HTML.
 - Test the package's own desktop/mobile interaction suite separately; an embedded frame alone is not proof of complete product functionality.
+
+
+## Guided first-run contract — 2026-12-06
+
+Runnable detail pages place the guided first-run section directly after the real demo and buyer-fit decision, before long-form implementation details.
+
+- Every runnable catalogue record must define `quickStartSteps` and a parallel `quickStartResults` array with the same number of entries.
+- Each step states a concrete action; its paired expected result states the observable UI or artifact outcome and preserves important demo boundaries.
+- Render each pair as **Action** and **Expected result** in a numbered responsive step card. Do not infer or fabricate completion time.
+- Concept pages retain their planning-oriented plain checklist and must not imply a functioning implementation.
+- The catalogue validator fails the build when a runnable action has no specific expected result.
+- Desktop/mobile Chromium acceptance checks step structure, readable labels, visible content and placement before long-form implementation details.
+- Keep product-specific art direction in existing per-package hero themes; the shared guided-step component provides reading rhythm, not a forced visual rebrand.
+
+- The guided first-run heading must remain readable on both light and dark product themes. Use a deliberate local surface or theme-aware foreground; desktop/mobile browser checks include the heading, explanatory copy and kicker in the contrast audit.

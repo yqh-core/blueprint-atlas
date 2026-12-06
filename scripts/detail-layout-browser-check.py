@@ -41,6 +41,11 @@ def assert_readable_content(page, package_id: str, viewport_name: str) -> None:
         ".detail-callout p",
         ".detail-requirements p",
         ".detail-page-map li strong",
+        ".detail-quick-start-heading h2",
+        ".detail-quick-start-heading p",
+        ".detail-quick-start-heading > span",
+        ".detail-quick-start-step p",
+        ".detail-quick-start-step strong",
         ".detail-handoff-list p",
     ]
     for selector in selectors:
@@ -114,6 +119,16 @@ def main() -> None:
                 assert decision.locator(".detail-buyer-card").count() == 2, package_id + ": fit/non-fit decision pair incomplete"
                 assert decision.locator("h2").inner_text() == "Is this the right starting point?", package_id + ": buyer decision heading missing"
                 assert decision.evaluate("(el) => el.nextElementSibling !== null"), package_id + ": buyer decision snapshot must be rendered in the page flow"
+                quick_start = desktop.locator("#quick-start")
+                assert quick_start.count() == 1, package_id + ": guided first-run section missing"
+                steps = quick_start.locator(".detail-quick-start-step")
+                assert steps.count() >= 3, package_id + ": guided first-run should contain at least three steps"
+                assert quick_start.locator(".detail-quick-start-heading h2").inner_text() == "Try it in a few steps"
+                for step in steps.all():
+                    assert step.locator(".detail-quick-start-index").inner_text().startswith("STEP ")
+                    assert step.locator("strong").all_inner_texts() == ["ACTION", "EXPECTED RESULT"]
+                    assert all(text.strip() for text in step.locator("p").all_inner_texts())
+                assert quick_start.evaluate("(el) => el.getBoundingClientRect().top < document.querySelector('.detail-content').getBoundingClientRect().top"), package_id + ": quick start must appear before long-form implementation details"
                 body_class = desktop.locator("body").get_attribute("class") or ""
                 assert "detail-layout-" + package_id in body_class, package_id + ": wrong layout identity"
                 assert "detail-theme-" + package_id in body_class, package_id + ": wrong art-direction identity"
@@ -177,6 +192,7 @@ def main() -> None:
                 assert mobile_response and mobile_response.status == 200, package_id + " mobile"
                 assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), package_id + ": mobile horizontal overflow"
                 assert mobile.locator(".detail-hero-grid").count() == 1
+                assert mobile.locator("#quick-start .detail-quick-start-step").count() >= 3, package_id + ": mobile guided first-run missing"
                 assert mobile.locator(".detail-preview-wrap").first.bounding_box()["height"] > 120
                 mobile.screenshot(path="/tmp/blueprint-detail-layout-evidence/" + package_id + "-mobile.png", full_page=True)
             assert len(layouts) >= 7, "Expected materially different desktop hero grid compositions, got " + str(len(layouts))

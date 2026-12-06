@@ -2,66 +2,61 @@
 
 **Repository:** yqh-core/blueprint-atlas  
 **Scope:** Blueprint Atlas only  
-**Main at start of this batch:** c9834905c9d9259b172e26830746bf951dbdfc45  
+**Latest merged main:** 59bf94ddf5d49ff9f156e013ef543fe9139089a1 (PR #85)  
 **Production:** https://blueprint-atlas.yqhgry.workers.dev  
-**Production runtime source:** PR #83 merge 45397a0dd5b92241d6f4a1929f6499f1c017650b  
-**Production acceptance:** Online Deployment Acceptance Run 47622070398 verified the exact PR #83 source, 81 routes, canonical URLs, sitemap, robots and framing policy.
+**Production runtime baseline before PR #85:** PR #83 merge 45397a0dd5b92241d6f4a1929f6499f1c017650b; Online Deployment Acceptance Run 47622070398 verified 81 routes.
 
-> This block is the current authority. Older checkpoint paragraphs below are preserved as history and must not override the status above.
+> This block is authoritative. Older checkpoint paragraphs below are historical; do not reuse them as current status.
 
-## Current baseline
+## Current product baseline
 
-- Main contains the PR #83 production-verified runtime plus subsequent documentation/continuity updates. Main SHA at the start of this development batch was c9834905c9d9259b172e26830746bf951dbdfc45.
-- Catalogue: 15 entries = 11 runnable packages and 4 concept briefs.
-- Discovery: free-text search, sorting, category filters and seven grounded taxonomy groups (Type, Use case, Audience, Style, Interaction, Industry and Stack). Tag selections use AND semantics.
-- Buyer evaluation: dedicated blueprint detail routes, real runnable demos, source manifests, technical limits, prerequisites, quick starts, troubleshooting, production handoff and 18-dimension comparison workspace.
-- Distribution: Package Manifest Schema v1.0.0, generated Markdown catalogues, shadcn Registry, ZIP/SHA-256 pipeline and one Agent Skill. MCP and standalone CLI are not shipped.
-- Reliability: 11 package-specific Chromium suites, full-site browser checks, mobile detail-layout checks, source/rights/workflow audits, one sequential CI verify job, separate exact-SHA Preview smoke and production online acceptance.
-- Commercial rights: all 11 packages are All Rights Reserved. Publisher attestation and package-specific rights approval are pending. No commercial/client-work permission, public source download, checkout, production login, D1/R2 binding or paid delivery is active.
+- Catalogue: 15 entries = 11 runnable packages + 4 concept briefs.
+- Discovery: seven taxonomy groups, contextual tag/category counts, evidence filtering and multi-token AND search across title, audience, goal, tags, features and stack.
+- Buyer-first cards from PR #85 show best-fit audience, primary outcome, runnable Try demo action or explicit Concept brief state, and Details action.
+- Detail pages provide real demos, buyer fit/non-fit, stack/runtime, dependencies, walkthroughs, boundaries, prerequisites, troubleshooting, production handoff, ownership, evidence and rights.
+- Distribution: Package Manifest Schema, generated Markdown catalogue, shadcn Registry, ZIP/SHA pipeline and Agent Skill. MCP/CLI are not yet shipped.
+- Buyer comparison: 18 manifest-backed dimensions across up to three runnable packages.
+- Commercial controls: owner attestation and package rights approvals are pending; no public source download, external-use licence, production auth/checkout, paid grants or D1/R2 activation is enabled.
 
-## Competitive position — VibeFather, reviewed 2026-12-06
+## PR #85 — completed
 
-The current public snapshot separates 1,034 live websites from 423 template records and lists 15 AI models. Its comparison surface reports 78 head-to-head model comparisons and 89 templates built by three or more models. Its process says the same published prompt is used in a clean project, with alternate cases using changed variables; builds are checked for desktop/mobile behavior, console errors, external requests, dependency/font licences and visual quality, followed by human review when needed.
-
-VibeFather also joins search and multi-axis taxonomy, live demos, prompt/DESIGN.md, model/tool attribution, Skill/MCP/CLI/API, source ZIPs, free personal use and paid commercial/client-work rights. Its public pricing page on the review date displayed Pro at USD 9/month and Lifetime at USD 199, alongside regional payment methods. These are dated public offers, not evidence of sales or recommended Atlas prices.
-
-Atlas has stronger emphasis on implementation boundaries, package manifests, reproducible source checks, buyer comparison and fail-closed rights controls. It is not at feature or inventory parity: 11 runnable packages versus a 423-template public directory; no same-prompt model/case comparison; Skill only (no MCP/CLI); and no rights-cleared buyer source downloads, account-bound paid access or activated commercial licensing.
-
-See [VibeFather detailed benchmark and parity playbook](docs/VIBEFATHER-PARITY-PLAYBOOK-2026-12-06.md).
+- Merged as 59bf94ddf5d49ff9f156e013ef543fe9139089a1.
+- Exact-head CI Run 47628286997 passed.
+- Exact-SHA Preview Run 47628286932 passed.
+- Product changes and parity research are documented in docs/VIBEFATHER-PARITY-PLAYBOOK-2026-12-06.md.
+- PR checks did not by themselves prove production Worker deployment of the merge SHA. Production metadata/online acceptance remains a separate gate.
 
 ## Current development batch
 
-- Branch: feat/buyer-discovery-search-parity-2026-12-06
-- Status: consolidated implementation and documentation batch prepared; exact-head CI and Preview checks must be inspected on the PR before merge.
-- Buyer-facing changes: cards expose best-fit audience and primary outcome, runnable products have an explicit Try demo action, concepts are labelled Concept brief, and Details is an explicit action.
-- Search changes: every query token must match somewhere in the indexed catalogue fields, allowing terms to match across title, audience, goal, features, tags or stack; relevance ranking scores each matched term.
-- Automated acceptance: unit and full-site browser assertions cover multi-term AND search, runnable demo links, concept boundaries, buyer-context labels and existing filter/detail journeys.
-- CI topology was reviewed and intentionally left intact: single sequential verify job; PR/ref concurrency cancels superseded heads; Preview is separate and scope-aware; online smoke verifies production. No matrix or extra runner was justified by the measured 1–2 minute verify duration.
+- Branch: feat/detail-page-guided-first-run-2026-12-06
+- Scope: all 11 runnable tutorials pair each action with its observable expected result, and move guided first run directly after the demo.
+- Each runnable catalogue item owns task-specific expected-result text; generator and catalogue validator enforce one result per action.
+- Desktop/mobile browser acceptance checks rendered step structure and hierarchy. Screenshot review caught insufficient contrast on the guided heading for dark product themes; the heading now uses its own readable surface and its heading/copy/kicker are included in contrast assertions.
+- Existing unique product art direction, demo embeds, rights boundaries and 18-dimension comparison remain intact.
+- CI remains one sequential verify job with separate Preview and production online acceptance. No matrix or duplicate manual dispatch without measured reason.
 
 ## Next execution order
 
-1. **Finish the buyer discovery slice:** inspect exact-head CI and Preview; merge only if both required gates pass and deployment scope is correctly resolved. Confirm production source SHA and online acceptance after merge.
-2. **Eleven detail-page editorial and visual pass:** review each page individually against its actual demo. Improve first-screen proof, prompt-to-demo fidelity, setup language, screenshots, feature states and mobile hierarchy; never substitute simulated preview artwork for a runnable demo.
-3. **Template supply:** turn the four concept briefs into real runnable packages or retire them. Expand from 11 toward 15, 25 and 40 runnable packages by distinct buyer jobs. Prioritise interactive toy/game, slide deck, hospitality/event, directory/marketplace and mobile/PWA gaps; each package needs original art direction, complete source, prompt, DESIGN, manifest, provenance, tests and clean consumer install.
-4. **Prompt-to-output evidence:** add exact prompt, tool/model, source SHA, run metadata, desktop/mobile captures and alternate-variable cases. Model comparisons must keep prompt/input/build conditions constant; don't invent scores or imply causal model rankings from different prompts.
-5. **Agent interfaces:** stabilise Package Schema operations for list/search/get/version/rights, then ship read-only MCP and dependency-light CLI adapters with contract tests against Skill, Registry, Markdown and ZIP.
-6. **Commercial activation only after external rights gates:** owner attestation, package-specific licences, jurisdiction/tax/refund/privacy/support readiness. Begin with a bounded single-project licence; separate client/agency delivery. Subscription and Lifetime are later models only when catalogue cadence and ongoing value justify them.
+1. Finish this guided-first-run batch; pass exact-head CI and Preview; merge only that tested SHA and verify production metadata/online smoke separately.
+2. Complete visual/editorial review of all 11 detail pages: real demo capture, first viewport, product-specific hierarchy, tutorial precision, runtime/dependency labels, boundaries and mobile reading order.
+3. Add prompt-to-output evidence metadata: exact prompt revision/hash, model/tool and version if known, generation conditions, source commit, desktop/mobile captures and automated checks; separate automated evidence from visual-review status.
+4. Convert four concepts into runnable packages or explicitly retire them; grow by distinct buyer tasks toward 15/25/40 runnable products, not duplicates.
+5. Stabilise package list/search/get/version/rights operations, then implement read-only MCP and lightweight CLI adapters against the shared Package Schema.
+6. Keep commercial activation gated by owner attestation, package rights, seller/tax/refund/privacy/support readiness. Do not enable public downloads, checkout or paid access early.
 
-## Engineering and release discipline
+## Engineering discipline
 
-- Complete one coherent batch, including code, tests, content and handoff documentation, then update the PR branch once using Git Data.
-- Let one PR synchronize event start CI and scope-aware Preview. Do not manually dispatch a duplicate run.
-- Keep the one-job CI topology until measured wall-clock/runner data proves a split helps. Do not weaken browser checks.
-- Merge only the latest exact PR SHA after CI and remote Preview pass. Then verify the deployed Worker build metadata and production online smoke against the merge SHA.
-- Automated tests can verify behavior and responsive constraints; they cannot certify art direction, rights ownership, seller eligibility or market demand.
-- No commercial rights, public paid downloads, account login, checkout or private paid delivery may be enabled by this batch.
+- Finish code, tests, content and docs as one coherent batch; use one atomic Git Data update.
+- Let one exact PR head trigger one CI run and one applicable Preview. No duplicate manual dispatch.
+- Merge only after latest exact-head checks pass. Verify post-merge Worker metadata and online acceptance before reporting deployment.
+- Automated checks cover behavior and layout constraints, not subjective art direction, legal ownership or market demand.
+- Preserve historical records below this authoritative handoff; never delete useful evidence.
 
-## Authoritative documents
+## Authoritative docs
 
 - [VibeFather parity playbook](docs/VIBEFATHER-PARITY-PLAYBOOK-2026-12-06.md)
-- [Commercial benchmark and execution plan](docs/COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md)
-- [Competitor-led design playbook](docs/COMPETITOR-LED-DESIGN-PLAYBOOK.md)
-- [Delivery efficiency and CI policy](docs/DELIVERY-EFFICIENCY.md)
+- [Detail page system](docs/DETAIL-PAGE-SYSTEM.md)
+- [Delivery efficiency](docs/DELIVERY-EFFICIENCY.md)
 - [Commercial delivery roadmap](docs/COMMERCIAL-DELIVERY-ROADMAP-2026-12.md)
 - [Progress log](docs/PROGRESS.md)
 

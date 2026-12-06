@@ -37,10 +37,11 @@
 ## Current development batch
 
 - Branch: feat/prompt-to-output-evidence-contract-2026-12-06
+- Current staged base before final content-boundary checks: 8a018f036f11eb93bd21f1536049fbaae0d53ab1; immutable package snapshot commit/tree are recorded separately below.
 - Extend the existing Package Manifest evidence object with an exact published-prompt identity and a structured generation-provenance record.
 - Hash all 11 actual `PROMPT.md` files with SHA-256; the manifest stores file path, hash algorithm, digest and role.
 - Current generation status is intentionally `not-recorded`, because the repository has no contemporaneous model/provider, Agent tool/version, clean-project condition or manual-edit record for these existing outputs.
-- Generator displays the prompt fingerprint and generation status on each detail page. It explicitly says a fingerprint does not prove prompt-to-demo causality.
+- Generator displays the prompt fingerprint and generation status on each runnable product detail page. Concept pages do not display runnable prompt-provenance claims. It explicitly says a fingerprint does not prove prompt-to-demo causality.
 - The audit hashes the packaged PROMPT.md bytes and fails on drift. Unit/browser checks verify manifest, visible page and mobile behavior.
 - Package-source inventory is refreshed to the exact snapshot commit/tree containing the changed package manifests, with file blob hashes and byte counts synchronized.
 

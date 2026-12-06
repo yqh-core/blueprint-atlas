@@ -1,3 +1,10 @@
+## 2026-12-06 — Prompt evidence page boundary and historical inventory correction
+
+- Restricted the prompt-generation FAQ and fingerprint section to runnable packages only; concept briefs have no packaged `PROMPT.md` and must not imply a runnable generation record.
+- Extended HTTP Smoke so all 11 runnable pages must expose the fingerprint, `not-recorded` status and non-causality disclaimer, while all four concept pages must not expose this evidence.
+- Updated asset provenance to the current 11-package / 141-file / 499,995-byte snapshot; the earlier ten-package / 123-file figures remain clearly labelled as dated historical evidence in the separate audit.
+- This is the final content-boundary correction before PR creation; full CI and exact-SHA Preview will run once on the final branch head.
+
 ## 2026-12-06 — PR #86 guided first-run experience deployed
 
 - PR #86 final head 758b08a1cf9674934cfee4ac4c2220205791b0c5 passed exact-head CI Run 47629494029 and exact-SHA Preview Run 47629493966.
@@ -8,11 +15,11 @@
 ## 2026-12-06 — Prompt identity and generation provenance contract (active batch)
 
 - Additive Package Manifest v1.0.0 evidence extension: exact `PROMPT.md` path, SHA-256 fingerprint and explicit generation-provenance state.
-- SHA-256 fingerprints were calculated from the current 11 packaged PROMPT.md files; the matching values are being added to all 11 package manifests.
+- SHA-256 fingerprints were calculated from the current 11 packaged PROMPT.md files; the matching values are present in all 11 package manifests and the source inventory is refreshed against the exact manifest snapshot commit/tree.
 - Existing generation metadata is deliberately `not-recorded`. The repository does not retain contemporaneous model/provider, model version, Agent tool/version, clean-project run or manual-change details for current demos. No retrospective prompt-to-output claim is made.
-- Generated detail pages will show the exact published prompt fingerprint and generation status, with a clear statement that a file hash does not prove generation causality.
+- Generated detail pages show the exact published prompt fingerprint and generation status on runnable packages, with a clear statement that a file hash does not prove generation causality. Concept pages do not show a runnable prompt-provenance section.
 - New automated audit recalculates actual PROMPT.md bytes; unit and browser checks cover the 11 manifests and visible detail page state.
-- The source inventory update is tied to the exact commit/tree containing the revised package manifests. CI/Preview are pending on this branch.
+- The source inventory is tied to snapshot commit 9507846d950199aa5e8a6691fd7166a1e52ad674 / tree b5621b7435ca97638be5ca8c84a09849d02437dd; 141 files and 499,995 bytes are synchronized, including updated manifest Git blob hashes. CI/Preview are pending on this branch.
 
 ## 2026-12-06 — Visual screenshot review: guided-heading contrast correction
 

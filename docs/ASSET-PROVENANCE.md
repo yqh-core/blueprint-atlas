@@ -57,7 +57,7 @@ The four PNGs under evidence/mvp-preview/ are historical, non-runtime MVP captur
 
 ### Product/runtime dependencies
 
-- Each of the ten package manifests declares dependencies: [].
+- Each of the eleven package manifests declares dependencies: [].
 - No package folder contains a package manager manifest or vendored runtime library.
 - The root package.json declares no runtime or development dependencies.
 - The root lockfile contains only the root project entry.
@@ -134,16 +134,18 @@ The audit now cross-checks, for every runnable package:
 A new or changed third-party asset remains fail-closed until its exact creator, canonical source, licence identifier/text, attribution, permitted use and file hash are recorded. The automated inventory does not approve legal rights. Publisher attestation remains a separate owner action.
 
 
-## 3. File-level package source identity — 2026-12-05
+## 3. File-level package source identity — current snapshot 2026-12-06
 
-The package source manifest records **123 tracked files across eleven runnable packages** (425,775 bytes in the recorded snapshot). It covers each package's application code, HTML, CSS, README, Prompt, Design, testing notes, changelog, manifest, package-specific licence and browser acceptance script. Every record includes the repository path, package ID, Git file mode, byte length and Git blob SHA-1. The source snapshot is commit `0534c71f0c3439dbb9f6d4192cc180a203e5e8ef` with actual Git Tree SHA `176ad3816ddbfa93522be0b4259e05f9cb76ee47`.
+The current package source manifest records **141 tracked files across eleven runnable packages** (499,995 bytes in the recorded snapshot). It covers each package's application code, HTML, CSS, README, Prompt, Design, testing notes, changelog, manifest, package-specific licence and browser acceptance script. Every record includes repository path, package ID, Git file mode, byte length and Git blob SHA-1.
 
-The CI audit verifies the exact package file list and recomputes every Git blob ID from the checked-out bytes. Any unregistered file, missing file, duplicate/unsafe path, byte-size change or content hash mismatch fails the gate. Intentional package edits must include an updated source inventory in the same development batch.
+The source snapshot is commit `9507846d950199aa5e8a6691fd7166a1e52ad674` with actual Git Tree SHA `b5621b7435ca97638be5ca8c84a09849d02437dd`. The 11 updated package-manifest rows include exact manifest Git blob IDs and byte lengths. `assets/provenance.json` mirrors the same snapshot commit/tree, 141 files, 499,995 bytes and eleven-package count. This snapshot commit precedes the inventory-ledger commit so the ledger can refer to an immutable source tree without self-reference.
 
-This records which bytes are in the repository. It does not prove authorship, historical originality or legal title. Publisher attestation is still pending for all ten packages; external use and commercial use remain not granted.
+The CI audit verifies the exact package file list and recomputes every Git blob ID from checked-out bytes. Any unregistered file, missing file, duplicate/unsafe path, byte-size change or content hash mismatch fails the gate. Intentional package edits must include an updated source inventory in the same delivery batch.
+
+The prompt evidence extension pins each packaged `PROMPT.md` by SHA-256. It does not prove that the prompt generated the current demo. Original model/provider, agent tool/version, clean-project and manual-change records are unavailable for these historical builds and remain explicitly `not-recorded`. Publisher attestation remains pending for all eleven packages; external use and commercial use remain not granted.
 
 
-## Source archive verification — 2026-12-05
+## Source archive verification — 2026-12-06
 
 Each package ZIP is now checked against the exact per-file source inventory twice: once before packaging and once after extraction. The package builder rejects extra/missing paths, byte-length drift and Git blob SHA-1 mismatches. The release manifest adds a SHA-256 digest for the global and per-package source inventory records alongside the SHA-256 of each ZIP. This links delivery artifacts to a reproducible source snapshot without changing the rights notice or granting external-use permissions.
 

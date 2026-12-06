@@ -186,6 +186,15 @@ try {
     assert.match(page, /application\/ld\+json/);
     assert.match(page, /implementation-prompt/);
     assert.match(page, /data-copy-link/);
+    if (item.evidenceLevel === "automated-verified") {
+      assert.match(page, /id="prompt-evidence"/, `${item.id} should expose the packaged prompt fingerprint`);
+      assert.match(page, /data-generation-status="not-recorded"/, `${item.id} should disclose its unrecorded generation history`);
+      assert.match(page, /not proof that this prompt generated the demo/i, `${item.id} must not infer prompt-to-demo causality from a file hash`);
+      assert.match(page, /Was this demo generated from the published prompt\?/);
+    } else {
+      assert.doesNotMatch(page, /id="prompt-evidence"/, `${item.id} concept must not claim a packaged prompt fingerprint`);
+      assert.doesNotMatch(page, /Was this demo generated from the published prompt/, `${item.id} concept must not expose runnable generation provenance`);
+    }
     if (item.demoUrl) {
       assert.match(page, /id="live-demo"/, `${item.id} should embed its runnable demo`);
       assert.ok(page.includes(`src="${item.demoUrl}"`), `${item.id} iframe should point to its real demo route`);

@@ -228,7 +228,7 @@ test("rate limit denies the next request before object reads and appends a denia
   close();
 });
 
-test("withdrawn artefacts and revoked grants fail closed without reading private storage", async () => {
+test("withdrawn artifacts and grants revoked during scope resolution fail closed before private reads", async () => {
   const { db, close } = database();
   const { order, grant } = await seedPaidDownloadOrder(db, "buyer-a", "006");
   const bucket = fakeBucket();
@@ -237,6 +237,17 @@ test("withdrawn artefacts and revoked grants fail closed without reading private
   }));
   assert.equal(withdrawn.status, 404);
   assert.equal(bucket.calls, 0);
+
+  const racedBucket = fakeBucket();
+  const revokedDuringResolution = await handlePrivateSourceDownload(args(db, order, grant, {
+    bucket: racedBucket,
+    loadDeliveryScope: async () => {
+      db.prepare("UPDATE entitlement_grants SET status='revoked' WHERE grant_id=?").bind(grant.grantId).run();
+      return { packageManifest, artifact };
+    }
+  }));
+  assert.equal(revokedDuringResolution.status, 403);
+  assert.equal(racedBucket.calls, 0);
   close();
 });
 

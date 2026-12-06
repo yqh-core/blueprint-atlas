@@ -42,7 +42,7 @@ concurrency:
 jobs:
   deployed-smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout deployed acceptance target
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -80,15 +80,39 @@ jobs:
             echo "This push changes production build inputs; wait for the exact deployed commit."
           else
             echo "expected_commit=" >> "$GITHUB_OUTPUT"
-            echo "This push changes acceptance tooling only; test the currently deployed build."
+            echo "This push changes acceptance tooling only; resolve the current production source SHA."
           fi
+      - name: Resolve exact deployed source SHA
+        id: deployed
+        env:
+          EXPECTED_COMMIT: ${{ steps.deployment.outputs.expected_commit }}
+        run: |
+          if [ -n "$EXPECTED_COMMIT" ]; then
+            resolved_commit="$EXPECTED_COMMIT"
+          else
+            build_info="$(curl --fail --silent --show-error --retry 4 --retry-delay 2 --max-time 15 https://blueprint.digdevbox.com/BUILD-INFO.txt)"
+            resolved_commit="$(printf '%s\n' "$build_info" | sed -n 's/^Source commit: \([0-9a-f]\{40\}\)$/\1/p')"
+          fi
+          if ! printf '%s' "$resolved_commit" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "Could not resolve a valid deployed source commit SHA."
+            exit 1
+          fi
+          echo "expected_commit=$resolved_commit" >> "$GITHUB_OUTPUT"
+          echo "Exact source SHA used for both host checks: $resolved_commit"
       - name: Print tested source revision
         run: |
           echo "Testing repository: $GITHUB_REPOSITORY"
           echo "Testing branch: $GITHUB_REF_NAME"
           echo "Testing commit: $GITHUB_SHA"
-          echo "Expected deployed commit: ${{ steps.deployment.outputs.expected_commit || 'current deployed revision' }}"
+          echo "Expected deployed commit: ${{ steps.deployed.outputs.expected_commit }}"
       - name: Verify deployed Blueprint Atlas routes and SEO policy
         env:
-          EXPECTED_DEPLOY_COMMIT: ${{ steps.deployment.outputs.expected_commit }}
-        run: DEPLOY_SMOKE_MODE=production npm run smoke:deployed -- https://blueprint.digdevbox.com
+          DEPLOY_SMOKE_MODE: production
+          EXPECTED_DEPLOY_COMMIT: ${{ steps.deployed.outputs.expected_commit }}
+        run: npm run smoke:deployed -- https://blueprint.digdevbox.com
+      - name: Verify restored workers.dev rollback alias against the same canonical origin
+        env:
+          DEPLOY_SMOKE_MODE: alias
+          EXPECTED_DEPLOY_COMMIT: ${{ steps.deployed.outputs.expected_commit }}
+          PRODUCTION_ORIGIN: https://blueprint.digdevbox.com
+        run: npm run smoke:deployed -- https://blueprint-atlas.yqhgry.workers.dev

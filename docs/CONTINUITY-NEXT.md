@@ -277,3 +277,16 @@ Batch discipline: do not create a commit per modified file. Prepare the whole co
 - PR #94 Head `d2f7b821a8d524d287092cbc649b20c277bdc124` produced a successful Cloudflare Workers Build, but its bot comment said `No Preview URL was reported` and `Preview URL unavailable`; remote Preview route checks were not run.
 - Cloudflare's Preview URL host is distinct from the production `workers.dev` route. The repair now explicitly enables top-level `preview_urls: true` in addition to `workers_dev: true`. The Preview workflow must still resolve a Cloudflare-reported exact-SHA HTTPS URL and pass the remote smoke before merge.
 - The Preview URL resolver now waits up to 150 seconds for a late exact-SHA bot comment when the Cloudflare API token is absent. A regression test delays the comment beyond the former 50-second window. This fixes URL-discovery timing but does not replace the Preview host configuration.
+
+## 2026-12-06 — PR #94 deployed; dual-host acceptance follow-up
+
+- PR #94 merged by squash as `20619980d59b309ffe6bbb880900bf9b000d0a7e`.
+- Cloudflare Workers Build for the merge SHA completed successfully; build record: `2b655438-0ea1-4bc7-9308-d4ca16259262`.
+- Production Online Deployment Acceptance Run `47658809560` passed against the merge SHA. The canonical host `https://blueprint.digdevbox.com` passed 81 routes plus canonical URLs, sitemap, robots, frame policy and the Fieldnote extensionless route / .html redirect.
+- The merge deployed Wrangler settings `workers_dev: true` and `preview_urls: true`. This applies the requested production alias and Preview URL settings at the Worker configuration layer.
+- This online workflow had previously tested only the canonical custom host. It did not independently prove `blueprint-atlas.yqhgry.workers.dev` returned the same deployed source. A follow-up adds a dedicated `alias` Smoke mode which checks the old hostname while requiring canonical tags and sitemap URLs to remain on `blueprint.digdevbox.com`.
+- Do not mark the legacy alias restored until this second-host check passes with the same `BUILD-INFO.txt` source SHA. No DNS change or Search Console submission was performed.
+
+
+- Preview-scope audit found `scripts/deploy-smoke.mjs` was incorrectly classified as a deployed runtime input. PR #95 removes it from `RUNTIME_PATHS` and adds a regression asserting acceptance-tool-only changes do not trigger remote Preview.
+- Online deployment acceptance resolves one exact source SHA (the expected new runtime commit, or the current canonical host's BUILD-INFO for tooling-only pushes) and passes that same SHA to both canonical-host and workers.dev Smoke stages.

@@ -14,9 +14,13 @@ test("rights approval schema requires signed versioned approvals and complete fi
  assert.deepEqual(schema.properties.status.enum,["pending","approved","revoked"]);
  assert.ok(schema.required.includes("signature"));
  assert.equal(schema.properties.signature.properties.algorithm.const,"Ed25519");
- assert.equal(schema.properties.approvedPackageIds.minItems,10);
- assert.equal(schema.properties.approvedPackageIds.maxItems,10);
+ assert.equal(schema.properties.approvedPackageIds.minItems,1);
+ assert.equal(schema.properties.approvedPackageIds.maxItems,undefined);
  assert.equal(schema.properties.packageEntitlements.additionalProperties.properties.externalUse.const,"granted");
+ assert.equal(schema.properties.packageLicenseGitBlobSha1.minProperties,1);
+ assert.equal(schema.properties.packageEntitlements.minProperties,1);
+ assert.equal(schema.properties.approvedPackageIds.items.pattern,"^[a-z0-9]+(?:-[a-z0-9]+)*$");
+ assert.equal(schema.properties.packageLicenseGitBlobSha1.propertyNames.pattern,"^[a-z0-9]+(?:-[a-z0-9]+)*$");
  assert.equal(schema.properties.sharedAssetGitBlobSha1.minProperties,11);
 });
 test("trust keyring supports explicit approve/revoke capabilities and emergency key revocation",()=>{

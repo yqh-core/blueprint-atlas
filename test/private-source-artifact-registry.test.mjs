@@ -13,6 +13,7 @@ import {
   getAvailablePrivateSourceArtifact,
   getPrivateSourceArtifactRecord
 } from "../lib/private-source-artifact-registry.mjs";
+import { createPrivateSourceDeliveryScopeResolver } from "../lib/private-source-delivery-resolver.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const migrationOne = await readFile(path.join(root, "migrations/0001_commerce_ledger.sql"), "utf8");
@@ -412,4 +413,72 @@ test("private artifact registry schema keeps URLs out and requires authority evi
   assert.ok(available);
   assert.equal(available.then.properties.rights.properties.externalUse.const, "granted");
   assert.equal(available.then.properties.rights.properties.authorityEvidenceReference.type, "string");
+});
+
+
+test("registry-backed delivery scope resolves only an available exact package version and matching rights", async () => {
+  const state = await stage();
+  const { db, bucket, releaseManifestBytes, registration, close } = state;
+  const query = {
+    packageId: artifact.packageId,
+    packageVersion: artifact.packageVersion,
+    licenseVersion: artifact.licenseVersion
+  };
+  const packageManifest = {
+    id: artifact.packageId,
+    version: artifact.packageVersion,
+    commercial: { commercialLicense: "commercial", licenseVersion: artifact.licenseVersion },
+    provenance: { rights: { externalUse: "granted" } }
+  };
+  let manifestLoads = 0;
+  const resolver = createPrivateSourceDeliveryScopeResolver({
+    db,
+    loadPackageManifest: async input => {
+      manifestLoads++;
+      assert.deepEqual(input, query);
+      return packageManifest;
+    }
+  });
+
+  // Staged objects are never exposed to the delivery handler.
+  assert.equal(await resolver(query), null);
+  assert.equal(manifestLoads, 0);
+
+  const promotion = await promotePrivateSourceArtifact({
+    db, bucket, artifactId: registration.artifactId, releaseManifestBytes,
+    verifyRightsApproval: rightsVerifier(), promotedAt: now,
+    eventId: "artifact-promote-resolver-001", actorRef: "release-operator-001"
+  });
+  assert.equal(promotion.promoted, true, JSON.stringify(promotion));
+
+  const resolved = await resolver(query);
+  assert.equal(manifestLoads, 1);
+  assert.equal(resolved.artifact.status, "available");
+  assert.equal(resolved.artifact.sha256, artifact.sha256);
+  assert.equal(resolved.packageManifest, packageManifest);
+
+  const rightsMismatchResolver = createPrivateSourceDeliveryScopeResolver({
+    db,
+    loadPackageManifest: async () => ({
+      ...packageManifest,
+      provenance: { rights: { externalUse: "not granted" } }
+    })
+  });
+  assert.equal(await rightsMismatchResolver(query), null);
+
+  const versionMismatchResolver = createPrivateSourceDeliveryScopeResolver({
+    db,
+    loadPackageManifest: async () => ({ ...packageManifest, version: "9.9.9" })
+  });
+  assert.equal(await versionMismatchResolver(query), null);
+  assert.equal(await resolver({ ...query, packageVersion: "../../latest" }), null);
+
+  const withdrawal = await withdrawPrivateSourceArtifact({
+    db, artifactId: registration.artifactId, withdrawnAt: now,
+    eventId: "artifact-withdraw-resolver-001", actorRef: "rights-review-001",
+    reasonCode: "rights_revoked", evidenceSha256: "b".repeat(64)
+  });
+  assert.equal(withdrawal.withdrawn, true, JSON.stringify(withdrawal));
+  assert.equal(await resolver(query), null);
+  close();
 });

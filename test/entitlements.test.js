@@ -36,3 +36,11 @@ test("binds each grant to the authenticated licensee", () => {
  assert.equal(evaluateEntitlement({ grant, packageManifest: approved, useCase: "personalUse", licenseeId: "another-licensee", projectId: "project-001", now }).reason, "licensee_mismatch");
  assert.equal(evaluateEntitlement({ grant, packageManifest: approved, useCase: "personalUse", projectId: "project-001", now }).reason, "licensee_mismatch");
 });
+
+test("suspended grants require an explicit reason and are denied by the entitlement evaluator", () => {
+ const suspended = { ...grant, status: "suspended", suspensionReason: "payment_dispute_open" };
+ assert.deepEqual(validateEntitlementGrant(suspended), { valid: true, reason: "grant_structure_valid" });
+ assert.equal(validateEntitlementGrant({ ...grant, status: "suspended" }).reason, "grant_suspension_reason_required");
+ assert.equal(validateEntitlementGrant({ ...grant, suspensionReason: "payment_dispute_open" }).reason, "grant_suspension_reason_unexpected");
+ assert.equal(evaluateEntitlement({ grant: suspended, packageManifest: approved, licenseeId: "licensee-001", useCase: "personalUse", projectId: "project-001", now }).reason, "no_active_grant");
+});

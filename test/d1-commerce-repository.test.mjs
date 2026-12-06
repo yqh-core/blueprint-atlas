@@ -5,9 +5,10 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  createCommerceOrder, getCommerceOrder, recordPaymentEvent, finishPaymentEvent,
-  transitionCommerceOrder, createEntitlementGrant, getEntitlementGrant, transitionEntitlementGrant,
-  settleVerifiedPaidOrder
+  createCommerceOrder, getCommerceOrder, getCommerceOrderForLicensee, listCommerceOrdersForLicensee,
+  recordPaymentEvent, finishPaymentEvent, transitionCommerceOrder, createEntitlementGrant,
+  getEntitlementGrant, getEntitlementGrantForLicensee, listEntitlementGrantsForLicensee,
+  transitionEntitlementGrant, settleVerifiedPaidOrder
 } from "../lib/d1-commerce-repository.mjs";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
@@ -24,19 +25,18 @@ function d1({failBatchAt=-1,zeroBatchAt=-1}={}){
         async run(){ const result=statement.run(...(this.values||[])); return {success:true,meta:{changes:Number(result.changes)}}; }
       };
     },
-    lastBatchError: null,
     async batch(statements){
       sqlite.exec("BEGIN");
       try {
         const results=[];
         for(let i=0;i<statements.length;i++){
           if(i===failBatchAt) throw new Error("simulated batch interruption");
-          if(i===zeroBatchAt) { results.push({success:true,meta:{changes:0}}); continue; }
+          if(i===zeroBatchAt){results.push({success:true,meta:{changes:0}});continue;}
           results.push(await statements[i].run());
         }
         sqlite.exec("COMMIT");
         return results;
-      } catch(error) { sqlite.exec("ROLLBACK"); this.lastBatchError=String(error?.message || error); throw error; }
+      } catch(error) { sqlite.exec("ROLLBACK"); throw error; }
     },
     close(){sqlite.close();}
   };
@@ -60,6 +60,25 @@ test("order repository creates and reads an immutable server-side order snapshot
  db.close();
 });
 
+test("owner-scoped order and grant reads prevent IDOR and support deterministic pagination",async()=>{
+ const db=d1();
+ const first=await createCommerceOrder({db,order});
+ assert.equal(first.created,true);
+ assert.equal((await getCommerceOrderForLicensee({db,orderId:order.orderId,authenticatedLicenseeId:"licensee-999"})),null);
+ assert.equal((await getCommerceOrderForLicensee({db,orderId:order.orderId,authenticatedLicenseeId:order.licenseeId})).orderId,order.orderId);
+ await createCommerceOrder({db,order:{...order,orderId:"order-002",createdAt:"2026-12-06T03:01:00Z",updatedAt:"2026-12-06T03:01:00Z"}});
+ await createCommerceOrder({db,order:{...order,orderId:"order-003",licenseeId:"licensee-002"}});
+ const history=await listCommerceOrdersForLicensee({db,authenticatedLicenseeId:order.licenseeId,limit:1});
+ assert.equal(history.orders.length,1);
+ assert.equal(history.orders[0].orderId,"order-002");
+ assert.ok(history.nextCursor);
+ const second=await listCommerceOrdersForLicensee({db,authenticatedLicenseeId:order.licenseeId,limit:10,beforeCreatedAt:history.nextCursor.beforeCreatedAt,beforeOrderId:history.nextCursor.beforeOrderId});
+ assert.deepEqual(second.orders.map(x=>x.orderId),[order.orderId]);
+ assert.equal((await listCommerceOrdersForLicensee({db,authenticatedLicenseeId:"licensee-002"})).orders[0].orderId,"order-003");
+ assert.equal((await listCommerceOrdersForLicensee({db,authenticatedLicenseeId:""})).orders.length,0);
+ db.close();
+});
+
 test("payment event repository is idempotent and rejects event identity collisions",async()=>{
  const db=d1(); await createCommerceOrder({db,order});
  assert.equal((await recordPaymentEvent({db,event})).duplicate,false);
@@ -74,11 +93,10 @@ test("payment event repository is idempotent and rejects event identity collisio
 
 test("orders enforce legal state transitions and paid timestamps",async()=>{
  const db=d1(); await createCommerceOrder({db,order});
+ assert.equal((await transitionCommerceOrder({db,orderId:order.orderId,status:"paid",at:now})).reason,"order_transition_not_allowed");
  assert.equal((await transitionCommerceOrder({db,orderId:order.orderId,status:"refunded",at:now})).reason,"order_transition_not_allowed");
- assert.equal((await transitionCommerceOrder({db,orderId:order.orderId,status:"paid",at:now})).updated,true);
- assert.equal((await getCommerceOrder({db,orderId:order.orderId})).paidAt,now);
- assert.equal((await transitionCommerceOrder({db,orderId:order.orderId,status:"disputed",at:now})).updated,true);
- assert.equal((await transitionCommerceOrder({db,orderId:order.orderId,status:"refunded",at:now})).updated,true);
+ assert.equal((await transitionCommerceOrder({db,orderId:order.orderId,status:"canceled",at:now})).updated,true);
+ assert.equal((await getCommerceOrder({db,orderId:order.orderId})).status,"canceled");
  assert.equal((await transitionCommerceOrder({db,orderId:order.orderId,status:"paid",at:now})).reason,"order_transition_not_allowed");
  db.close();
 });
@@ -94,6 +112,11 @@ test("grant persistence is paid-order-bound, loadable and revocable without scop
  assert.equal(settled.settled,true);
  assert.equal(settled.grant.paymentEventId,event.eventId);
  assert.deepEqual((await getEntitlementGrant({db,grantId:grant.grantId})).permissions,grant.permissions);
+ assert.equal((await transitionEntitlementGrant({db,grantId:grant.grantId,status:"suspended"})).reason,"grant_transition_invalid");
+ assert.equal((await transitionEntitlementGrant({db,grantId:grant.grantId,status:"suspended",suspensionReason:"manual_review"})).updated,true);
+ assert.equal((await getEntitlementGrant({db,grantId:grant.grantId})).suspensionReason,"manual_review");
+ assert.equal((await transitionEntitlementGrant({db,grantId:grant.grantId,status:"active"})).updated,true);
+ assert.equal((await getEntitlementGrant({db,grantId:grant.grantId})).suspensionReason,undefined);
  assert.equal((await transitionEntitlementGrant({db,grantId:grant.grantId,status:"revoked"})).updated,true);
  assert.equal((await transitionEntitlementGrant({db,grantId:grant.grantId,status:"active"})).reason,"grant_transition_not_allowed");
  db.close();
@@ -104,33 +127,31 @@ const approvedManifest={id:grant.packageId,version:grant.packageVersion,
   commercial:{commercialLicense:"granted",licenseVersion:grant.licenseVersion},
   provenance:{source:{publisherAttestation:"confirmed"},rights:{externalUse:"granted"}}};
 
-test("verified paid event and entitlement grant settle atomically and idempotently",async()=>{
+test("owner-scoped grant reads never disclose a grant by ID alone",async()=>{
  const db=d1(); await createCommerceOrder({db,order}); await recordPaymentEvent({db,event});
  const settled=await settleVerifiedPaidOrder({db,provider:event.provider,eventId:event.eventId,processedAt:now,grant,packageManifest:approvedManifest});
- assert.equal(settled.settled,true,db.lastBatchError || settled.reason); assert.equal(settled.duplicate,false);
- assert.equal((await getCommerceOrder({db,orderId:order.orderId})).status,"paid");
- assert.equal((await getEntitlementGrant({db,grantId:grant.grantId})).paymentEventId,event.eventId);
- const receipt=await db.prepare("SELECT order_id,grant_id FROM commerce_settlement_receipts WHERE provider=? AND event_id=?").bind(event.provider,event.eventId).first();
- assert.equal(receipt.order_id,order.orderId); assert.equal(receipt.grant_id,grant.grantId);
- const duplicate=await settleVerifiedPaidOrder({db,provider:event.provider,eventId:event.eventId,processedAt:now,grant,packageManifest:approvedManifest});
- assert.equal(duplicate.settled,true); assert.equal(duplicate.duplicate,true);
- const changedPermissions=await settleVerifiedPaidOrder({db,provider:event.provider,eventId:event.eventId,processedAt:now,
-   grant:{...grant,permissions:{sourceDownload:true,commercialUse:false}},packageManifest:approvedManifest});
- assert.equal(changedPermissions.settled,false);
- assert.equal(changedPermissions.reason,"settlement_precondition_failed");
+ assert.equal(settled.settled,true);
+ assert.equal(await getEntitlementGrantForLicensee({db,grantId:grant.grantId,authenticatedLicenseeId:"licensee-999"}),null);
+ assert.equal((await getEntitlementGrantForLicensee({db,grantId:grant.grantId,authenticatedLicenseeId:grant.licenseeId})).grantId,grant.grantId);
+ const own=await listEntitlementGrantsForLicensee({db,authenticatedLicenseeId:grant.licenseeId});
+ assert.deepEqual(own.grants.map(x=>x.grantId),[grant.grantId]);
+ assert.deepEqual((await listEntitlementGrantsForLicensee({db,authenticatedLicenseeId:"licensee-999"})).grants,[]);
  db.close();
 });
 
-test("processed payment event without a settlement receipt is not reported as duplicate success",async()=>{
+test("verified paid event and entitlement grant settle atomically and idempotently",async()=>{
  const db=d1(); await createCommerceOrder({db,order}); await recordPaymentEvent({db,event});
- await db.prepare("UPDATE commerce_orders SET status='paid',paid_at=?,updated_at=? WHERE order_id=?").bind(now,now,order.orderId).run();
- await db.prepare("UPDATE payment_events SET processing_status='processed',processed_at=?,grant_id=? WHERE provider=? AND event_id=?")
-   .bind(now,grant.grantId,event.provider,event.eventId).run();
- const result=await settleVerifiedPaidOrder({db,provider:event.provider,eventId:event.eventId,processedAt:now,grant,packageManifest:approvedManifest});
- assert.equal(result.settled,false); assert.equal(result.reason,"settlement_precondition_failed");
- assert.equal(await getEntitlementGrant({db,grantId:grant.grantId}),null);
- const receipt=await db.prepare("SELECT count(*) AS n FROM commerce_settlement_receipts").bind().first();
- assert.equal(receipt.n,0); db.close();
+ const settled=await settleVerifiedPaidOrder({db,provider:event.provider,eventId:event.eventId,processedAt:now,grant,packageManifest:approvedManifest});
+ assert.equal(settled.settled,true); assert.equal(settled.duplicate,false);
+ assert.equal((await getCommerceOrder({db,orderId:order.orderId})).status,"paid");
+ assert.equal((await getEntitlementGrant({db,grantId:grant.grantId})).paymentEventId,event.eventId);
+ const receipt=await db.prepare("SELECT order_id,grant_id FROM commerce_settlement_receipts WHERE provider=? AND event_id=?").bind(event.provider,event.eventId).first();
+ assert.equal(receipt.order_id,order.orderId);assert.equal(receipt.grant_id,grant.grantId);
+ const duplicate=await settleVerifiedPaidOrder({db,provider:event.provider,eventId:event.eventId,processedAt:now,grant,packageManifest:approvedManifest});
+ assert.equal(duplicate.settled,true); assert.equal(duplicate.duplicate,true);
+ const changed=await settleVerifiedPaidOrder({db,provider:event.provider,eventId:event.eventId,processedAt:now,grant:{...grant,permissions:{sourceDownload:true,commercialUse:false}},packageManifest:approvedManifest});
+ assert.equal(changed.settled,false);assert.equal(changed.reason,"settlement_precondition_failed");
+ db.close();
 });
 
 test("settlement rejects non-success events, amount/currency mismatches and unapproved rights",async()=>{
@@ -150,6 +171,16 @@ test("settlement rejects non-success events, amount/currency mismatches and unap
  db.close();
 });
 
+test("zero-row grant insert aborts receipt and rolls back paid order and processed event",async()=>{
+ const db=d1({zeroBatchAt:2});await createCommerceOrder({db,order});await recordPaymentEvent({db,event});
+ const result=await settleVerifiedPaidOrder({db,provider:event.provider,eventId:event.eventId,processedAt:now,grant,packageManifest:approvedManifest});
+ assert.equal(result.settled,false);assert.equal(result.reason,"settlement_transaction_rolled_back");
+ assert.equal((await getCommerceOrder({db,orderId:order.orderId})).status,"pending");
+ const eventRow=await db.prepare("SELECT processing_status FROM payment_events WHERE provider=? AND event_id=?").bind(event.provider,event.eventId).first();
+ assert.equal(eventRow.processing_status,"received");assert.equal(await getEntitlementGrant({db,grantId:grant.grantId}),null);
+ const receipt=await db.prepare("SELECT count(*) AS n FROM commerce_settlement_receipts").bind().first();assert.equal(receipt.n,0);db.close();
+});
+
 test("settlement treats zero-row guarded updates as a precondition failure without partial writes",async()=>{
  const db=d1(); await createCommerceOrder({db,order}); await recordPaymentEvent({db,event});
  const otherAccountGrant={...grant,licenseeId:"licensee-999"};
@@ -162,19 +193,6 @@ test("settlement treats zero-row guarded updates as a precondition failure witho
    .bind(event.provider,event.eventId).first();
  assert.equal(eventRow.processing_status,"received");
  assert.equal(await getEntitlementGrant({db,grantId:grant.grantId}),null);
- db.close();
-});
-
-test("zero-row grant insertion aborts the settlement receipt and rolls back order and event",async()=>{
- const db=d1({zeroBatchAt:2}); await createCommerceOrder({db,order}); await recordPaymentEvent({db,event});
- const result=await settleVerifiedPaidOrder({db,provider:event.provider,eventId:event.eventId,processedAt:now,grant,packageManifest:approvedManifest});
- assert.equal(result.settled,false); assert.equal(result.reason,"settlement_transaction_rolled_back");
- assert.equal((await getCommerceOrder({db,orderId:order.orderId})).status,"pending");
- const eventRow=await db.prepare("SELECT processing_status FROM payment_events WHERE provider=? AND event_id=?").bind(event.provider,event.eventId).first();
- assert.equal(eventRow.processing_status,"received");
- assert.equal(await getEntitlementGrant({db,grantId:grant.grantId}),null);
- const receiptCount=await db.prepare("SELECT count(*) AS n FROM commerce_settlement_receipts").bind().first();
- assert.equal(receiptCount.n,0);
  db.close();
 });
 

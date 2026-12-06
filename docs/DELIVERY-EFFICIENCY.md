@@ -360,3 +360,17 @@ This supports category expansion while still detecting disagreement between the 
 ## 2026-12-06 — Browser text-transform and facet-count contracts
 
 CSS text-transform may change the visible text returned by browser automation's `inner_text()`. Browser acceptance that parses visible status summaries must normalize case or use case-insensitive parsing. Do not weaken the assertions: still reconcile total catalogue items against runnable + concept totals, assert hero/stat/quality counts, and compare filtered card counts against the count the facet itself exposes. Avoid hard-coded category counts when the UI already provides an authoritative count.
+
+
+## 2026-12-06 — Avoid file-by-file commit churn for coupled delivery batches
+
+The commerce/account batch exposed a process inefficiency: successive single-file Contents API commits caused four cancelled/superseded CI runs (#439–#442) before the latest full run. This consumed runner time without adding acceptance evidence.
+
+For future coupled changes:
+- Freeze the complete set of code, schema, migration, tests and docs first.
+- Fetch each file's current blob, create all replacement blobs, create one tree based on the current branch tree, create one commit and advance the branch once with an expected-head check.
+- Let the existing automatic exact-head CI run once; inspect it at the end rather than polling every step.
+- If one deterministic defect appears, prepare all related fixes/tests/docs in one follow-up commit.
+- Never treat cancelled or older-head CI as proof. No matrix or extra workflow is required; retain the single sequential verify job, package browser coverage and separate Preview gate.
+
+The PR #80 first validation (#443) ran against `86d73db25231b60325bd8da06857a3cb11a33eef`; a follow-up change at `64ff6131d64152d20dc37547ec74e3b25743fc9f` aligned suspended-grant schema and validator and therefore requires its own exact-head validation. It is not covered by #443.

@@ -31,6 +31,11 @@
         "revoked"
       ]
     },
+    "suspensionReason": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{1,95}$",
+      "description": "Required operational reason while a grant is suspended; cleared on reactivation or revocation."
+    },
     "packageId": {
       "type": "string",
       "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
@@ -135,6 +140,14 @@
     }
   },
   "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "suspended" } },
+        "required": ["status"]
+      },
+      "then": { "required": ["suspensionReason"] },
+      "else": { "not": { "required": ["suspensionReason"] } }
+    },
     {
       "if": {
         "required": [

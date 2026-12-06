@@ -27,3 +27,8 @@ test("entitlement grant schema couples project, seat and payment provenance scop
  assert.match(schema.properties.licenseeId.description,/Opaque account/);
 });
 
+
+test("suspended grant schema requires a machine-readable reason", () => {
+ assert.ok(schema.properties.suspensionReason.pattern.includes("a-z"));
+ assert.ok(schema.allOf.some(rule => rule.if?.properties?.status?.const === "suspended" && rule.then?.required?.includes("suspensionReason") && rule.else?.not?.required?.includes("suspensionReason")));
+});

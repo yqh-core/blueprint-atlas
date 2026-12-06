@@ -14,8 +14,8 @@ Blueprint Atlas should sell a verified starting point and clearly bounded usage 
 | Agent handoff | Package Schema, Agent Skill, generated catalogue endpoints | Available |
 | Reproducible delivery | Versioned ZIP, checksum, Registry consumer verification | Built and CI-verified; public stable release is not active |
 | Usage rights | Package/version-specific licence and entitlement | Fail-closed evaluator exists; no grant is active |
-| Checkout and account | Payment, receipts, account access, download history | Not implemented |
-| Private delivery | Entitlement-checked, time-limited source delivery | Not implemented |
+| Checkout and account | Opaque account identity contract, owner-scoped D1 reads, order/receipt/download-history data model | Tested repository/auth boundary; no login provider, session issuer, checkout or customer account route |
+| Private delivery | Private R2 staging/read adapter, content-addressed ZIP, checksum, download audit and rate-limit primitives | Tested adapter/ledger boundaries; no production R2 binding, authenticated delivery route or paid artifact |
 
 ### Recommended launch sequence
 
@@ -112,3 +112,28 @@ As of this update:
 - no customer, purchase or revenue claims are made.
 
 Engineering can make the commercial path reproducible and testable. It cannot manufacture a rights-owner decision or legal authority.
+
+
+## 8. Engineering implementation status — 2026-12-06
+
+The design has advanced from interfaces into tested code boundaries, but production activation remains deliberately off.
+
+### Account identity and ownership
+- `lib/licensee-auth-context.mjs` accepts a server-injected provider session verifier, validates issuer/audience/expiry/not-before claims and derives a versioned opaque HMAC licensee ID. It does not trust a browser-supplied account ID or return provider subject/email.
+- The provider adapter remains responsible for signature/MAC verification, secure cookie/session settings, revocation, nonce/session validation and rotation. No provider or production identity secret has been configured.
+- Owner-scoped order/grant lookup and history methods put the authenticated owner ID inside the SQL predicate. Raw ID-only repository getters are internal primitives and must not become request handlers.
+
+### Transaction lifecycle, audit and recovery
+- Successful paid settlement requires a canonical `payment.succeeded` event and verified amount/currency matching the immutable server-priced order; order, event and grant are persisted in one D1 batch. The old standalone processed-event path is disabled.
+- Refund/dispute/chargeback events update order, event, grant, append-only audit and outbox in one D1 batch. Incremental refunds are capped at the original amount; full cumulative refund revokes. Dispute open suspends; only a matching dispute-win restores that specific suspension; dispute loss/chargeback revokes terminally.
+- Provider event ordering uses UTC epoch milliseconds and rejects stale/equal state transitions. Duplicate deliveries are idempotent. Reconciliation reports stale received events, paid orders without grants and dead outbox items.
+- Outbox leases are token-fenced; retry exhaustion and expired final leases go to dead letter. Audit and download event ledgers are append-only.
+
+### Private source storage and download evidence
+- `stagePrivateSourceObject()` checks the exact bytes' SHA-256, uses R2's SHA-256 write-integrity option and create-only conditional write, then verifies returned object size/checksum/metadata. It does not promote an artifact to available or expose a URL.
+- `readAuthorizedSourceObject()` requires the R2-stored SHA-256 checksum and metadata to match the separately authorized artifact.
+- Download attempt events derive licensee ownership from trusted server context, reject foreign order/grant scope, require active entitlement for successful download states, support idempotent append and record only identifiers/digests/reason codes—not signed URLs or object keys.
+- No production R2 bucket, account route, download HTTP route, streaming/range handling or public paid download is enabled.
+
+### Current hard boundary
+All 11 runnable packages remain All Rights Reserved, the publisher attestation and trusted rights approval remain pending, and no commercial/external-use licence is granted. These engineering adapters do not establish authorship or legal authority. Do not choose a payment processor or enable checkout until seller entity, payout jurisdiction, tax handling, refund/consumer terms, privacy and package-specific rights have been verified independently.

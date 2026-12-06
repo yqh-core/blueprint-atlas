@@ -63,7 +63,7 @@ The offer is more than a paid download:
 - **Risk reversal:** a 7-day refund policy with a limit on source downloads.
 - **Licence boundary:** free materials are non-commercial; Pro permits business/client use but prohibits reselling or redistributing the reusable source kits. Sites launched while the subscription is active remain usable after expiry.
 
-The English pricing surface displayed $99 billed yearly ($8.25/month equivalent) and a $199 founding lifetime offer. The Chinese pricing surface displayed different annual and localized one-time prices. The homepage, English pricing and Chinese pricing also showed different catalogue/source-project counts. These are dated competitor snapshots, not stable pricing recommendations or evidence of Atlas demand. Never copy their price or claim their volume as Atlas's target without a cost/value model.
+The live English pricing surface observed on 2026-12-06 displayed $9 month-to-month, $99 billed yearly ($8.25/month equivalent) and a $199 founding lifetime offer. Its count panel showed 423 templates, 1,034 source projects, 15 AI models and 161 Pro prompts; the homepage separately showed 1,034 live websites. The lifetime/refund wording is subject to the published terms: the refund window is limited and source downloads affect eligibility. The Chinese localized surface may show a different local amount and payment method. Treat each displayed counter, price and payment option as a dated snapshot, not a stable fact or Atlas price recommendation. Never copy price/rights language or claim competitor catalogue volume as Atlas's target without a cost/value model.
 
 VibeFather's template methodology is a useful quality benchmark: the demo is built from the published prompt in a clean project; it checks desktop/mobile behavior, console errors, external requests, dependency/font licences and visual quality, with human review when automated output falls short. Atlas should implement equivalent evidence discipline using original briefs and assets, not copy competitor code, copy, imagery, logos or signature compositions.
 
@@ -175,3 +175,35 @@ A batch is complete only when:
 - Preview/production acceptance verifies the same SHA where deployment is involved;
 - documentation, roadmap and continuity handoff are updated in the same batch;
 - no unapproved commercial rights or unsupported customer/revenue claims are introduced.
+
+
+## 2026-12-06 — Commerce and delivery implementation checkpoint
+
+### Verified scope on this date
+- Main catalogue baseline remains 15 entries (11 runnable packages + 4 concepts); the technical portfolio is not yet equivalent to the breadth of VibeFather's discovery/activation offer.
+- PR #78 is the payment-order-grant atomic persistence layer. Its final hardening includes canonical successful payment type, amount/currency match to the immutable order snapshot, processed-event finalization only via atomic settlement, duplicate webhook redelivery tolerance and zero-row guard tests.
+- PR #80 (stacked on PR #78) adds owner-scoped D1 reads, an opaque HMAC licensee identity contract, refund/dispute/chargeback state transitions, append-only audit/download history, outbox lease recovery, per-account rate limiting, and a private R2 object staging/read adapter with R2-verified checksums.
+- These are tested engineering boundaries. They are not a user login, configured payment processor, deployed account route, production D1/R2 binding, or active paid download.
+
+### Lessons extracted from prior Atlas and site projects
+- **Build an end-to-end slice, not a pile of components:** buyer discovery → demo → evaluation instructions → reproducible package → exact rights → entitlement → private delivery. Every link needs source-of-truth metadata and a test.
+- **Keep generated artifacts generated:** package manifests, Registry, release manifest, source inventory, comparison data and detail routes must derive from canonical package sources. Never patch generated counts by hand.
+- **Treat evidence as product data:** real demo, browser capture, archive checksum, source commit, dependency/licence audit and responsive check are attached to the exact package version. A screenshot or CI green check does not prove legal rights.
+- **Prefer fail-closed trust boundaries:** server-priced order, provider signature verification, immutable webhook identity, atomic ledger, owner-scoped read, separate download authorization and private object storage. A successful redirect is not payment proof.
+- **Keep the workflow lean, not the coverage weak:** one sequential CI verify job, pinned Actions, npm/Playwright/pinned-tool caches, one exact-head run, separate Preview/production acceptance; no extra matrix or duplicate manual dispatch without timing evidence.
+- **Record the exact failed condition and the fix:** do not repeatedly audit already-fixed routes or ask for repeated user confirmation when repository evidence already exists. Update continuity notes with SHA/run IDs and explicit remaining gates.
+
+### Long-term product and commercial program
+1. **Release/rights gate:** complete source inventory and third-party licence traceability, bind the exact package/source tree to a verified rights-owner attestation, obtain signed approval and define the exact personal/commercial/client-delivery grant language.
+2. **Account boundary:** choose a supported identity/session provider after deployment-region and privacy assessment; implement secure login, recovery, session revocation, MFA/passkey policy where appropriate, CSRF protections and owner-scoped pages. The current HMAC helper is only the downstream opaque-account contract.
+3. **Commerce correctness:** implement SKU/price mapping server-side; provider-specific webhook verification, replay window and canonical event normalization; D1 ledger + transaction recovery; refunds/disputes/chargebacks; customer receipts and account history. Do not select the provider before seller entity, payout eligibility, taxes, refund and consumer obligations are resolved.
+4. **Private delivery:** provision a private R2 bucket with least privilege and lifecycle/backup controls; deploy an authenticated Worker route; stream only after account/order/grant/artifact checks; support safe response headers, disconnect/abort, optional range handling, rate limiting, audit and exact digest delivery. Stage never means available.
+5. **Buyer experience:** add account order/licence/download pages, support/refund route, package-version clarity, project scope, licence comparison and transparent technical prerequisites. Keep demo and discovery free of unnecessary account gates.
+6. **Commercial expansion:** validate one-package/one-project licence first; add client-delivery terms separately; consider bundle/subscription only when new-package cadence and support/update obligations are sustainable. Avoid lifetime/future-template commitments before catalogue and legal terms justify them.
+
+### Hard acceptance gates
+- No production checkout or paid download until all 11 packages (or the sellable subset) have rights-owner approval and explicit license classes, a seller legal entity and supported settlement country are confirmed, tax handling and refund/consumer terms are reviewed, privacy/retention/support are published, and security/production smoke is green.
+- Never infer the publisher's identity or legal authority from GitHub account ownership, repository commits, demo screenshots or a cryptographic signature alone.
+- If a gate depends on information not present in the repository, mark it **external evidence required** and build the surrounding engineering boundary; do not fabricate the evidence or block unrelated code work.
+
+The detailed stage gates, owners and definition-of-done matrix are maintained in `docs/COMMERCIAL-DELIVERY-ROADMAP-2026-12.md`.

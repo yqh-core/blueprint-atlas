@@ -66,6 +66,11 @@
       "pattern": "^[A-Z]{3}$",
       "description": "Verified ISO 4217 order currency."
     },
+    "refundAmountMinor": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Verified refund amount in minor currency units; required for payment.refund.partial and payment.refund.full."
+    },
     "processedAt": {
       "type": "string",
       "format": "date-time"
@@ -86,6 +91,26 @@
         "required": ["eventType"]
       },
       "then": { "required": ["amountMinor", "currency"] }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": { "enum": ["payment.refund.partial", "payment.refund.full"] }
+        },
+        "required": ["eventType"]
+      },
+      "then": { "required": ["refundAmountMinor", "currency"] }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventType": {
+            "enum": ["payment.dispute.opened", "payment.dispute.won", "payment.dispute.lost", "payment.chargeback"]
+          }
+        },
+        "required": ["eventType"]
+      },
+      "then": { "required": ["currency"] }
     },
     {
       "if": {

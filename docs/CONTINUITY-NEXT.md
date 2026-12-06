@@ -213,3 +213,17 @@ Complete exact-head CI for the provenance audit. If green, merge and independent
 - Keep batch-first development: complete the feature and docs, then one consolidated PR validation; do not poll superseded runs or weaken CI. Human visual review and real buyer validation remain separate evidence levels.
 
 This section supersedes earlier immediate-next-step notes above where they still describe the provenance audit or FORMA as pending.
+
+
+## 2026-12-06 — Commerce/account delivery handoff (supersedes older product-count snapshots)
+
+The current portfolio baseline is 15 entries (11 runnable + 4 concepts); older notes in this file mentioning 9 runnable packages are historical only. The current stage-gated commercial roadmap is `docs/COMMERCIAL-DELIVERY-ROADMAP-2026-12.md`.
+
+- PR #78: `bca487ddfea15f4a6146f006ed1b28f480bb5e13`, CI #438 and Preview #53 pass; still needs rebase onto current main and new exact-head acceptance before merge.
+- PR #80: stacked draft, latest source head `64ff6131d64152d20dc37547ec74e3b25743fc9f`; CI #443 is associated with the prior head `86d73db25231b60325bd8da06857a3cb11a33eef`, so the newest entitlement contract change must be validated before merge.
+- Engineering foundation now covers account-scoped queries, HMAC opaque licensee IDs, refund/dispute/chargeback, append-only audit/download events, outbox retry/dead-letter, per-account download limits and private R2 checksum/no-overwrite adapters.
+- No authentication provider, production keys, D1/R2 binding, account/checkout/download route, processor or real paid download is configured.
+- All 11 runnable packages remain ARR; no external/commercial rights are approved. Publisher identity/authority and signed approval are external evidence required.
+- Seller entity, payout jurisdiction, tax, consumer digital-goods/refund terms, privacy/retention and support are external evidence required; processor selection follows those reviews, not precedes them.
+
+Batch discipline: do not create a commit per modified file. Prepare the whole cohesive source/schema/test/docs batch, commit once, then one exact-head CI/Preview. Cancelled superseded runs are not acceptance evidence.

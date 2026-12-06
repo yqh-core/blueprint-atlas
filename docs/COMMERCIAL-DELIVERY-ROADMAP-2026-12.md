@@ -1,0 +1,245 @@
+# Blueprint Atlas — long-term commercial delivery roadmap
+
+**Version:** 1.0  
+**Snapshot:** 2026-12-06  
+**Scope:** yqh-core/blueprint-atlas only  
+**Benchmark:** vibefather.ai  
+**Method:** evidence-led stages, coherent implementation batches, exact-head CI and explicit activation gates.
+
+This is the current source of truth for long-term execution order. Historical notes remain useful as evidence, but older handoffs or PR descriptions must not override this roadmap's latest status and gate decisions.
+
+## 1. Product objective and positioning
+
+Blueprint Atlas is a catalogue and delivery system for **verified, implementation-ready website blueprints**. It should not compete only on template count. A buyer should be able to:
+
+1. Discover a relevant starting point quickly.
+2. Inspect a real runnable demo before committing.
+3. Understand what the package does and does not do, its stack, dependencies, runtime requirements and integration effort.
+4. Reproduce it using a prompt/brief, DESIGN.md, source package, manifest and verifiable checksum.
+5. Pass it to a coding agent without losing version, setup or permission context.
+6. Acquire explicit rights for a defined use and retrieve only the exact source version they are entitled to use.
+7. Review orders, licence terms, entitlement and download history from an account, with usable support/refund processes.
+
+Keep the visual system professional, technology-forward and aimed at developers, founders, freelancers and small studios. Avoid generic "ultimate toolbox" copy, inflated catalogue counts, synthetic demo screenshots and unsupported capability claims.
+
+VibeFather's public surface combines taxonomy/search, real demos, prompts and DESIGN.md, stack/model metadata, agent handoff (Skill/MCP/CLI), source ZIP, commercial permissions, paid tiers, catalogue supply and a documented creation methodology. Its 2026-12-06 public pricing snapshot is recorded in the commercial benchmark document; page counters and prices are volatile. Use the buyer journey and quality controls as reference points, not its code, wording, imagery, licence or commercial commitments.
+
+Atlas currently has 15 catalogue entries (11 runnable + 4 concepts). This early catalogue is not a defensible basis for unlimited all-access or lifetime promises. The first paid offer should be small, explicit and enforceable.
+
+## 2. Current verified state and open work
+
+### Product foundation
+- 15 catalogue entries: 11 runnable packages and 4 concept briefs.
+- Search and multi-axis discovery, product details, real demos, comparison workspace, prompts/DESIGN.md and setup documentation.
+- Versioned Package Schema, Agent Skill and Registry export/clean-consumer checks.
+- Reproducible ZIP archives, SHA-256 and release-manifest tooling.
+- Per-package Chromium checks, all-detail responsive checks, site browser acceptance, comparison interaction checks and production/Preview smoke workflows.
+- Third-party asset and rights inventory, release approval and revocation scaffolding.
+
+### Commerce engineering
+- **PR #78** — D1 order/payment-event/entitlement persistence and atomic paid settlement. Latest exact head at this checkpoint: bca487ddfea15f4a6146f006ed1b28f480bb5e13; CI #438 and Preview #53 passed on that head. It still needs current-main freshness check/rebase and final merge.
+- **PR #80** — draft stacked follow-up for owner-scoped account reads, lifecycle state transitions, audit/outbox, download history, R2 object integrity and trusted identity contract. Its initial exact-head CI #439 is the full validation gate; do not mark merged or production-enabled until its latest head and base are revalidated.
+- **Issue #79** tracks account ownership, refund recovery and private delivery audit boundaries.
+- All 11 runnable packages remain **All Rights Reserved**. Publisher attestation is pending, trusted rights keyring/approval is empty, and no external-use/commercial-use licence is granted.
+- No login provider, production identity key, production D1/R2 binding, checkout, payment provider, or public/private paid download route is active.
+
+## 3. Stage-gated delivery plan
+
+Each stage is a deliverable with explicit exit criteria. Independent engineering can continue while an external/legal gate is pending. Do not simulate an external gate as passed.
+
+### Stage A — buyer decision experience
+
+For every runnable package, provide:
+- Audience, buyer job, outcome and appropriate use case.
+- Real demo and evidence label; distinguish live app, real browser capture, concept and screenshot.
+- Complete package contents, exact version, source archive/checksum and source commit.
+- Stack, dependencies, environment variables, runtime/build requirements, external services and integration effort.
+- Prompt/brief, DESIGN.md, README, setup, customization points and troubleshooting.
+- Automated tests and tested browser/responsive evidence.
+- Functional limitations, security/data-handling boundaries, licence and prohibited use.
+- Related alternatives and comparison path.
+
+Exit gate: every runnable demo works; all 11 detail compositions pass desktop/mobile; comparison is usable on narrow screens and separates dependencies, prerequisites and production integration; claims match package code/tests/release manifest; no fake previews or invented verification labels.
+
+### Stage B — package and agent distribution consistency
+
+Use one versioned package source of truth for web, ZIP, Registry and agent distribution.
+
+Required:
+- Canonical manifest and versioned Package Schema.
+- Generate catalogue, comparison metadata, registry records and docs from canonical package sources.
+- Reproducible archive from exact source inventory; validate extraction, extra/missing files, Git blob identity, byte counts and SHA-256.
+- Clean consumer verification, not only a local source-tree check.
+- Agent Skill shares the same Package Schema and records version, required inputs, outputs, limitations and rights.
+- Future MCP/CLI/GitHub export must be adapters over the same package contract, not separate metadata systems.
+
+Exit gate: schema, source inventory, Registry, ZIP and release manifest agree exactly; every advertised distribution surface installs/hand-offs cleanly; CI checks extracted archives; no external code/font/image/icon/dependency is added without provenance and licence review.
+
+### Stage C — source provenance and rights clearance
+
+Required:
+- Inventory first-party code, third-party code, assets, fonts, icons, images, snippets, inspiration and dependencies.
+- Record source URL/commit/blob, author/publisher, licence text/version, modification and redistribution rights.
+- Check package licence files against root policy and manifest declarations.
+- Resolve unclear non-commercial, attribution, copyleft, trademark, screenshot and template-source permissions.
+- Obtain publisher authorship attestation and verify signer identity/authority out of band.
+- Bind approval signature to exact source inventory/tree, package set, root/package licences, shared assets and allowed use classes.
+- Define approval revocation/expiry/takedown and new-version reapproval.
+
+Exit gate: a genuine rights owner or authorized representative signs the exact approval record; legal authority and scope are independently verified; each sellable package/version has explicit licence classes. GitHub commit history and cryptographic signature alone do not establish authorship or authority.
+
+**Until this gate passes, all package source distribution stays closed except already-authorized internal/CI evaluation.**
+
+### Stage D — account identity and ownership
+
+Engineering foundation:
+- Provider-neutral resolveLicenseeContext validates provider-supplied verified claims and derives a versioned HMAC opaque licensee ID.
+- Owner-scoped order/grant lookup and pagination put owner ID in SQL predicates.
+- Download history receives owner ID separately from event JSON.
+- D1 rows store opaque account identifiers rather than email/display name.
+
+Before production:
+- Choose a consumer identity/session provider after privacy, deployment and operational review.
+- Implement login, recovery, logout, session invalidation/revocation, cookie flags, CSRF, origin validation and rate limits.
+- Verify provider signature/algorithm, issuer, audience, expiry, not-before, nonce/state and session revocation.
+- Keep provider subject/email outside order/grant rows; document opaque-ID key rotation/migration.
+- Test same-account visibility, cross-account denial, IDOR by changing IDs, expired/revoked sessions, CSRF and malformed claims.
+- Routes derive owner only from verified server context; never accept owner ID from JSON, URL, query string or local storage.
+
+Exit gate: account pages/handlers pass integration tests with two independent accounts; foreign IDs return non-disclosing not-found/denied; raw repository getters are not exposed; privacy notice, account deletion/export and retention are reviewed.
+
+### Stage E — commerce and payment correctness
+
+Required:
+- Seller-controlled SKU map binds fixed price/currency, package ID/version, licence version, seat/project scope and allowed use.
+- Server creates immutable order snapshot; browser cannot set price, permissions or entitlement.
+- Provider adapter verifies raw-body signature, provider account/environment, timestamp/replay window and canonical event type.
+- Unique provider/event ledger, idempotency, redelivery tolerance and out-of-order handling.
+- Atomic successful settlement: order paid + event processed + grant issued or nothing.
+- Actual captured amount/currency equal immutable order snapshot; browser redirect is never proof.
+- Atomic refunds/disputes/chargebacks, grant suspend/revoke/restore, append-only audit and outbox.
+- Reconciliation for stale events, paid-without-grant, invalid transitions, outbox dead letters and provider/D1 mismatches.
+- Receipts/customer licence terms reflect exact package version/use scope.
+
+Exit gate: provider sandbox tests include invalid signatures, replay, duplicate events, amount/currency mismatch, wrong SKU/version, delayed/overlapping events and refunds/chargebacks. Crash recovery proves no paid order permanently lacks a grant and no grant exists without exact paid-order scope. Seller/legal/settlement prerequisites pass before processor choice.
+
+### Stage F — private source delivery
+
+Engineering foundation:
+- Schema-valid staged artifact with package/version/licence, source commit, private key, SHA-256, bytes and status.
+- R2 create-only stage write with R2-verified SHA-256 and metadata check.
+- Separate authorization using authenticated licensee, trusted grant, manifest and artifact status=available.
+- Read adapter requires R2 checksum, size and custom metadata to match before stream.
+- Append-only download events, per-account rate limit, audit/history.
+- Outbox/reconciliation handles downstream side effects.
+
+Before production:
+- Provision private R2 bucket and least-privilege Worker binding; no public bucket/custom domain.
+- Add authenticated Worker route; revalidate account/grant/order/artifact on every request.
+- Prefer Worker-mediated streaming for immediate revocation; no long-lived/reusable bearer URLs.
+- Set safe Content-Disposition, Content-Type, Cache-Control private/no-store, nosniff and appropriate security headers.
+- Handle client abort, partial stream failure, content-length, optional range semantics, timeouts and backpressure.
+- Log grant/order/artifact digest, event IDs, timestamp, bytes and outcome only; never raw tokens, URLs, secrets or unnecessary PII.
+- Revoke/test access after refund/chargeback, grant suspension, account disablement, artifact withdrawal and version withdrawal.
+- Define backup, retention, lifecycle, deletion, integrity recheck, alerting and incident recovery.
+
+Exit gate: R2 remains private; no public object URL; two-account IDOR tests pass; exact artifact SHA and source commit are verified; revoked/expired/withdrawn entitlements cannot retrieve bytes; history is complete without exposing storage internals; remote acceptance validates exact deployed SHA.
+
+### Stage G — seller, tax, consumer and provider readiness
+
+External evidence required:
+- Seller's actual legal person/entity, registration and authority to sell.
+- Supported payout/settlement jurisdiction and verified payout details.
+- Markets/countries intended to be served.
+- VAT/GST/sales-tax/withholding obligations and whether Merchant of Record is preferable.
+- Consumer terms, digital-content withdrawal/refund policy, chargeback/cancellation policy, invoice/receipt obligations.
+- Privacy notice, cookie policy, retention/deletion, export, subprocessors and cross-border data transfers.
+- Public legal identity/contact/support channel, SLA and dispute handling.
+- Package-specific IP rights and exact commercial/client-delivery licence wording.
+
+Only then compare provider candidates on seller-country eligibility, payout rails/fees, tax responsibility, payment methods, webhook signature/retry guarantees, refunds/disputes, recurring billing, risk controls, operational burden and total cost. Do not pre-select a provider from reputation alone.
+
+### Stage H — narrow commercial launch and operations
+
+First offer: one package, exact version, one named project commercial licence. Client delivery is a separately worded permission/add-on. No template/source resale, sublicensing or redistribution unless written rights allow it. State update/support duration and change policy.
+
+Later:
+- Multi-project/agency licence when scope can be enforced.
+- Bundle once packages complement one another and are maintained.
+- Subscription after a reliable update cadence and continuing value exist.
+- Lifetime only if perpetual updates/support/termination obligations are sustainable and legally clear.
+
+Launch checklist: rights approval, signed licence and release manifest; seller/payment/tax/consumer/privacy readiness; security review; tested checkout/webhook/refund; account order/licence/download pages; private R2 delivery and rollback/revocation tests; exact deployed-SHA smoke, alerts, support workflow and runbook; public copy/price consistent with approved rights and actual package behavior.
+
+## 4. Program management and software lifecycle method
+
+Use a small-batch, stage-gated Kanban/Scrum hybrid. Work is organized around complete buyer-visible or trust-boundary slices, not arbitrary component count or calendar commitments.
+
+Work states:
+**Backlog → Ready → In progress → Review → Exact-head CI → Preview/Production acceptance → Done**
+
+- WIP limit: one primary delivery batch and at most one tightly related follow-up. Avoid many parallel branches for coupled database/schema changes.
+- Every Issue defines customer outcome, risk/trust boundary, source of truth, non-goals, acceptance criteria, tests and docs.
+- Design decisions record schema/version/API/security changes and rejected alternatives.
+- If an item depends on external evidence, state exactly what is missing and continue independent engineering work.
+- Rights owner/seller retains authority for legal, identity and settlement facts; code cannot manufacture them.
+
+### Definition of Ready
+- Buyer task and target audience are explicit.
+- Current state checked from GitHub, not inferred from old chats.
+- Source-of-truth files and generated outputs identified.
+- Rights/dependency implications known or flagged.
+- Desktop/mobile, automated and failure-state tests specified.
+- Security and data-retention impact considered.
+
+### Definition of Done
+- Implementation, unit/integration/browser tests and failure handling complete.
+- Generated catalogue/registry/manifests/inventory/ZIP/release outputs consistent.
+- Changed files/diffs reviewed; no accidental WIP or unrelated project changes.
+- Docs, roadmap and CONTINUITY-NEXT updated with exact commit/CI/Preview evidence.
+- CI passes on latest exact head; Preview/production pass where deployment involved.
+- Legal/rights evidence is not conflated with technical acceptance.
+- No payment/download activation occurs before its separate gate.
+
+## 5. CI and release discipline
+
+Keep the current intentionally simple workflow:
+- One sequential verify job with fast-fail prefix and caches for Node/npm, pinned npx tools and Playwright/Chromium.
+- Pin Actions to full commit SHAs; least-privilege permissions; concurrency keyed to PR branch with cancel-in-progress.
+- Retain syntax, Node tests, structure, build, HTTP smoke, registry/package, source/release tooling, rights/workflow audits, every runnable package Chromium suite, homepage, detail layouts, comparison and evidence upload.
+- Preview remote HTTP acceptance stays separate from source CI and verifies exact source SHA; production smoke runs only when deployment inputs or acceptance tooling change.
+- No matrix/job split unless measured time/resource data shows net benefit.
+- No manual duplicate dispatch while automatic exact-head run exists.
+- Documentation-only [skip ci] is permitted only when no source/schema/package/generator/workflow/build input changes.
+
+### Failure response
+1. Identify first failing step and exact commit/fixture.
+2. Reproduce locally when runtime/credentials permit; otherwise inspect job logs using the same CI assumptions.
+3. Classify product defect, test drift, environment, workflow or remote publication race.
+4. Fix root cause and add regression test.
+5. Commit one coherent repair; new head gets its own exact validation.
+6. Do not reduce coverage, hard-code stale counts or label cancelled/superseded run as evidence.
+
+## 6. Evidence levels and metrics
+
+Keep these distinct:
+- **Static/source verified:** schema, manifest, provenance, source tree and generated artifacts agree.
+- **Unit/integration verified:** deterministic logic and data invariants pass.
+- **Browser verified:** runnable UI and responsive interactions pass.
+- **Preview verified:** exact PR build responds remotely.
+- **Production verified:** exact deployed SHA responds on production.
+- **Rights verified:** legally authorized owner/scope confirmed independently.
+- **Commercial verified:** terms, seller, payment and support actually available.
+- **Market verified:** real usage/customer/revenue evidence; never infer this from CI, page views or catalogue size.
+
+Maintain a truthful record for route/package counts, CI durations, Preview/production results, open security issues and rights gates. No fabricated conversion, demand, active-user or revenue numbers. Automated screenshots are not human visual review.
+
+## 7. Current next sequence
+
+1. Finalize PR #78, rebase onto current main, exact-head CI/Preview, resolve review notes and merge.
+2. Finish PR #80's exact-head CI, resolve defects and cross-account/refund/R2 review; rebase onto merged PR #78/main and merge only when checks pass.
+3. Update authoritative docs and close Issue #79 only when every engineering acceptance is met.
+4. Continue buyer experience and package provenance batches from remaining roadmap; do not redo completed product work.
+5. Keep rights/seller/tax/customer policy as explicit external gates; do not enable payment or downloads ahead of them.
+
+**Non-negotiable:** a green pipeline means tested code behaved as asserted. It does not prove legal ownership, commercial permission, seller eligibility, customer demand or production readiness.

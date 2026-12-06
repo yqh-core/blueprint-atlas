@@ -4,7 +4,7 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> **Last verified production product release — 2026-12-06:** 15 catalogue entries (11 runnable packages, 4 concept briefs). PR #69 merged as `d203fad6bc8339661c4e669a7f6fb1cd8a60a921`; production online acceptance Run [47547295700](https://github.com/yqh-core/blueprint-atlas/actions/runs/47547295700) verified the exact deployed source SHA across 81 routes plus canonical URLs, sitemap, robots and frame policy. Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. The 11th runnable package, Fieldnote PWA, is included in the current catalogue. All packages remain All Rights Reserved; publisher attestation is pending; no external-use or commercial licence is granted. PR #71 merged the inventory-driven rights gate and single release workflow. PR #72 merged versioned entitlement and payment-event contracts. PR #73 merged as `2b63d6631292dab5af4387f63e36cc1b42fc1914`, adding an unapplied D1 order/event/grant ledger migration; no D1 binding, account, checkout or paid download service is active. See [continuity handoff](CONTINUITY-NEXT.md).
+> **Current verified product baseline — 2026-12-06:** Production product release remains PR #69 merge `d203fad6bc8339661c4e669a7f6fb1cd8a60a921`; online acceptance Run [47547295700](https://github.com/yqh-core/blueprint-atlas/actions/runs/47547295700) verified that exact deployed SHA across 81 routes plus canonical URLs, sitemap, robots and frame policy. Production Cloudflare Worker: https://blueprint-atlas.yqhgry.workers.dev. Catalogue: 15 entries (11 runnable packages + 4 concept briefs), including Fieldnote PWA. PR #78 and PR #80 are now merged; PR #80 merge SHA is `d7cc74b616080b82973cb262f321c54b304565e1`, with exact-head CI #451 passing. These merges add payment/order/entitlement and account/refund/private-delivery engineering contracts only. No production D1/R2 binding, login provider, account route, checkout, payment provider or paid download is active. All 11 runnable packages remain All Rights Reserved; publisher attestation and rights approval are pending. See [current continuity handoff](CONTINUITY-NEXT.md) and [VibeFather detailed benchmark](docs/COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md).
 
 ## Current product
 
@@ -82,6 +82,8 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [Blueprint package schema](docs/BLUEPRINT-SCHEMA.md)
 - [Quality gates](docs/QUALITY-GATES.md)
 - [SEO and distribution](docs/SEO-AND-DISTRIBUTION.md)
+- [VibeFather detailed benchmark and execution plan](docs/COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md)
+- [Long-term commercial delivery roadmap](docs/COMMERCIAL-DELIVERY-ROADMAP-2026-12.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Engineering playbook](docs/ENGINEERING-PLAYBOOK.md)
 - [Cloudflare Pages release setup](docs/CLOUDFLARE-PAGES-SETUP.md)
@@ -124,7 +126,7 @@ The homepage and runnable detail pages use real browser captures for screenshot-
 Preview files are tested in the isolated Chromium fixture with embedded WebP data, so the browser checks validate actual image decoding rather than merely checking that a path exists.
 
 
-> **Commercial release engineering — 2026-12-06:** PR #71 merged the inventory-driven rights gate; PR #72 merged versioned licensee-bound entitlement grants and provider-neutral payment-event contracts; PR #73 merged the unapplied D1 order/event/grant ledger migration. Exact-head CI passed for all three batches. PR Preview now runs only when deployed runtime/build inputs change; documentation, rights, schema and migration-only PRs retain full CI without waiting for a non-existent Worker Preview. All 11 packages remain All Rights Reserved; no D1 binding, account, checkout, public source release or paid download is active.
+> **Commercial engineering checkpoint — 2026-12-06:** PRs #78 and #80 are merged. PR #80 exact-head CI #451 passed; its Preview workflow correctly skipped remote deployment acceptance because no runtime/build inputs changed. The merged libraries/contracts cover atomic paid settlement, owner-scoped data, refunds/disputes/chargebacks, audit/recovery and private R2 integrity, but they are not live production routes. PR Preview remains separate and scope-aware. All 11 packages remain All Rights Reserved; no production D1/R2 binding, account, checkout, public source release or paid download is active.
 ## Mobile App / PWA
 
 The PR #69 candidate's eleventh runnable package, `fieldnote-pwa`, demonstrates an installable offline-first worklog using native Web App Manifest, Service Worker and IndexedDB APIs. See [the template intake and PWA research playbook](docs/OPEN-SOURCE-TEMPLATE-REFERENCE-PLAYBOOK.md) for pinned upstream references, installability checks and rights controls.

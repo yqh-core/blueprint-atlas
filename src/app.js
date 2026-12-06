@@ -81,15 +81,19 @@ function renderCardPreview(item) {
     </div>`;
   }
   if (item.previewAsset) {
-    return `<div class="preview preview-live">
-      <div class="preview-topline"><span>LIVE DEMO / BROWSER CAPTURE</span><span>↗</span></div>
-      <img class="preview-asset" src="${escapeHTML(item.previewAsset)}" alt="${escapeHTML(item.title)} real browser-captured product preview" width="1440" height="1000" loading="lazy" decoding="async">
+    const mobileSource = item.previewMobileAsset
+      ? `<source media="(max-width: 760px)" srcset="${escapeHTML(item.previewMobileAsset)}">`
+      : "";
+    const capture = `<picture class="preview-capture-picture">${mobileSource}<img class="preview-asset" src="${escapeHTML(item.previewAsset)}" alt="Real browser-captured product preview of ${escapeHTML(item.title)}" width="1440" height="1000" loading="lazy" decoding="async"></picture>`;
+    return `<div class="preview preview-live preview-captured">
+      <div class="preview-topline"><span>${item.previewMobileAsset ? "BROWSER CAPTURE / DESKTOP + MOBILE" : "BROWSER CAPTURE / PRODUCT SCREEN"}</span><span>↗</span></div>
+      ${capture}
     </div>`;
   }
   if (item.previewImage) {
-    return `<div class="preview preview-live">
-      <div class="preview-topline"><span>LIVE DEMO / BROWSER CAPTURE</span><span>↗</span></div>
-      <div class="preview-sprite sprite-${escapeHTML(item.previewPosition)}" role="img" aria-label="${escapeHTML(item.title)} live demo screenshot"></div>
+    return `<div class="preview preview-live preview-captured">
+      <div class="preview-topline"><span>BROWSER CAPTURE / PRODUCT SCREEN</span><span>↗</span></div>
+      <div class="preview-sprite sprite-${escapeHTML(item.previewPosition)}" role="img" aria-label="Browser-captured product screenshot of ${escapeHTML(item.title)}"></div>
     </div>`;
   }
   return previewMarkup(item.preview);

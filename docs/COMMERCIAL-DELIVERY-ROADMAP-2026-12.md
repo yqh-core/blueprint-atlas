@@ -1,5 +1,16 @@
 # Blueprint Atlas — long-term commercial delivery roadmap
 
+**Current checkpoint — 2026-12-06 after PR #91 merge:** Main is aa91c1640e60f3e4cf107d1a06614cbcdcfae9ec. PR #91 added an immutable private source artifact registry, R2 metadata-only integrity checks and append-only staged/available/withdrawn lifecycle guards. Exact-head CI Run #478 (47644426691) passed; the Preview run passed; post-merge online acceptance Run 47644835365 succeeded and verified the 81-route baseline. The registry migration remains unapplied; no production R2/identity binding, public/private download route, checkout or payment is active. All 11 runnable packages remain All Rights Reserved.
+
+**Active product batch:** feat/real-demo-previews-benchmark-refresh-2026-12-06 adds responsive mobile source selection to four screenshot-led catalogue/detail previews, corrects screenshot-versus-live-demo labels, strengthens preview evidence checks, and records the 2026-12-06 VibeFather competitive benchmark plus a reusable one-batch method. Its exact-head CI and Preview are still pending. No paid delivery or rights status changes are part of this batch.
+
+**Commercial boundary:** no external-use or commercial-use grant is active; seller/legal readiness and Issue #61 remain open. Do not expose source delivery, run production migrations or enable payment until exact publisher authority, package rights, identity, settlement, refund/dispute, entitlement and revocation gates are complete.
+
+
+---
+
+## Historical checkpoint — 2026-12-06 after PR #90 merge
+
 **Historical override — 2026-12-06 after PR #80 merge (superseded by the current checkpoint below):** PR #78 and PR #80 are merged. PR #80 merge SHA: d7cc74b616080b82973cb262f321c54b304565e1; exact-head CI #451 passed and Preview #59 completed with the expected non-runtime skip. The account/refund/R2 changes are tested engineering contracts only. All 11 runnable packages remain All Rights Reserved; no production login, checkout, D1/R2 binding or paid delivery is active. The current competitive audit and product sequence are in [the dated VibeFather benchmark](COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md). Older historical status in this document must not override this checkpoint.
 
 

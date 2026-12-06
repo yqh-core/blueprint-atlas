@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yqh-core/blueprint-atlas/blob/main/schemas/private-source-artifact-registry.schema.v1.json",
+  "title": "Blueprint Atlas Private Source Artifact Registry Record",
+  "description": "Internal registry metadata linking an immutable private archive to an exact release manifest and, after verified promotion, a signed rights approval and separately verified authority evidence. No URL, credential or archive bytes is stored.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "artifactId",
+    "artifact",
+    "releaseManifestSha256",
+    "sourceInventory",
+    "rights",
+    "status",
+    "createdAt",
+    "updatedAt",
+    "availableAt",
+    "withdrawnAt",
+    "lastTransitionEventId"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "artifactId": {
+      "type": "string",
+      "pattern": "^artifact-[a-f0-9]{64}$"
+    },
+    "artifact": {
+      "$ref": "source-artifact.schema.v1.json"
+    },
+    "releaseManifestSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sourceInventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceCommit",
+        "sourceTreeSha",
+        "filesSha256",
+        "packageFilesSha256",
+        "packageFileCount",
+        "packageBytes"
+      ],
+      "properties": {
+        "sourceCommit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "sourceTreeSha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "filesSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "packageFilesSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "packageFileCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "packageBytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "externalUse",
+        "commercialLicense",
+        "approvalId",
+        "approvalReference",
+        "approvalRecordSha256",
+        "signingKeyFingerprintSha256",
+        "revocationRegistrySha256",
+        "authorityEvidenceReference",
+        "verifiedAt"
+      ],
+      "properties": {
+        "externalUse": {
+          "enum": [
+            "granted",
+            "not granted"
+          ]
+        },
+        "commercialLicense": {
+          "enum": [
+            "not granted",
+            "personal",
+            "commercial",
+            "client",
+            "agency",
+            "custom"
+          ]
+        },
+        "approvalId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approvalReference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approvalRecordSha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "signingKeyFingerprintSha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revocationRegistrySha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authorityEvidenceReference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verifiedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "staged",
+        "available",
+        "withdrawn"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "availableAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "withdrawnAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "lastTransitionEventId": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "available"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "externalUse": {
+                "const": "granted"
+              },
+              "commercialLicense": {
+                "enum": [
+                  "commercial",
+                  "client",
+                  "agency",
+                  "custom"
+                ]
+              },
+              "approvalId": {
+                "type": "string"
+              },
+              "approvalRecordSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "signingKeyFingerprintSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "revocationRegistrySha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "authorityEvidenceReference": {
+                "type": "string"
+              },
+              "verifiedAt": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "withdrawn"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "withdrawnAt": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

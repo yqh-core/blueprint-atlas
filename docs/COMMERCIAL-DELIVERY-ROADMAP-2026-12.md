@@ -3,7 +3,7 @@
 **Historical override — 2026-12-06 after PR #80 merge (superseded by the current checkpoint below):** PR #78 and PR #80 are merged. PR #80 merge SHA: d7cc74b616080b82973cb262f321c54b304565e1; exact-head CI #451 passed and Preview #59 completed with the expected non-runtime skip. The account/refund/R2 changes are tested engineering contracts only. All 11 runnable packages remain All Rights Reserved; no production login, checkout, D1/R2 binding or paid delivery is active. The current competitive audit and product sequence are in [the dated VibeFather benchmark](COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md). Older historical status in this document must not override this checkpoint.
 
 
-**Current checkpoint — 2026-12-06 after PR #89 merge:** Main is `f6650dd9613dc98dd24997e4aae4948195ade3e3`. PR #89 connects the verified webhook ingress to existing atomic paid settlement and refund/dispute lifecycle processing. Its exact-head CI Run `47641044764` and Preview Run `47641044730` both passed; post-merge online deployment acceptance Run `47642210059` also passed. The current private-delivery batch on branch `feat/private-source-delivery-orchestration-2026-12-06` adds a route-ready, unmounted handler that combines trusted account derivation, owner-scoped order/grant checks, entitlement/rights evaluation, per-account rate limiting, private R2 integrity read and byte-counted streamed audit. No production D1/R2 binding, identity provider, webhook route, download route, checkout or paid fulfilment is active. All 11 runnable packages remain All Rights Reserved; rights-owner and seller/legal gates remain external.
+**Current checkpoint — 2026-12-06 after PR #90 merge:** Main is `93ee7aced036a72548fb6ffec03ddb6c3d014940`. PR #90 added a route-ready but unmounted private download handler; exact-head CI Run `47642649554` and Preview Run `47642649530` Attempt 2 passed, and post-merge online acceptance Run `47643087687` confirmed the deployed SHA and 81 routes. The active branch `feat/private-source-artifact-registry-2026-12-06` adds a private source artifact registry and unapplied D1 migration 0002. Registration binds exact release-manifest/source-inventory/archive fingerprints and rechecks R2 via metadata-only HEAD; promotion separately requires verified, non-revoked, exact-scope commercial rights and out-of-band signer authority evidence. SQL triggers enforce append-only state transitions. No production migration/binding or Worker download route is active. All 11 runnable packages remain All Rights Reserved.
 
 **Version:** 1.0  
 **Snapshot:** 2026-12-06  
@@ -271,3 +271,13 @@ Remaining Stage E blockers: select a provider only after seller jurisdiction, ac
 ### Current private-delivery engineering batch — 2026-12-06
 
 The route-ready handler and failure-path tests are implemented on `feat/private-source-delivery-orchestration-2026-12-06`. It is intentionally not mounted in `worker.js`. Exact-head CI and Preview are required where triggered. No production D1 migration or R2 binding is applied. All packages remain All Rights Reserved.
+
+
+### Private source artifact registry engineering batch — 2026-12-06
+
+The active branch `feat/private-source-artifact-registry-2026-12-06` adds a private immutable artifact registry:
+- registration is always `staged`; it binds archive SHA/bytes to exact release-manifest and source-inventory fingerprints after an R2 metadata-only checksum check;
+- promotion revalidates the exact manifest, package scope and R2 metadata, and requires a trusted server-side verifier to confirm approval signature, non-revocation, exact package entitlement and independently verified signer authority;
+- paid commercial promotion requires external-use permission and commercial/client/agency/custom licence scope; personal-only approval is insufficient;
+- lifecycle is database-enforced and append-only: `staged → available → withdrawn` or `staged → withdrawn`, with no return from withdrawn;
+- D1 migration 0002 is test-only and remains unapplied; no Worker route is added and the private delivery handler remains unmounted.

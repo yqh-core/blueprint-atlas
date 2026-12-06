@@ -2,7 +2,7 @@
 
 **Status:** tested provider-neutral persistence and storage adapters; no production D1/R2 binding, account route, checkout or paid download route is enabled.  
 **Updated:** 2026-12-06  
-**Base migration:** `migrations/0001_commerce_ledger.sql` (not applied in production).
+**Base migrations:** `migrations/0001_commerce_ledger.sql` and `migrations/0002_private_source_artifact_registry.sql` (both tested in CI and not applied in production).
 
 ## Architecture
 
@@ -157,3 +157,16 @@ Each request rechecks paid order state, active grant, package rights, artifact a
 Download audit now follows the actual stream lifecycle: `requested → authorized → streamed → completed`, or a terminal `failed` event for storage errors, short/oversized streams or client cancellation. Completion is recorded only when the delivered byte count equals the immutable artifact size. The stream wrapper preserves pull-based backpressure and does not pre-buffer the archive.
 
 This remains a route-ready library, not a production endpoint. It is deliberately not imported by `worker.js`. Production session verification, identity secret, D1/R2 bindings, approved package rights, artifact registry and operational rate-limit settings remain separate release gates.
+
+
+## Private source artifact registry — staged, approved and withdrawn
+
+`migrations/0002_private_source_artifact_registry.sql` adds `private_source_artifacts` and an append-only `private_source_artifact_events` ledger. Each row binds an immutable package/version/licence, source commit, content-addressed object key, archive digest/size, exact release-manifest SHA-256, top-level source inventory and per-package source-file inventory fingerprints.
+
+Registration uses the `stagePrivateSourceObject()` receipt and then rechecks the private R2 object with `verifyPrivateSourceObjectMetadata()`. The latter uses the Worker R2 metadata-only `head(key)` API; it checks object key, byte size, R2-stored SHA-256 and package/version/licence/source metadata without fetching the archive body. Registration always creates `staged`, even when the release manifest contains a claimed approval; no signature is accepted merely because a JSON field says approved.
+
+Promotion is a separate operation. It requires the exact same release-manifest bytes and package archive binding; a trusted, server-injected verifier must confirm the Ed25519 approval, current non-revocation, exact package entitlement, a commercial/client/agency/custom licence and out-of-band signer authority evidence. A personal-only grant is not enough for a paid commercial source offer. The R2 HEAD verification is repeated immediately before promotion.
+
+The event insert is the lifecycle command. SQL triggers validate the current state and apply the status update in the same transaction. Only `staged → available → withdrawn` or `staged → withdrawn` is allowed; `withdrawn` is terminal. Direct status edits, identity changes, registry deletion and event mutation are rejected. `getAvailablePrivateSourceArtifact()` resolves only the exact available package/version/licence row.
+
+This is an unapplied migration and server-only library contract. The current handler remains unmounted; no production bucket, D1 binding, rights evidence or public route is configured. CI tests use synthetic proof fixtures and do not approve real package rights.

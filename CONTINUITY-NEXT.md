@@ -1,21 +1,24 @@
-# Current authoritative handoff — 2026-12-06 private source delivery orchestration
+# Current authoritative handoff — 2026-12-06 private source artifact registry
 
 - Repository: `yqh-core/blueprint-atlas`.
-- Latest merged main: `f6650dd9613dc98dd24997e4aae4948195ade3e3` (PR #89).
-- PR #89 exact-head CI Run `47641044764`: success. Exact-head Preview Run `47641044730`: success. Post-merge online deployment acceptance Run `47642210059`: success. The PR changed no public runtime route; online smoke is a main deployment acceptance workflow, not proof that payment/delivery routes exist.
-- PR #89 connects persisted verified webhook events to existing atomic settlement and refund/dispute processing. It does not select a provider or activate a webhook route.
-- Current development branch: `feat/private-source-delivery-orchestration-2026-12-06`. It adds a route-ready private download handler that derives owner only from the trusted session verifier; uses owner-scoped order/grant queries; checks exact package/version/licence; checks active grant and paid order; loads package/artifact metadata only through a server-side resolver; enforces per-account rate limiting; reads a private R2 object only after checksum/metadata verification; and returns a private no-store ZIP stream with actual byte-count completion/failure auditing.
-- The handler is deliberately not mounted by `worker.js`; it is not a public download endpoint. The identity provider/session verifier, production identity secret, D1 migration/binding, R2 bucket/binding, artifact registry/promotion, production quota settings and package rights approval remain separate gates.
-- All 11 runnable packages remain All Rights Reserved. Issue #61 publisher attestation/exact-scope rights approval and seller/legal readiness remain unresolved external gates.
-- Issue #79 stays open. Issue #9 and Issue #10 remain open.
+- Main baseline: `93ee7aced036a72548fb6ffec03ddb6c3d014940` (PR #90 merged).
+- PR #90 exact-head CI Run `47642649554`: success. Exact-head Preview Run `47642649530`, Attempt 2: success. Post-merge Online Deployment Acceptance Run `47643087687`: success; deployed SHA `93ee7aced036a72548fb6ffec03ddb6c3d014940`, 81 routes plus canonical/sitemap/robots/frame checks.
+- PR #90 added `lib/private-source-delivery-handler.mjs`, a route-ready but deliberately unmounted handler. `worker.js` remains unchanged; no public download endpoint exists.
+- Current development branch: `feat/private-source-artifact-registry-2026-12-06`. It adds unapplied migration `migrations/0002_private_source_artifact_registry.sql`, `lib/private-source-artifact-registry.mjs`, R2 metadata-only HEAD verification, a registry schema and SQLite/D1 lifecycle tests.
+- Registration binds exact release-manifest bytes, package archive digest/size, and top-level/per-package source inventory fingerprints. It rechecks R2 key, size, stored SHA-256 and package/version/licence/source metadata; it always creates `staged` and never grants download access.
+- Promotion is separate and must revalidate the same manifest/R2 object. A trusted server-side rights verifier must confirm the Ed25519 signature, non-revocation, exact package approval, commercial/client/agency/custom entitlement and independently verified signer authority. Personal-only permission cannot be promoted for a paid commercial source offer.
+- SQL event triggers enforce only `staged → available → withdrawn` or `staged → withdrawn`; withdrawn is terminal. Events are append-only; direct status changes, identity mutation and deletion are blocked.
+- Migration 0002 is test-only and has **not** been applied to production D1. No production R2 bucket/binding, identity provider, real available artifact or download route is active.
+- All 11 runnable packages remain All Rights Reserved. Issue #61 publisher attestation/exact-scope approval and seller entity/jurisdiction/payout/tax/refund/privacy/support gates remain external evidence required. No payment provider, checkout, commercial grant or paid download is active.
+- Issue #79 and Issue #9 remain open; Issue #61 remains open.
 
 ## Next sequence
 
-1. Complete this private-delivery handler's exact-head CI, full browser matrix and Preview scope where triggered; merge only after exact-head checks are green.
-2. Do not mount the handler until production identity, D1/R2, rights approval, quota values, monitoring and rollback are reviewed.
-3. Add server-owned SKU/licence policy and customer order/licence/download surfaces only after rights and seller inputs exist. Do not invent prices or processor.
-4. Real payment provider selection still requires verified seller legal entity, payout jurisdiction/account ownership, supported methods, tax and consumer/refund obligations.
-5. Keep every runnable package All Rights Reserved and all public/paid source distribution closed until genuine publisher approval and exact licence review.
+1. Complete exact-head CI and applicable Preview for this registry batch; merge only if all required checks pass.
+2. Later connect the unmounted handler's server-side `loadDeliveryScope` resolver to `getAvailablePrivateSourceArtifact()` after migration rollout planning and genuine rights approval; keep `worker.js` unchanged until identity and production D1/R2 are reviewed.
+3. Add withdrawal/revocation runbook, integrity rechecks and operational alerts before production activation.
+4. Choose a real payment provider only after seller legal entity, payout jurisdiction/account ownership, payment methods, tax and consumer/refund obligations are documented.
+5. Keep all source distribution closed until genuine publisher authority and exact package licence scope are approved.
 
 ---
 
@@ -203,5 +206,6 @@ No production D1 migration, R2 binding, account/login route, checkout, payment p
 - Keep one sequential verify job, current caches, action SHA pinning and concurrency cancellation. Do not create a matrix or manually dispatch duplicate runs without measured benefit.
 - Keep Preview and production acceptance separate and exact-SHA.
 - The new entitlement suspension-reason change specifically needs exact-head CI before PR #80 is accepted.
+
 
 

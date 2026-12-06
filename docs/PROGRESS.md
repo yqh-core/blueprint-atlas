@@ -673,3 +673,12 @@ Current next: complete the Service & Agency Lead Generation Kit PR with one exac
 - Continuous provenance checks now detect drift between package manifests and the central ledger for source origin, publisher attestation, runtime dependencies and third-party asset inventory. Central source-origin entries were normalized to the package manifests.
 - Production online acceptance Run #47325603095 passed 70 routes plus canonical URLs, sitemap, robots and frame policy. The deployed source SHA is `8f4005f4016b0c0a85ae6eabbe1b4d38b2dc4e4f`.
 - No new products were added. Package Schema v1.0.0 and Agent Skill remain stable; MCP/CLI remain deferred. All ten packages remain All Rights Reserved, publisher attestation remains pending, and commercial use, checkout and paid source distribution remain disabled.
+
+
+## 2026-12-06 — Commercial benchmark and next execution system
+
+- Added [COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md](COMMERCIAL-BENCHMARK-AND-EXECUTION-2026-12-06.md), a dated analysis of VibeFather's discovery, evaluation, Agent distribution, source delivery, rights/entitlement and supply/trust loops, plus open-source reference intake controls and a sequenced Atlas execution plan.
+- Reconfirmed repository boundaries: production and PR #69 candidate are separate; candidate functionality must not be described as live. Main README and roadmap contain differing status snapshots, so reconcile the exact current PR head and authoritative CI/Preview run before changing release status.
+- The competitor catalogue/pricing pages show volatile and internally differing counts/prices. Atlas must not hard-code competitor numbers or infer Atlas pricing from them.
+- Next execution gates: exact-head CI and Cloudflare Preview for PR #69; then buyer-detail/comparison UX, original distinct-category packages, shared Package Schema distribution, and rights-gated release/monetization.
+- No source packages, licences, payment entitlements or production deployments were changed in this documentation batch. All Rights Reserved remains in force.

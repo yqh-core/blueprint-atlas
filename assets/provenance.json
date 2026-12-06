@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "reviewedAt": "2026-12-05",
-  "reviewScope": "Static inventory of all ten runnable package folders, root runtime assets, manifests, lockfile and CI-only tools.",
+  "reviewedAt": "2026-12-06",
+  "reviewScope": "Static inventory of all eleven runnable package folders, including current manifest prompt fingerprints, root runtime assets, package/runtime dependencies, lockfile, CI-only tools and rights notices. Generation-run provenance is separately labelled and not retroactively inferred.",
   "reviewMethod": "Repository tree and source inspection plus a repeatable CI audit for local asset references, remote asset/network calls, bundled fonts, runtime dependencies, manifest rights and asset provenance.",
   "publisherAttestation": "pending",
   "captureEvidence": {
@@ -393,10 +393,10 @@
   "packageSourceInventory": {
     "path": "assets/package-source-manifest.json",
     "schemaVersion": "1.0.0",
-    "sourceCommit": "289553c3c98df56430457b1199526cfd9ba90b4a",
-    "sourceTreeSha": "208a70d7f9f639b18a4587e9f1b6cb9eef7afb35",
+    "sourceCommit": "9507846d950199aa5e8a6691fd7166a1e52ad674",
+    "sourceTreeSha": "b5621b7435ca97638be5ca8c84a09849d02437dd",
     "fileCount": 141,
-    "totalBytes": 489064,
+    "totalBytes": 499995,
     "packageCount": 11,
     "publisherAttestation": "pending"
   }

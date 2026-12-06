@@ -2,63 +2,73 @@
 
 **Repository:** yqh-core/blueprint-atlas  
 **Scope:** Blueprint Atlas only  
-**Latest merged main:** 59bf94ddf5d49ff9f156e013ef543fe9139089a1 (PR #85)  
+**Latest main:** d0c41b742b89b7bc86d18df5eedf892fe83ed5de (PR #86 merge)  
 **Production:** https://blueprint-atlas.yqhgry.workers.dev  
-**Production runtime baseline before PR #85:** PR #83 merge 45397a0dd5b92241d6f4a1929f6499f1c017650b; Online Deployment Acceptance Run 47622070398 verified 81 routes.
+**Production acceptance:** Online Deployment Acceptance Run 47629825561 verified the exact merge SHA, 81 routes, canonical URLs, sitemap, robots and framing policy.
 
-> This block is authoritative. Older checkpoint paragraphs below are historical; do not reuse them as current status.
+> This block is authoritative. Older checkpoints below are historical.
 
 ## Current product baseline
 
 - Catalogue: 15 entries = 11 runnable packages + 4 concept briefs.
-- Discovery: seven taxonomy groups, contextual tag/category counts, evidence filtering and multi-token AND search across title, audience, goal, tags, features and stack.
-- Buyer-first cards from PR #85 show best-fit audience, primary outcome, runnable Try demo action or explicit Concept brief state, and Details action.
-- Detail pages provide real demos, buyer fit/non-fit, stack/runtime, dependencies, walkthroughs, boundaries, prerequisites, troubleshooting, production handoff, ownership, evidence and rights.
-- Distribution: Package Manifest Schema, generated Markdown catalogue, shadcn Registry, ZIP/SHA pipeline and Agent Skill. MCP/CLI are not yet shipped.
-- Buyer comparison: 18 manifest-backed dimensions across up to three runnable packages.
-- Commercial controls: owner attestation and package rights approvals are pending; no public source download, external-use licence, production auth/checkout, paid grants or D1/R2 activation is enabled.
+- Discovery: seven taxonomy groups, contextual counts, evidence filters and multi-token AND search. Cards expose buyer fit, primary outcome, Try demo and Details actions.
+- Product detail: all 11 runnable pages have real demos, package boundaries, product-specific guided first-run actions/expected results, and desktop/mobile contrast/layout checks.
+- Distribution: Package Manifest Schema v1.0.0, generated Markdown, shadcn Registry, ZIP/SHA packaging, Agent Skill. MCP/CLI are not shipped.
+- Buyer comparison: 18 package-backed dimensions across up to three runnable packages.
+- Rights: all 11 packages remain All Rights Reserved; publisher attestation and package-specific rights approval are pending. No public source downloads, commercial permissions, checkout, production account, paid grants or D1/R2 activation.
+- Prompt evidence: the new batch fingerprints exact `PROMPT.md` bytes in all 11 manifests and exposes a generation-provenance status. Current historical generation data remains explicitly not recorded; no model/tool attribution or clean-project generation claim is inferred.
 
-## PR #85 — completed
+## Recently completed production releases
 
-- Merged as 59bf94ddf5d49ff9f156e013ef543fe9139089a1.
-- Exact-head CI Run 47628286997 passed.
-- Exact-SHA Preview Run 47628286932 passed.
-- Product changes and parity research are documented in docs/VIBEFATHER-PARITY-PLAYBOOK-2026-12-06.md.
-- PR checks did not by themselves prove production Worker deployment of the merge SHA. Production metadata/online acceptance remains a separate gate.
+### PR #85 — buyer discovery and search
+
+- Merge SHA: 59bf94ddf5d49ff9f156e013ef543fe9139089a1.
+- Exact-head CI Run 47628286997 passed; exact-SHA Preview Run 47628286932 passed.
+- Production Online Deployment Acceptance Run 47628734240 verified that SHA and 81 routes.
+
+### PR #86 — guided first-run tutorials across 11 products
+
+- Final PR head: 758b08a1cf9674934cfee4ac4c2220205791b0c5.
+- Exact-head CI Run 47629494029 and exact-SHA Preview Run 47629493966 passed.
+- Screenshot artifact 15978619352 was inspected. An initial dark-theme heading contrast issue was corrected, and the final desktop/mobile layout and contrast checks passed.
+- Merged as main SHA d0c41b742b89b7bc86d18df5eedf892fe83ed5de.
+- Production Online Deployment Acceptance Run 47629825561 verified the exact merge SHA, 81 routes and SEO/frame policy.
 
 ## Current development batch
 
-- Branch: feat/detail-page-guided-first-run-2026-12-06
-- Scope: all 11 runnable tutorials pair each action with its observable expected result, and move guided first run directly after the demo.
-- Each runnable catalogue item owns task-specific expected-result text; generator and catalogue validator enforce one result per action.
-- Desktop/mobile browser acceptance checks rendered step structure and hierarchy. Screenshot review caught insufficient contrast on the guided heading for dark product themes; the heading now uses its own readable surface and its heading/copy/kicker are included in contrast assertions.
-- Existing unique product art direction, demo embeds, rights boundaries and 18-dimension comparison remain intact.
-- CI remains one sequential verify job with separate Preview and production online acceptance. No matrix or duplicate manual dispatch without measured reason.
+- Branch: feat/prompt-to-output-evidence-contract-2026-12-06
+- Extend the existing Package Manifest evidence object with an exact published-prompt identity and a structured generation-provenance record.
+- Hash all 11 actual `PROMPT.md` files with SHA-256; the manifest stores file path, hash algorithm, digest and role.
+- Current generation status is intentionally `not-recorded`, because the repository has no contemporaneous model/provider, Agent tool/version, clean-project condition or manual-edit record for these existing outputs.
+- Generator displays the prompt fingerprint and generation status on each detail page. It explicitly says a fingerprint does not prove prompt-to-demo causality.
+- The audit hashes the packaged PROMPT.md bytes and fails on drift. Unit/browser checks verify manifest, visible page and mobile behavior.
+- Package-source inventory is refreshed to the exact snapshot commit/tree containing the changed package manifests, with file blob hashes and byte counts synchronized.
 
 ## Next execution order
 
-1. Finish this guided-first-run batch; pass exact-head CI and Preview; merge only that tested SHA and verify production metadata/online smoke separately.
-2. Complete visual/editorial review of all 11 detail pages: real demo capture, first viewport, product-specific hierarchy, tutorial precision, runtime/dependency labels, boundaries and mobile reading order.
-3. Add prompt-to-output evidence metadata: exact prompt revision/hash, model/tool and version if known, generation conditions, source commit, desktop/mobile captures and automated checks; separate automated evidence from visual-review status.
-4. Convert four concepts into runnable packages or explicitly retire them; grow by distinct buyer tasks toward 15/25/40 runnable products, not duplicates.
-5. Stabilise package list/search/get/version/rights operations, then implement read-only MCP and lightweight CLI adapters against the shared Package Schema.
-6. Keep commercial activation gated by owner attestation, package rights, seller/tax/refund/privacy/support readiness. Do not enable public downloads, checkout or paid access early.
+1. Finish this prompt evidence contract; pass one exact-head CI and applicable Preview, merge and verify production deployment separately.
+2. Capture genuine clean-project generation runs for selected packages when model/tool access and initial project conditions can be evidenced. Record prompt hash, model/tool/version, runtime, initial files, manual changes, output SHA, tests and desktop/mobile screenshots.
+3. Only after multiple controlled outputs exist, add same-prompt model comparisons with identical inputs and acceptance gates. Do not invent performance scores or rankings.
+4. Continue product-specific detail-page visual/copy review and grow the catalogue by genuinely distinct buyer tasks; convert the four concepts or retire them before inflating inventory.
+5. Stabilise package list/search/get/version/rights operations, then build read-only MCP and lightweight CLI adapters over the shared Package Schema.
+6. Keep commercial activation gated by owner attestation, package rights, seller/tax/refund/privacy/support readiness.
 
 ## Engineering discipline
 
-- Finish code, tests, content and docs as one coherent batch; use one atomic Git Data update.
-- Let one exact PR head trigger one CI run and one applicable Preview. No duplicate manual dispatch.
-- Merge only after latest exact-head checks pass. Verify post-merge Worker metadata and online acceptance before reporting deployment.
-- Automated checks cover behavior and layout constraints, not subjective art direction, legal ownership or market demand.
-- Preserve historical records below this authoritative handoff; never delete useful evidence.
+- One coherent batch, one branch update and one exact PR-head CI/Preview pair; do not manually dispatch duplicates.
+- Use a two-commit Git Data snapshot only where a source inventory must refer to the exact preceding commit/tree that contains source files; advance the branch ref once after both objects are complete.
+- Keep the single sequential CI verify job, branch concurrency cancellation and independent Preview/production acceptance.
+- Merge only the latest green exact SHA. Verify production metadata and online smoke before marking published.
+- Automated hashes prove file identity, not authorship, prompt execution, human review or market demand.
 
 ## Authoritative docs
 
 - [VibeFather parity playbook](docs/VIBEFATHER-PARITY-PLAYBOOK-2026-12-06.md)
+- [Package Manifest schema](docs/BLUEPRINT-SCHEMA.md)
 - [Detail page system](docs/DETAIL-PAGE-SYSTEM.md)
+- [Quality gates](docs/QUALITY-GATES.md)
+- [Source and asset provenance](docs/ASSET-PROVENANCE.md)
 - [Delivery efficiency](docs/DELIVERY-EFFICIENCY.md)
-- [Commercial delivery roadmap](docs/COMMERCIAL-DELIVERY-ROADMAP-2026-12.md)
-- [Progress log](docs/PROGRESS.md)
 
 ---
 > **Current development checkpoint — 2026-12-06:** PR [#75](https://github.com/yqh-core/blueprint-atlas/pull/75), branch `feat/private-source-delivery-contract`, latest head pending final documentation sync. Adds a separate `sourceDownload` entitlement capability, versioned private source-artifact schema and fail-closed authorization helper. The helper verifies authenticated licensee identity, active server-issued grant, approved package rights, exact package/version/licence match and artifact availability; it returns only an opaque private object key plus SHA-256/size, never a public or signed URL. Automated tests cover unsafe/public URLs, path traversal, digest/key mismatch, unknown fields, schema boundary, licensee/version mismatches, missing permission and withdrawn/staged artifacts. Full CI is required; remote Preview should skip because no deployed runtime/build inputs change. No D1 binding, account/auth service, R2 bucket, signed URL, checkout, public source release or commercial grant is active.\n>\n\n> **Current development checkpoint — 2026-12-06:** PR [#75](https://github.com/yqh-core/blueprint-atlas/pull/75), branch `feat/private-source-delivery-contract`, latest head `3b14e1a0a781e5c8e5194e298f35c19a1239b98f`. Adds a separate `sourceDownload` entitlement capability, versioned private source-artifact schema and fail-closed authorization helper. The helper verifies authenticated licensee identity, active server-issued grant, approved package rights, exact package/version/licence match and artifact availability; it returns only an opaque private object key plus SHA-256/size, never a public or signed URL. Automated tests cover unsafe/public URLs, path traversal, digest/key mismatch, unknown fields, schema boundary, licensee/version mismatches, missing permission and withdrawn/staged artifacts. Exact-head CI has not yet been verified. No D1 binding, account/auth service, R2 bucket, signed URL, checkout, public source release or commercial grant is active.\n>\n\n> **Current development checkpoint — 2026-12-06:** Active batch `feat/private-source-delivery-contract` adds a separate `sourceDownload` entitlement capability, `schemas/source-artifact.schema.v1.json`, and a fail-closed `authorizeSourceDownload()` helper. The helper verifies authenticated licensee identity, package/version/licence, rights approval, grant status and artifact availability, then returns only an opaque private object key plus SHA-256/size; it never creates a URL or reads storage. Tests cover malformed metadata, path traversal, public URLs, digest mismatch, licensee/package/version mismatches, missing permission and unavailable/withdrawn artifacts. Exact-head CI has not yet run. No D1 binding, account/auth service, R2 bucket, signed URL, checkout, public source release or commercial grant is active.\n>\n\n> **Current verified checkpoint — 2026-12-06:** Production product source remains PR #69 merge `d203fad6bc8339661c4e669a7f6fb1cd8a60a921` (15 catalogue entries: 11 runnable + 4 concepts; production online acceptance Run #47547295700 passed 81 routes). Commercial hardening is merged: PR #71 `12d0db1f36572ae91a84c62fb13cfecf9353cdac` (inventory-driven signed rights gate, one public release workflow); PR #72 `b7f4d6e82776fd66f0396fed412fdd2179ae58f1` (licensee-bound entitlement grants and payment-event schema); PR #73 `2b63d6631292dab5af4387f63e36cc1b42fc1914` (unapplied D1 orders/events/grants migration). Exact-head CI passed for all three; PR #73 CI Run #47587895861 and Preview-scope Run #47587895867 passed. The D1 migration is not applied. All 11 packages remain All Rights Reserved; publisher attestation is pending; trust keyring and approval records are empty; no account, checkout, payment provider, paid grant or public stable source release is active.

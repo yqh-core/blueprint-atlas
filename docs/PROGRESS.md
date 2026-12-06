@@ -1,3 +1,19 @@
+## 2026-12-06 — PR #86 guided first-run experience deployed
+
+- PR #86 final head 758b08a1cf9674934cfee4ac4c2220205791b0c5 passed exact-head CI Run 47629494029 and exact-SHA Preview Run 47629493966.
+- Visual inspection of the final screenshot artifact 15978619352 confirmed the guided heading is readable on a dark product theme after adding a dedicated neutral reading panel; the contrast audit includes the heading, explanatory text and kicker.
+- All 11 runnable product pages now show product-specific ACTION / EXPECTED RESULT tutorial steps after the demo and buyer-fit decision.
+- Merged as d0c41b742b89b7bc86d18df5eedf892fe83ed5de. Production Online Deployment Acceptance Run 47629825561 verified that exact merge SHA, 81 routes and canonical/sitemap/robots/frame policy.
+
+## 2026-12-06 — Prompt identity and generation provenance contract (active batch)
+
+- Additive Package Manifest v1.0.0 evidence extension: exact `PROMPT.md` path, SHA-256 fingerprint and explicit generation-provenance state.
+- SHA-256 fingerprints were calculated from the current 11 packaged PROMPT.md files; the matching values are being added to all 11 package manifests.
+- Existing generation metadata is deliberately `not-recorded`. The repository does not retain contemporaneous model/provider, model version, Agent tool/version, clean-project run or manual-change details for current demos. No retrospective prompt-to-output claim is made.
+- Generated detail pages will show the exact published prompt fingerprint and generation status, with a clear statement that a file hash does not prove generation causality.
+- New automated audit recalculates actual PROMPT.md bytes; unit and browser checks cover the 11 manifests and visible detail page state.
+- The source inventory update is tied to the exact commit/tree containing the revised package manifests. CI/Preview are pending on this branch.
+
 ## 2026-12-06 — Visual screenshot review: guided-heading contrast correction
 
 - Inspected the real PR #86 CI screenshot artifact, including the JSON Workbench mobile page. The step cards were readable, but the guided-first-run heading inherited a dark-theme surface with a dark foreground and did not meet the visual contrast standard.

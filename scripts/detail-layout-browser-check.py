@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Responsive browser audit for all eleven generated product detail-page compositions."""
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -8,12 +9,14 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-IDS = [
-    "json-workbench", "devtool-launch-kit", "micro-saas-marketing-kit",
-    "service-agency-leadgen-kit", "commerce-store", "analytics-dashboard",
-    "local-booking", "creator-portfolio", "forma-modular-desk-configurator",
-    "tracepath-api-lifecycle-explainer", "fieldnote-pwa",
-]
+IDS = sorted(
+    package_dir.name
+    for package_dir in (ROOT / "blueprints").iterdir()
+    if package_dir.is_dir()
+    and (package_dir / "manifest.json").is_file()
+    and json.loads((package_dir / "manifest.json").read_text(encoding="utf-8")).get("status")
+    in {"built", "automated-verified", "human-reviewed", "user-observed"}
+)
 
 class StaticHandler(SimpleHTTPRequestHandler):
     def end_headers(self):
@@ -21,6 +24,65 @@ class StaticHandler(SimpleHTTPRequestHandler):
         super().end_headers()
     def log_message(self, format, *args):
         pass
+
+
+def assert_readable_content(page, package_id: str, viewport_name: str) -> None:
+    selectors = [
+        ".detail-section-heading h2",
+        ".detail-section-heading>p",
+        ".detail-section>p",
+        ".detail-section>ol",
+        ".detail-buyer-decision-heading h2",
+        ".detail-buyer-decision-heading p",
+        ".detail-buyer-card p",
+        ".detail-callout p",
+        ".detail-requirements p",
+        ".detail-page-map li strong",
+        ".detail-handoff-list p",
+    ]
+    for selector in selectors:
+        for element in page.locator(selector).all():
+            if not element.is_visible() or not element.inner_text().strip():
+                continue
+            result = element.evaluate("""el => {
+              function parse(value) {
+                const m = value.match(/rgba?\\(([^)]+)\\)/);
+                if (!m) return null;
+                const parts = m[1].split(/[,\\s/]+/).filter(Boolean).map(Number);
+                if (parts.length < 3) return null;
+                return [parts[0], parts[1], parts[2], parts.length > 3 ? parts[3] : 1];
+              }
+              function over(fg, bg) {
+                const a = fg[3];
+                return [0,1,2].map(i => fg[i] * a + bg[i] * (1-a)).concat([1]);
+              }
+              function linear(v) {
+                v /= 255;
+                return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+              }
+              function luminance(rgb) {
+                return .2126 * linear(rgb[0]) + .7152 * linear(rgb[1]) + .0722 * linear(rgb[2]);
+              }
+              let backdrop = [255,255,255,1];
+              for (let node = el; node; node = node.parentElement) {
+                const layer = parse(getComputedStyle(node).backgroundColor);
+                if (layer && layer[3] > 0) backdrop = over(layer, backdrop);
+              }
+              const foreground = parse(getComputedStyle(el).color);
+              if (!foreground) return {ratio:0, foreground:getComputedStyle(el).color, background:"unparsed"};
+              const rendered = over(foreground, backdrop);
+              const a = luminance(rendered), b = luminance(backdrop);
+              return {
+                ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),
+                foreground:getComputedStyle(el).color,
+                background:"rgb(" + backdrop.slice(0,3).map(Math.round).join(", ") + ")"
+              };
+            }""")
+            assert result["ratio"] >= 4.5, (
+                f"{package_id} {viewport_name} {selector}: contrast "
+                f"{result['ratio']:.2f}:1 ({result['foreground']} on {result['background']})"
+            )
+
 
 def main() -> None:
     for package_id in IDS:
@@ -50,6 +112,7 @@ def main() -> None:
                 body_class = desktop.locator("body").get_attribute("class") or ""
                 assert "detail-layout-" + package_id in body_class, package_id + ": wrong layout identity"
                 assert "detail-theme-" + package_id in body_class, package_id + ": wrong art-direction identity"
+                assert_readable_content(desktop, package_id, "desktop")
                 grid = desktop.locator(".detail-hero-grid")
                 assert grid.count() == 1, package_id + ": hero grid missing"
                 brand = desktop.locator(".site-header .brand")
@@ -75,12 +138,37 @@ def main() -> None:
                 layouts.add(metrics["columns"])
                 preview = desktop.locator(".detail-preview-wrap").first
                 assert preview.count() == 1 and preview.bounding_box()["height"] > 120, package_id + ": real preview surface missing/collapsed"
+
+                if package_id == "json-workbench":
+                    demo = desktop.locator(".detail-live-demo iframe")
+                    assert demo.count() == 1, "JSON Workbench live demo iframe is missing"
+                    demo.scroll_into_view_if_needed()
+                    demo_frame = desktop.frame_locator(".detail-live-demo iframe")
+                    demo_frame.locator("body").wait_for()
+                    assert demo_frame.locator('link[rel="stylesheet"][href="./styles.css"]').count() == 1
+                    assert demo_frame.locator('script[src="./app.js"]').count() == 1
+                    demo_background = demo_frame.locator("body").evaluate(
+                        "el => getComputedStyle(el).backgroundColor"
+                    )
+                    assert demo_background == "rgb(245, 242, 235)", (
+                        "JSON Workbench iframe stylesheet was blocked by the site CSP"
+                    )
+                    editor_font = demo_frame.locator(".editor").evaluate(
+                        "el => getComputedStyle(el).fontFamily"
+                    ).lower()
+                    assert "monospace" in editor_font, "JSON Workbench editor CSS did not load in the iframe"
+                    demo_frame.get_by_role("button", name="Load sample").click()
+                    demo_frame.get_by_role("button", name="Format JSON").click()
+                    assert "Blueprint Atlas" in demo_frame.locator("#result").inner_text(), (
+                        "JSON Workbench iframe script did not initialize the real controls"
+                    )
                 for image in preview.locator("img").all():
                     assert image.evaluate("el => el.complete && el.naturalWidth > 0"), package_id + ": preview image failed to load"
                 for sprite in preview.locator(".preview-sprite").all():
                     assert sprite.evaluate("el => getComputedStyle(el).backgroundImage !== 'none'"), package_id + ": browser-captured preview sprite missing"
                 desktop.screenshot(path="/tmp/blueprint-detail-layout-evidence/" + package_id + "-desktop.png", full_page=True)
                 mobile_response = mobile.goto(url, wait_until="networkidle")
+                assert_readable_content(mobile, package_id, "mobile")
                 assert mobile_response and mobile_response.status == 200, package_id + " mobile"
                 assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), package_id + ": mobile horizontal overflow"
                 assert mobile.locator(".detail-hero-grid").count() == 1
@@ -88,7 +176,7 @@ def main() -> None:
                 mobile.screenshot(path="/tmp/blueprint-detail-layout-evidence/" + package_id + "-mobile.png", full_page=True)
             assert len(layouts) >= 7, "Expected materially different desktop hero grid compositions, got " + str(len(layouts))
             assert not errors, "; ".join(errors)
-            print("Detail layout browser audit OK: 10 distinct product identities, " + str(len(layouts)) + " computed desktop grid compositions, 20 responsive screenshots.")
+            print("Detail layout browser audit OK: " + str(len(IDS)) + " inventory-derived product identities, " + str(len(layouts)) + " computed desktop grid compositions, readable content at desktop/mobile and screenshot evidence generated.")
         finally:
             browser.close()
             server.shutdown()

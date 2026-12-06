@@ -1,3 +1,6 @@
+> **PR #78 security review update — 2026-12-06:** Exact-head CI Run #47601656083 (CI #428) and Preview Run #47601656095 (Preview #43) both passed for head `e24a4d2525560e7f0284b1dd1ff6f567e99273e6`. However, review found a critical crash window: `transitionCommerceOrder()`, `finishPaymentEvent()` and `createEntitlementGrant()` are separate writes. If execution stops after the event is marked `processed` but before grant insertion, a paid order is left without entitlement and the event cannot be replayed through the current finalization API. A review comment was added to PR #78 and Issue #79 was updated: do not merge PR #78 until one atomic orchestration path and crash-window/zero-row tests close this gap. Green CI alone does not prove the cross-call lifecycle is atomic.
+>
+
 > **Commercialization continuation checkpoint — 2026-12-06 (latest):**
 >
 > - Mainline commercial groundwork: PR #71 inventory-driven rights gate; PR #72 entitlement/payment-event contracts; PR #73 unapplied D1 ledger migration. PRs #75–#77 add fail-closed source authorization, isolated private object-storage adapter and safe HTTP response boundary.

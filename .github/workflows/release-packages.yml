@@ -78,6 +78,6 @@ jobs:
           Approved licence version: $BLUEPRINT_LICENSE_VERSION
           Rights approval reference: $BLUEPRINT_RIGHTS_APPROVAL_REFERENCE
 
-          Ten versioned package archives, SHA-256 sidecars, SHA256SUMS.txt and release-manifest.json are attached. The bundled package licence controls permitted use; no additional permission is implied.
+          Versioned package archives, SHA-256 sidecars, SHA256SUMS.txt and release-manifest.json are attached. The bundled package licence controls permitted use; no additional permission is implied.
           EOF
           gh release create "$BLUEPRINT_RELEASE_TAG" /tmp/blueprint-atlas-packages/*.zip /tmp/blueprint-atlas-packages/*.sha256 /tmp/blueprint-atlas-packages/SHA256SUMS.txt /tmp/blueprint-atlas-packages/release-manifest.json --target "$GITHUB_SHA" --title "$BLUEPRINT_RELEASE_TAG" --notes-file /tmp/release-notes.md

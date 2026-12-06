@@ -1,6 +1,6 @@
 # Blueprint Atlas — Licensing and Rights Matrix
 
-Updated: 2026-12-04
+Updated: 2026-12-06
 
 ## Current legal/permission status
 
@@ -20,6 +20,7 @@ A public demo, public GitHub repository, generated ZIP, SHA-256 checksum or succ
 | Aster Studio / Creative Portfolio | Demonstration portfolio; sample projects and client context are not endorsements. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
 | FORMA Modular Desk Configurator | Local rule-driven product configuration, SVG preview and illustrative pricing; no inventory or checkout. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
 | Tracepath API Request Lifecycle Explorer | Local deterministic request fixtures and illustrative timings; no live telemetry or backend. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
+| Fieldnote PWA | Offline-first progressive web app demonstration; local browser storage and service-worker behavior are illustrative and do not imply hosted sync or backend services. | No external copy, modification, client-delivery, redistribution or commercial rights granted. |
 
 Each package's LICENSE.md now includes the exact root [LICENSE](../LICENSE) text so the restriction travels with standalone ZIPs and registry installs. A package-specific note does not override the repository licence.
 
@@ -69,9 +70,9 @@ Before publishing any paid or external-use package:
 
 ## Distribution clarification — 2026-12-03
 
-All 10 runnable packages are included in this matrix. The ZIP, checksum, Registry and Agent Skill paths are technical delivery mechanisms only; none grants external-use rights. The Agent Skill is shipped, but it must continue to respect each package's current All Rights Reserved status. There is still no public release asset or download CTA.
+All runnable packages are included in this matrix. The Fieldnote PWA was added to the catalogue after the original ten-package matrix; its rights are covered by the same fail-closed status. The ZIP, checksum, Registry and Agent Skill paths are technical delivery mechanisms only; none grants external-use rights. The Agent Skill is shipped, but it must continue to respect each package's current All Rights Reserved status. There is still no public release asset or download CTA.
 
 
 ## Publisher approval gate — 2026-12-04
 
-The technical provenance inventory is complete, but the publisher's authorship/rights attestation is still pending. Inventory results are not a legal opinion and do not independently prove ownership. No external-use permission is granted by this repository. Before a licence or paid pilot is published, the publisher must confirm the rights chain for original code and artwork, review all third-party notices, obtain qualified legal review where appropriate, approve exact licence text/version and attach it to each eligible package release. Until then, retain All Rights Reserved and `commercialLicense: not granted` for all ten packages.
+The technical provenance inventory is complete, but the publisher's authorship/rights attestation is still pending. Inventory results are not a legal opinion and do not independently prove ownership. No external-use permission is granted by this repository. Before a licence or paid pilot is published, the publisher must confirm the rights chain for original code and artwork, review all third-party notices, obtain qualified legal review where appropriate, approve exact licence text/version and attach it to each eligible package release. Until then, retain All Rights Reserved and `commercialLicense: not granted` for all runnable packages.

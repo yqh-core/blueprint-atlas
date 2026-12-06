@@ -145,3 +145,8 @@ This records which bytes are in the repository. It does not prove authorship, hi
 ## Source archive verification — 2026-12-05
 
 Each package ZIP is now checked against the exact per-file source inventory twice: once before packaging and once after extraction. The package builder rejects extra/missing paths, byte-length drift and Git blob SHA-1 mismatches. The release manifest adds a SHA-256 digest for the global and per-package source inventory records alongside the SHA-256 of each ZIP. This links delivery artifacts to a reproducible source snapshot without changing the rights notice or granting external-use permissions.
+
+
+## 2026-12-06 catalogue scope correction
+
+The original inventory sections above describe the ten-package review performed on 2026-12-05. PR #69 subsequently added Fieldnote PWA as an eleventh runnable package. The canonical current package inventory is `assets/package-source-manifest.json`; rights approval, package archives and release manifests must derive their package IDs from its `packageSummaries` map, not from the historical ten-package list in this report. Fieldnote remains All Rights Reserved and publisher attestation pending, just like the other packages. The historical review remains valid only for its stated ten-package snapshot and must not be presented as a complete current inventory.

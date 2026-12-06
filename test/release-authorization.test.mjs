@@ -114,7 +114,7 @@ test("rejects package manifests that are not explicitly confirmed and licensed",
  await rejects({manifestVersion:"0.9.0"},/licence version does not match/);
  await rejects({fileVersion:"0.9.0"},/lacks the approved licence version/);
 });
-test("accepts only a complete internally consistent ten-package fixture",async()=>{
+test("accepts a complete internally consistent fixture matching the eleven-package inventory",async()=>{
  const r=await runFixture();assert.equal(r.status,0,out(r));const data=JSON.parse(r.stdout);
  assert.equal(data.approvedPackageIds.length,packageIds.length);assert.equal(data.licenceVersion,version);
  assert.equal(data.approvalReference,approvalRef);assert.equal(data.approvalId,"fixture-owner-approval-001");

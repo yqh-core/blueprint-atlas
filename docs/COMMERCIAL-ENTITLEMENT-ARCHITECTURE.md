@@ -46,7 +46,7 @@ A payment does not widen a licence. A paid event for one SKU must not unlock a d
 
 Provider selection remains open until seller legal entity, supported payout country, tax treatment, consumer-law obligations, refund policy and operational fees are confirmed. Prefer evaluating a Merchant of Record where cross-border tax collection would otherwise become a major burden; compare total fees, payout availability, supported seller jurisdictions, refund/chargeback tooling and webhook reliability before selecting one.
 
-An initial provider-neutral event record is defined in `schemas/payment-event.schema.v1.json`. The persistence layer must enforce a unique key on `(provider, eventId)`, store only normalized metadata plus a payload digest, and keep raw webhook bodies and secrets out of the grant ledger.
+An initial provider-neutral event record is defined in `schemas/payment-event.schema.v1.json`. The D1 migration `migrations/0001_commerce_ledger.sql` creates normalized order, payment-event and entitlement-grant tables; it enforces a unique `(provider, event_id)` key, immutable order price/package snapshots, immutable grant scope, and a trigger requiring a grant to match a paid order. The migration is tested against an in-memory SQLite database in CI but is not applied to production and no D1 binding is configured. The persistence layer stores normalized event metadata plus a payload digest, never raw webhook bodies or secrets in the grant ledger.
 
 Required lifecycle:
 1. Create a server-side order from a fixed SKU-to-package/version/licence mapping.

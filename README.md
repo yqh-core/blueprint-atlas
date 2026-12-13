@@ -4,7 +4,13 @@
 
 Blueprint Atlas is an independent, evidence-led build-to-ship library for AI-assisted websites. Each blueprint is intended to connect a real buyer problem, business outcome, page map, original visual direction, implementation prompt, runnable source, verification evidence and usage rights.
 
-> **Current baseline — 2026-12-06:** Stage 1 homepage buyer discovery (PR [#99](https://github.com/yqh-core/blueprint-atlas/pull/99), Issue #98) and Stage 2 eleven product-specific buyer-decision pages (PR [#101](https://github.com/yqh-core/blueprint-atlas/pull/101), Issue [#100](https://github.com/yqh-core/blueprint-atlas/issues/100), now closed) are complete. Latest `main` and deployed production source are `90450ff81603f5d13cfebc2180850598600b7d56`. Exact-head CI [47670342814](https://github.com/yqh-core/blueprint-atlas/actions/runs/47670342814) and Cloudflare Preview [47670342825](https://github.com/yqh-core/blueprint-atlas/actions/runs/47670342825) passed; Online Deployment Acceptance [47670748780](https://github.com/yqh-core/blueprint-atlas/actions/runs/47670748780) confirmed 81 routes on both [blueprint.digdevbox.com](https://blueprint.digdevbox.com) and the [workers.dev rollback alias](https://blueprint-atlas.yqhgry.workers.dev), with canonical/sitemap/robots/frame policy. Catalogue remains 15 entries (11 runnable + 4 concepts). Stage 3 comparison-workspace refinement is next. All 11 runnable packages remain All Rights Reserved; Issue #61 rights-holder and seller/legal readiness remains a separate gate, and Issue #79 remains open for account/refund/private-delivery engineering. No production identity, checkout, payment, entitlement or paid download is active. See [current handoff](CONTINUITY-NEXT.md), [commercial roadmap](docs/COMMERCIAL-DELIVERY-ROADMAP-2026-12.md), [Stage 2 evidence](docs/PROGRESS-2026-12-06-DETAIL-DECISIONS.md) and [Issue #79](https://github.com/yqh-core/blueprint-atlas/issues/79).
+> **Portfolio decision — 2026-12-13:** Every Blueprint Atlas user-facing product and feature is free. Google organic Search is the primary discovery/acquisition channel; Search itself is not publisher revenue. No subscriptions, Pro/Team tiers, paid source packages, paywalls, checkout, paid account or paid entitlement are part of the roadmap. Any AdSense use requires this property's own approval/policy/consent evidence and is not assumed active.
+>
+> **Current GitHub / production baseline:** Main docs checkpoint before this all-free policy branch is `067abddbd2941c845c97f2fab9f2eae6f9c2270d`; deployed application source remains `90450ff81603f5d13cfebc2180850598600b7d56`. Stage 1 buyer-job homepage and Stage 2 eleven product-specific detail journeys remain complete. Catalogue: 15 entries (11 runnable + 4 concepts). Stage 3 comparison workspace remains the next free product-quality slice. All 11 runnable packages remain All Rights Reserved; Issue #61 still blocks public source distribution until rights-holder attestation, provenance and an approved free-use licence exist. The paid account/refund/private-delivery program is retired; its already merged D1/R2/auth code remains inactive and is not to be deleted or activated by this decision. See [all-free Search model](docs/ALL-FREE-GOOGLE-SEARCH-STRATEGY-2026-12-13.md), [current handoff](CONTINUITY-NEXT.md), [Stage 2 evidence](docs/PROGRESS-2026-12-06-DETAIL-DECISIONS.md) and [Issue #61](https://github.com/yqh-core/blueprint-atlas/issues/61).
+
+## All-free product and Google Search model
+
+All catalogue discovery, demos, blueprint details, comparison, prompts, briefs, Agent Skill resources and future user-facing features are free. Google organic Search is the primary acquisition channel; SEO does not itself pay publishers. No paid tiers, subscriptions, paid source packages or checkout are being built. Public source distribution remains RIGHTS-HELD until Issue #61 confirms ownership, third-party asset permissions and a versioned licence that explicitly permits the intended free use. Read the [all-free product and Search model](docs/ALL-FREE-GOOGLE-SEARCH-STRATEGY-2026-12-13.md).
 
 ## Current product
 
@@ -63,7 +69,8 @@ docs/                   Strategy, research, roadmap and continuity notes
 - [Visual and interaction benchmark](docs/VISUAL-BENCHMARK.md)
 - [Delivery efficiency and CI policy](docs/DELIVERY-EFFICIENCY.md)
 - [Product strategy](docs/PRODUCT-STRATEGY.md)
-- [Commercial strategy](docs/COMMERCIAL-STRATEGY.md)
+- [All-free Google Search strategy](docs/ALL-FREE-GOOGLE-SEARCH-STRATEGY-2026-12-13.md)
+- [Historical commercial strategy — superseded](docs/COMMERCIAL-STRATEGY.md)
 - [Operating system and reusable methodology](docs/OPERATING-SYSTEM.md)
 - [Commercial website delivery method](docs/COMMERCIAL-WEBSITE-DELIVERY-METHOD.md)
 - [Product quality and presentation playbook](docs/PRODUCT-QUALITY-PLAYBOOK.md)

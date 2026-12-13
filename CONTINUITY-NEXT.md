@@ -1,3 +1,21 @@
+# Current authoritative handoff — 2026-12-13, all-free Search model
+
+**Owner decision:** all Blueprint Atlas user-facing features and packages are free. Google organic Search is the acquisition channel; SEO itself is not publisher revenue. No Pro, subscription, paid package, checkout, account upgrade or paid entitlement roadmap.
+
+**Main at policy branch creation:** `067abddbd2941c845c97f2fab9f2eae6f9c2270d` (docs-only checkpoint). **Deployed application source:** `90450ff81603f5d13cfebc2180850598600b7d56`. This documentation change does not update production.
+
+**Current delivery boundary:**
+- Catalogue: 15 entries (11 runnable + 4 concepts); Stage 1 and Stage 2 remain complete.
+- Stage 3 comparison-workspace refinement remains the next free product-quality task.
+- All 11 runnable packages remain All Rights Reserved. Issue #61 remains the external rights/provenance/free-licence gate before any source distribution.
+- Paid account/refund/private-delivery Issue #79 is retired. Its merged code remains inactive; do not apply D1 migrations, enable R2/auth/payment routes, delete resources or mutate Cloudflare as part of this decision.
+- P4 reproducible package distribution remains a potentially useful **free** capability, but cannot be activated until Issue #61 is satisfied.
+- No GSC, GA4, Bing performance, rankings, ad-performance or revenue reports are used for this construction phase.
+
+See [all-free product and Google Search model](docs/ALL-FREE-GOOGLE-SEARCH-STRATEGY-2026-12-13.md).
+
+---
+
 # Current authoritative handoff — 2026-12-06, Stage 2 production accepted
 
 - Repository/scope: `yqh-core/blueprint-atlas` only.
